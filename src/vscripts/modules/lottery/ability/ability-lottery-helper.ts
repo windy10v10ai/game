@@ -1,6 +1,7 @@
 import { LotteryDto } from '../../../../common/dto/lottery';
 import { pickRandomTierByRate } from '../shared/random-tier';
 import { Tier } from '../shared/tier';
+import { heroAbilityConflicts } from './lottery-abilities';
 
 export class AbilityLotteryHelper {
   private static readonly BASE_TIER_RATES = [2, 5, 25, 60, 100];
@@ -25,7 +26,8 @@ export class AbilityLotteryHelper {
       for (let i = 0; i < currentHero.GetAbilityCount(); i++) {
         const ability = currentHero.GetAbilityByIndex(i);
         if (ability) {
-          executedNames.push(ability.GetAbilityName());
+          const abilityName = ability.GetAbilityName();
+          executedNames.push(abilityName, ...(heroAbilityConflicts[abilityName] ?? []));
         }
       }
     }
