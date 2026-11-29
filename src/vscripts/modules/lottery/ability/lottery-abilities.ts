@@ -373,7 +373,7 @@ export const butterflyPassiveAbilities = [
 ];
 
 // 英雄自带技能与抽选技能叠加会出 bug 或过强时，该英雄不会抽到对应技能
-// 月刃弹射会触发额外攻击，额外攻击又带出新的弹射，叠成无限攻击
+// 月刃每次弹射都算完整攻击，会反复触发攻击类被动，额外攻击又带出新的弹射，叠成无限攻击
 export const heroAbilityConflicts: Record<string, string[]> = {
   luna_moon_glaive: [
     'jakiro_double_trouble2', // 天生一对
@@ -381,5 +381,6 @@ export const heroAbilityConflicts: Record<string, string[]> = {
     'weaver_geminate_attack', // 连击
     'muerta_gunslinger', // 神枪在手
     'medusa_split_shot', // 分裂箭
+    'ability_trigger_learned_skills', // 蓝蝴蝶
   ],
 };
