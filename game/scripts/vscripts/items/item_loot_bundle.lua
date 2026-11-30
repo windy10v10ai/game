@@ -47,9 +47,41 @@ function LootBundleOnSpell(keys)
 	end
 end
 
--- 馈赠直接给永久加成，不发物品：急速之翼的加成用自带的数据驱动 modifier，
--- 银月之晶让原版物品自己施放（原版 modifier 只认原版物品当 ability，其他挂法都出不了属性），
--- 两者的互斥判断与单件物品共用同一批 modifier 名
+-- 让英雄用原版物品自己的施放逻辑吃掉一件吞噬类物品：
+-- 原版吞噬 modifier 只认对应物品当 ability，自己挂复制品出不了属性或没有图标。
+-- 施放是异步的，物品要过一帧才吃完，所以清理放在定时器里，吃完后再做下一件
+local function ConsumeItem(hero, itemName, onDone)
+	local item = CreateItem(itemName, hero, hero)
+	if item == nil then
+		onDone()
+		return
+	end
+	hero:AddItem(item)
+	-- 备用栏的物品不能施放，临时换进主栏，施放后原物品换回
+	local slot = item:GetItemSlot()
+	local swappedSlot = nil
+	if slot > DOTA_ITEM_SLOT_6 then
+		hero:SwapItems(slot, DOTA_ITEM_SLOT_6)
+		swappedSlot = slot
+	end
+	hero:CastAbilityOnTarget(hero, item, hero:GetPlayerOwnerID())
+	Timers:CreateTimer(0.1, function()
+		if hero:IsNull() then
+			return
+		end
+		if swappedSlot ~= nil then
+			hero:SwapItems(DOTA_ITEM_SLOT_6, swappedSlot)
+		end
+		-- 没吃成功（物品还在身上）才清掉，避免留一件多余物品
+		if not item:IsNull() and item:GetOwner() == hero then
+			UTIL_Remove(item)
+		end
+		onDone()
+	end)
+end
+
+-- 馈赠直接给永久加成，不发物品：急速之翼与银月之晶都创建原版物品并让英雄吃掉，
+-- 互斥判断因此与单件物品完全一致
 function HasteMoonBundleOnSpell(keys)
 	local ability = keys.ability
 	local hero = keys.caster
@@ -57,34 +89,24 @@ function HasteMoonBundleOnSpell(keys)
 		return
 	end
 
-	local needsWings = not hero:HasModifier("modifier_item_wings_of_haste_consumed") and not hero:HasModifier("modifier_item_wings_of_haste_consumed_copy")
+	local needsWings = not hero:HasModifier("modifier_item_wings_of_haste_consumed")
 	local needsMoon = not hero:HasModifier("modifier_item_moon_shard_consumed")
 	if not needsWings and not needsMoon then
 		return
 	end
 
-	if needsWings then
-		ability:ApplyDataDrivenModifier(hero, hero, "modifier_item_wings_of_haste_consumed_copy", {})
-	end
 	hero:EmitSound("Hero_Alchemist.Scepter.Cast")
+	-- 先删馈赠腾出一格，物品栏满了也能逐件吃
 	UTIL_Remove(ability)
 
-	if needsMoon then
-		local moonShard = CreateItem("item_moon_shard", hero, hero)
-		hero:AddItem(moonShard)
-		-- 备用栏的物品不能施放，临时换进主栏，施放后原物品换回
-		local slot = moonShard:GetItemSlot()
-		local swappedSlot = nil
-		if slot > DOTA_ITEM_SLOT_6 then
-			hero:SwapItems(slot, DOTA_ITEM_SLOT_6)
-			swappedSlot = slot
+	local function consumeMoon()
+		if needsMoon then
+			ConsumeItem(hero, "item_moon_shard", function() end)
 		end
-		hero:CastAbilityOnTarget(hero, moonShard, hero:GetPlayerOwnerID())
-		if swappedSlot ~= nil then
-			hero:SwapItems(DOTA_ITEM_SLOT_6, swappedSlot)
-		end
-		if not moonShard:IsNull() then
-			UTIL_Remove(moonShard)
-		end
+	end
+	if needsWings then
+		ConsumeItem(hero, "item_wings_of_haste", consumeMoon)
+	else
+		consumeMoon()
 	end
 end

@@ -2472,9 +2472,7 @@
 
 		// wings_of_haste
 		"DOTA_Tooltip_modifier_item_wings_of_haste_consumed"							"Крылья спешки"
-		"DOTA_Tooltip_modifier_item_wings_of_haste_consumed_copy"							"Драгоценный Speedster's Gift"
 		"DOTA_Tooltip_modifier_item_wings_of_haste_consumed_Description"			"Навсегда даёт %dMODIFIER_PROPERTY_MOVESPEED_BONUS_UNIQUE% к скорости передвижения, %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT% к скорости атаки, %dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT% к восстановлению здоровья и %dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT% к восстановлению маны."
-		"DOTA_Tooltip_modifier_item_wings_of_haste_consumed_copy_Description"			"Навсегда даёт %dMODIFIER_PROPERTY_MOVESPEED_BONUS_UNIQUE% к скорости передвижения, %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT% к скорости атаки, %dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT% к восстановлению здоровья и %dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT% к восстановлению маны."
 		"DOTA_Tooltip_ability_item_wings_of_haste"										"Крылья спешки"
 		"DOTA_Tooltip_ability_item_wings_of_haste_Description"						"<h1>Применение: Постоянное улучшение</h1>Поглощает Крылья спешки, навсегда давая %bonus_movement_speed% к скорости передвижения, %bonus_attack_speed% к скорости атаки, %bonus_health_regen% к восстановлению здоровья и %bonus_mana_regen% к восстановлению маны.\nМожно использовать на союзного героя. Каждый герой может поглотить Крылья спешки только один раз, использование Драгоценного Speedster's Gift тоже считается."
 		"DOTA_Tooltip_ability_item_wings_of_haste_Lore"								"Крылья, дарующие скорое возмездие в бою."

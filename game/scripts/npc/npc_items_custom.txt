@@ -8273,30 +8273,6 @@
 				"Function"			"HasteMoonBundleOnSpell"
 			}
 		}
-
-		"Modifiers"
-		{
-			"modifier_item_wings_of_haste_consumed_copy"
-			{
-				"IsBuff"			"1"
-				"IsPurgable"		"0"
-				// 可以被幻象继承
-				"AllowIllusionDuplicate"		"1"
-
-				"Attributes" 		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
-
-				"TextureName"		"item_wings_of_haste"
-
-				// 设定：吃掉后只保留这 4 项加成，全属性只在持有时生效
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_MOVESPEED_BONUS_UNIQUE"		"100"
-					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"	"25"
-					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"				"8"
-					"MODIFIER_PROPERTY_MANA_REGEN_CONSTANT"					"5"
-				}
-			}
-		}
 	}
 
 	//=================================================================================================================
