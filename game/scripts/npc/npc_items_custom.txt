@@ -8473,7 +8473,6 @@
 		"AbilityValues"
 		{
 				"bonus_attack_speed"	"20"	// 原版 40
-				"bonus_gold"			"320"	// 原版 160
 		}
 
 		"ItemCost"						"1000"	// 原版造价 2200
