@@ -3258,7 +3258,7 @@
 
 		// item_haste_moon_bundle Treasured Speedster's Gift
 		"DOTA_Tooltip_ability_item_haste_moon_bundle"						"<font color='#B87333'>Treasured Speedster's Gift</font>"
-		"DOTA_Tooltip_ability_item_haste_moon_bundle_Description"		"<h1>Use: Permanent Upgrade</h1>Permanently gain Wings of Haste's %bonus_movement_speed% movement speed, %bonus_attack_speed% attack speed, %bonus_health_regen% health regeneration, and %bonus_mana_regen% mana regeneration, plus Moon Shard's %consumed_bonus% attack speed and %consumed_bonus_night_vision% night vision. If the hero has already consumed one of them, only the other is gained. Cannot be used when both are already consumed. Can be given to teammates.\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways."
+		"DOTA_Tooltip_ability_item_haste_moon_bundle_Description"		"<h1>Use: Permanent Upgrade</h1>Permanently gain Wings of Haste's %bonus_movement_speed% movement speed, %bonus_attack_speed% attack speed, %bonus_health_regen% health regeneration, and %bonus_mana_regen% mana regeneration, plus Moon Shard's %consumed_bonus% attack speed and %consumed_bonus_night_vision% day and night vision. If the hero has already consumed Wings of Haste, only the Moon Shard is gained, and it stacks with itself. Can be given to teammates.\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways."
 		"DOTA_Tooltip_ability_item_haste_moon_bundle_Lore"			"Everything a speedster needs, wrapped in one chest."
 
 		// item_ultimate_scepter_copy

@@ -3260,7 +3260,7 @@
 
 		// item_haste_moon_bundle 珍藏·快男的馈赠
 		"DOTA_Tooltip_ability_item_haste_moon_bundle"						"<font color='#B87333'>珍藏·快男的馈赠</font>"
-		"DOTA_Tooltip_ability_item_haste_moon_bundle_Description"		"<h1>使用：永久升级</h1>使用后永久获得急速之翼的 %bonus_movement_speed% 移动速度，%bonus_attack_speed% 攻击速度，%bonus_health_regen% 生命恢复，%bonus_mana_regen% 魔法恢复，以及银月之晶的 %consumed_bonus% 攻击速度和 %consumed_bonus_night_vision% 夜间视野。已经吞噬过其中一种的只获得另一种，两种都吞噬过时无法使用。可以交给队友使用。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。"
+		"DOTA_Tooltip_ability_item_haste_moon_bundle_Description"		"<h1>使用：永久升级</h1>使用后永久获得急速之翼的 %bonus_movement_speed% 移动速度，%bonus_attack_speed% 攻击速度，%bonus_health_regen% 生命恢复，%bonus_mana_regen% 魔法恢复，以及真·银月之晶的 %consumed_bonus% 攻击速度和 %consumed_bonus_night_vision% 昼夜视野。已经吞噬过急速之翼的只获得银月之晶，银月之晶可以重复叠加。可以交给队友使用。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。"
 		"DOTA_Tooltip_ability_item_haste_moon_bundle_Lore"			"快男必备，捡到就停不下来。"
 
 		// item_ultimate_scepter_copy

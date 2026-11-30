@@ -3260,7 +3260,7 @@
 
 		// item_haste_moon_bundle Драгоценный Speedster's Gift
 		"DOTA_Tooltip_ability_item_haste_moon_bundle"						"<font color='#B87333'>Драгоценный Speedster's Gift</font>"
-		"DOTA_Tooltip_ability_item_haste_moon_bundle_Description"		"<h1>Применение: Постоянное улучшение</h1>Навсегда даёт %bonus_movement_speed% к скорости передвижения, %bonus_attack_speed% к скорости атаки, %bonus_health_regen% к восстановлению здоровья и %bonus_mana_regen% к восстановлению маны от Wings of Haste, а также %consumed_bonus% к скорости атаки и %consumed_bonus_night_vision% к обзору ночью от Moon Shard. Если герой уже поглотил один из предметов, даётся только второй. Если поглощены оба, использовать нельзя. Можно передать союзнику.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
+		"DOTA_Tooltip_ability_item_haste_moon_bundle_Description"		"<h1>Применение: Постоянное улучшение</h1>Навсегда даёт %bonus_movement_speed% к скорости передвижения, %bonus_attack_speed% к скорости атаки, %bonus_health_regen% к восстановлению здоровья и %bonus_mana_regen% к восстановлению маны от Wings of Haste, а также %consumed_bonus% к скорости атаки и %consumed_bonus_night_vision% к обзору днём и ночью от Истинный Moon Shard. Если герой уже поглотил Wings of Haste, даётся только Moon Shard, и он суммируется сам с собой. Можно передать союзнику.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
 		"DOTA_Tooltip_ability_item_haste_moon_bundle_Lore"			"Всё, что нужно скороходу, в одном сундуке."
 
 		// item_ultimate_scepter_copy

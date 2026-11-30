@@ -79,7 +79,7 @@ comm -12 /tmp/ours.txt /tmp/valve.txt   # 有输出即冲突
 
 祈求者的原生神杖选择框按物品名识别神杖。馈赠给祈求者发放 `item_ultimate_scepter`，并关闭这件赠品的出售。
 
-自制物品（`BaseClass` 是 `item_datadriven` / `item_lua`）的 `Modifiers` 块和 `OnSpellStart` 脚本属于它自己的块，做它的复制品时按自己的块重写，不靠 `BaseClass` 继承。只想要它的永久吞噬加成时不必复制，让馈赠创建原版物品并 `CastAbilityOnTarget` 吃掉，参考 `item_haste_moon_bundle`。
+自制物品（`BaseClass` 是 `item_datadriven` / `item_lua`）的 `Modifiers` 块和 `OnSpellStart` 脚本属于它自己的块，做它的复制品时按自己的块重写，不靠 `BaseClass` 继承。只想要它的永久吞噬加成时不必复制，让馈赠创建对应物品并 `CastAbilityOnTarget` 让英雄吃掉，参考 `item_haste_moon_bundle`（吃急速之翼和真·银月之晶）。原版银月在本图已移除，只作真·银月的合成材料，它吃完的 `modifier_item_moon_shard_consumed` 没有状态栏图标，要图标的永久加成吃真·银月。
 
 ## 预载入资源
 

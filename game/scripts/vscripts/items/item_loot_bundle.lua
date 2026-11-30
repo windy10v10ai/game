@@ -47,8 +47,8 @@ function LootBundleOnSpell(keys)
 	end
 end
 
--- 让英雄用原版物品自己的施放逻辑吃掉一件吞噬类物品：
--- 原版吞噬 modifier 只认对应物品当 ability，自己挂复制品出不了属性或没有图标。
+-- 让英雄用物品自己的施放逻辑吃掉一件吞噬类物品：
+-- 原版吞噬 modifier 只认对应物品当 ability，自己挂复制品出不了属性。
 -- 施放是异步的，物品要过一帧才吃完，所以清理放在定时器里，吃完后再做下一件
 local function ConsumeItem(hero, itemName, onDone)
 	local item = CreateItem(itemName, hero, hero)
@@ -57,14 +57,23 @@ local function ConsumeItem(hero, itemName, onDone)
 		return
 	end
 	hero:AddItem(item)
+	-- 可叠加物品会并进背包里已有的同名堆，新建的那件随之失效，改用背包里的那堆施放
+	local castItem = item
+	if item:IsNull() then
+		castItem = hero:FindItemInInventory(itemName)
+		if castItem == nil then
+			onDone()
+			return
+		end
+	end
 	-- 备用栏的物品不能施放，临时换进主栏，施放后原物品换回
-	local slot = item:GetItemSlot()
+	local slot = castItem:GetItemSlot()
 	local swappedSlot = nil
 	if slot > DOTA_ITEM_SLOT_6 then
 		hero:SwapItems(slot, DOTA_ITEM_SLOT_6)
 		swappedSlot = slot
 	end
-	hero:CastAbilityOnTarget(hero, item, hero:GetPlayerOwnerID())
+	hero:CastAbilityOnTarget(hero, castItem, hero:GetPlayerOwnerID())
 	Timers:CreateTimer(0.1, function()
 		if hero:IsNull() then
 			return
@@ -80,8 +89,8 @@ local function ConsumeItem(hero, itemName, onDone)
 	end)
 end
 
--- 馈赠直接给永久加成，不发物品：急速之翼与银月之晶都创建原版物品并让英雄吃掉，
--- 互斥判断因此与单件物品完全一致
+-- 馈赠直接给永久加成，不发物品：急速之翼与真·银月之晶都创建物品并让英雄吃掉，
+-- 互斥判断因此与单件物品完全一致（真·银月可叠加，永远能吃）
 function HasteMoonBundleOnSpell(keys)
 	local ability = keys.ability
 	local hero = keys.caster
@@ -90,19 +99,13 @@ function HasteMoonBundleOnSpell(keys)
 	end
 
 	local needsWings = not hero:HasModifier("modifier_item_wings_of_haste_consumed")
-	local needsMoon = not hero:HasModifier("modifier_item_moon_shard_consumed")
-	if not needsWings and not needsMoon then
-		return
-	end
 
 	hero:EmitSound("Hero_Alchemist.Scepter.Cast")
 	-- 先删馈赠腾出一格，物品栏满了也能逐件吃
 	UTIL_Remove(ability)
 
 	local function consumeMoon()
-		if needsMoon then
-			ConsumeItem(hero, "item_moon_shard", function() end)
-		end
+		ConsumeItem(hero, "item_moon_shard_datadriven", function() end)
 	end
 	if needsWings then
 		ConsumeItem(hero, "item_wings_of_haste", consumeMoon)
