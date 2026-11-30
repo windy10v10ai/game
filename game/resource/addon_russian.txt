@@ -3106,7 +3106,7 @@
 
 		// item_treasure_attribute_fragment 属性书碎片
 		"DOTA_Tooltip_ability_item_treasure_attribute_fragment"				"Фрагмент тома характеристик"
-		"DOTA_Tooltip_ability_item_treasure_attribute_fragment_Description"				"4 фрагмента автоматически объединяются в том характеристик. Фрагменты можно передавать союзникам."
+		"DOTA_Tooltip_ability_item_treasure_attribute_fragment_Description"				"3 фрагмента автоматически объединяются в том характеристик. Фрагменты можно передавать союзникам."
 
 		// item_treasure_inventory_fragment 扩容之书碎片
 		"DOTA_Tooltip_ability_item_treasure_inventory_fragment"				"Фрагмент тома расширения"
@@ -3114,7 +3114,7 @@
 
 		// item_treasure_passive_fragment 被动技能书碎片
 		"DOTA_Tooltip_ability_item_treasure_passive_fragment"				"Фрагмент тома пассивного навыка"
-		"DOTA_Tooltip_ability_item_treasure_passive_fragment_Description"				"4 фрагмента автоматически объединяются в том пассивного навыка. Фрагменты можно передавать союзникам."
+		"DOTA_Tooltip_ability_item_treasure_passive_fragment_Description"				"3 фрагмента автоматически объединяются в том пассивного навыка. Фрагменты можно передавать союзникам."
 
 		// item_treasure_attribute_tome 属性之书
 		"DOTA_Tooltip_ability_item_treasure_attribute_tome"				"Том характеристик"
@@ -3374,7 +3374,7 @@
 
 		// item_starforge_copy 珍藏·锻星炉
 		"DOTA_Tooltip_ability_item_starforge_copy"	"<font color='#B87333'>Драгоценная Звёздная кузница</font>"
-		"DOTA_Tooltip_ability_item_starforge_copy_Description"	"<h1>Активное: Метеоритный молот</h1>После применения в течение %max_duration% сек. призывает метеорит, который падает через %land_time% сек. и поражает врагов в радиусе %impact_radius%.<br><br>Враги, кроме построек, получают %impact_damage_units% урона от удара плюс %impact_damage_units_pct_health%%% от их максимального здоровья и замедляются на %burn_slow%%% на %burn_duration% сек.<br><br>Постройки получают %building_damage_pct%%% базового урона от удара.\n\n<h1>Пассивное: Звёздная вспышка</h1>Когда наложенный вами эффект контроля заканчивается, враг получает %burn_per_second% урона в секунду и замедляется на %slow_pct%%% в течение %passive_debuff_duration% сек.<br>Звёздную вспышку могут вызвать ваши способности и предметы.<br>Звёздная вспышка складывается с горением от метеоритного молота.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+		"DOTA_Tooltip_ability_item_starforge_copy_Description"	"<h1>Пассивное: Звёздная вспышка</h1>Когда наложенный вами эффект контроля заканчивается, враг получает %burn_per_second% урона в секунду и замедляется на %slow_pct%%% в течение %passive_debuff_duration% сек.<br>Звёздную вспышку могут вызвать ваши способности и предметы.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
 		"DOTA_Tooltip_ability_item_starforge_copy_Note0"	"Звёздную вспышку могут вызвать оглушение, превращение, гипноз, циклон, провокация, страх, сон и изгнание."
 		"DOTA_Tooltip_ability_item_starforge_copy_bonus_strength"	"+$str"
 		"DOTA_Tooltip_ability_item_starforge_copy_bonus_agility"	"+$agi"

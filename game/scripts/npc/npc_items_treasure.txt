@@ -277,7 +277,7 @@
 		"ItemShareability"					"ITEM_FULLY_SHAREABLE"
 		"IsTempestDoubleClonable"			"0"
 		"ItemStackable"						"1"
-		"ItemStackableMax"					"4"
+		"ItemStackableMax"					"3"
 		"ItemInitialCharges"					"1"
 		"ItemPermanent"						"0"
 	}
@@ -317,7 +317,7 @@
 		"ItemShareability"					"ITEM_FULLY_SHAREABLE"
 		"IsTempestDoubleClonable"			"0"
 		"ItemStackable"						"1"
-		"ItemStackableMax"					"4"
+		"ItemStackableMax"					"3"
 		"ItemInitialCharges"					"1"
 		"ItemPermanent"						"0"
 	}
@@ -355,7 +355,7 @@
 		"ItemRecipeConsumesCharges"			"1"
 		"ItemRequirements"
 		{
-			"01"									"item_treasure_attribute_fragment;item_treasure_attribute_fragment;item_treasure_attribute_fragment;item_treasure_attribute_fragment"
+			"01"									"item_treasure_attribute_fragment;item_treasure_attribute_fragment;item_treasure_attribute_fragment"
 		}
 	}
 
@@ -408,7 +408,7 @@
 		"ItemRecipeConsumesCharges"			"1"
 		"ItemRequirements"
 		{
-			"01"									"item_treasure_passive_fragment;item_treasure_passive_fragment;item_treasure_passive_fragment;item_treasure_passive_fragment"
+			"01"									"item_treasure_passive_fragment;item_treasure_passive_fragment;item_treasure_passive_fragment"
 		}
 	}
 

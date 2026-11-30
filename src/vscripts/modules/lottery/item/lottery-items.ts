@@ -47,7 +47,6 @@ export const itemTiers: Tier[] = [
       'item_tome_of_strength',
       'item_roshans_banner',
       'item_treasure_bottle',
-      'item_treasure_passive_fragment',
     ],
   },
   {
@@ -57,16 +56,13 @@ export const itemTiers: Tier[] = [
       'item_candy_candy',
       'item_horn_of_battle_greater',
       'item_treasure_inventory_fragment',
+      'item_treasure_attribute_fragment',
+      'item_treasure_passive_fragment',
     ],
   },
   {
     level: 2,
-    names: [
-      'item_tome_of_knowledge',
-      'item_great_famango',
-      'item_treasure_attribute_fragment',
-      'item_treasure_slot_machine',
-    ],
+    names: ['item_tome_of_knowledge', 'item_great_famango', 'item_treasure_slot_machine'],
   },
   {
     level: 1,
