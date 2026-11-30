@@ -8043,8 +8043,8 @@
 		"AbilityValues"
 		{
 			"bonus_damage"			"5"	// 原版 50
-			"bonus_health_regen"	"15"	// 原版 7.5
-			"bonus_mana_regen"		"5.5"	// 原版 2.75
+			"bonus_health_regen"	"8"	// 原版 7.5
+			"bonus_mana_regen"		"4"	// 原版 2.75
 			"cleave_damage_percent"	"50"	// 原版 60
 			"cleave_damage_percent_creep"	"50"	// 原版 40
 			"quelling_bonus"			"40"	// 原版 10
@@ -8081,10 +8081,10 @@
 		"AbilityValues"
 		{
 			"bonus_damage"			"15"	// 原版 55
-			"aura_damage"			"76"	// 原版 60
-			"aura_damage_illusions"	"76"	// 原版 35
+			"aura_damage"			"60"	// 原版 60
+			"aura_damage_illusions"	"35"	// 原版 35
 			"upgrade_day_vision"	"500"	// 原版 250
-			"evasion"				"50"	// 原版 25
+			"evasion"				"25"	// 原版 25
 			"blind_pct"				"0"	// 原版 0
 			"aura_radius"
 			{
@@ -8117,7 +8117,7 @@
 			"bonus_armor"			"10"	// 原版 7
 			"bonus_intellect"		"0"	// 原版 0
 			"duration"				"4"	// 原版 5.5，本模组 4
-			"passive_reflection_constant"			"150"	// 原版 10
+			"passive_reflection_constant"			"30"	// 原版 10
 			"passive_reflection_pct"			"15"	// 原版 15
 			"active_reflection_pct"			"85"	// 原版 85
 		}
@@ -8130,7 +8130,7 @@
 		"AbilityTextureName"			"heart_copy"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
 
-		"AbilityCooldown"				"30"
+		"AbilityCooldown"				"60"
 		"AbilityManaCost"				"400"
 		"AbilitySharedCooldown"			"undying"
 
@@ -8142,15 +8142,15 @@
 		"AbilityValues"
 		{
 			"bonus_strength"			"30"
-			"hp_regen"					"5"
-			"missing_health_regen"		"2"
+			"hp_regen"					"0.5"
+			"missing_health_regen"		"1.5"
 
 			"bonus_health_passive"		"100"
-			"bonus_evasion"				"25"
+			"bonus_evasion"				"15"
 
 			"dur"						"5"
 			"active_hp_regen"			"500"
-			"active_hp_regen_pct"		"5"
+			"active_hp_regen_pct"		"2"
 			"buff_hp_regen"				"30"
 			"buff_hp_regen_pct"			"1"
 		}
@@ -8293,7 +8293,7 @@
 		{
 			"bonus_all_stats"					"5"	// 原版 10
 			"bonus_health"					"50"	// 原版 175
-			"bonus_mana"					"500"	// 原版 175
+			"bonus_mana"					"300"	// 原版 175
 		}
 
 		"ItemCost"						"1000"	// 原版造价 4200
@@ -8352,7 +8352,7 @@
 		"BaseClass"						"item_echo_sabre"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityCastPoint"				"0.0"
-		"AbilityCooldown"				"2.5"
+		"AbilityCooldown"				"3.0"
 		"AbilitySharedCooldown"			"echo_sabre"
 		"AbilityTextureName"			"echo_sabre_2_copy"
 		"AbilityManaCost"				"0"
@@ -8367,9 +8367,9 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"bonus_damage"					"50"	// 原版 50
-			"bonus_strength"				"30"	// 原版 30
-			"bonus_mana_regen"				"2.0"	// 原版 1.75
+			"bonus_damage"					"30"	// 原版 50
+			"bonus_strength"				"20"	// 原版 30
+			"bonus_mana_regen"				"1.75"	// 原版 1.75
 			"movement_slow"					"100"	// 原版 100
 			"slow_duration"					"0.5"	// 原版 0.8
 		}
@@ -8398,7 +8398,7 @@
 			"count"							"4"	// 原版 3
 			"secondary_target_range_bonus"	"75"	// 原版 150
 			"secondary_target_angle"		"120"	// 原版 120
-			"proc_chance"					"90"	// 原版 30
+			"proc_chance"					"60"	// 原版 30
 			"proc_dmg_pct"					"30"	// 原版 75
 			"proc_dmg_pct_primary_tooltip"	"100"	// 原版 100
 			"base_proc_dmg"					"20"	// 原版 20
@@ -8487,7 +8487,7 @@
 			"mana_regen_multiplier"			"40"
 			"passive_debuff_duration"		"5.0"
 			"slow_pct"						"15"
-			"burn_per_second"				"300"
+			"burn_per_second"				"100"
 			"passive_burn_interval"			"1.0"
 		}
 	}
@@ -8507,7 +8507,7 @@
 		"FightRecapLevel"				"1"
 		"AbilityCastRange"				"600"
 		"AbilityCastPoint"				"0.0"
-		"AbilityCooldown"				"0.5"
+		"AbilityCooldown"				"1"
 		"AbilityManaCost"				"600"
 		"ItemCost"						"1000"	// 原版造价 13950
 		"ItemShopTags"					""
