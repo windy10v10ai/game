@@ -66,26 +66,33 @@ local function ConsumeItem(hero, itemName, onDone)
 			return
 		end
 	end
-	-- 备用栏的物品不能施放，临时换进主栏，施放后原物品换回
-	local slot = castItem:GetItemSlot()
-	local swappedSlot = nil
-	if slot > DOTA_ITEM_SLOT_6 then
-		hero:SwapItems(slot, DOTA_ITEM_SLOT_6)
-		swappedSlot = slot
-	end
-	hero:CastAbilityOnTarget(hero, castItem, hero:GetPlayerOwnerID())
+	-- 同一帧生成又吃掉的物品还没同步到客户端，吃出的 buff 在状态栏找不到来源物品，不显示图标
 	Timers:CreateTimer(0.1, function()
-		if hero:IsNull() then
+		if hero:IsNull() or castItem:IsNull() then
+			onDone()
 			return
 		end
-		if swappedSlot ~= nil then
-			hero:SwapItems(DOTA_ITEM_SLOT_6, swappedSlot)
+		-- 备用栏的物品不能施放，临时换进主栏，施放后原物品换回
+		local slot = castItem:GetItemSlot()
+		local swappedSlot = nil
+		if slot > DOTA_ITEM_SLOT_6 then
+			hero:SwapItems(slot, DOTA_ITEM_SLOT_6)
+			swappedSlot = slot
 		end
-		-- 没吃成功（物品还在身上）才清掉，避免留一件多余物品
-		if not item:IsNull() and item:GetOwner() == hero then
-			UTIL_Remove(item)
-		end
-		onDone()
+		hero:CastAbilityOnTarget(hero, castItem, hero:GetPlayerOwnerID())
+		Timers:CreateTimer(0.1, function()
+			if hero:IsNull() then
+				return
+			end
+			if swappedSlot ~= nil then
+				hero:SwapItems(DOTA_ITEM_SLOT_6, swappedSlot)
+			end
+			-- 没吃成功（物品还在身上）才清掉，避免留一件多余物品
+			if not item:IsNull() and item:GetOwner() == hero then
+				UTIL_Remove(item)
+			end
+			onDone()
+		end)
 	end)
 end
 
