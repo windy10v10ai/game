@@ -35,7 +35,6 @@ export const itemTiers: Tier[] = [
       'item_fusion_shadow',
       'item_fusion_magic',
       'item_fusion_agile',
-      'item_treasure_cheese',
     ],
   },
   {
@@ -47,6 +46,7 @@ export const itemTiers: Tier[] = [
       'item_tome_of_strength',
       'item_roshans_banner',
       'item_treasure_bottle',
+      'item_treasure_cheese',
     ],
   },
   {
