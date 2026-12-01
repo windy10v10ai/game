@@ -10,6 +10,8 @@
 			<Image id="profileIcon" class="SeqImg" src="file://{images}/custom_game/profile/icon_profile.png" />
 			<Image id="profileAvatarBorderGold" class="SeqImg" src="file://{images}/custom_game/profile/avatar-square-gold-border.png" />
 			<Image id="profileAvatarBorderNormal" class="SeqImg" src="file://{images}/custom_game/profile/avatar-square-normal-border.png" />
+			<Image id="profileEntryAttributes" class="SeqImg" src="file://{images}/custom_game/profile/icon_entry_attributes.png" />
+			<Image id="profileEntryAwaken" class="SeqImg" src="file://{images}/custom_game/profile/icon_entry_awaken.png" />
 			<Image id="memberKofiLogoLong" class="SeqImg" src="file://{images}/custom_game/member/ko-fi-logo-long.png" />
 			<Image id="memberKofiLogoSmall" class="SeqImg" src="file://{images}/custom_game/member/ko-fi-logo-small.png" />
 			<Image id="memberAlipayLogo" class="SeqImg" src="file://{images}/custom_game/member/alipay-logo.png" />
@@ -39,6 +41,32 @@
 			<Image id="websiteIcon" class="SeqImg" src="file://{images}/custom_game/website/icon_website.png" />
 			<Image id="checkInCakeIcon" class="SeqImg" src="file://{images}/custom_game/website/icon_check_in_cake.png" />
 			<Image id="feedbackIcon" class="SeqImg" src="file://{images}/custom_game/feedback/icon_feedback.png" />
+			<Image id="propertyIconAgi" class="SeqImg" src="file://{images}/custom_game/property/agi.png" />
+			<Image id="propertyIconAmp" class="SeqImg" src="file://{images}/custom_game/property/amp.png" />
+			<Image id="propertyIconAoe" class="SeqImg" src="file://{images}/custom_game/property/aoe.png" />
+			<Image id="propertyIconArmor" class="SeqImg" src="file://{images}/custom_game/property/armor.png" />
+			<Image id="propertyIconAtk" class="SeqImg" src="file://{images}/custom_game/property/atk.png" />
+			<Image id="propertyIconAtkrange" class="SeqImg" src="file://{images}/custom_game/property/atkrange.png" />
+			<Image id="propertyIconAtkspeed" class="SeqImg" src="file://{images}/custom_game/property/atkspeed.png" />
+			<Image id="propertyIconCastrange" class="SeqImg" src="file://{images}/custom_game/property/castrange.png" />
+			<Image id="propertyIconCd" class="SeqImg" src="file://{images}/custom_game/property/cd.png" />
+			<Image id="propertyIconDmgreduce" class="SeqImg" src="file://{images}/custom_game/property/dmgreduce.png" />
+			<Image id="propertyIconEvasion" class="SeqImg" src="file://{images}/custom_game/property/evasion.png" />
+			<Image id="propertyIconFlying" class="SeqImg" src="file://{images}/custom_game/property/flying.png" />
+			<Image id="propertyIconHpregen" class="SeqImg" src="file://{images}/custom_game/property/hpregen.png" />
+			<Image id="propertyIconInt" class="SeqImg" src="file://{images}/custom_game/property/int.png" />
+			<Image id="propertyIconLifesteal" class="SeqImg" src="file://{images}/custom_game/property/lifesteal.png" />
+			<Image id="propertyIconMagicres" class="SeqImg" src="file://{images}/custom_game/property/magicres.png" />
+			<Image id="propertyIconMove" class="SeqImg" src="file://{images}/custom_game/property/move.png" />
+			<Image id="propertyIconMpregen" class="SeqImg" src="file://{images}/custom_game/property/mpregen.png" />
+			<Image id="propertyIconMslimit" class="SeqImg" src="file://{images}/custom_game/property/mslimit.png" />
+			<Image id="propertyIconSkillpoint" class="SeqImg" src="file://{images}/custom_game/property/skillpoint.png" />
+			<Image id="propertyIconSlowimmune" class="SeqImg" src="file://{images}/custom_game/property/slowimmune.png" />
+			<Image id="propertyIconSpelllifesteal" class="SeqImg" src="file://{images}/custom_game/property/spelllifesteal.png" />
+			<Image id="propertyIconStatusres" class="SeqImg" src="file://{images}/custom_game/property/statusres.png" />
+			<Image id="propertyIconStr" class="SeqImg" src="file://{images}/custom_game/property/str.png" />
+			<Image id="propertyIconTruestrike" class="SeqImg" src="file://{images}/custom_game/property/truestrike.png" />
+			<Image id="propertyIconVision" class="SeqImg" src="file://{images}/custom_game/property/vision.png" />
 		</Panel>
 	</Panel>
 </root>
