@@ -9,6 +9,10 @@ const MEMBER_ICON = 'file://{images}/custom_game/member/golden_crown.png';
 const MEMBER_ICON_INACTIVE = 'file://{images}/custom_game/member/golden_crown_grey.png';
 const WEBSITE_ICON = 'file://{images}/custom_game/website/icon_website.png';
 const FEEDBACK_ICON = 'file://{images}/custom_game/feedback/icon_feedback.png';
+const CHECK_IN_ICON = 'file://{images}/custom_game/website/icon_check_in_cake.png';
+
+// 12 月网站签到活动期间占用反馈入口的位置，反馈仍可从个人主页进入；载入时定一次，避免挂到 Dota 按钮栏的按钮中途增删
+const CHECK_IN_OPEN = Date.now() < Date.UTC(2027, 0, 1);
 
 /** 按钮栏里的自定义入口，按这里的先后排列 */
 export function ButtonBarEntries() {
@@ -50,13 +54,22 @@ export function ButtonBarEntries() {
         iconScale={84}
         onActivate={() => $.DispatchEvent('ExternalBrowserGoToURL', GetWebsiteUrl())}
       />
-      <ButtonBarEntry
-        id="feedbackButton"
-        icon={FEEDBACK_ICON}
-        tooltip={$.Localize('#feedback_open_button')}
-        iconScale={84}
-        onActivate={() => toggleProfile('feedback')}
-      />
+      {CHECK_IN_OPEN ? (
+        <ButtonBarEntry
+          id="checkInButton"
+          icon={CHECK_IN_ICON}
+          tooltip={$.Localize('#check_in_button_tooltip')}
+          onActivate={() => $.DispatchEvent('ExternalBrowserGoToURL', GetWebsiteUrl())}
+        />
+      ) : (
+        <ButtonBarEntry
+          id="feedbackButton"
+          icon={FEEDBACK_ICON}
+          tooltip={$.Localize('#feedback_open_button')}
+          iconScale={84}
+          onActivate={() => toggleProfile('feedback')}
+        />
+      )}
     </>
   );
 }
