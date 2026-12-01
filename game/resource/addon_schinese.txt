@@ -105,7 +105,6 @@
 		"website_local_host_notice"		"属性加点和觉醒请在网站完成，点击刷新后生效。"
 		"website_local_host_notice_offline"		"属性加点和觉醒请在网站完成，地图下次更新后生效。"
 		"website_open_button"				"前往网站"
-		"website_open_property_button"		"前往网站"
 		"website_open_awaken_button"		"网站觉醒"
 		"check_in_button_tooltip"			"6周年签到活动<br>12月每天来官网签到领奖励"
 		"player_info_refresh"				"刷新"
@@ -212,70 +211,8 @@
 		//			数据面板 Data Panel
 		//
 		///////////////////////////////////////////////////
-		"data_panel_button"				"主页"
 		"data_panel_member_point"		"会员积分 (可用/总数)"
 		"data_panel_season_point"		"勇士积分 (可用/总数)"
-		"data_panel_property_point"		"属性点 (可用/总数)"
-		"data_panel_point_total_prefix"	"累计"
-		"data_panel_season_point_tooltip"	"<font color='#9B5DE0'>累计勇士积分：{total}</font>，决定勇士等级与属性点，只增不减，任何花费都不会让它下降。"
-		"data_panel_member_point_tooltip"	"<font color='#FFD700'>累计会员积分：{total}</font>，决定会员等级与属性点，只增不减，任何花费都不会让它下降。"
-
-		"data_panel_data_button"		"数据"
-		"data_panel_property_button"	"属性"
-		"data_panel_property_list"		"添加属性"
-		"data_panel_property_reset"		"重置属性"
-
-		"data_panel_season_level"		"勇士等级"
-		"data_panel_season_level_tooltip"		"通过<font color='#9B5DE0'>累计勇士积分</font>提升等级，每升一级即可获得1点属性点<br>可在<font color='#FFD700'>属性</font>面板中用于升级英雄属性。<br>每提升一级，升级所需经验增加<font color='#FFD700'>100</font>点。"
-		"data_panel_member_level"		"会员等级"
-		"data_panel_member_level_tooltip"		"通过<font color='#FFD700'>累计会员积分</font>提升等级，每升一级即可获得1点属性点<br>可在<font color='#FFD700'>属性</font>面板中用于升级英雄属性。<br>每提升一级，升级所需经验增加<font color='#FFD700'>50</font>点。"
-		"data_panel_level_progress"		"升级进度"
-		"data_panel_link_rule"			"经验属性规则说明"
-
-		"reset_property_use_season_point"		"消耗2000可用勇士积分重置<br>(不会降低等级)"
-		"reset_property_use_member_point"		"消耗1000可用会员积分重置<br>(不会降低等级)"
-
-		"data_panel_player_property_label"		"使用属性点增强英雄。加点永久保留，每一局都带着。"
-		"data_panel_player_property_label_2"		"本地主机无法加点，请使用服务器主机进行游戏。"
-		"data_panel_player_property_label_3"		"英雄每2级将激活1级属性"
-		"data_panel_player_property_label_3_tooltip"		"英雄将在2，4，6，8，10，12，14，16级时，获得相应效果，直至该属性的最高等级。<br>如，施法距离点了2次+50时，英雄在2级时获得+25，4级时获得+50的效果。<br>部分属性除外"
-
-		"data_panel_player_property_cooldown_percentage"		"冷却时间 ( % )"
-		"data_panel_player_property_cast_range_bonus_stacking"	"施法距离"
-		"data_panel_player_property_aoe_bonus_constant_stacking"	"作用范围"
-		"data_panel_player_property_spell_amplify_percentage"	"技能增强 ( % )"
-		"data_panel_player_property_status_resistance_stacking"	"状态抗性 ( % )"
-		"data_panel_player_property_evasion_constant"			"闪避 ( % )"
-		"data_panel_player_property_magical_resistance_bonus"	"魔法抗性 ( % )"
-		"data_panel_player_property_incoming_damage_percentage"	"伤害减免 ( % )"
-		"data_panel_player_property_attack_range_bonus"			"攻击距离 (仅远程英雄)"
-		"data_panel_player_property_physical_armor_bonus"		"物理护甲"
-		"data_panel_player_property_preattack_bonus_damage"		"攻击力"
-		"data_panel_player_property_attackspeed_bonus_constant"	"攻击速度"
-		"data_panel_player_property_stats_strength_bonus"		"力量"
-		"data_panel_player_property_stats_agility_bonus"		"敏捷"
-		"data_panel_player_property_stats_intellect_bonus"		"智力"
-		"data_panel_player_property_health_regen_percentage"	"最大生命回复 ( % )"
-		"data_panel_player_property_mana_regen_total_percentage"	"最大魔法回复 ( % )"
-		"data_panel_player_property_lifesteal"					"攻击吸血 ( % )"
-		"data_panel_player_property_spell_lifesteal"			"技能吸血 ( % )"
-		"data_panel_player_property_movespeed_bonus_constant"	"移动速度"
-		"data_panel_player_property_ignore_movespeed_limit"		"无视移速上限"
-		"data_panel_player_property_cannot_miss"				"克敌机先"
-		"data_panel_player_property_flying"						"飞行状态"
-		"data_panel_player_property_slow_immune"				"减速免疫"
-		"data_panel_player_property_skill_points_bonus"			"额外技能点"
-		"data_panel_player_property_bonus_vision"				"额外视野"
-
-		"data_panel_player_property_tooltip"					"英雄每2级即可获得相应效果，直至该属性的最高等级。"
-		"data_panel_player_property_skill_points_bonus_tooltip"	"英雄每4级即可获得相应效果，直至该属性的最高等级。"
-		"data_panel_player_property_except_tooltip"				"英雄1级即可获得全部效果"
-
-		"data_panel_player_property_value"				"数值"
-		"data_panel_player_property_level"				"等级"
-		"data_panel_player_property_level_up"			"升1级"
-		"data_panel_player_property_level_up_X"			"使用X点属性点升级"
-		"data_panel_player_property_level_up_to_X"		"升至X级"
 
 		///////////////////////////////////////////////////
 		//
