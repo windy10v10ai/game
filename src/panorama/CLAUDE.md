@@ -18,6 +18,7 @@ Webpack 构建，输出到 `content/panorama/scripts/custom_game/`，函数式�
 ## 写 UI
 
 - Net Table 订阅用 `utils/net-table.ts` 或 `useNetTable`；发服务端事件用 `GameEvents.SendCustomGameEventToServer()`，UI 间通信用 `GameEvents.SendEventClientSide()`
+- **设计原则、按钮与布局规范见 `README.md`**，新界面和改版按它做
 - **新界面先出设计稿，用户确认后再写代码**：以实机截图为底图、用仓库里的真实图标，只替换要改的区域，配色取 `shared/styles/tokens.less`
 - 图片引用 `file://{images}/custom_game/<module>/<file>.png`，新增图片走 `add-image` skill
 - **HUD 左右翻转用纯 CSS**：玩家开启翻转 HUD 时 Dota 给 HUD 根节点挂 `HUDFlipped`，写 `.HUDFlipped .xxx { horizontal-align: right; }` 即可跟随，中途改设置也自动生效（参考 `content/panorama/layout/custom_game/eyeherodemo/eyeherodemo.css` 的 `.ControlPanel`）
