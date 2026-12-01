@@ -15,6 +15,7 @@ import { GameEndProxy } from '../api/game-end-proxy';
 import { GameStartProxy } from '../api/game-start-proxy';
 import { HeroItemUsage } from '../api/analytics/hero-item-usage';
 import { HeroItemUsageApi } from '../api/hero-item-usage';
+import { LotteryRoundsApi } from '../api/lottery-rounds';
 import { PlayerHeroAwakeningApi } from '../api/player-hero-awakening';
 import { PlayerInfoApi } from '../api/player-info';
 import { PlayerInfoProxy } from '../api/player-info-proxy';
@@ -95,6 +96,7 @@ export function ActivateModules() {
     GameProbeProxy.Register();
     GameEndProxy.Register();
     HeroItemUsageApi.Register();
+    LotteryRoundsApi.Register();
     HeroItemUsage.Initialize();
     GameStartProxy.Register();
     PlayerInfoProxy.Register();

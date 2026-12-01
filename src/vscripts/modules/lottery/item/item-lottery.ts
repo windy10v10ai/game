@@ -1,5 +1,5 @@
 import { LotteryDto } from '../../../../common/dto/lottery';
-import { GA4PickItemTracker } from '../../../api/analytics/ga4/ga4-pick-item-tracker';
+import { LotteryRoundStats } from '../../../api/analytics/lottery-round-stats';
 import { MemberLevel, Player } from '../../../api/player';
 import { PlayerMemberPointApi } from '../../../api/player-member-point';
 import { reloadable } from '../../../utils/tstl-utils';
@@ -119,6 +119,8 @@ export class ItemLottery {
       item.SetPurchaser(hero);
     }
 
+    if (raw.isAttributeTome !== 1) LotteryRoundStats.OnPicked(playerId, 'item', matched.name);
+
     if (!this.showQueued(playerId)) {
       this.publish(playerId, {
         candidates: [],
@@ -130,9 +132,6 @@ export class ItemLottery {
     }
 
     print('[ItemLottery] player ' + playerId + ' picked ' + matched.name);
-    if (raw.isAttributeTome !== 1) {
-      GA4PickItemTracker.SendPick(playerId, matched.name, matched.level);
-    }
   }
 
   refreshItem(playerId: PlayerID, roundId: number): void {
@@ -193,6 +192,9 @@ export class ItemLottery {
     paidRefreshCount = 0,
   ): void {
     this.roundId++;
+    if (round.isAttributeTome !== 1 && round.candidates.length > 0) {
+      LotteryRoundStats.OnShown(playerId, 'item', round.poolType, round.candidates);
+    }
     CustomNetTables.SetTableValue('lottery_item', playerId.toString(), {
       ...round,
       roundId: this.roundId,
