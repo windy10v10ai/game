@@ -1,11 +1,14 @@
-export interface ItemLotteryRoundDto {
+export type LotteryType = 'item';
+
+export interface LotteryRoundDto {
+  lotteryType: LotteryType;
   dotaTimeSec: number;
   pool: string;
   candidates: { name: string; level: number }[];
   picked?: string;
 }
 
-export interface ItemLotteryDto {
+export interface LotteryRoundsDto {
   customMatchId: string;
   version: string;
   difficulty: number;
@@ -15,5 +18,5 @@ export interface ItemLotteryDto {
   heroName: string;
   teamId: number;
   isWin: boolean;
-  rounds: ItemLotteryRoundDto[];
+  rounds: LotteryRoundDto[];
 }

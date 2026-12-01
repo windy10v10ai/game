@@ -52,8 +52,8 @@ jest.mock('../../helper/player-helper', () => ({
   },
 }));
 
-jest.mock('../../../api/analytics/item-lottery-stats', () => ({
-  ItemLotteryStats: { OnShown: jest.fn(), OnPicked: jest.fn() },
+jest.mock('../../../api/analytics/lottery-round-stats', () => ({
+  LotteryRoundStats: { OnShown: jest.fn(), OnPicked: jest.fn() },
 }));
 
 const mockGetMemberLevel = jest.fn((_steamId: number) => 1); // 默认 NORMAL

@@ -6,7 +6,7 @@ import {
 import { ApiClient, HttpMethod } from '../../../api/api-client';
 import { GA4 } from '../../../api/analytics/ga4/ga4';
 import { HeroItemUsage } from '../../../api/analytics/hero-item-usage';
-import { ItemLotteryStats } from '../../../api/analytics/item-lottery-stats';
+import { LotteryRoundStats } from '../../../api/analytics/lottery-round-stats';
 import { GA4DailyTaskTracker } from '../../../api/analytics/ga4/ga4-daily-task-tracker';
 import { GA4PickAbilityTracker } from '../../../api/analytics/ga4/ga4-pick-ability-tracker';
 import { Game } from '../../../api/game';
@@ -126,9 +126,9 @@ export class GameEnd {
         print(`[HeroItemUsage] failed: ${error}`);
       }
       try {
-        ItemLotteryStats.Finish(gameEndDto);
+        LotteryRoundStats.Finish(gameEndDto);
       } catch (error) {
-        print(`[ItemLottery] failed: ${error}`);
+        print(`[LotteryRounds] failed: ${error}`);
       }
       this.SendAnalyticsEvent(gameEndDto);
     };
