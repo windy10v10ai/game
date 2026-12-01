@@ -125,7 +125,7 @@
 		"loading_faq_illusions_summons_question"		"部分幻象和召唤技能已削弱或移除"
 		"loading_faq_illusions_summons_answer"			"幻象和大量召唤单位会明显增加卡顿，因此相关技能已削弱或移除。"
 		"loading_faq_launch_mode_question"			"从游廊启动能记录积分吗？"
-		"loading_faq_launch_mode_answer"				"可以。从游廊和用启动器启动都能正常记录积分。偶尔连不上服务器时会进入离线模式，沿用之前的数据。"
+		"loading_faq_launch_mode_answer"				"可以。两种启动方式都能正常记录积分。偶尔连不上服务器时会进入离线模式，沿用之前的数据。"
 		"loading_faq_pause_question"				"暂停时间可以延长吗？"
 		"loading_faq_pause_answer"				"从游廊启动可以。用启动器启动时游戏跑在服务器主机上，暂停时间无法延长，需要长时间暂停请从游廊启动。"
 		"loading_faq_attributes_question"			"加的属性点什么时候生效？"
