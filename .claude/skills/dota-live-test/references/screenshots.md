@@ -29,7 +29,9 @@ computer-use 授权被拒或点不了时（`dota2.exe` 用户拒绝，`textinput
 - **只有专用服才有的界面**：Tools 里 `IsDedicatedServer()` 恒为 false，临时把判断函数改成 `return true;`（如 `launcher-settle-log.ts` 的 `UsesLauncherSettleLog()`）
 - **换页会有残影**：还原代码后热重载不会收起已打开的窗口，先拍要干净的那页，或换页前重启
 - 每处临时改动拍完用 `git checkout -- <文件>` 还原并重新 build
-- **选队阶段 `say -run` 不生效**，调试命令那时还没注册。要在选队阶段触发开局，临时在 `team_select.js` 里用 `$.Schedule` 调 `StartGame()`
+- **选队与选英雄阶段 `say -run` 都不生效**，命令不报错、日志无反应。要在选队阶段触发开局，临时在 `team_select.js` 里用 `$.Schedule` 调 `StartGame()`
+- **测选英雄界面用临时探测脚本**：在 `custom_ui_manifest.xml` 临时加一个 `type="HeroSelection"` 的 `CustomUIElement`，脚本自己等到目标阶段后按顺序操作并 `$.Msg` 打日志；改 JS 后 Tools 热重载会重跑整段脚本，不用重启 Dota。调试模式的选英雄、禁用阶段时长在 `GameConfig.ts` 的 `IS_DEBUG_RUN` 分支临时加长
+- **Dota 窗口失焦时 Panorama 的 `$.Schedule` 会停住**，之后堆在同一秒触发，选英雄阶段 `Game.GetGameTime()` 也基本不动。等定时序列前先用 `dota-front.ps1` 切到前台，时序以日志行首真实时间为准
 - 收起技能抽选面板的脚本里，`lottery_status` 的 key 是 32 位账号 ID（如 `136407523`），不是 64 位 SteamID，用错面板不会收起
 
 ## 拍多语言
