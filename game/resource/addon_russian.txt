@@ -107,6 +107,7 @@
 		"website_open_button"				"Открыть сайт"
 		"website_open_property_button"		"На сайт"
 		"website_open_awaken_button"		"Пробудить на сайте"
+		"check_in_button_tooltip"			"Отметка к 6-летию<br>Отмечайтесь на сайте каждый день в декабре и получайте награды"
 		"player_info_refresh"				"Обновить"
 
 		// 相关链接

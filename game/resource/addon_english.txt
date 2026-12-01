@@ -107,6 +107,7 @@
 		"website_open_button"				"Open Website"
 		"website_open_property_button"		"Open Website"
 		"website_open_awaken_button"		"Awaken on Website"
+		"check_in_button_tooltip"			"6th Anniversary Check-in Event<br>Check in on the website every day in December for rewards"
 		"player_info_refresh"				"Refresh"
 
 		// 相关链接

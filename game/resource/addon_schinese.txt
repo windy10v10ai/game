@@ -107,6 +107,7 @@
 		"website_open_button"				"前往网站"
 		"website_open_property_button"		"前往网站"
 		"website_open_awaken_button"		"网站觉醒"
+		"check_in_button_tooltip"			"6周年签到活动<br>12月每天来官网签到领奖励"
 		"player_info_refresh"				"刷新"
 
 		// 相关链接
