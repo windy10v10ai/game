@@ -24,7 +24,7 @@ Dota 窗口先最大化：引擎截图的分辨率等于窗口分辨率，小窗
 computer-use 授权被拒或点不了时（`dota2.exe` 用户拒绝，`textinputhost.exe` 被策略拒绝），画面靠临时改代码或临时 Lua 触发，图仍用引擎命令截：
 
 - **个人中心觉醒页**：临时 Lua 用 `-run` 发自定义事件 `hud_open_page`，参数 `page=profile`、`param=awaken`
-- **战令属性页**：临时在 `content/panorama/scripts/custom_game/battlepass.js` 里用 `$.Schedule` 调 `ToggleBP()` 与 `SetPropertySelected()`
+- **个人中心属性页**：同上，参数 `page=profile`、`param=attributes`
 - **常见问题**：每局随机抽一条，临时改 `content/panorama/scripts/custom_game/game_mode.js` 的抽取，强制成要拍的那条
 - **只有专用服才有的界面**：Tools 里 `IsDedicatedServer()` 恒为 false，临时把判断函数改成 `return true;`（如 `launcher-settle-log.ts` 的 `UsesLauncherSettleLog()`）
 - **换页会有残影**：还原代码后热重载不会收起已打开的窗口，先拍要干净的那页，或换页前重启

@@ -105,7 +105,6 @@
 		"website_local_host_notice"		"Характеристики и пробуждение — на сайте. Нажмите «Обновить», чтобы применить."
 		"website_local_host_notice_offline"		"Характеристики и пробуждение — на сайте. Изменения вступят в силу после следующего обновления карты."
 		"website_open_button"				"Открыть сайт"
-		"website_open_property_button"		"На сайт"
 		"website_open_awaken_button"		"Пробудить на сайте"
 		"check_in_button_tooltip"			"Отметка к 6-летию<br>Отмечайтесь на сайте каждый день в декабре и получайте награды"
 		"player_info_refresh"				"Обновить"
@@ -212,70 +211,8 @@
 		//			数据面板 Data Panel
 		//
 		///////////////////////////////////////////////////
-		"data_panel_button"				"Главная"
 		"data_panel_member_point"		"Очки подписки (доступно/всего)"
 		"data_panel_season_point"		"Боевые очки (доступно/всего)"
-		"data_panel_property_point"		"Очки атрибутов (доступно/всего)"
-		"data_panel_point_total_prefix"	"Всего"
-		"data_panel_season_point_tooltip"	"<font color='#9B5DE0'>Всего боевых очков: {total}</font>. Они определяют боевой уровень и число очков атрибутов. Общая сумма только растёт и не уменьшается при тратах."
-		"data_panel_member_point_tooltip"	"<font color='#FFD700'>Всего очков подписки: {total}</font>. Они определяют уровень подписки и число очков атрибутов. Общая сумма только растёт и не уменьшается при тратах."
-
-		"data_panel_data_button"		"Данные"
-		"data_panel_property_button"	"Атрибуты"
-		"data_panel_property_list"		"Добавить"
-		"data_panel_property_reset"		"Сбросить"
-
-		"data_panel_season_level"		"Боевой уровень"
-		"data_panel_season_level_tooltip"		"Повышайте уровень с помощью <font color='#9B5DE0'>общих боевых очков</font>. Каждый уровень даёт 1 очко атрибутов.<br>Используйте их для усиления героя на панели <font color='#FFD700'>АТРИБУТЫ</font>.<br>С каждым уровнем необходимое число очков увеличивается на <font color='#FFD700'>100</font>."
-		"data_panel_member_level"		"Уровень подписки"
-		"data_panel_member_level_tooltip"		"Повышайте уровень с помощью <font color='#FFD700'>общих очков подписки</font>. Каждый уровень даёт 1 очко атрибутов.<br>Используйте их для усиления героя на панели <font color='#FFD700'>АТРИБУТЫ</font>.<br>С каждым уровнем необходимое число очков увеличивается на <font color='#FFD700'>50</font>."
-		"data_panel_level_progress"		"Прогресс уровня"
-		"data_panel_link_rule"			"Правила очков и атрибутов"
-
-		"reset_property_use_season_point"		"Сбросить за 2000 доступных боевых очков<br>(уровень не изменится)"
-		"reset_property_use_member_point"		"Сбросить за 1000 доступных очков подписки<br>(уровень не изменится)"
-
-		"data_panel_player_property_label"		"Тратьте очки атрибутов на усиление героя. Улучшения постоянны и действуют в каждой игре."
-		"data_panel_player_property_label_2"		"На локальном сервере нельзя распределять очки. Для этого играйте на выделенном сервере."
-		"data_panel_player_property_label_3"		"Один уровень атрибута будет давать эффект каждые 2 уровня героя, если не указано иначе."
-		"data_panel_player_property_label_3_tooltip"		"Герой получает эффект на уровнях 2, 4, 6, 8, 10, 12, 14 и 16, вплоть до максимального уровня атрибута.<br>Например, если 2 уровня дают +50 к дальности применения, герой получит +25 на уровне 2 и +50 на уровне 4.<br>Некоторые атрибуты являются исключением."
-
-		"data_panel_player_property_cooldown_percentage"		"Перезарядка (%)"
-		"data_panel_player_property_cast_range_bonus_stacking"	"Дальность применения"
-		"data_panel_player_property_aoe_bonus_constant_stacking"	"Радиус действия"
-		"data_panel_player_property_spell_amplify_percentage"	"Усиление заклинаний (%)"
-		"data_panel_player_property_status_resistance_stacking"	"Сопротивление эффектам (%)"
-		"data_panel_player_property_evasion_constant"			"Уклонение (%)"
-		"data_panel_player_property_magical_resistance_bonus"	"Сопротивление магии (%)"
-		"data_panel_player_property_incoming_damage_percentage"	"Снижение урона (%)"
-		"data_panel_player_property_attack_range_bonus"			"Дальность атаки (только дальний бой)"
-		"data_panel_player_property_physical_armor_bonus"		"Физическая броня"
-		"data_panel_player_property_preattack_bonus_damage"		"Урон от атаки"
-		"data_panel_player_property_attackspeed_bonus_constant"	"Скорость атаки"
-		"data_panel_player_property_stats_strength_bonus"		"Сила"
-		"data_panel_player_property_stats_agility_bonus"		"Ловкость"
-		"data_panel_player_property_stats_intellect_bonus"		"Интеллект"
-		"data_panel_player_property_health_regen_percentage"	"Макс. регенерация здоровья (%)"
-		"data_panel_player_property_mana_regen_total_percentage"	"Макс. регенерация маны (%)"
-		"data_panel_player_property_lifesteal"					"Вампиризм (%)"
-		"data_panel_player_property_spell_lifesteal"			"Маг. вампиризм (%)"
-		"data_panel_player_property_movespeed_bonus_constant"	"Скорость передвижения"
-		"data_panel_player_property_ignore_movespeed_limit"		"Без ограничения скорости"
-		"data_panel_player_property_cannot_miss"				"Точный удар"
-		"data_panel_player_property_flying"						"Статус полёта"
-		"data_panel_player_property_slow_immune"				"Невосприимчивость к замедлению"
-		"data_panel_player_property_skill_points_bonus"			"Бонусные очки прокачки"
-		"data_panel_player_property_bonus_vision"				"Бонусный обзор"
-
-		"data_panel_player_property_tooltip"					"Герой будет получать этот эффект каждые 2 уровня, вплоть до максимального уровня."
-		"data_panel_player_property_skill_points_bonus_tooltip"	"Герой будет получать этот эффект каждые 4 уровня, вплоть до максимального уровня."
-		"data_panel_player_property_except_tooltip"				"Герой получает этот эффект на 1-м уровне."
-
-		"data_panel_player_property_value"				"Знач."
-		"data_panel_player_property_level"				"Ур."
-		"data_panel_player_property_level_up"			"+1 ур."
-		"data_panel_player_property_level_up_X"			"За X очков"
-		"data_panel_player_property_level_up_to_X"		"До ур. X"
 
 		///////////////////////////////////////////////////
 		//
