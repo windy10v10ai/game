@@ -406,10 +406,10 @@
 		"profile_level_member"					"Уровень подписки"
 		"profile_level_remaining_fmt"				"До {level} ур.: {n}"
 		"profile_entry_attributes"				"Очки атрибутов"
-		"profile_entry_attributes_left_fmt"			"Доступно {n}, всего {total}"
+		"profile_entry_attributes_left_fmt"			"Доступно {n} из {total}"
 		"profile_entry_attributes_done"				"Все очки вложены"
-		"profile_entry_awaken"					"Пробуждение героев"
-		"profile_entry_awaken_fmt"				"Пробуждено {n}, всего {total}"
+		"profile_entry_awaken"					"Пробуждение"
+		"profile_entry_awaken_fmt"				"Пробуждено {n} из {total}"
 
 		// 觉醒
 		"awaken_intro_title"				"Камень пробуждения"
