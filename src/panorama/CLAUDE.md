@@ -22,6 +22,7 @@ Webpack 构建，输出到 `content/panorama/scripts/custom_game/`，函数式�
 - 图片引用 `file://{images}/custom_game/<module>/<file>.png`，新增图片走 `add-image` skill
 - **HUD 左右翻转用纯 CSS**：玩家开启翻转 HUD 时 Dota 给 HUD 根节点挂 `HUDFlipped`，写 `.HUDFlipped .xxx { horizontal-align: right; }` 即可跟随，中途改设置也自动生效（参考 `content/panorama/layout/custom_game/eyeherodemo/eyeherodemo.css` 的 `.ControlPanel`）
 - **外部网页用 `ExternalBrowserGoToURL`**：内置浏览器 `BrowserGoToURL` 已实机否决，网页外链打不开、国内网络下 Steam 授权页也没验证。自建 `DOTAHTMLPanel` 的已知做法：移动手柄子图片 `MousePanningImage` 设 `visibility: collapse` 隐藏；`target=_blank` 外链触发 `HTMLOpenLinkInNewTab`（带完整网址），可转给 `ExternalBrowserGoToURL`。重提前要有外链与国内网络的新证据
+- **操作原版选英雄界面**：引擎不开放接口，从顶层面板 `FindChildTraverse('HeroGrid')` 找英雄格子，卡片是带 `HeroCard` 类的面板，里面 `DOTAHeroImage` 的 `heroname` 不带 `npc_dota_hero_` 前缀；对卡片 `$.DispatchEvent('Activated', card, 'mouse')` 等于玩家点头像，只预览不锁定（`Game.GetLocalPlayerInfo().possible_hero_selection` 随之变化）。阶段与状态看 `HeroGrid` 祖先上的类：`IsInBanPhase`、`HasSelectedHero`，卡片上的 `Banned` / `Unavailable` / `AlreadyPicked`。自定义英雄沿用原版英雄名（初音未来是 `meepo`）。参考 `react/hud_main/components/native-hero-preview.ts`，原版布局解包见 `C:\App\Source2Viewer`（`panorama/layout/hero_grid_new.xml`、`hud/dota_hud_pregame.xml`）
 
 ## Panorama 陷阱
 
