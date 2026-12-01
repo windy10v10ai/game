@@ -361,7 +361,7 @@
 		"profile_attr_hint_left_title"				"Points left to spend"
 		"profile_attr_hint_left_desc"				"Spend them on the website, then click Refresh"
 		"profile_attr_hint_done_title"				"All points spent"
-		"profile_attr_hint_done_desc"				"Level up your Battle Level or Member Level to earn more"
+		"profile_attr_hint_done_desc"				"You get more points as your Battle Level or Member Level goes up"
 		"profile_attr_updated"					"Updated"
 		"profile_attr_website_button"				"Spend on Website"
 		"profile_attr_group_instant_title"			"Active from hero level 1"

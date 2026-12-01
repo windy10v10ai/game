@@ -361,7 +361,7 @@
 		"profile_attr_hint_left_title"				"Есть нераспределённые очки"
 		"profile_attr_hint_left_desc"				"Распределите их на сайте и нажмите «Обновить»"
 		"profile_attr_hint_done_title"				"Все очки вложены"
-		"profile_attr_hint_done_desc"				"Повышайте боевой уровень или уровень подписки, чтобы получить ещё"
+		"profile_attr_hint_done_desc"				"С ростом боевого уровня или уровня подписки вы получите ещё очки"
 		"profile_attr_updated"					"Обновлено"
 		"profile_attr_website_button"				"Распределить на сайте"
 		"profile_attr_group_instant_title"			"Действуют с 1-го уровня героя"

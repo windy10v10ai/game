@@ -84,15 +84,12 @@ function PropertyTile({
   // 属性色只出现在图标描边、左侧色条、进度格与数值上
   let tileStyle: Partial<VCSSStyleDeclaration> | undefined;
   if (level > 0) {
+    // 简写 border 会覆盖 borderLeft，要先写它，左侧色条才保留 3px 的属性色
     tileStyle = {
+      border: `1px solid ${full ? `${def.color}${ALPHA_BORDER}` : '#daa52033'}`,
       borderLeft: `3px solid ${def.color}`,
       backgroundColor: `gradient(linear, 0% 0%, 100% 0%, from(${def.color}${ALPHA_GLOW}), color-stop(0.6, #00000070), to(#00000070))`,
     };
-    if (full) {
-      tileStyle.border = `1px solid ${def.color}${ALPHA_BORDER}`;
-      tileStyle.borderLeft = `3px solid ${def.color}`;
-      tileStyle.boxShadow = `inset 0px 0px 10px 0px ${def.color}${ALPHA_GLOW}`;
-    }
   }
 
   let valueText: string;
@@ -113,7 +110,9 @@ function PropertyTile({
       <Image
         className="attr-tile-icon"
         src={`file://{images}/custom_game/property/${def.icon}.png`}
-        style={level > 0 ? { border: `1px solid ${def.color}${ALPHA_BORDER}` } : undefined}
+        style={
+          level > 0 ? { border: `1px solid ${def.color}${ALPHA_BORDER}` } : { brightness: '0.55' }
+        }
       />
       <Panel className="attr-tile-text">
         <Panel className="attr-tile-title">

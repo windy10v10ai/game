@@ -140,9 +140,11 @@ export function StatsTab({ onOpenTab }: StatsTabProps) {
   const allSpent = usablePoints === 0 && totalPoints > 0;
   const attributesValue = allSpent
     ? $.Localize('#profile_entry_attributes_done')
-    : $.Localize('#profile_entry_attributes_left_fmt')
-        .replace('{n}', `<font color='#daa520'>${usablePoints}</font>`)
-        .replace('{total}', String(totalPoints));
+    : totalPoints === 0
+      ? '—'
+      : $.Localize('#profile_entry_attributes_left_fmt')
+          .replace('{n}', `<font color='#daa520'>${usablePoints}</font>`)
+          .replace('{total}', String(totalPoints));
   const awakenValue = $.Localize('#profile_entry_awaken_fmt')
     .replace('{n}', String((player?.awakenedHeroes ?? []).length))
     .replace('{total}', String(AWAKEN_ABILITIES.length));
