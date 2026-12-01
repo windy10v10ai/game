@@ -4,6 +4,7 @@ import { useNetTable } from '../../../../shared/hooks/useNetTable';
 import { formatStatNumberParts } from '../../../../shared/utils/format-stat-number';
 import { isMemberActive } from '../../../../shared/utils/member';
 import { GetLocalPlayerSteamAccountID, GetWebsiteProfileUrl } from '@utils/utils';
+import { AWAKEN_ABILITIES } from './AwakenTab';
 import { RecentFormRadar } from './RecentFormRadar';
 
 const AVATAR_BORDER_GOLD =
@@ -25,11 +26,86 @@ const LIFETIME_STATS = [
   { key: 'roshanKills', label: '#profile_stat_lifetime_roshan_kills', tone: 'neutral' },
 ] as const;
 
+const ENTRY_ICON_ATTRIBUTES = 'file://{images}/custom_game/profile/icon_entry_attributes.png';
+const ENTRY_ICON_AWAKEN = 'file://{images}/custom_game/profile/icon_entry_awaken.png';
+
+function formatThousands(value: number): string {
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+interface LevelProgressProps {
+  label: string;
+  level: number;
+  current?: number;
+  next?: number;
+  numberClass: string;
+  fillClass: string;
+}
+
+/** 等级与升级进度；离线快照不带进度，缺失时进度栏留空，文字写「—」 */
+function LevelProgress({
+  label,
+  level,
+  current,
+  next,
+  numberClass,
+  fillClass,
+}: LevelProgressProps) {
+  const known = current !== undefined && next !== undefined && next > 0;
+  const percent = known ? Math.min(100, Math.max(0, (current / next) * 100)) : 0;
+  const remaining = known
+    ? $.Localize('#profile_level_remaining_fmt')
+        .replace('{level}', String(level + 1))
+        .replace('{n}', formatThousands(Math.max(0, next - current)))
+    : '—';
+  return (
+    <Panel className="stats-level">
+      <Panel className="stats-level-head">
+        <Label className="stats-level-label" text={label} />
+        <Label className={`stats-level-number ${numberClass}`} text={String(level)} />
+      </Panel>
+      <Panel className="stats-level-bar">
+        <Panel className={`stats-level-fill ${fillClass}`} style={{ width: `${percent}%` }} />
+      </Panel>
+      <Label className="stats-level-remaining" text={remaining} />
+    </Panel>
+  );
+}
+
+interface EntryRowProps {
+  icon: string;
+  title: string;
+  valueHtml: string;
+  dim?: boolean;
+  onClick: () => void;
+}
+
+function EntryRow({ icon, title, valueHtml, dim, onClick }: EntryRowProps) {
+  return (
+    <Button className="stats-entry" onactivate={onClick}>
+      <Image className="stats-entry-icon" src={icon} />
+      <Panel className="stats-entry-text">
+        <Label className="stats-entry-title" text={title} />
+        <Label
+          className={dim ? 'stats-entry-value stats-entry-value-dim' : 'stats-entry-value'}
+          html={true}
+          text={valueHtml}
+        />
+      </Panel>
+      <Label className="stats-entry-arrow" text="›" />
+    </Button>
+  );
+}
+
+interface StatsTabProps {
+  onOpenTab: (tab: 'attributes' | 'awaken') => void;
+}
+
 /**
  * 战绩 Tab：左侧头像/昵称面板 + 右侧数据卡片。
  * 头像边框根据 player.member.enable 切换 gold / normal。
  */
-export function StatsTab() {
+export function StatsTab({ onOpenTab }: StatsTabProps) {
   const steamId = GetLocalPlayerSteamAccountID();
   const player = useNetTable('player_table', steamId);
   const isMember = isMemberActive(player?.member);
@@ -59,6 +135,17 @@ export function StatsTab() {
   const conductNetRef = useRef<Panel | null>(null);
   const lifetimeStats = player?.statsLifetime;
   const isChinese = $.Language() === 'schinese';
+  const usablePoints = player?.useableLevel ?? 0;
+  const totalPoints = player?.totalLevel ?? 0;
+  const allSpent = usablePoints === 0 && totalPoints > 0;
+  const attributesValue = allSpent
+    ? $.Localize('#profile_entry_attributes_done')
+    : $.Localize('#profile_entry_attributes_left_fmt')
+        .replace('{n}', `<font color='#daa520'>${usablePoints}</font>`)
+        .replace('{total}', String(totalPoints));
+  const awakenValue = $.Localize('#profile_entry_awaken_fmt')
+    .replace('{n}', String((player?.awakenedHeroes ?? []).length))
+    .replace('{total}', String(AWAKEN_ABILITIES.length));
   const openHistoryWebsite = () =>
     $.DispatchEvent('ExternalBrowserGoToURL', GetWebsiteProfileUrl());
 
@@ -90,6 +177,37 @@ export function StatsTab() {
             <Image className="stats-conduct-icon" src={conductIcon} />
             <Label className="stats-conduct-count-text" text={String(Math.abs(conductNet))} />
           </Panel>
+        </Panel>
+        <LevelProgress
+          label={$.Localize('#profile_level_battle')}
+          level={player?.seasonLevel ?? 0}
+          current={player?.seasonCurrrentLevelPoint}
+          next={player?.seasonNextLevelPoint}
+          numberClass="stats-level-number-battle"
+          fillClass="stats-level-fill-battle"
+        />
+        <LevelProgress
+          label={$.Localize('#profile_level_member')}
+          level={player?.memberLevel ?? 0}
+          current={player?.memberCurrentLevelPoint}
+          next={player?.memberNextLevelPoint}
+          numberClass="stats-level-number-member"
+          fillClass="stats-level-fill-member"
+        />
+        <Panel className="stats-entries">
+          <EntryRow
+            icon={ENTRY_ICON_ATTRIBUTES}
+            title={$.Localize('#profile_entry_attributes')}
+            valueHtml={attributesValue}
+            dim={allSpent}
+            onClick={() => onOpenTab('attributes')}
+          />
+          <EntryRow
+            icon={ENTRY_ICON_AWAKEN}
+            title={$.Localize('#profile_entry_awaken')}
+            valueHtml={awakenValue}
+            onClick={() => onOpenTab('awaken')}
+          />
         </Panel>
       </Panel>
 
