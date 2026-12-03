@@ -143,6 +143,19 @@ describe('ItemLottery', () => {
       const names = entry.candidates.map((c) => c.name);
       expect(new Set(names).size).toBe(names.length);
     });
+
+    it('keeps the pending chest round and queues a new trigger until it is picked', () => {
+      lottery.onTriggered(humanOpener);
+      const first = activeRound();
+      lottery.onTriggered(humanOpener);
+
+      expect(activeRound()).toBe(first);
+      pick();
+      expect(activeRound()).not.toBe(first);
+      expect(activeRound().candidates).toHaveLength(ItemLottery.CANDIDATE_COUNT);
+      pick();
+      expect(activeRound().candidates).toEqual([]);
+    });
   });
 
   describe('pickItem', () => {
@@ -286,6 +299,8 @@ describe('ItemLottery', () => {
       expect(netTable['lottery_item']['3'].paidRefreshCount).toBe(1);
 
       lottery.onTriggered(humanOpener);
+      expect(netTable['lottery_item']['3'].paidRefreshCount).toBe(1);
+      pick();
 
       expect(netTable['lottery_item']['3'].isRefreshed).toBe(false);
       expect(netTable['lottery_item']['3'].paidRefreshCount).toBe(0);
