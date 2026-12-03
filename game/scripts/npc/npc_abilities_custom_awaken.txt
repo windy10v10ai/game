@@ -5,6 +5,75 @@
 	// 英雄专属强化/替换技能，通过抽奖池获得
 	//=================================================================================================================
 
+	// 潮汐猎人 锚击觉醒
+	"tidehunter_anchor_smash_awaken"
+	{
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"abilities/ts_abilities/tidehunter_anchor_smash_awaken"
+		"AbilityTextureName"			"tidehunter_anchor_smash"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_AUTOCAST"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
+		"FightRecapLevel"				"1"
+		"AbilitySound"					"Hero_Tidehunter.AnchorSmash"
+		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_3"
+		"AbilityCastPoint"				"0.4"
+		"MaxLevel"						"5"
+		"AbilityCooldown"				"7.0 6.0 5.0 4.0 3.0"
+		"AbilityManaCost"				"40 45 50 55 60"
+		"AbilityValues"
+		{
+			"attack_damage"
+			{
+				"value"									"50 100 150 200 250"
+				"CalculateSpellDamageTooltip"			"0"
+			}
+			"damage_reduction"
+			{
+				"value"									"-25 -30 -35 -40 -45"
+				"special_bonus_unique_tidehunter_3"		"-10"
+				"CalculateSpellDamageTooltip"			"0"
+				"DamageTypeTooltip"						"DAMAGE_TYPE_NONE"
+			}
+			"reduction_duration"						"4"
+			"targets_buildings"
+			{
+				"value"									"0"
+				"special_bonus_unique_tidehunter_10"	"+1"
+			}
+			"building_pct_damage"
+			{
+				"value"									"0"
+				"special_bonus_unique_tidehunter_10"	"+50"
+			}
+			"smash_on_attack"
+			{
+				"special_bonus_unique_tidehunter_8"		"1"
+			}
+			"additional_range"
+			{
+				"value"									"225"
+				"affected_by_aoe_increase"				"1"
+			}
+		}
+	}
+
+	"special_bonus_unique_tidehunter_upgrade"
+	{
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"abilities/ts_abilities/tidehunter_anchor_smash_awaken"
+		"AbilityTextureName"			"tidehunter_leviathans_catch"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
+		"MaxLevel"						"1"
+		"AbilityValues"
+		{
+			"creep_chance"				"5"
+			"neutral_chance"			"5"
+			"epic_chance"				"10"
+		}
+	}
+
 	// 水人 变形觉醒
 	"special_bonus_unique_morphling_upgrade"
 	{
