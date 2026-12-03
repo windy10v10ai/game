@@ -123,6 +123,9 @@ export class SpecialBonusUniqueSpiritBreakerUpgrade extends BaseAbility {
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export class modifier_special_bonus_unique_spirit_breaker_upgrade extends BaseModifier {
   private bashRatio?: number;
+  private killsAtAwakening?: number;
+  private speedPerKill = 0;
+  private killSpeed = 0;
 
   IsHidden(): boolean {
     return false;
@@ -142,6 +145,12 @@ export class modifier_special_bonus_unique_spirit_breaker_upgrade extends BaseMo
 
   OnCreated(): void {
     if (!IsServer()) return;
+    const parent = this.GetParent();
+    if (parent.IsRealHero() && parent.GetPlayerOwnerID() >= 0) {
+      this.killsAtAwakening = PlayerResource.GetKills(parent.GetPlayerOwnerID());
+      this.speedPerKill = this.GetAbility()!.GetSpecialValueFor('speed_per_kill');
+      this.SetHasCustomTransmitterData(true);
+    }
     Timers.CreateTimer(0, () => {
       if (!this.IsNull()) this.RefreshBashRatio(true);
     });
@@ -166,6 +175,15 @@ export class modifier_special_bonus_unique_spirit_breaker_upgrade extends BaseMo
   OnIntervalThink(): void {
     this.RefreshBashRatio();
     const parent = this.GetParent();
+    // Use credited hero kills so assists, illusions and reincarnation don't grant speed.
+    if (this.killsAtAwakening !== undefined) {
+      const kills = PlayerResource.GetKills(parent.GetPlayerOwnerID()) - this.killsAtAwakening;
+      const speed = kills * this.speedPerKill;
+      if (speed > this.killSpeed) {
+        this.killSpeed = speed;
+        this.SendBuffRefreshToClients();
+      }
+    }
     const bonuses: Record<string, number> = {};
     if (parent.HasModifier(CONSUMED_WINGS)) {
       bonuses[WINGS] = dataDrivenSpeed(
@@ -191,10 +209,23 @@ export class modifier_special_bonus_unique_spirit_breaker_upgrade extends BaseMo
   DeclareFunctions(): ModifierFunction[] {
     return [
       ModifierFunction.IGNORE_MOVESPEED_LIMIT,
+      ModifierFunction.MOVESPEED_BONUS_CONSTANT,
       ModifierFunction.BASEDAMAGEOUTGOING_PERCENTAGE,
       ModifierFunction.OVERRIDE_ABILITY_SPECIAL,
       ModifierFunction.OVERRIDE_ABILITY_SPECIAL_VALUE,
     ];
+  }
+
+  AddCustomTransmitterData(): { killSpeed: number } {
+    return { killSpeed: this.killSpeed };
+  }
+
+  HandleCustomTransmitterData(data: { killSpeed: number }): void {
+    this.killSpeed = data.killSpeed;
+  }
+
+  GetModifierMoveSpeedBonus_Constant(): number {
+    return this.killSpeed;
   }
 
   GetModifierIgnoreMovespeedLimit(): 1 {

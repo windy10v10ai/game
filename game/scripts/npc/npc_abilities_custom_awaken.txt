@@ -30,6 +30,7 @@
 			"medium_turn_speed"	"4000"
 			"medium_turn_radius"	"150"
 			"high_turn_radius"	"255"
+			"spell_reduce"		"60"
 		}
 	}
 
@@ -40,6 +41,10 @@
 		"AbilityTextureName"			"spirit_breaker_greater_bash"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
 		"MaxLevel"						"1"
+		"AbilityValues"
+		{
+			"speed_per_kill"			"2.5"
+		}
 	}
 
 	// 水人 变形觉醒

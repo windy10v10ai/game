@@ -1,3 +1,4 @@
+import { ModifierEventHub } from '../../modules/modifier-event/modifier-event-hub';
 import { calculateStatusResistedDuration } from '../../utils/damage-calculation';
 import {
   BaseAbility,
@@ -5,6 +6,7 @@ import {
   registerAbility,
   registerModifier,
 } from '../../utils/dota_ts_adapter';
+import { applyAwakenMagicImmunity } from './shared/awaken-magic-immunity';
 
 const NATIVE = 'spirit_breaker_charge_of_darkness';
 const NATIVE_CHARGE = 'modifier_spirit_breaker_charge_of_darkness';
@@ -100,6 +102,7 @@ function guidePosition(parent: CDOTA_BaseNPC, heading: number, lead: number): Ve
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
   private started = false;
+  private immunity?: CDOTA_Buff;
   private guide?: CDOTA_BaseNPC;
   private destination?: Vector;
   private heading = 0;
@@ -113,7 +116,7 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
   private maxTurnRate?: number;
   private guideLead = 4096;
   private previous?: Vector;
-  private hit?: Record<number, CDOTA_BaseNPC>;
+  private hit: Record<number, CDOTA_BaseNPC> = {};
   private bash?: CDOTABaseAbility;
   private bashRadius = 0;
 
@@ -151,12 +154,15 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
   begin(native: CDOTABaseAbility, target: CDOTA_BaseNPC | undefined, initial: Vector): void {
     const parent = this.GetParent();
     const wrapper = this.GetAbility()!;
+    this.bash = parent.FindAbilityByName('spirit_breaker_greater_bash');
+    if (target && this.bash) {
+      // Native Charge owns collision, retargeting and the final impact.
+      ModifierEventHub.RegisterDamageByAttacker(parent, this, (event) => this.onNativeBash(event));
+    }
     if (!target) {
       this.destination = initial;
       this.previous = parent.GetAbsOrigin();
       this.bashRadius = native.GetSpecialValueFor('bash_radius');
-      this.bash = parent.FindAbilityByName('spirit_breaker_greater_bash');
-      this.hit = {};
       this.heading = headingTo(
         parent.GetAbsOrigin(),
         initial,
@@ -188,6 +194,7 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
     }
 
     this.started = true;
+    this.ensureImmunity(parent, wrapper);
     wrapper.EndCooldown();
     if (this.guide) {
       this.updatePeakSpeed(parent.GetIdealSpeed());
@@ -220,6 +227,7 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
       this.Destroy();
       return;
     }
+    this.ensureImmunity(parent, wrapper);
     if (!this.guide || !this.destination) return;
     if (this.guide.IsNull()) {
       this.Destroy();
@@ -256,7 +264,7 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
     this.previous = position;
     const bash = this.bash;
     const hit = this.hit;
-    if (!start || !bash || bash.IsNull() || bash.GetLevel() === 0 || !hit) return;
+    if (!start || !bash || bash.IsNull() || bash.GetLevel() === 0) return;
     const dx = position.x - start.x;
     const dy = position.y - start.y;
     const length = math.sqrt(dx * dx + dy * dy);
@@ -336,11 +344,52 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
       });
     }
     EmitSoundOn('Hero_Spirit_Breaker.GreaterBash', enemy);
+    this.applyChargeBonus(parent, enemy);
+  }
+
+  private ensureImmunity(parent: CDOTA_BaseNPC, wrapper: CDOTABaseAbility): void {
+    // Let an existing item BKB expire naturally before taking over for the rest of the charge.
+    if (!this.immunity || this.immunity.IsNull()) {
+      this.immunity = applyAwakenMagicImmunity(parent, wrapper, -1, false);
+    }
+  }
+
+  private onNativeBash(event: ModifierInstanceEvent): void {
+    const parent = this.GetParent();
+    if (
+      event.inflictor !== this.bash ||
+      (event.damage_flags & DamageFlag.REFLECTION) !== 0 ||
+      !parent.HasModifier(NATIVE_CHARGE)
+    )
+      return;
+    const enemy = event.unit;
+    const id = enemy.entindex();
+    if (this.hit[id] === enemy) return;
+    this.hit[id] = enemy;
+    this.applyChargeBonus(parent, enemy);
+  }
+
+  private applyChargeBonus(parent: CDOTA_BaseNPC, enemy: CDOTA_BaseNPC): void {
+    if (!enemy.IsAlive()) return;
+    // A separate damage instance avoids rolling attack crits and other on-hit effects.
+    ApplyDamage({
+      attacker: parent,
+      victim: enemy,
+      ability: this.GetAbility(),
+      damage: parent.GetAverageTrueAttackDamage(enemy),
+      damage_type: DamageTypes.PHYSICAL,
+      damage_flags: DamageFlag.NO_SPELL_AMPLIFICATION,
+    });
   }
 
   OnDestroy(): void {
     if (!IsServer()) return;
     const parent = this.GetParent();
+    if (!this.guide && this.bash) ModifierEventHub.UnregisterDamageByAttacker(parent, this);
+    // Item activation may refresh the same native handle with a timed duration.
+    if (this.immunity && !this.immunity.IsNull() && this.immunity.GetDuration() < 0) {
+      this.immunity.Destroy();
+    }
     if (this.listener !== undefined) {
       CustomGameEventManager.UnregisterListener(this.listener);
       const player = parent.GetPlayerOwner();
