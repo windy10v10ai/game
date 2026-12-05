@@ -53,8 +53,7 @@ export class ItemLottery {
       poolType: pool,
       isAttributeTome: 0,
     };
-    const active = CustomNetTables.GetTableValue('lottery_item', playerId.toString());
-    if (active?.isAttributeTome === 1 || GameRules.Lottery.PassiveTome.isShowing(playerId)) {
+    if (this.isShowing(playerId) || GameRules.Lottery.PassiveTome.isShowing(playerId)) {
       this.queueRound(playerId, round);
     } else {
       this.publish(playerId, round);
