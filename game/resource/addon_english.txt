@@ -1355,6 +1355,23 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 潮汐猎人觉醒
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash Awakened</font>"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"Tidehunter swings his mighty anchor to attack and deal bonus damage to nearby enemies and reduce their attack damage. The <font color='#C450E5'>radius</font> of Anchor Smash is Tidehunter's attack range plus %additional_range% units.<br><br><font color='#00CED1'>Autocast: </font>Right-click to cast Anchor Smash whenever you attack and the ability is ready. Attacks from abilities also count. Manual and automatic casts cost the same mana and share a cooldown.<br><font color='#d000ff'>Gush: </font>Once Gush is learned, manual and automatic casts apply its current <font color='#05CAFF'>magic damage</font> and armor reduction to enemies hit. They do not slow enemies or use Gush's mana or cooldown.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter automatically eats his own fish. Killing a lane creep or a regular neutral has a <font color='#FFFFFF'><b>5%%</b></font> chance to grant a fish. Killing an Ancient neutral or Roshan has a <font color='#FFFFFF'><b>10%%</b></font> chance."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Lore"								"Stolen from one of Admiral Kunkka's flagships, Leviathan's heavy anchor proves useful as a melee weapon."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note0"								"Anchor Smash works on all Ancient creeps except for Roshan."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note1"								"Damage done by Anchor Smashes triggered by Kraken Shell Cleanse is considered reflected damage. Reflected damage does not provide any lifesteal and cannot be reflected."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_attack_damage"						"ATTACK BONUS DAMAGE:"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_damage_reduction"					"%DAMAGE REDUCTION:"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_reduction_duration"				"DURATION:"
+		"DOTA_Tooltip_ability_special_bonus_unique_tidehunter_upgrade"							"<font color='#d000ff'>Leviathan's Catch Awakened</font>"
+		"DOTA_Tooltip_ability_special_bonus_unique_tidehunter_upgrade_Description"				"Tidehunter automatically eats his own fish. Killing the following enemies can also grant a fish."
+		"DOTA_Tooltip_ability_special_bonus_unique_tidehunter_upgrade_creep_chance"				"%LANE CREEPS:"
+		"DOTA_Tooltip_ability_special_bonus_unique_tidehunter_upgrade_neutral_chance"			"%REGULAR NEUTRALS:"
+		"DOTA_Tooltip_ability_special_bonus_unique_tidehunter_upgrade_epic_chance"				"%ANCIENT NEUTRALS OR ROSHAN:"
+		"DOTA_Tooltip_modifier_tidehunter_anchor_gush"											"Anchor Smash – Gush"
+		"DOTA_Tooltip_modifier_tidehunter_anchor_gush_Description"								"The armor reduction from Anchor Smash does not stack with Gush. Current armor change is %dMODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS%."
+
 		// 英雄 水人觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade"		"<font color='#d000ff'>Morphling Awakened</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade_SummaryDescription"		"Casting Morph on an enemy hero temporarily borrows its attributes as Agility. Agility amplifies spells, and Waveform attacks enemies along its path."

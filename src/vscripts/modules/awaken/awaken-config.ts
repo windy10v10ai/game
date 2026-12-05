@@ -7,6 +7,8 @@ export interface AbilityReplacement {
   heroName: string;
   /** 要被替换/移除的旧技能名（与 targetSlot 二选一） */
   targetAbility?: string;
+  /** Keep the native instance for engine-side talent and ability interactions. */
+  retainNative?: boolean;
   /** 要插入的槽位（与 targetAbility 二选一）；命中非空槽位时执行插入，原技能保留等级重新加回 */
   targetSlot?: number;
   newAbility: string;
@@ -18,6 +20,19 @@ export interface AbilityReplacement {
 }
 
 export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
+  // 潮汐猎人 觉醒
+  {
+    heroName: 'npc_dota_hero_tidehunter',
+    newAbility: 'special_bonus_unique_tidehunter_upgrade',
+    newLevel: 1,
+  },
+  {
+    heroName: 'npc_dota_hero_tidehunter',
+    targetAbility: 'tidehunter_anchor_smash',
+    retainNative: true,
+    newAbility: 'tidehunter_anchor_smash_awaken',
+    newLevel: 0,
+  },
   // 水人 觉醒
   {
     heroName: 'npc_dota_hero_morphling',
@@ -316,6 +331,7 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
  * 新觉醒发布时加入，下次发版由 awaken-ability skill 流程确认移出。
  */
 export const FREE_TRIAL_HEROES: string[] = [
+  'npc_dota_hero_tidehunter', // 潮汐猎人
   'npc_dota_hero_morphling', // 水人
   'npc_dota_hero_centaur', // 半人马战行者
   'npc_dota_hero_antimage', // 敌法师

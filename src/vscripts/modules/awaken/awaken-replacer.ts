@@ -94,6 +94,16 @@ function replaceAbility(
   }
   const fallbackLevel = replacement.newLevel > 0 ? replacement.newLevel : savedLevel;
   const newAbilityLevel = resolveNewLevel(hero, replacement, fallbackLevel);
+  if (replacement.retainNative && targetAbilityName !== undefined) {
+    const native = hero.FindAbilityByName(targetAbilityName);
+    if (native === undefined) return false;
+    const wrapper = addAbilityAtLevel(hero, replacement.newAbility, newAbilityLevel);
+    if (wrapper === undefined) return false;
+    hero.SwapAbilities(targetAbilityName, replacement.newAbility, false, true);
+    native.SetHidden(true);
+    if (!native.IsCooldownReady()) wrapper.StartCooldown(native.GetCooldownTimeRemaining());
+    return true;
+  }
   const keepHidden = shouldKeepNewAbilityHidden(hero, replacement, targetAbilityName);
   if (
     targetAbilityName !== undefined &&

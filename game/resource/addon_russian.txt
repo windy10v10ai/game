@@ -1355,6 +1355,23 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 潮汐猎人觉醒
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash: пробуждение</font>"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"Взмах могучего якоря наносит противникам вокруг урон, равный увеличенной атаке героя, и уменьшает урон от их атак. <font color='#C450E5'>Радиус действия</font> равен дальности атаки владельца + %additional_range%.<br><br><font color='#00CED1'>Автоприменение: </font>Нажмите правой кнопкой мыши, чтобы при каждой атаке применять Anchor Smash, если способность готова. Учитываются и атаки от способностей. При ручном и автоматическом применении расход маны одинаковый, а перезарядка общая.<br><font color='#d000ff'>Gush: </font>Если изучена Gush, при ручном и автоматическом применении Anchor Smash поражённые враги получают <font color='#05CAFF'>магический урон</font> и теряют броню, как от Gush текущего уровня. Замедления нет. Мана на Gush не тратится, её перезарядка не начинается.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter автоматически съедает своих рыбок. Шанс получить рыбку за убийство крипа на линии или обычного нейтрального крипа — <font color='#FFFFFF'><b>5%%</b></font>, за древнего нейтрального крипа или Рошана — <font color='#FFFFFF'><b>10%%</b></font>."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Lore"								"Увесистый якорь, украденный c адмиральского флагмана, служит Левиафану великолепным оружием."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note0"								"Действует на всех древних крипов, кроме Рошана."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note1"								"Урон, который эта способность наносит при развеивании от Kraken Shell, считается отражённым. Его нельзя отразить вновь, и от него не срабатывает вампиризм."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_attack_damage"						"ДОП. УРОН:"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_damage_reduction"					"%СНИЖЕНИЕ УРОНА:"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_reduction_duration"				"ДЛИТЕЛЬНОСТЬ:"
+		"DOTA_Tooltip_ability_special_bonus_unique_tidehunter_upgrade"							"<font color='#d000ff'>Leviathan's Catch: пробуждение</font>"
+		"DOTA_Tooltip_ability_special_bonus_unique_tidehunter_upgrade_Description"				"Tidehunter автоматически съедает своих рыбок. За убийство следующих врагов можно получить рыбку."
+		"DOTA_Tooltip_ability_special_bonus_unique_tidehunter_upgrade_creep_chance"				"%КРИПЫ НА ЛИНИЯХ:"
+		"DOTA_Tooltip_ability_special_bonus_unique_tidehunter_upgrade_neutral_chance"			"%ОБЫЧНЫЕ НЕЙТРАЛЬНЫЕ КРИПЫ:"
+		"DOTA_Tooltip_ability_special_bonus_unique_tidehunter_upgrade_epic_chance"				"%ДРЕВНИЕ НЕЙТРАЛЬНЫЕ КРИПЫ ИЛИ РОШАН:"
+		"DOTA_Tooltip_modifier_tidehunter_anchor_gush"											"Anchor Smash — Gush"
+		"DOTA_Tooltip_modifier_tidehunter_anchor_gush_Description"								"Снижение брони от Anchor Smash не складывается с эффектом Gush. Текущее изменение брони составляет %dMODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS% ед."
+
 		// 英雄 水人觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade"		"<font color='#d000ff'>Морфлинг: пробуждение</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade_SummaryDescription"		"Применение Morph на вражеского героя временно превращает его атрибуты в ловкость, ловкость усиливает заклинания, а Waveform атакует врагов на пути."
