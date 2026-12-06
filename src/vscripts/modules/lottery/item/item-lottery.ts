@@ -3,6 +3,7 @@ import { LotteryRoundStats } from '../../../api/analytics/lottery-round-stats';
 import { MemberLevel, Player } from '../../../api/player';
 import { PlayerMemberPointApi } from '../../../api/player-member-point';
 import { reloadable } from '../../../utils/tstl-utils';
+import { canAwaken, isAwakened } from '../../awaken/awaken-replacer';
 import { PlayerHelper } from '../../helper/player-helper';
 import { ItemLotteryHelper, ItemLotteryPool } from './item-lottery-helper';
 
@@ -49,7 +50,11 @@ export class ItemLottery {
     if (playerId < 0) return;
 
     const round: ItemLotteryRound = {
-      candidates: ItemLotteryHelper.getRandomItems(ItemLottery.CANDIDATE_COUNT, pool),
+      candidates: ItemLotteryHelper.getRandomItems(
+        ItemLottery.CANDIDATE_COUNT,
+        pool,
+        this.getExcludedNames(playerId),
+      ),
       poolType: pool,
       isAttributeTome: 0,
     };
@@ -168,7 +173,11 @@ export class ItemLottery {
     }
 
     const pool = (raw.poolType as ItemLotteryPool) ?? ItemLotteryPool.DEFAULT;
-    const candidates = ItemLotteryHelper.getRandomItems(ItemLottery.CANDIDATE_COUNT, pool);
+    const candidates = ItemLotteryHelper.getRandomItems(
+      ItemLottery.CANDIDATE_COUNT,
+      pool,
+      this.getExcludedNames(playerId),
+    );
     this.publish(
       playerId,
       { candidates, poolType: pool, isAttributeTome: 0 },
@@ -176,6 +185,12 @@ export class ItemLottery {
       paidRefreshCount,
     );
     print('[ItemLottery] refreshed for player ' + playerId);
+  }
+
+  // 觉醒石只给能用上的英雄，否则抽到是废票
+  private getExcludedNames(playerId: PlayerID): string[] {
+    const hero = PlayerResource.GetSelectedHeroEntity(playerId);
+    return hero && canAwaken(hero) && !isAwakened(hero) ? [] : ['item_awaken_stone'];
   }
 
   private queueRound(playerId: PlayerID, round: ItemLotteryRound): void {

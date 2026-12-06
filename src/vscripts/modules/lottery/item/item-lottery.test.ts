@@ -29,6 +29,7 @@ global.GameRules = { GetGameTime: () => 100, GetDOTATime: () => 100 };
 const mockHero = {
   AddItem: jest.fn(),
   GetUnitName: () => 'npc_dota_hero_axe',
+  FindAbilityByName: jest.fn(() => undefined),
   GetTeamNumber: () => 2,
 };
 global.PlayerResource = {

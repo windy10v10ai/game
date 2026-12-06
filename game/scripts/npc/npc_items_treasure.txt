@@ -148,7 +148,7 @@
 
 		"AbilityValues"
 		{
-			"hp_regen"					"76"
+			"hp_regen"					"37.6"
 			"replenish_amount"			"80000"
 		}
 	}
