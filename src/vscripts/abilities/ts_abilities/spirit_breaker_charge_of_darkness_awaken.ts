@@ -5,11 +5,16 @@ import {
   registerAbility,
   registerModifier,
 } from '../../utils/dota_ts_adapter';
+import { applyAwakenMagicImmunity } from './shared/awaken-magic-immunity';
 
 const NATIVE = 'spirit_breaker_charge_of_darkness';
 const NATIVE_CHARGE = 'modifier_spirit_breaker_charge_of_darkness';
 const WRAPPER = 'spirit_breaker_charge_of_darkness_awaken';
 const ARRIVE_RADIUS = 100;
+const THINK_INTERVAL = 0.1;
+// Must outlast several think intervals so a late tick never leaves a gap in the immunity.
+const IMMUNITY_WINDOW = 0.5;
+const IMMUNITY_SLACK = 0.1;
 
 @registerAbility(WRAPPER)
 export class SpiritBreakerChargeOfDarknessAwaken extends BaseAbility {
@@ -73,6 +78,7 @@ export class SpiritBreakerChargeOfDarknessAwaken extends BaseAbility {
 export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
   private started = false;
   private guide?: CDOTA_BaseNPC;
+  private immunity?: CDOTA_Buff;
 
   IsHidden(): boolean {
     return true;
@@ -113,8 +119,9 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
     }
 
     this.started = true;
+    this.keepImmunity();
     wrapper.EndCooldown();
-    this.StartIntervalThink(this.guide ? FrameTime() : 0.03);
+    this.StartIntervalThink(THINK_INTERVAL);
   }
 
   // Returns false for a targeted charge, whose destination is the enemy itself.
@@ -132,19 +139,45 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
       this.Destroy();
       return;
     }
+    this.keepImmunity();
     if (!this.guide) return;
     if (this.guide.IsNull()) {
       this.Destroy();
       return;
     }
     // Native charge never ends on reaching the thinker, so arrival is detected here.
-    const reach = ARRIVE_RADIUS + parent.GetIdealSpeed() * FrameTime();
+    const reach = ARRIVE_RADIUS + parent.GetIdealSpeed() * THINK_INTERVAL;
     if (parent.GetAbsOrigin().__sub(this.guide.GetAbsOrigin()).Length2D() <= reach) this.Destroy();
+  }
+
+  // The immunity only lives a short window and is renewed while charging, so it runs out on its own
+  // even if the charge ends without cleanup. A player's own BKB is left to run first.
+  private keepImmunity(): void {
+    const own = this.immunity;
+    if (own && !own.IsNull()) {
+      // Activating BKB mid-charge refreshes this handle past the window, and it then belongs to the player.
+      if (own.GetRemainingTime() > IMMUNITY_WINDOW + IMMUNITY_SLACK) {
+        this.immunity = undefined;
+      } else {
+        own.SetDuration(IMMUNITY_WINDOW, true);
+      }
+      return;
+    }
+    this.immunity = applyAwakenMagicImmunity(
+      this.GetParent(),
+      this.GetAbility()!,
+      IMMUNITY_WINDOW,
+      false,
+    );
   }
 
   OnDestroy(): void {
     if (!IsServer()) return;
     const parent = this.GetParent();
+    const own = this.immunity;
+    if (own && !own.IsNull() && own.GetRemainingTime() <= IMMUNITY_WINDOW + IMMUNITY_SLACK) {
+      own.Destroy();
+    }
     parent.RemoveModifierByName(NATIVE_CHARGE);
     if (this.guide) {
       if (!this.guide.IsNull()) UTIL_Remove(this.guide);

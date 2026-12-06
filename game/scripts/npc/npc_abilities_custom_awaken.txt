@@ -35,7 +35,7 @@
 			"stun_duration"		"1.3 1.6 1.9 2.2 2.5"
 			"windup_time"		"1.5"
 			"min_movespeed_bonus_pct"	"25"
-		}
+			"spell_reduce"		"60"		}
 	}
 
 	// 水人 变形觉醒
