@@ -94,7 +94,6 @@ function modifier_item_abyssal_blade_v2:DeclareFunctions()
                 MODIFIER_PROPERTY_HEALTH_BONUS,
                 MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT,
                 MODIFIER_PROPERTY_PHYSICAL_CONSTANT_BLOCK,
-                MODIFIER_EVENT_ON_ATTACK_LANDED,
         }
 end
 
@@ -124,12 +123,16 @@ function modifier_item_abyssal_blade_v2:OnCreated()
         }
 
         if IsServer() then
+                ModifierEventRegisterAttackLandedByAttacker(self.parent, self, function(params)
+                        self:OnAttackLanded(params)
+                end)
                 RefreshItemDataDrivenModifier(_, self:GetAbility(), self.stats_modifier_name)
         end
 end
 
 function modifier_item_abyssal_blade_v2:OnDestroy()
         if IsServer() then
+                ModifierEventUnregisterAttackLandedByAttacker(self:GetParent(), self)
                 RefreshItemDataDrivenModifier(_, self:GetAbility(), self.stats_modifier_name)
         end
 end
