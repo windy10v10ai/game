@@ -41,7 +41,7 @@ export class ItemLotteryHelper {
         roll -= tier.weight;
         if (roll > 0) continue;
 
-        const nameIndex = Math.floor(Math.random() * tier.names.length);
+        const nameIndex = RandomInt(0, tier.names.length - 1);
         const [name] = tier.names.splice(nameIndex, 1);
         results.push({ name, level: tier.level });
         break;

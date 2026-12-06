@@ -29,7 +29,7 @@ describe('splitLotteryRounds', () => {
   };
 
   beforeAll(() => {
-    Object.assign(globalThis, { json: { encode: JSON.stringify } });
+    Object.assign(globalThis, { json: { encode: JSON.stringify }, RandomInt: () => 0 });
   });
 
   it('keeps every round and repeats match fields in each request within budget', () => {
