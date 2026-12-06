@@ -347,7 +347,7 @@ export class ApiHtmlProxy {
 
   private static nextRequestId(): string {
     ApiHtmlProxy.seq++;
-    const random = Math.floor(Math.random() * 1000000000);
+    const random = RandomInt(0, 999999999);
     return `p_${ApiHtmlProxy.seq}_${random}`;
   }
 
@@ -363,7 +363,7 @@ export class ApiHtmlProxy {
       parts.push(`${key}=${querys[key]}`);
     }
     parts.push(`apiKey=${apiKey}`);
-    parts.push(`_=${Math.floor(Math.random() * 1000000000)}`);
+    parts.push(`_=${RandomInt(0, 999999999)}`);
     return `${ApiRoute.GetBaseUrl(target)}${path}?${parts.join('&')}`;
   }
 }
