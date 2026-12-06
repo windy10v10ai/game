@@ -11,7 +11,7 @@ export enum ItemLotteryPool {
 // Cumulative percentages aligned to itemTiers order (L6..L1)
 const POOL_RATES: Record<ItemLotteryPool, number[]> = {
   [ItemLotteryPool.INITIAL]: [0, 0, 0, 0, 16, 100],
-  [ItemLotteryPool.DEFAULT]: [1, 3, 7, 25, 37, 100],
+  [ItemLotteryPool.DEFAULT]: [1, 3, 7, 25, 49, 100],
   [ItemLotteryPool.PREMIUM]: [2, 6, 28, 58, 100, 100],
   [ItemLotteryPool.ULTRA]: [3, 11, 39, 100, 100, 100],
 };
