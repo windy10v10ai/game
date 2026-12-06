@@ -20,17 +20,13 @@ export interface AbilityReplacement {
 }
 
 export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
+  // 裂魂人 觉醒
   {
     heroName: 'npc_dota_hero_spirit_breaker',
     targetAbility: 'spirit_breaker_charge_of_darkness',
     newAbility: 'spirit_breaker_charge_of_darkness_awaken',
     keepOriginal: true,
     newLevel: 0,
-  },
-  {
-    heroName: 'npc_dota_hero_spirit_breaker',
-    newAbility: 'special_bonus_unique_spirit_breaker_upgrade',
-    newLevel: 1,
   },
   // 水人 觉醒
   {
@@ -330,7 +326,7 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
  * 新觉醒发布时加入，下次发版由 awaken-ability skill 流程确认移出。
  */
 export const FREE_TRIAL_HEROES: string[] = [
-  'npc_dota_hero_spirit_breaker',
+  'npc_dota_hero_spirit_breaker', // 裂魂人
   'npc_dota_hero_morphling', // 水人
   'npc_dota_hero_centaur', // 半人马战行者
   'npc_dota_hero_antimage', // 敌法师

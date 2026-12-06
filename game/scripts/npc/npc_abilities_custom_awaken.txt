@@ -10,13 +10,14 @@
 		"BaseClass"				"ability_lua"
 		"ScriptFile"				"abilities/ts_abilities/spirit_breaker_charge_of_darkness_awaken"
 		"AbilityTextureName"			"spirit_breaker_charge_of_darkness"
-		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AUTOCAST | DOTA_ABILITY_BEHAVIOR_DONT_ALERT_TARGET | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_DONT_ALERT_TARGET | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
 		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
 		"AbilityCastPoint"			"0.1"
-		"AbilityCastRange"			"25000"
+		"AbilityCastRange"			"0"
 		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_1"
+		// 法力、冷却、冲刺数值抄自原版暗影冲刺（含 npc_abilities_override.txt 的改动），改原版时同步改这里
 		"AbilityManaCost"			"90 100 110 120 130"
 		"MaxLevel"				"5"
 		"AbilityValues"
@@ -26,20 +27,15 @@
 				"value"					"22 19 16 13 10"
 				"special_bonus_unique_spirit_breaker_4"	"-4"
 			}
-			"free_turn_speed"	"1000"
-			"medium_turn_speed"	"4000"
-			"medium_turn_radius"	"150"
-			"high_turn_radius"	"255"
+			"movement_speed"
+			{
+				"value"					"275 325 375 425 475"
+				"special_bonus_unique_spirit_breaker_increased_charge_speed"	"+50"
+			}
+			"stun_duration"		"1.3 1.6 1.9 2.2 2.5"
+			"windup_time"		"1.5"
+			"min_movespeed_bonus_pct"	"25"
 		}
-	}
-
-	"special_bonus_unique_spirit_breaker_upgrade"
-	{
-		"BaseClass"						"ability_lua"
-		"ScriptFile"					"abilities/ts_abilities/special_bonus_unique_spirit_breaker_upgrade"
-		"AbilityTextureName"			"spirit_breaker_greater_bash"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
-		"MaxLevel"						"1"
 	}
 
 	// 水人 变形觉醒

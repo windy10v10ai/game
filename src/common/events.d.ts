@@ -32,8 +32,6 @@ interface CustomGameEventDeclarations {
   player_info_refresh: Record<string, never>;
   awaken_unlock_hero: AwakenUnlockHeroEventData;
   awaken_unlock_result: Record<string, never>;
-  spirit_breaker_charge_tracking: { hero: EntityIndex; active: 0 | 1 };
-  spirit_breaker_charge_cursor: { hero: EntityIndex; x: number; y: number };
   awaken_random_request: Record<string, never>;
 
   alipay_order_create: AlipayOrderCreateEventData;

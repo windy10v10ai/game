@@ -20,7 +20,7 @@ import { EXTERNAL_LINK_ICON } from './member/constants';
 export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTrial?: boolean }[] = [
   {
     heroName: 'npc_dota_hero_spirit_breaker',
-    abilityName: 'special_bonus_unique_spirit_breaker_upgrade',
+    abilityName: 'spirit_breaker_charge_of_darkness_awaken',
     freeTrial: true,
   },
   {
