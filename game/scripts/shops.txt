@@ -234,7 +234,6 @@
 		"item"		"item_aeon_pendant"			// 大盘子（咸鱼之王）
 
 		"item"		"item_heavens_halberd"		// 天堂之戟
-		"item"		"item_heavens_halberd_v2"	// 无锋战戟
 		"item"		"item_insight_armor"		// 洞察盔甲
 
 		"item"		"item_radiance_2"			// 圣焰之光 大辉耀
@@ -280,7 +279,6 @@
 		"item"		"item_wasp_golden"			// 黄金大核荣耀
 		"item"		"item_excalibur"			// EX咖喱棒
 		"item"		"item_rapier_ultra_bot"			// 解放的诅咒圣剑
-		"item"		"item_forbidden_blade"			// 禁忌战刃
 
 		"item"		"item_six_paths_reincarnation_gun" // 六道轮回枪	// FIXME 暂时移动
 		"item"		"item_switchable_crit_blade"	// 归海一刀
@@ -317,7 +315,6 @@
 		"item"		"item_tome_of_luoshu"		// 洛书
 
 		"item"		"item_sacred_six_vein"		// 六脉神剑
-		"item"      "item_shadow_judgment"      // 暗影裁决
 		"item"      "item_war_lament"      // 止战之殇
 		"item"      "item_hawkeye_fighter"      // 鹰眼战机
 		"item"      "item_swift_glove"      // 无限手套

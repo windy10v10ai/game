@@ -2889,16 +2889,6 @@
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_health"						"+$health"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_health_regen"					"+$hp_regen"
 
-		// item_heavens_halberd_v2 天堂2
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2"                      				"Heaven's Lament"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_description"							"<h1>Active: Heaven's Rage</h1>Disarm all enemy units within %knockback_range% of yourself and knock them back %knockback_distance% units.<br>Disarm Duration: %disarm_con_base%s + STR/%disarm_con_per_str% seconds. Max duration is %disarm_con_max% seconds.\n<h1>Passive: Heaven's Wrath</h1>Attacks have a %attch%%% chance of disarming the target for %disarm% seconds. This effect can only be triggered once every 5 seconds."
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_bonus_evasion"						"%+$evasion"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_status_resistance"					"%+Status Resistance"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_hp_regen_amp"							"%+$restoration_amp"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_spell_resist"							"%+$spell_resist"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_spell_lifesteal"					    "%+$spell_lifesteal"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_mana_re"					    		"+$mana_regen"
 
 		// item_adi_king 阿迪王
 		"DOTA_Tooltip_ability_item_adi_king"										"Advanced Phase Boots"
@@ -3637,7 +3627,7 @@
 
 		// 禁忌符文
 		"DOTA_Tooltip_ability_item_fusion_forbidden"									"Forbidden Rune"
-		"DOTA_Tooltip_ability_item_fusion_forbidden_Description"						"A mysterious fusion rune containing forbidden power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.\n\n<font color='#FFCC66'>Can craft:</font> Forbidden Staff, Forbidden Blade"
+		"DOTA_Tooltip_ability_item_fusion_forbidden_Description"						"A mysterious fusion rune containing forbidden power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.\n\n<font color='#FFCC66'>Can craft:</font> Forbidden Staff"
 
 		// 暴虐符文
 		"DOTA_Tooltip_ability_item_fusion_brutal"										"Brutal Rune"
@@ -3653,7 +3643,7 @@
 
 		// 暗影符文
 		"DOTA_Tooltip_ability_item_fusion_shadow"										"Shadow Rune"
-		"DOTA_Tooltip_ability_item_fusion_shadow_Description"							"A mysterious fusion rune containing shadow power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.\n\n<font color='#FFCC66'>Can craft:</font> Shadow Judgment, Shadow Staff"
+		"DOTA_Tooltip_ability_item_fusion_shadow_Description"							"A mysterious fusion rune containing shadow power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.\n\n<font color='#FFCC66'>Can craft:</font> Shadow Staff"
 
 		// 魔化符文
 		"DOTA_Tooltip_ability_item_fusion_magic"										"Magic Rune"
@@ -3704,19 +3694,6 @@
 		"DOTA_Tooltip_modifier_item_forbidden_staff_sheep_Description"					"You are weak. Cannot perform any actions except to try to run away. Reduce magic resistance (flat)."
 
 
-		// 禁忌战刃
-		"DOTA_Tooltip_Ability_item_forbidden_blade"										"<font color='#8B008B'>Forbidden Blade</font>"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Description"							"<h1><font color='#8B008B'>Active: Forbidden Prison</font></h1>Enemy units in the target area are subject to the effects of Flash, Lightning Storm, and Song of Destruction.<br><br>Flash Stun Duration: %stun_duration% seconds.<br>Flash Damage: %active_damage_base% base damage plus %active_damage_multi%%% of your primary attribute as pure damage<br>Lightning Storm Damage: %lightning_damage%<br>Song of Destruction: Lasts %mute_duration% seconds and disables passives, evasion, and items while crippling healing, and movement/attack speed.<br><br>Radius: %radius%"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Lore"								"The forbidden blade, severing all."
-		"DOTA_Tooltip_ability_item_forbidden_blade_Note0"								"Flash's stun pierces debuff immunity."
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_agility"						"+$agi"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_damage"						"+$damage"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_health"						"+$health"
-		"DOTA_Tooltip_ability_item_forbidden_blade_spell_amp"							"%+Spell Amplification"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_aoe"							"+$aoe_bonus"
 
 		// 归海一刀
 		"DOTA_Tooltip_Ability_item_switchable_crit_blade"								"Guihai Blade"
@@ -3793,28 +3770,24 @@
 		"DOTA_Tooltip_modifier_item_dracula_mask_active"								"Vampiric Feast"
 		"DOTA_Tooltip_modifier_item_dracula_mask_active_Description"					"Increases lifesteal to %dMODIFIER_PROPERTY_TOOLTIP%%%, spell lifesteal to %dMODIFIER_PROPERTY_TOOLTIP2%%%, attack speed by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, and movement speed by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%. Reduces damage taken by 30% and grants slow immunity."
 
-		// 暗影裁决
-		"DOTA_Tooltip_Ability_item_shadow_judgment"										"Shadow Judgment"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Description"							"<h1>Active: Shadow Trial</h1>Afflicts the target with Shadow Trial, fusing all debuff effects from Flash, Blue Fantasy, and Ultra Bloodthorn.<br><br>Flash: Blinks behind the target and stuns for %stun_duration% seconds, dealing %active_damage_base%+%active_damage_multi%x[Primary Attribute] pure damage<br>Blue Fantasy: Continuously dispels buffs, disables items and passives for %mute_duration% seconds, slows by %slow_pct%%%, reduces attack speed by %attack_slow%, deals %max_hp_dmg_pct%%% max health as pure damage per second, and reduces healing by %hp_regen_reduction%%%<br>Ultra Bloodthorn: Silences for %silence_duration% seconds, dealing %silence_damage_percent%%% of damage taken during that time as bonus magic damage on expiry<br><br>Cast Range: %abilitycastrange%"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Lore"								"The shadow's judgment is absolute."
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_agility"						"+$agi"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_intellect"						"+$int"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_damage"						"+$damage"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_health"						"+$health"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_mana_regen"					"+$mana_regen"
-		"DOTA_Tooltip_ability_item_shadow_judgment_spell_amp"							"%+$spell_amp"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note0"								"The Flash effect deals pure damage, ignoring spell immunity."
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note1"								"The Blue Fantasy effect continuously dispels buffs on the target."
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note2"								"The Blue Fantasy max health damage is not affected by Spell Amplification."
+		// item_war_lament 止战之殇
+		"DOTA_Tooltip_Ability_item_war_lament"									"Lament of War"
+		"DOTA_Tooltip_ability_item_war_lament_Description"									"<h1>Active: Heaven's Finale</h1>Blinks in front of the target and stuns it for %stun_duration% seconds, dealing %active_damage_base%+%active_damage_multi%x[Primary Attribute] pure damage, and applies Finale of Destruction for %mute_duration% seconds. After the stun ends, the target stays disarmed for %disarm_after_stun% more seconds.<br><br>Also dispels buffs from other enemies within %radius% of the target, disarms them for %splash_disarm_duration% seconds and slows their movement speed by %splash_slow_pct%%%.<br><br>Finale of Destruction: Items are disabled, passives and evasion are disabled, buffs are continuously dispelled, movement speed is slowed by %slow_pct%%%, health regeneration and healing are reduced by %hp_regen_reduction%%%, and the target takes %max_hp_dmg_pct%%% of max health as pure damage per second.<br><br>Cast Range: %abilitycastrange%\n<h1>Passive: Devouring March</h1>Each attack burns %feedback_mana_burn% mana from the target and deals the same amount as physical damage.\n<h1>Passive: Sacred Jiaran's Might</h1>Attacks have a %bash_chance_melee%%% chance for melee and %bash_chance_ranged%%% for ranged to stun the target for %bash_duration% seconds and deal %bonus_chance_damage% bonus physical damage.\n<h1>Passive: Riposte</h1>While an enemy hero is within %close_radius% range, Heaven's Finale gains %buff_cooldown_acceleration_pct%%% cooldown acceleration."
+		"DOTA_Tooltip_ability_item_war_lament_Lore"									"War to end war, and a lament at the end."
+		"DOTA_Tooltip_ability_item_war_lament_Note0"									"The stun and damage ignore spell immunity. The other effects do not affect spell-immune targets."
+		"DOTA_Tooltip_ability_item_war_lament_bonus_strength_passive"									"+$str"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_agility_passive"									"+$agi"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_intellect"									"+$int"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_damage_passive"									"+$damage"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_health_passive"									"+$health"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_armor"									"+$armor"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_health_regen"									"+$hp_regen"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_evasion"									"%+$evasion"
+		"DOTA_Tooltip_ability_item_war_lament_slow_resistance"									"%+Slow Resistance"
+		"DOTA_Tooltip_ability_item_war_lament_hp_regen_amp"									"%+$restoration_amp"
 
-		"DOTA_Tooltip_modifier_shadow_judgment_mute"									"Shadow Judgment: Finale of Destruction"
-		"DOTA_Tooltip_modifier_shadow_judgment_mute_Description"						"Items are muted, passives and evasion are disabled, all health restoration is reduced by %dMODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE%%%, and buffs are continuously dispelled. Movement speed reduced by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%. Attack speed reduced by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%. Loses 4%% of max health per second."
-
-		"DOTA_Tooltip_modifier_shadow_judgment_silence"									"Shadow Judgment: Soul Tear"
-		"DOTA_Tooltip_modifier_shadow_judgment_silence_Description"						"Silenced. When the effect ends, %dMODIFIER_PROPERTY_TOOLTIP%%% of the damage taken while it lasts is dealt as additional magical damage."
+		"DOTA_Tooltip_modifier_item_war_lament_slow"									"Heaven's Finale"
+		"DOTA_Tooltip_modifier_item_war_lament_slow_Description"									"Movement speed reduced by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%."
 
 		// 暗影法杖
 		"DOTA_Tooltip_Ability_item_shadow_impact"										"Shadow Staff"

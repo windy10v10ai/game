@@ -419,7 +419,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_beast_shield', // 兽化盾
         'item_swift_glove', // 无限手套
         'item_beast_armor', // 兽化甲
-        'item_shadow_judgment', // 暗影裁决
+        'item_war_lament', // 止战之殇
       ],
     },
   },
@@ -1987,7 +1987,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
       ],
       [ItemTier.T3]: [
         'item_radiance_2', // 圣焰之光
-        'item_heavens_halberd_v2', // 无锋战戟
+        'item_skypiercer', // 破天之矛
         'item_blade_mail_2', // 刃甲2
         'item_heart', // 恐鳌之心
         'item_sacred_trident', // 三叉戟
@@ -2350,7 +2350,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_orb_of_the_brine', // 苍洋魔珠
         'item_radiance_2', // 圣焰之光
         'item_aeon_pendant', // 咸鱼之王
-        'item_heavens_halberd_v2', // 无锋战戟
+        'item_skypiercer', // 破天之矛
         'item_blade_mail_2', // 刃甲2
         'item_sacred_trident', // 三叉戟
         'item_armlet_pro_max', // 小鸡臂章Pro Max

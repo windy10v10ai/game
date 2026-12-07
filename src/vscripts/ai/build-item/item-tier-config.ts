@@ -854,11 +854,11 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     cost: 9000,
     baseItems: ['item_bloodstone_v2'],
   },
-  item_heavens_halberd_v2: {
-    name: 'item_heavens_halberd_v2',
-    nameCN: '无锋战戟',
+  item_skypiercer: {
+    name: 'item_skypiercer',
+    nameCN: '破天之矛',
     tier: ItemTier.T3,
-    cost: 9500,
+    cost: 6000,
     baseItems: ['item_heavens_halberd'],
   },
   item_adi_king_plus: {
@@ -1232,13 +1232,6 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     tier: ItemTier.T5,
     cost: 36300,
   },
-  item_shadow_judgment: {
-    name: 'item_shadow_judgment',
-    nameCN: '暗影裁决',
-    tier: ItemTier.T5,
-    cost: 47175,
-    baseItems: ['item_abyssal_blade_v2'],
-  },
   item_war_lament: {
     name: 'item_war_lament',
     nameCN: '止战之殇',
@@ -1276,12 +1269,6 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     nameCN: '无限手套',
     tier: ItemTier.T5,
     cost: 47300,
-  },
-  item_forbidden_blade: {
-    name: 'item_forbidden_blade',
-    nameCN: '禁忌战刃',
-    tier: ItemTier.T5,
-    cost: 62544,
   },
   item_shadow_impact: {
     name: 'item_shadow_impact',
