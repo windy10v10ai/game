@@ -1,4 +1,5 @@
 import type { modifier_spirit_breaker_awaken_charge } from '../../abilities/ts_abilities/spirit_breaker_charge_of_darkness_awaken';
+import { GetAbilityBehaviorBits } from '../../ai/action/cast-condition';
 
 export const activeCharges = new Map<EntityIndex, modifier_spirit_breaker_awaken_charge>();
 
@@ -48,7 +49,7 @@ function consumeChargeOrder(args: ExecuteOrderFilterEvent, unitIndex: EntityInde
       if (args.entindex_ability <= 0) return true;
       const ability = EntIndexToHScript(args.entindex_ability) as CDOTABaseAbility | undefined;
       if (!ability) return true;
-      const flags = ability.GetBehaviorInt();
+      const flags = GetAbilityBehaviorBits(ability);
       return (
         (flags & AbilityBehavior.IMMEDIATE) === 0 ||
         (flags & AbilityBehavior.CHANNELLED) !== 0 ||

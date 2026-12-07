@@ -196,14 +196,19 @@ describe('DragonWishFilter', () => {
 
     it.each([
       [AbilityBehavior.IMMEDIATE, 0, true],
+      [{ toString: () => String(2 ** 40 + AbilityBehavior.IMMEDIATE) }, 0, true],
       [AbilityBehavior.IMMEDIATE | AbilityBehavior.CHANNELLED, 0, false],
+      [2 ** 40 + AbilityBehavior.IMMEDIATE + AbilityBehavior.CHANNELLED, 0, false],
       [AbilityBehavior.NO_TARGET, 0.5, false],
     ])(
       'handles no-target casts with behavior %i and cast point %f',
       (behavior, castPoint, allowed) => {
+        global.type = (value: unknown) => typeof value;
+        global.tostring = String;
+        global.tonumber = Number;
         entities[1] = {
           GetAbilityName: () => 'charge_test_ability',
-          GetBehaviorInt: () => behavior,
+          GetBehavior: () => behavior,
           GetCastPoint: () => castPoint,
         };
         expect(

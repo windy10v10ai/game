@@ -1364,6 +1364,7 @@
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_stop"							"停止冲刺"
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_stop_Description"					"立即结束暗影冲刺。"
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_movement_speed"		"冲刺移速加成："
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_bash_radius"			"沿途撞击半径（受范围加成影响）："
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_stun_duration"		"<font color='#2dd5e4'>眩晕</font>时间："
 
 		// 英雄 水人觉醒

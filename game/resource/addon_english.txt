@@ -1364,6 +1364,7 @@
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_stop"							"Stop Charge"
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_stop_Description"					"Immediately ends Charge of Darkness."
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_movement_speed"		"CHARGE BONUS SPEED:"
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_bash_radius"			"BASH RADIUS (SCALES WITH AREA BONUSES):"
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_stun_duration"		"STUN DURATION:"
 
 		// 英雄 水人觉醒
