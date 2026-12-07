@@ -3775,9 +3775,9 @@
 		"DOTA_Tooltip_ability_item_war_lament_bonus_health_passive"									"+$health"
 		"DOTA_Tooltip_ability_item_war_lament_bonus_armor"									"+$armor"
 		"DOTA_Tooltip_ability_item_war_lament_bonus_health_regen"									"+$hp_regen"
+		"DOTA_Tooltip_ability_item_war_lament_hp_regen_amp"									"%+$restoration_amp"
 		"DOTA_Tooltip_ability_item_war_lament_bonus_evasion"									"%+$evasion"
 		"DOTA_Tooltip_ability_item_war_lament_slow_resistance"									"%+Slow Resistance"
-		"DOTA_Tooltip_ability_item_war_lament_hp_regen_amp"									"%+$restoration_amp"
 
 		"DOTA_Tooltip_modifier_item_war_lament_slow"									"Heaven's Finale"
 		"DOTA_Tooltip_modifier_item_war_lament_slow_Description"									"Movement speed reduced by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%."

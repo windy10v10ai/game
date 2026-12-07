@@ -8428,23 +8428,23 @@
 
 		"AbilityValues"
 		{
-			// 力量、敏捷、攻击力、生命由自己的 Properties 提供。bonus_strength、bonus_agility、bonus_damage
-			// 同时被原版破天之矛、散魂剑、深渊之刃按原字段名读取，所以这里不能写
+			// 属性字段的先后就是说明里属性行的顺序。力量、敏捷、攻击力、生命由自己的 Properties 提供：
+			// bonus_strength、bonus_agility、bonus_damage 会被破天之矛、散魂剑、深渊之刃的 modifier 按同名字段读取，不能写
 			"bonus_strength_passive"	"100"
 			"bonus_agility_passive"		"60"
+			"bonus_intellect"			"30"
 			"bonus_damage_passive"		"200"
 			"bonus_health_passive"		"800"
-
-			// 原版破天之矛 modifier 按下面同名字段提供护甲、回复、闪避、减速抗性与还击
 			"bonus_armor"				"30"
 			"bonus_health_regen"		"50"
+			"hp_regen_amp"				"50"
 			"bonus_evasion"				"50"
 			"slow_resistance"			"50"
-			"hp_regen_amp"				"50"
+
+			// 破天之矛 modifier 的还击，它同时读上面的护甲、回复、闪避、减速抗性
 			"close_radius"				"1000"
 			"buff_cooldown_acceleration_pct"	"150"
-			// 原版散魂剑 modifier：智力与燃魔
-			"bonus_intellect"			"30"
+			// 散魂剑 modifier 的燃魔，它同时读上面的智力
 			"feedback_mana_burn"		"100"
 			"damage_per_burn"			"1.0"
 			// 原版深渊之刃 modifier：概率眩晕
