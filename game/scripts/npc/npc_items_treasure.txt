@@ -175,8 +175,8 @@
 		"AbilityValues"
 		{
 			"mana_regen"				"37.6"
-			"magic_damage_block"		"80000"
-			"min_damage"				"800"
+			"magic_damage_block"		"8000"
+			"min_damage"				"80"
 			"initial_charges"			"50"
 		}
 	}
