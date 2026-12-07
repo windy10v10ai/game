@@ -32,6 +32,7 @@ import { DragonWishFilter } from './filter/dragon-wish-filter';
 import { publishTreasuredShopRecipes } from './filter/treasured-shop';
 import { GoldXPFilter } from './filter/gold-xp-filter';
 import { Lottery } from './lottery/lottery';
+import { CollectiblePurchaser } from './item-purchaser/collectible-purchaser';
 import { Option } from './option';
 import { PropertyController } from './property/property_controller';
 import { Treasure } from './treasure/treasure';
@@ -71,6 +72,8 @@ export function ActivateModules() {
     new HeroDebugPanel();
 
     new PropertyController();
+
+    new CollectiblePurchaser();
 
     new DragonWishFilter();
     publishTreasuredShopRecipes();
