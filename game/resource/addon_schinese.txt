@@ -1360,11 +1360,8 @@
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots_Description"			"身上移速最高的一双鞋，每点固定移速提高 <font color='#FFFFFF'><b>1%%</b></font> 基础攻击力，吞噬急速之翼后仍计入。"
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken"							"<font color='#d000ff'>暗影冲刺 觉醒</font>"
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_SummaryDescription"	"鞋子百分比攻击力，暗影冲刺可以点地面自由冲刺。"
-		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_Description"				"裂魂人盯紧一个敌方单位，开始无视一切物体的冲刺，起始为%min_movespeed_bonus_pct%%%额外移速，%windup_time%秒后达到最大速度。<br><br>途中经过的所有敌方单位和目标单位都将受到巨力重击。如果目标单位在到达前阵亡，裂魂人将他的目标改为原路径上最近的一个敌方单位。<br><br><font color='#d000ff'>觉醒强化：</font><br>身上移速最高的一双鞋，每点固定移速提高 <font color='#FFFFFF'><b>1%%</b></font> 基础攻击力，吞噬急速之翼后仍计入。<br><font color='#FFFFFF'><b>点击地面</b></font>后，裂魂人会冲过所点位置，沿直线冲到地图边缘。途中<font color='#FFFFFF'><b>右键点击地面或小地图</b></font>可调整方向。<br>按停止（S），保持原地（H）或再次按下暗影冲刺可结束冲刺。<br>冲刺期间获得<font color='#FFCC66'>减益免疫</font>和%spell_reduce%%%魔法抗性。"
-		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_stop"							"停止冲刺"
-		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_stop_Description"					"立即结束暗影冲刺。"
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_Description"				"裂魂人盯紧一个敌方单位，开始无视一切物体的冲刺，起始为%min_movespeed_bonus_pct%%%额外移速，%windup_time%秒后达到最大速度。<br><br>途中经过的所有敌方单位和目标单位都将受到巨力重击。如果目标单位在到达前阵亡，裂魂人将他的目标改为原路径上最近的一个敌方单位。<br><br><font color='#d000ff'>觉醒强化：</font><br>身上移速最高的一双鞋，每点固定移速提高 <font color='#FFFFFF'><b>1%%</b></font> 基础攻击力，吞噬急速之翼后仍计入。<br><font color='#FFFFFF'><b>点击地面</b></font>后，沿该方向冲到最远处。途中<font color='#FFFFFF'><b>右键点击地面或小地图</b></font>可以改变方向。<br>冲刺期间获得<font color='#FFCC66'>减益免疫</font>和%spell_reduce%%%魔法抗性。"
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_movement_speed"		"冲刺移速加成："
-		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_bash_radius"			"沿途撞击半径（受范围加成影响）："
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_stun_duration"		"<font color='#2dd5e4'>眩晕</font>时间："
 
 		// 英雄 水人觉醒

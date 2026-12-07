@@ -1,5 +1,4 @@
 import { modifier_spirit_breaker_awaken_boots } from './modifier_spirit_breaker_awaken_boots';
-import { activeCharges } from '../../modules/filter/charge-redirect';
 import {
   BaseAbility,
   BaseModifier,
@@ -12,10 +11,7 @@ import { getChargeBoundaryPoint } from './shared/charge-boundary';
 const NATIVE = 'spirit_breaker_charge_of_darkness';
 const NATIVE_CHARGE = 'modifier_spirit_breaker_charge_of_darkness';
 const WRAPPER = 'spirit_breaker_charge_of_darkness_awaken';
-const STOP = 'spirit_breaker_charge_of_darkness_stop';
 const ARRIVE_RADIUS = 100;
-// Keep the native target past the finish line so its impact cannot stop the hero early.
-const GUIDE_LEAD = 512;
 const THINK_INTERVAL = 0.1;
 // Must outlast several think intervals so a late tick never leaves a gap in the immunity.
 const IMMUNITY_WINDOW = 0.5;
@@ -78,22 +74,12 @@ export class SpiritBreakerChargeOfDarknessAwaken extends BaseAbility {
   }
 }
 
-@registerAbility(STOP)
-export class SpiritBreakerChargeOfDarknessStop extends BaseAbility {
-  OnSpellStart(): void {
-    modifier_spirit_breaker_awaken_charge.remove(this.GetCaster());
-  }
-}
-
 @registerModifier('abilities/ts_abilities/spirit_breaker_charge_of_darkness_awaken')
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
   private started = false;
   private guide?: CDOTA_BaseNPC;
-  private edge?: Vector;
-  private heading?: Vector;
   private immunity?: CDOTA_Buff;
-  private stopAbility?: CDOTABaseAbility;
 
   IsHidden(): boolean {
     return true;
@@ -117,7 +103,7 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
         wrapper,
         'modifier_phased',
         {},
-        parent.GetAbsOrigin(),
+        point,
         DotaTeam.NEUTRALS,
         false,
       );
@@ -134,73 +120,38 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
     }
 
     this.started = true;
-    activeCharges.set(parent.entindex(), this);
     this.keepImmunity();
     wrapper.EndCooldown();
-    this.stopAbility = parent.FindAbilityByName(STOP) ?? parent.AddAbility(STOP);
-    if (this.stopAbility !== undefined) {
-      this.stopAbility.SetLevel(1);
-      parent.SwapAbilities(WRAPPER, STOP, false, true);
-      wrapper.SetHidden(true);
-      this.stopAbility.SetHidden(false);
-    }
-    this.StartIntervalThink(this.guide ? FrameTime() : THINK_INTERVAL);
+    this.StartIntervalThink(THINK_INTERVAL);
   }
 
   // Returns false for a targeted charge, whose destination is the enemy itself.
   redirect(point: Vector): boolean {
     if (!this.guide || this.guide.IsNull()) return false;
+    // Stopping at the clicked spot forced players to keep clicking ahead at high speed.
     const parent = this.GetParent();
-    const origin = parent.GetAbsOrigin();
-    const edge = getChargeBoundaryPoint(origin, point, parent.GetForwardVector());
-    this.heading = Vector(edge.x - origin.x, edge.y - origin.y, 0);
-    this.edge = edge;
-    const ahead = edge.__add(this.heading.Normalized().__mul(GUIDE_LEAD));
-    this.guide.SetAbsOrigin(
-      GetGroundPosition(
-        Vector(
-          Math.max(GetWorldMinX(), Math.min(ahead.x, GetWorldMaxX())),
-          Math.max(GetWorldMinY(), Math.min(ahead.y, GetWorldMaxY())),
-          edge.z,
-        ),
-        undefined,
-      ),
-    );
-    if (this.started) this.StartIntervalThink(FrameTime());
+    const edge = getChargeBoundaryPoint(parent.GetAbsOrigin(), point, parent.GetForwardVector());
+    // Native charge circles in place when its target stands on unwalkable ground.
+    FindClearSpaceForUnit(this.guide, edge, false);
     return true;
   }
 
   OnIntervalThink(): void {
     const parent = this.GetParent();
     const wrapper = this.GetAbility();
-    if (
-      !wrapper ||
-      wrapper.IsNull() ||
-      !parent.IsAlive() ||
-      !parent.HasModifier(NATIVE_CHARGE) ||
-      parent.IsTaunted() ||
-      parent.IsFeared()
-    ) {
+    if (!wrapper || wrapper.IsNull() || !parent.HasModifier(NATIVE_CHARGE)) {
       this.Destroy();
       return;
     }
     this.keepImmunity();
-    if (!this.guide || !this.edge) return;
+    if (!this.guide) return;
     if (this.guide.IsNull()) {
       this.Destroy();
       return;
     }
-    // The native charge keeps chasing a thinker even after passing it between ticks.
-    const edge = this.edge;
-    const remaining = edge.__sub(parent.GetAbsOrigin());
-    const distance = remaining.Length2D();
-    if (distance <= ARRIVE_RADIUS || (this.heading && remaining.Dot(this.heading) <= 0)) {
-      parent.SetAbsOrigin(edge);
-      this.Destroy();
-      return;
-    }
-    const timeToEdge = (distance - ARRIVE_RADIUS) / Math.max(1, parent.GetIdealSpeed());
-    this.StartIntervalThink(Math.max(FrameTime(), Math.min(timeToEdge, THINK_INTERVAL)));
+    // Native charge never ends on reaching the thinker, so arrival is detected here.
+    const reach = ARRIVE_RADIUS + parent.GetIdealSpeed() * THINK_INTERVAL;
+    if (parent.GetAbsOrigin().__sub(this.guide.GetAbsOrigin()).Length2D() <= reach) this.Destroy();
   }
 
   // The immunity only lives a short window and is renewed while charging, so it runs out on its own
@@ -227,7 +178,6 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
   OnDestroy(): void {
     if (!IsServer()) return;
     const parent = this.GetParent();
-    if (activeCharges.get(parent.entindex()) === this) activeCharges.delete(parent.entindex());
     const own = this.immunity;
     if (own && !own.IsNull() && own.GetRemainingTime() <= IMMUNITY_WINDOW + IMMUNITY_SLACK) {
       own.Destroy();
@@ -240,13 +190,6 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
     // Charge starts its effective cooldown on interruption or arrival, including cooldown reductions.
     const remaining = parent.FindAbilityByName(NATIVE)?.GetCooldownTimeRemaining() ?? 0;
     const wrapper = this.GetAbility();
-    if (this.stopAbility && !this.stopAbility.IsNull()) {
-      if (wrapper && !wrapper.IsNull()) {
-        parent.SwapAbilities(STOP, WRAPPER, false, true);
-        wrapper.SetHidden(false);
-      }
-      this.stopAbility.SetHidden(true);
-    }
     if (!wrapper || wrapper.IsNull() || !this.started) return;
     if (remaining > 0) {
       wrapper.StartCooldown(remaining);
