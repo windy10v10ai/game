@@ -14,6 +14,8 @@ const NATIVE_CHARGE = 'modifier_spirit_breaker_charge_of_darkness';
 const WRAPPER = 'spirit_breaker_charge_of_darkness_awaken';
 const STOP = 'spirit_breaker_charge_of_darkness_stop';
 const ARRIVE_RADIUS = 100;
+// Keep the native target past the finish line so its impact cannot stop the hero early.
+const GUIDE_LEAD = 512;
 const THINK_INTERVAL = 0.1;
 // Must outlast several think intervals so a late tick never leaves a gap in the immunity.
 const IMMUNITY_WINDOW = 0.5;
@@ -88,6 +90,7 @@ export class SpiritBreakerChargeOfDarknessStop extends BaseAbility {
 export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
   private started = false;
   private guide?: CDOTA_BaseNPC;
+  private edge?: Vector;
   private heading?: Vector;
   private immunity?: CDOTA_Buff;
   private stopAbility?: CDOTABaseAbility;
@@ -151,7 +154,18 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
     const origin = parent.GetAbsOrigin();
     const edge = getChargeBoundaryPoint(origin, point, parent.GetForwardVector());
     this.heading = Vector(edge.x - origin.x, edge.y - origin.y, 0);
-    this.guide.SetAbsOrigin(edge);
+    this.edge = edge;
+    const ahead = edge.__add(this.heading.Normalized().__mul(GUIDE_LEAD));
+    this.guide.SetAbsOrigin(
+      GetGroundPosition(
+        Vector(
+          Math.max(GetWorldMinX(), Math.min(ahead.x, GetWorldMaxX())),
+          Math.max(GetWorldMinY(), Math.min(ahead.y, GetWorldMaxY())),
+          edge.z,
+        ),
+        undefined,
+      ),
+    );
     if (this.started) this.StartIntervalThink(FrameTime());
     return true;
   }
@@ -171,13 +185,13 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
       return;
     }
     this.keepImmunity();
-    if (!this.guide) return;
+    if (!this.guide || !this.edge) return;
     if (this.guide.IsNull()) {
       this.Destroy();
       return;
     }
     // The native charge keeps chasing a thinker even after passing it between ticks.
-    const edge = this.guide.GetAbsOrigin();
+    const edge = this.edge;
     const remaining = edge.__sub(parent.GetAbsOrigin());
     const distance = remaining.Length2D();
     if (distance <= ARRIVE_RADIUS || (this.heading && remaining.Dot(this.heading) <= 0)) {
