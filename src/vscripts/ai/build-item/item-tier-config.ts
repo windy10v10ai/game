@@ -724,12 +724,6 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     cost: 6000,
     baseItems: ['item_radiance'],
   },
-  item_disperser_chaos: {
-    name: 'item_disperser_chaos',
-    nameCN: '混沌·散魂剑',
-    tier: ItemTier.T3,
-    cost: 6100,
-  },
   item_veil_of_discord_2: {
     name: 'item_veil_of_discord_2',
     nameCN: '赫拉的神秘面纱',

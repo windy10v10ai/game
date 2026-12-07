@@ -223,6 +223,8 @@
 		"item"		"item_forbidden_staff"		// 禁忌法锤
 		"item"		"item_magic_crit_blade"		// 魔龙狂舞
 		"item"		"item_shadow_impact"		// 暗影法杖
+
+		"item"		"item_ethereal_blade"		// 虚灵之刃
 	}
 
 	// Level 4 - Purple Recipes 防具
@@ -234,6 +236,7 @@
 		"item"		"item_aeon_pendant"			// 大盘子（咸鱼之王）
 
 		"item"		"item_heavens_halberd"		// 天堂之戟
+		"item"		"item_skypiercer"			// 破天之矛
 		"item"		"item_insight_armor"		// 洞察盔甲
 
 		"item"		"item_radiance_2"			// 圣焰之光 大辉耀
@@ -284,6 +287,8 @@
 		"item"		"item_switchable_crit_blade"	// 归海一刀
 		"item"		"item_hawkeye_turret"		// 鹰眼炮台
 		"item"		"item_magic_sword"			// 魔渊剑
+
+		"item"		"item_war_lament"			// 止战之殇
 	}
 
 	// Level 6 - Orange / Orb / Artifacts 军备
@@ -295,7 +300,7 @@
 		"item"		"item_hydras_breath_2"		// 神器怪蛇之息
 
 		"item"		"item_devastator_2"			// 神圣斧
-		"item"		"item_disperser_chaos"		// 混沌散魂
+		"item"		"item_disperser"			// 散魂剑
 		"item"		"item_blue_fantasy"			// 苍蓝幻想
  		"item"		"item_skadi_2"				// 斯嘉蒂之眼
 
@@ -315,7 +320,6 @@
 		"item"		"item_tome_of_luoshu"		// 洛书
 
 		"item"		"item_sacred_six_vein"		// 六脉神剑
-		"item"      "item_war_lament"      // 止战之殇
 		"item"      "item_hawkeye_fighter"      // 鹰眼战机
 		"item"      "item_swift_glove"      // 无限手套
 	}

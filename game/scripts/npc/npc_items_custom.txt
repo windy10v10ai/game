@@ -8375,7 +8375,7 @@
 		"BaseClass"					"item_datadriven"
 		"ID"						"10499"
 		"Model"						"models/props_gameplay/recipe.vmdl"
-		"AbilityTextureName"		"item_recipe_shadow_judgment"
+		"AbilityTextureName"		"item_recipe_war_lament"
 
 		"ItemCost"					"2500"
 		"ItemShopTags"				""
@@ -8393,7 +8393,7 @@
 		"BaseClass"					"item_datadriven"
 		"ID"						"10500"
 		"ScriptFile"				"items/item_war_lament"
-		"AbilityTextureName"		"anyingcaijue"
+		"AbilityTextureName"		"item_war_lament"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
@@ -8467,17 +8467,23 @@
 			"disarm_after_stun"			"2.0"
 			"radius"
 			{
-				"value"					"450"
+				"value"					"600"
 				"affected_by_aoe_increase"	"1"
 			}
-			"splash_disarm_duration"	"3.0"
-			"splash_slow_duration"		"3.0"
+			"splash_duration"			"4.0"
+			"splash_damage_pct"		"50"
 
 			// 只供说明文字引用，毁灭终曲与减速的真实数值在各自的 modifier 里
 			"slow_pct"					"60"
 			"hp_regen_reduction"		"80"
 			"max_hp_dmg_pct"			"4"
 			"splash_slow_pct"			"60"
+
+			// 群体治疗降低借原版炼魂瓶减益提供，它按下面同名字段读数值，只留治疗降低
+			"restoration_reduction_enemy"	"80"
+			"enemy_hp_drain"			"0"
+			"soul_damage_amount"		"0"
+			"enemy_slow_pct"			"0"
 		}
 
 		"OnSpellStart"
@@ -8530,7 +8536,7 @@
 			{
 				"IsDebuff"				"1"
 				"IsPurgable"			"1"
-				"TextureName"			"anyingcaijue"
+				"TextureName"			"item_war_lament"
 
 				"Properties"
 				{
