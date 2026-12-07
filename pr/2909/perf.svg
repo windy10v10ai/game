@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 880" width="1400" height="880" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect width="1400" height="880" fill="#fcfcfb"/>
+<text x="40.0" y="52.0" font-size="30" font-weight="700" fill="#0b0b0b" text-anchor="start">止战之殇的开销不高于暗影裁决</text>
+<text x="40.0" y="86.0" font-size="18" font-weight="400" fill="#52514e" text-anchor="start">同一批对局里各自相对空白基线的差，单位 ms/tick，2 局 x 2 轮共 4 个样本取平均</text>
+<text x="40.0" y="136.0" font-size="24" font-weight="700" fill="#0b0b0b" text-anchor="start">普攻场景</text>
+<text x="40.0" y="172.0" font-size="20" font-weight="700" fill="#2a78d6" text-anchor="start">基本持平：两件都在测量误差内</text>
+<rect x="-178.6" y="186" width="1371.4" height="120" fill="#b4b2a9" fill-opacity="0.25"/>
+<text x="507.1" y="352.0" font-size="14" font-weight="400" fill="#52514e" text-anchor="middle">灰带 = 测量误差范围 ±1，带内读作约等于 0</text>
+<line x1="370.0" y1="186" x2="370.0" y2="306" stroke="#e1e0d9"/>
+<text x="370.0" y="330.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.2</text>
+<line x1="507.1" y1="186" x2="507.1" y2="306" stroke="#e1e0d9"/>
+<text x="507.1" y="330.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">0.0</text>
+<line x1="644.3" y1="186" x2="644.3" y2="306" stroke="#e1e0d9"/>
+<text x="644.3" y="330.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.2</text>
+<line x1="781.4" y1="186" x2="781.4" y2="306" stroke="#e1e0d9"/>
+<text x="781.4" y="330.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.4</text>
+<line x1="918.6" y1="186" x2="918.6" y2="306" stroke="#e1e0d9"/>
+<text x="918.6" y="330.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.6</text>
+<line x1="1055.7" y1="186" x2="1055.7" y2="306" stroke="#e1e0d9"/>
+<text x="1055.7" y="330.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.8</text>
+<line x1="1192.9" y1="186" x2="1192.9" y2="306" stroke="#e1e0d9"/>
+<text x="1192.9" y="330.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.0</text>
+<line x1="1330.0" y1="186" x2="1330.0" y2="306" stroke="#e1e0d9"/>
+<text x="1330.0" y="330.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.2</text>
+<line x1="507.1" y1="186" x2="507.1" y2="306" stroke="#898781" stroke-width="2"/>
+<text x="356.0" y="217.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">暗影裁决（被替换）</text>
+<rect x="507.1" y="194" width="418.3" height="34" rx="4" fill="#eb6834"/>
+<text x="933.4" y="218.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.61</text>
+<text x="356.0" y="273.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">止战之殇（新）</text>
+<rect x="507.1" y="250" width="500.6" height="34" rx="4" fill="#2a78d6"/>
+<text x="1015.7" y="274.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.73</text>
+<text x="40.0" y="496.0" font-size="24" font-weight="700" fill="#0b0b0b" text-anchor="start">受伤场景</text>
+<text x="40.0" y="532.0" font-size="20" font-weight="700" fill="#2a78d6" text-anchor="start">基本持平：新装备略低</text>
+<rect x="164.3" y="546" width="685.7" height="120" fill="#b4b2a9" fill-opacity="0.25"/>
+<text x="507.1" y="712.0" font-size="14" font-weight="400" fill="#52514e" text-anchor="middle">灰带 = 测量误差范围 ±0.5，带内读作约等于 0</text>
+<line x1="370.0" y1="546" x2="370.0" y2="666" stroke="#e1e0d9"/>
+<text x="370.0" y="690.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.2</text>
+<line x1="507.1" y1="546" x2="507.1" y2="666" stroke="#e1e0d9"/>
+<text x="507.1" y="690.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">0.0</text>
+<line x1="644.3" y1="546" x2="644.3" y2="666" stroke="#e1e0d9"/>
+<text x="644.3" y="690.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.2</text>
+<line x1="781.4" y1="546" x2="781.4" y2="666" stroke="#e1e0d9"/>
+<text x="781.4" y="690.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.4</text>
+<line x1="918.6" y1="546" x2="918.6" y2="666" stroke="#e1e0d9"/>
+<text x="918.6" y="690.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.6</text>
+<line x1="1055.7" y1="546" x2="1055.7" y2="666" stroke="#e1e0d9"/>
+<text x="1055.7" y="690.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.8</text>
+<line x1="1192.9" y1="546" x2="1192.9" y2="666" stroke="#e1e0d9"/>
+<text x="1192.9" y="690.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.0</text>
+<line x1="1330.0" y1="546" x2="1330.0" y2="666" stroke="#e1e0d9"/>
+<text x="1330.0" y="690.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.2</text>
+<line x1="507.1" y1="546" x2="507.1" y2="666" stroke="#898781" stroke-width="2"/>
+<text x="356.0" y="577.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">暗影裁决（被替换）</text>
+<rect x="507.1" y="554" width="226.3" height="34" rx="4" fill="#eb6834"/>
+<text x="741.4" y="578.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.33</text>
+<text x="356.0" y="633.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">止战之殇（新）</text>
+<rect x="507.1" y="610" width="116.6" height="34" rx="4" fill="#2a78d6"/>
+<text x="631.7" y="634.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.17</text>
+<text x="40.0" y="858.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="start">两件物品同批测量，每局原始读数见验证记录评论</text>
+</svg>

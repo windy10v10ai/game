@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="sans-serif" font-size="14">
+  <rect x="10" y="10" width="420" height="340" rx="10" fill="#fff4e5" stroke="#e8890c" stroke-width="2"/>
+  <rect x="470" y="10" width="420" height="340" rx="10" fill="#e8f1ff" stroke="#2f6fd6" stroke-width="2"/>
+  <text x="220" y="40" text-anchor="middle" font-size="18" font-weight="bold" fill="#b35f00">改前：三件装备各管一摊</text>
+  <text x="680" y="40" text-anchor="middle" font-size="18" font-weight="bold" fill="#1d4ea3">改后：一件止战之殇接替</text>
+
+  <rect x="30" y="70" width="380" height="70" rx="6" fill="#ffffff" stroke="#e8890c"/>
+  <text x="45" y="95" font-weight="bold">暗影裁决</text>
+  <text x="45" y="120">一闪 + 苍蓝幻想 + 变态辣 + 暗影符文，纯单体，又强又卡</text>
+  <rect x="30" y="155" width="380" height="70" rx="6" fill="#ffffff" stroke="#e8890c"/>
+  <text x="45" y="180" font-weight="bold">禁忌战刃</text>
+  <text x="45" y="205">一闪 + 缚灵索 + 苍蓝幻想 + 禁忌符文，要限量符文</text>
+  <rect x="30" y="240" width="380" height="70" rx="6" fill="#ffffff" stroke="#e8890c"/>
+  <text x="45" y="265" font-weight="bold">无锋战戟</text>
+  <text x="45" y="290">被破天之矛取代，位置空着</text>
+
+  <rect x="490" y="70" width="380" height="60" rx="6" fill="#ffffff" stroke="#2f6fd6"/>
+  <text x="680" y="95" text-anchor="middle" font-weight="bold">一闪 + 苍蓝幻想 + 破天之矛 + 图纸（3.6 万，无符文）</text>
+  <text x="680" y="118" text-anchor="middle">属性和三件材料的被动全部继承（格挡除外）</text>
+  <text x="680" y="155" text-anchor="middle" font-weight="bold">主动：天堂终曲</text>
+
+  <rect x="490" y="170" width="180" height="150" rx="6" fill="#ffffff" stroke="#2f6fd6"/>
+  <text x="580" y="195" text-anchor="middle" font-weight="bold">主目标</text>
+  <text x="580" y="220" text-anchor="middle">瞬移到面前</text>
+  <text x="580" y="240" text-anchor="middle">眩晕 2 秒</text>
+  <text x="580" y="260" text-anchor="middle">纯粹伤害</text>
+  <text x="580" y="280" text-anchor="middle">毁灭终曲 4 秒</text>
+  <text x="580" y="300" text-anchor="middle">眩晕后继续缴械</text>
+  <rect x="690" y="170" width="180" height="150" rx="6" fill="#ffffff" stroke="#2f6fd6"/>
+  <text x="780" y="195" text-anchor="middle" font-weight="bold">周围 450 范围</text>
+  <text x="780" y="225" text-anchor="middle">驱散一次增益</text>
+  <text x="780" y="250" text-anchor="middle">缴械 3 秒</text>
+  <text x="780" y="275" text-anchor="middle">移速降低 60%</text>
+  <text x="780" y="300" text-anchor="middle">不眩晕、不封装备</text>
+</svg>
