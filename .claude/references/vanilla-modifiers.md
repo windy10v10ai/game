@@ -60,9 +60,12 @@ caster:AddNewModifier(caster, ability, "modifier_item_devastator", {})
 | `modifier_item_desolator` | 黯灭 | 攻击减甲 + 属性 | `item_hawkeye_turret`、`item_magic_sword` |
 | `modifier_item_devastator` | 圣斧 | 智力转伤害 / 减魔抗 + 属性 | `item_magic_crit_blade` |
 | `modifier_item_eternal_shroud` | 永世法衣 | 法伤转魔法 + 属性 | `item_beast_shield` |
+| `modifier_item_disperser` | 散魂剑 | 攻击燃魔并造成等量伤害 + 属性，读 `feedback_mana_burn` / `damage_per_burn` / `bonus_agility` / `bonus_intellect` / `bonus_damage`，多份不叠加燃魔 | `item_blue_fantasy` |
+| `modifier_item_abyssal_blade` | 深渊之刃 | 概率眩晕 + 属性，读 `bash_chance_melee` / `bash_chance_ranged` / `bash_duration` / `bash_cooldown` / `bonus_chance_damage` / `bonus_strength` / `bonus_agility` / `bonus_damage`，对斯拉达、裂魂人、虚空假面这类自带击晕的英雄不触发 | `item_abyssal_blade_v2` |
+| `modifier_item_skypiercer` | 破天之矛 | 属性 + 减速抗性 + 附近有敌方英雄时来源物品冷却加快，读 `bonus_strength` / `bonus_armor` / `bonus_health_regen` / `bonus_evasion` / `slow_resistance` / `hp_regen_amp` / `close_radius` / `buff_cooldown_acceleration_pct`，只认带玩家 ID 的真实英雄，多份不叠加 | 暂无 |
 | `modifier_item_gungir` | 缚灵索 | 攻击触发群体禁锢 + 属性 | `item_forbidden_staff` |
 | `modifier_item_angels_demise` | 绝刃 | 被动本体 | `item_shadow_impact` |
-| `modifier_item_angels_demise_slow` / `_break` | 绝刃 | 减速 / 破坏（带 `duration`） | `item_shadow_impact` |
+| `modifier_item_angels_demise_slow` / `_break` | 绝刃 | 减速 / 破坏（带 `duration`）。`_break` 的来源必须是 `item_angels_demise` 或 `item_shadow_impact`，传其他物品返回 nil | `item_shadow_impact` |
 | `modifier_item_lotus_orb_active` | 清莲宝珠 | 反弹指向性法术（带 `duration`） | `item_saint_orb.ts`、`item_beast_armor` |
 | `modifier_heavens_halberd_debuff` | 天堂之戟 | 缴械（带 `duration`） | `item_heavens_halberd_v2.ts` |
 | `modifier_item_force_staff_motion` | 原力法杖 | 直线位移（带 `duration`） | `item_force_staff` |

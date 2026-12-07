@@ -112,7 +112,7 @@ function item_forbidden_blade:ApplyBlueFantasyEffect(target)
     local duration = self:GetSpecialValueFor("mute_duration") * (1 - target:GetStatusResistance())
 
     target:Purge(true, false, false, false, false)
-    target:AddNewModifier(caster, self, "modifier_item_blue_fantasy_debuff", { duration = duration })
+    ApplyItemDataDrivenModifier(nil, caster, target, "modifier_item_blue_fantasy_debuff", { duration = duration })
 
     EmitSoundOn("DOTA_Item.Nullifier.Target", target)
 end

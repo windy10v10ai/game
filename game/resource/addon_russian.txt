@@ -2884,9 +2884,8 @@
 
 		// item_abyssal_blade_v2 一闪
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2"									"Вспышка"
-		"DOTA_Tooltip_ability_item_abyssal_blade_v2_description"						"<h1>Активное: Вспышка</h1>Мгновенно перемещает вас к цели, оглушает её на %stun_m% сек. и наносит %active_damage_base%+%active_damage_multi%x[сила героя] чистого урона.<br><br>Дальность применения: %abilitycastrange%\n<h1>Пассивное: <font color='#F19B8F'>Сила Святой Дианы</font></h1>При атаке у героев ближнего боя есть %ch_m%%% , а у героев дальнего боя — %ch_r%%% шанс оглушить цель на %stun% сек. и нанести %damatt% дополнительного физического урона.\n<h1>Пассивное: <font color='#f15b47'>Мрак</font></h1>При получении физической атаки с вероятностью %block_chance%%% блокируется %block_damage% урона."
+		"DOTA_Tooltip_ability_item_abyssal_blade_v2_description"						"<h1>Активное: Вспышка</h1>Мгновенно перемещает вас к цели, оглушает её на %stun_m% сек. и наносит %active_damage_base%+%active_damage_multi%x[сила героя] чистого урона.<br><br>Дальность применения: %abilitycastrange%\n<h1>Пассивное: <font color='#F19B8F'>Сила Святой Дианы</font></h1>При атаке у героев ближнего боя есть %bash_chance_melee%%% , а у героев дальнего боя — %bash_chance_ranged%%% шанс оглушить цель на %bash_duration% сек. и нанести %bonus_chance_damage% дополнительного физического урона.\n<h1>Пассивное: <font color='#f15b47'>Мрак</font></h1>При получении физической атаки с вероятностью %block_chance%%% блокируется %block_damage% урона."
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_Lore"                  				"Раздался гром с небес — и вот он я, во всей красе!"
-		"DOTA_Tooltip_modifier_item_abyssal_blade_v2_debuff"							"Оглушение"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_damage"						"+$damage"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_strength"						"+$str"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_health"						"+$health"
@@ -2929,9 +2928,9 @@
 
 		// item_blue_fantasy 苍蓝幻想
 		"DOTA_Tooltip_ability_item_blue_fantasy"									"Лазурная фантазия"
-		"DOTA_Tooltip_ability_item_blue_fantasy_description"						"<h1><font color='#FFFF00'>Активное: Финал разрушения</font></h1>Накладывает на цель отрицательный эффект на %mute_duration% сек.: <font color='#f15b47'>разрушение, блокировка предметов и отключение уклонения</font>.<br><br>Непрерывно развеивает положительные эффекты цели, снижает скорость передвижения на %slow_pct%%%, скорость атаки — на %attack_slow%, а восстановление здоровья и получаемое лечение — на %hp_regen_reduction%%%.<br><br>Цель каждую секунду получает чистый урон в размере <font color='#ffcc33'>%max_hp_dmg_pct%%%</font> от своего максимального здоровья.\n<h1>Пассивное: Марш поглощения</h1>Каждая атака сжигает %mana_base% маны цели и наносит физический урон в том же размере. (Несколько предметов не складываются)"
-		"DOTA_Tooltip_ability_item_blue_fantasy_int"								"+$int"
-		"DOTA_Tooltip_ability_item_blue_fantasy_agi"								"+$agi"
+		"DOTA_Tooltip_ability_item_blue_fantasy_description"						"<h1><font color='#FFFF00'>Активное: Финал разрушения</font></h1>Накладывает на цель отрицательный эффект на %mute_duration% сек.: <font color='#f15b47'>разрушение, блокировка предметов и отключение уклонения</font>.<br><br>Непрерывно развеивает положительные эффекты цели, снижает скорость передвижения на %slow_pct%%%, скорость атаки — на %attack_slow%, а восстановление здоровья и получаемое лечение — на %hp_regen_reduction%%%.<br><br>Цель каждую секунду получает чистый урон в размере <font color='#ffcc33'>%max_hp_dmg_pct%%%</font> от своего максимального здоровья.\n<h1>Пассивное: Марш поглощения</h1>Каждая атака сжигает %feedback_mana_burn% маны цели и наносит физический урон в том же размере. (Несколько предметов не складываются)"
+		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_intellect"								"+$int"
+		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_agility"								"+$agi"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_damage"						"+$damage"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_armor"						"+$armor"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_regen"						"+$hp_regen"
