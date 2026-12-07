@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 250" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="15">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a6a2a"/></marker>
+  </defs>
+  <rect width="980" height="250" fill="#1b1329"/>
+  <g fill="#2e2142" stroke="#8d6cc4" stroke-width="1.5">
+    <rect x="20" y="40" width="150" height="70" rx="8"/>
+    <rect x="220" y="40" width="170" height="70" rx="8"/>
+    <rect x="440" y="40" width="170" height="70" rx="8"/>
+  </g>
+  <g fill="#3b2a10" stroke="#c89a3a" stroke-width="1.5">
+    <rect x="660" y="40" width="130" height="70" rx="8"/>
+    <rect x="830" y="40" width="130" height="70" rx="8"/>
+  </g>
+  <g fill="#ffffff" text-anchor="middle">
+    <text x="95" y="70">左上角蛋糕按钮</text>
+    <text x="95" y="93" fill="#c9b0ff" font-size="13">点一下开 / 关</text>
+    <text x="305" y="70">游戏内签到面板</text>
+    <text x="305" y="93" fill="#c9b0ff" font-size="13">点「今天」那格签到</text>
+    <text x="525" y="70">游戏服务端</text>
+    <text x="525" y="93" fill="#c9b0ff" font-size="13">读签到板 / 发起签到</text>
+    <text x="725" y="70">玩家客户端</text>
+    <text x="725" y="93" fill="#f0d9a8" font-size="13">代发请求</text>
+    <text x="895" y="70">后端</text>
+    <text x="895" y="93" fill="#f0d9a8" font-size="13">记录并发奖</text>
+  </g>
+  <g stroke="#8a6a2a" stroke-width="2" marker-end="url(#a)" fill="none">
+    <path d="M170,75 H216"/>
+    <path d="M390,60 H436"/>
+    <path d="M610,60 H656"/>
+    <path d="M790,60 H826"/>
+    <path d="M830,95 H794"/>
+    <path d="M660,95 H614"/>
+    <path d="M440,95 H394"/>
+  </g>
+  <g fill="#e0caa5" font-size="13">
+    <text x="20" y="160">去程：打开面板时读一次签到板，点今天的格子时发一次签到（只发一次，不重试，避免重复发奖）。</text>
+    <text x="20" y="185">回程：签到板状态写回面板，奖励同步到个人主页的积分和会员状态。</text>
+    <text x="20" y="210">读不到数据时，面板显示「数据加载失败」和「去官网签到」按钮，和以前跳官网一样能签。</text>
+  </g>
+</svg>
