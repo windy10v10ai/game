@@ -52,7 +52,8 @@ function BlueFantasyOnProjectileHit(keys)
     ApplyItemDataDrivenModifier(nil, caster, target, DEBUFF_MODIFIER, { duration = duration })
 end
 
--- 毁灭终曲刚挂上时：音效与第二层头顶特效，特效挂在 modifier 上随它消失
+-- 减益刚挂上时：音效与第二层头顶特效，特效挂在 modifier 上随它消失
+-- 止战之殇有同效果的另一份减益，用 KV 的 ModifierName 传名字进来
 function BlueFantasyDebuffOnCreated(keys)
     if not IsServer() then return end
 
@@ -62,7 +63,7 @@ function BlueFantasyDebuffOnCreated(keys)
     target:EmitSound("DOTA_Item.Nullifier.Slow")
     local fx = ParticleManager:CreateParticle("particles/items4_fx/nullifier_mute_debuff.vpcf",
         PATTACH_ROOTBONE_FOLLOW, target)
-    local modifier = target:FindModifierByName(DEBUFF_MODIFIER)
+    local modifier = target:FindModifierByName(keys.ModifierName or DEBUFF_MODIFIER)
     if modifier then
         modifier:AddParticle(fx, false, false, -1, false, false)
         target:AddNewModifier(keys.caster, keys.ability, HEAL_REDUCTION_MODIFIER, { duration = modifier:GetDuration() })
@@ -72,7 +73,7 @@ function BlueFantasyDebuffOnCreated(keys)
     end
 end
 
--- 毁灭终曲每秒一次：驱散增益并造成最大生命百分比的纯粹伤害
+-- 减益每秒一次：驱散增益并造成最大生命百分比的纯粹伤害
 function BlueFantasyDebuffOnThink(keys)
     if not IsServer() then return end
 
@@ -82,8 +83,8 @@ function BlueFantasyDebuffOnThink(keys)
     if not target or target:IsNull() or not target:IsAlive() then return end
 
     target:Purge(true, false, false, false, false)
-    -- 炼魂瓶减益可被驱散，毁灭终曲还在就按剩余时间补挂
-    local modifier = target:FindModifierByName(DEBUFF_MODIFIER)
+    -- 炼魂瓶减益可被驱散，本减益还在就按剩余时间补挂
+    local modifier = target:FindModifierByName(keys.ModifierName or DEBUFF_MODIFIER)
     if modifier and not target:HasModifier(HEAL_REDUCTION_MODIFIER) then
         target:AddNewModifier(attacker, ability, HEAL_REDUCTION_MODIFIER, { duration = modifier:GetRemainingTime() })
     end

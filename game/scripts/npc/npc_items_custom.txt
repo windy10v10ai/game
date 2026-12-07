@@ -8473,8 +8473,7 @@
 			"splash_duration"			"4.0"
 			"splash_damage_pct"		"30"
 
-			// 只供说明文字引用，毁灭终曲与减速的真实数值在各自的 modifier 里
-			"slow_pct"					"60"
+			// 只供说明文字引用，减益与减速的真实数值在各自的 modifier 里
 			"hp_regen_reduction"		"80"
 			"max_hp_dmg_pct"			"4"
 			"splash_slow_pct"			"60"
