@@ -2891,16 +2891,6 @@
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_health"						"+$health"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_health_regen"					"+$hp_regen"
 
-		// item_heavens_halberd_v2 天堂2
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2"                      				"无锋战戟"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_description"							"<h1><font color='#FFFF00'>主动：天堂冲击</font></h1>以自身为中心对%knockback_range%范围内单位进行缴械，并产生击退效果，击退%knockback_distance%码，缴械持续时间：%disarm_con_base%+英雄当前力量/%disarm_con_per_str%秒,最长为%disarm_con_max%秒。\n<h1><font color='#FFFF00'>被动：以战止战</font></h1>普攻有%attch%%%概率对目标缴械%disarm%秒，每5秒可以触发一次。"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_bonus_evasion"						"%+$evasion"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_status_resistance"					"%+状态抗性"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_hp_regen_amp"							"%+$restoration_amp"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_spell_resist"							"%+$spell_resist"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_spell_lifesteal"					    "%+$spell_lifesteal"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_mana_re"					    		"+$mana_regen"
 
 		// item_adi_king 阿迪王
 		"DOTA_Tooltip_ability_item_adi_king"										"阿迪王"
@@ -3639,7 +3629,7 @@
 
 		// 禁忌符文
 		"DOTA_Tooltip_ability_item_fusion_forbidden"									"禁忌符文"
-		"DOTA_Tooltip_ability_item_fusion_forbidden_Description"						"一种神秘的融合符文,蕴含着禁忌的力量。击杀中立生物有概率获得。目前限时开放购买\n\n<font color='#FFCC66'>可合成:</font> 禁忌法锤、禁忌战刃"
+		"DOTA_Tooltip_ability_item_fusion_forbidden_Description"						"一种神秘的融合符文,蕴含着禁忌的力量。击杀中立生物有概率获得。目前限时开放购买\n\n<font color='#FFCC66'>可合成:</font> 禁忌法锤"
 
 		// 暴虐符文
 		"DOTA_Tooltip_ability_item_fusion_brutal"										"暴虐符文"
@@ -3655,7 +3645,7 @@
 
 		// 暗影符文
 		"DOTA_Tooltip_ability_item_fusion_shadow"										"暗影符文"
-		"DOTA_Tooltip_ability_item_fusion_shadow_Description"							"一种神秘的融合符文,蕴含着暗影的力量。击杀中立生物有概率获得。目前限时开放购买\n\n<font color='#FFCC66'>可合成:</font> 暗影裁决、暗影法杖"
+		"DOTA_Tooltip_ability_item_fusion_shadow_Description"							"一种神秘的融合符文,蕴含着暗影的力量。击杀中立生物有概率获得。目前限时开放购买\n\n<font color='#FFCC66'>可合成:</font> 暗影法杖"
 
 		// 魔化符文
 		"DOTA_Tooltip_ability_item_fusion_magic"										"魔化符文"
@@ -3706,19 +3696,6 @@
 		"DOTA_Tooltip_modifier_item_forbidden_staff_sheep_Description"					"变成一只小动物。不能攻击，释放技能或使用物品。降低魔法抗性（固定值）。"
 
 
-		// 禁忌战刃
-		"DOTA_Tooltip_Ability_item_forbidden_blade"										"<font color='#8B008B'>禁忌战刃</font>"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Description"							"<h1><font color='#8B008B'>主动：忌炼杀狱</font></h1>在目标区域施放忌炼杀狱,对目标区域内所有敌人施放一闪，闪电风暴和毁灭终曲。<br><br>一闪眩晕时间：%stun_duration%秒<br>一闪伤害：%active_damage_base%+%active_damage_multi%x[你的主属性](纯粹伤害)<br>闪电风暴伤害：%lightning_damage%<br>毁灭终曲持续时间：%mute_duration%秒<br><br>作用范围：%radius%"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Lore"								"禁忌之刃,斩断一切。"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Note0"								"一闪效果造成纯粹伤害,无视魔法免疫。"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_agility"						"+$agi"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_damage"						"+$damage"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_health"						"+$health"
-		"DOTA_Tooltip_ability_item_forbidden_blade_spell_amp"							"%+技能增强"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_aoe"							"+$aoe_bonus"
 
 		// 归海一刀
 		"DOTA_Tooltip_Ability_item_switchable_crit_blade"								"归海一刀"
@@ -3795,28 +3772,24 @@
 		"DOTA_Tooltip_modifier_item_dracula_mask_active"								"吸血盛宴"
 		"DOTA_Tooltip_modifier_item_dracula_mask_active_Description"					"物理吸血增加至%dMODIFIER_PROPERTY_TOOLTIP%%%,法术吸血增加至%dMODIFIER_PROPERTY_TOOLTIP2%%%,攻击速度增加%dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%,移动速度增加%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%,受到伤害减少30%,免疫减速。"
 
-		// 暗影裁决
-		"DOTA_Tooltip_Ability_item_shadow_judgment"										"<font color='#8A2BE2'>暗影裁决</font>"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Description"							"<h1>主动：暗影审判</h1>对目标施加暗影审判，融合一闪，苍蓝幻想和变态辣的所有debuff效果。<br><br>一闪：瞬移到目标身后，眩晕%stun_duration%秒，造成%active_damage_base%+%active_damage_multi%x[主属性]点纯粹伤害<br>苍蓝幻想：持续驱散增益，%mute_duration%秒禁用装备和被动，减速%slow_pct%%%，攻击速度减少%attack_slow%，每秒造成%max_hp_dmg_pct%%%最大生命值的纯粹伤害，降低%hp_regen_reduction%%%生命恢复<br>变态辣：沉默%silence_duration%秒，结束时造成期间受到伤害的%silence_damage_percent%%%作为额外魔法伤害<br><br>施法距离：%abilitycastrange%"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Lore"								"暗影的裁决，无人可逃。"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_agility"						"+$agi"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_intellect"						"+$int"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_damage"						"+$damage"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_health"						"+$health"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_mana_regen"					"+$mana_regen"
-		"DOTA_Tooltip_ability_item_shadow_judgment_spell_amp"							"%+$spell_amp"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note0"								"一闪效果造成纯粹伤害，无视魔法免疫。"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note1"								"苍蓝幻想效果会持续驱散目标身上的增益效果。"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note2"								"苍蓝幻想的最大生命值伤害不受技能增强影响。"
+		// item_war_lament 止战之殇
+		"DOTA_Tooltip_Ability_item_war_lament"									"止战之殇"
+		"DOTA_Tooltip_ability_item_war_lament_Description"									"<h1>主动：天堂终曲</h1>瞬移到目标面前，将其眩晕%stun_duration%秒，造成%active_damage_base%+%active_damage_multi%x[主属性]的纯粹伤害，并施加持续%mute_duration%秒的毁灭终曲。眩晕结束后，目标继续被缴械%disarm_after_stun%秒。<br><br>同时驱散目标周围%radius%范围内其他敌人的增益，并使其缴械%splash_disarm_duration%秒，移动速度降低%splash_slow_pct%%%。<br><br>毁灭终曲：装备禁用，被动失效，闪避失效，持续驱散增益，移动速度降低%slow_pct%%%，生命回复和治疗降低%hp_regen_reduction%%%，每秒受到最大生命值%max_hp_dmg_pct%%%的纯粹伤害。<br><br>施法距离：%abilitycastrange%\n<h1>被动：蚕食进行曲</h1>每次攻击燃烧目标%feedback_mana_burn%点魔法并造成等量的物理伤害。\n<h1>被动：圣嘉然之力</h1>攻击时近战有%bash_chance_melee%%%，远程有%bash_chance_ranged%%%概率将目标击晕%bash_duration%秒，并额外造成%bonus_chance_damage%点物理伤害。\n<h1>被动：还击</h1>%close_radius%范围内有敌方英雄时，天堂终曲的冷却速度加快%buff_cooldown_acceleration_pct%%%。"
+		"DOTA_Tooltip_ability_item_war_lament_Lore"									"以战止战，终有一殇。"
+		"DOTA_Tooltip_ability_item_war_lament_Note0"									"眩晕和伤害无视魔法免疫，其余效果对魔法免疫的目标无效。"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_strength_passive"									"+$str"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_agility_passive"									"+$agi"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_intellect"									"+$int"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_damage_passive"									"+$damage"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_health_passive"									"+$health"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_armor"									"+$armor"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_health_regen"									"+$hp_regen"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_evasion"									"%+$evasion"
+		"DOTA_Tooltip_ability_item_war_lament_slow_resistance"									"%+<font color='#9EC8E3'>减速抗性</font>"
+		"DOTA_Tooltip_ability_item_war_lament_hp_regen_amp"									"%+$restoration_amp"
 
-		"DOTA_Tooltip_modifier_shadow_judgment_mute"									"暗影审判：毁灭终曲"
-		"DOTA_Tooltip_modifier_shadow_judgment_mute_Description"						"装备被锁闭，被动和闪避被禁用，所有生命恢复降低%dMODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE%%%，持续被驱散增益。移动速度降低%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%。攻击速度降低%dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%。每秒损失4%%最大生命值。"
-
-		"DOTA_Tooltip_modifier_shadow_judgment_silence"									"暗影审判：灵魂撕裂"
-		"DOTA_Tooltip_modifier_shadow_judgment_silence_Description"						"被沉默。效果结束时,期间受到伤害的%dMODIFIER_PROPERTY_TOOLTIP%%%将以额外魔法伤害的形式结算。"
+		"DOTA_Tooltip_modifier_item_war_lament_slow"									"天堂终曲"
+		"DOTA_Tooltip_modifier_item_war_lament_slow_Description"									"移动速度降低%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%。"
 
 		// 暗影法杖
 		"DOTA_Tooltip_Ability_item_shadow_impact"										"暗影法杖"

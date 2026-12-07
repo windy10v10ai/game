@@ -31,7 +31,7 @@
 |---|---|---|
 | 10000–10099 | `npc_items_modifier.txt` | 10000–10003 |
 | 10100–10299 | `npc_items_artifact.txt` | 10100–10121 |
-| 10300–10999 | `npc_items_custom.txt`、`npc_items_treasure.txt` | 10300–10498 |
+| 10300–10999 | `npc_items_custom.txt`、`npc_items_treasure.txt` | 10300–10500 |
 
 新增条目取所属号段**已用区间的下一个数**，段内连续，不要跳号也不要复用被删条目的号。段尾留有空位，用尽再向后扩段。
 

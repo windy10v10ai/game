@@ -5,7 +5,7 @@ description: 从零自制新物品或合成神器，含 item_lua / item_datadriv
 
 # 自定义物品（从零自制）
 
-`BaseClass` 是 `item_datadriven` / `item_lua` 的新物品与多材料合成神器。继承原版差分、数值倍率克隆走 `clone-item`。KV 格式、`#base`、ID 号段见 `game/scripts/npc/CLAUDE.md`，文案见 `game/resource/CLAUDE.md`。
+`BaseClass` 是 `item_datadriven` / `item_lua` 的新物品与多材料合成神器。继承原版差分、数值倍率克隆走 `clone-item`。KV 格式、`#base`、ID 号段见 `game/scripts/npc/CLAUDE.md`，文案见 `game/resource/CLAUDE.md`。设计新物品、重做或替换旧物品，效果还没定时先读 `references/item-design.md`。
 
 ## 1. 先查复用
 

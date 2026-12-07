@@ -41,7 +41,7 @@ caster:AddNewModifier(caster, ability, "modifier_item_devastator", {})
 | `modifier_rooted` | 禁锢 | `duration` | `event-npc-spawned.ts` |
 | `modifier_silence` | 沉默 | `duration` | `Debug.ts` |
 | `modifier_invulnerable` | 无敌 | `duration` | `primal_split.lua` |
-| `modifier_knockback` | 击退位移 | 需传位移参数表（距离/高度/时长） | `item_heavens_halberd_v2.ts`、`liu_kick.lua` |
+| `modifier_knockback` | 击退位移 | 需传位移参数表（距离/高度/时长） | `liu_kick.lua` |
 | `modifier_kill` | 到期杀死宿主 | `duration` | 给眼位/召唤物设寿命，`ability_ward_observer_slot.ts` |
 | `modifier_black_king_bar_immune` | 魔免（BKB） | `duration` | `item_beast_shield` KV、`awaken-magic-immunity.ts` |
 | `modifier_fountain_glyph` | 防御符文 | `duration` | `event-npc-spawned.ts` |
@@ -67,7 +67,7 @@ caster:AddNewModifier(caster, ability, "modifier_item_devastator", {})
 | `modifier_item_angels_demise` | 绝刃 | 被动本体 | `item_shadow_impact` |
 | `modifier_item_angels_demise_slow` / `_break` | 绝刃 | 减速 / 破坏（带 `duration`）。`_break` 的来源必须是 `item_angels_demise` 或 `item_shadow_impact`，传其他物品返回 nil | `item_shadow_impact` |
 | `modifier_item_lotus_orb_active` | 清莲宝珠 | 反弹指向性法术（带 `duration`） | `item_saint_orb.ts`、`item_beast_armor` |
-| `modifier_heavens_halberd_debuff` | 天堂之戟 | 缴械（带 `duration`） | `item_heavens_halberd_v2.ts` |
+| `modifier_heavens_halberd_debuff` | 天堂之戟 | 缴械（带 `duration`） | `item_war_lament.lua` |
 | `modifier_item_force_staff_motion` | 原力法杖 | 直线位移（带 `duration`） | `item_force_staff` |
 | `modifier_item_swift_blink_buff` | 迅疾闪光 | 攻速/移速增益 | `item_jump_jump_jump` |
 | `modifier_item_overwhelming_blink_debuff` | 盛势闪光 | 减速（带 `duration`） | `item_jump_jump_jump` |
