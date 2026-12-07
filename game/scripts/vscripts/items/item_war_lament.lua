@@ -51,6 +51,11 @@ local function GetPrimaryStat(caster)
     return math.max(caster:GetStrength(), caster:GetAgility(), caster:GetIntellect(false))
 end
 
+-- BKB 在本图只给减益免疫，IsMagicImmune 读不到，两种都要排除
+local function IsImmune(unit)
+    return unit:IsMagicImmune() or unit:IsDebuffImmune()
+end
+
 local function ResistedDuration(duration, unit)
     return duration * (1 - unit:GetStatusResistance())
 end
@@ -64,7 +69,7 @@ local function ApplySplash(caster, ability, target, center)
     local disarm = ability:GetSpecialValueFor("splash_disarm_duration")
     local slow = ability:GetSpecialValueFor("splash_slow_duration")
     for _, unit in ipairs(enemies) do
-        if unit ~= target and not unit:IsMagicImmune() then
+        if unit ~= target and not IsImmune(unit) then
             unit:Purge(true, false, false, false, false)
             unit:AddNewModifier(caster, ability, DISARM_MODIFIER, { duration = ResistedDuration(disarm, unit) })
             ability:ApplyDataDrivenModifier(caster, unit, SPLASH_SLOW_MODIFIER, { duration = ResistedDuration(slow, unit) })
@@ -86,7 +91,7 @@ function WarLamentOnSpellStart(keys)
         GetPrimaryStat(caster) * ability:GetSpecialValueFor("active_damage_multi")
 
     local struck = AbyssalBladeV2BlinkStrike(caster, target, ability, ResistedDuration(stun, target), damage, function()
-        if target:IsMagicImmune() then return end
+        if IsImmune(target) then return end
 
         target:Purge(true, false, false, false, false)
         ApplyItemDataDrivenModifier(nil, caster, target, DEBUFF_MODIFIER,
