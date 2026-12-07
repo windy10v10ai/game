@@ -82,6 +82,13 @@ end)
 - 检查脚本运行时报错（定时器回调里出错）不会立即结束，命令会打印 `Script Runtime Error` 行并等到超时判失败
 - 命令输出只有 `check.expect` 与 `DONE` 行，脚本自己 `print` 的诊断行要读 `console.log`，下一次启动会清空，连跑多个英雄时每跑完拷一份
 - 施法用 `ExecuteOrderFromTable`（如 `DOTA_UNIT_ORDER_CAST_POSITION`）即可。验护盾、减伤时 `ApplyDamage` 的来源用敌方单位，英雄打自己不代表外部伤害；原版 modifier 的 `GetModifierIncomingDamageConstant` 等在 Lua 里是 nil，护盾剩余值只能靠打伤害看血量
+- 测伤害与闪避的目标用 `CreateUnitByName` 造在 `DOTA_TEAM_NEUTRALS` 的野怪（如 `npc_dota_neutral_kobold`）：造在天辉或夜魇的单位全图带泉水光环，护甲被加到约 102；造在中立队的英雄会被传到夜魇泉水并杀死，所以别用英雄做目标
+- 英雄自带随机暴击等效果，伤害读数至少打 10 次取中位数
+- `Purge(true, ...)` 会清掉 `IsPurgable 0` 的 DataDriven 增益
+- 检查脚本有语法错误时 `-run` 报的是 module not found，不是语法错误
+- 电脑会主动攻击野怪目标，脚本里先 `GameRules.AI.BotTeam:SetNativeThinking(false)` 并置 `require("modules.debug.perf-sampler").PerfSampler.aiThinkDisabled = true`
+- 对看不见的野怪施法要先 `AddFOWViewer`，测燃魔要给野怪 `SetMaxMana`
+- 装备带属性时，「攻击力 +N」的增量会多出属性换算的部分（一闪 +20 力量在 Axe 上多 20，苍蓝幻想 +50 敏捷 +25 智力在 Axe 上多 24），预期值按改动前的实测定
 - 跑完 Dota Tools 可能重新编译 `game/` 下的资源（如 `.vsndevts_c`），`git status` 出现无关改动时用 `git checkout -- <文件>` 还原
 
 ## 派子代理跑

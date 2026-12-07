@@ -2670,9 +2670,9 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"ID"							"10360"
-		"BaseClass"						"item_lua"
+		"BaseClass"						"item_datadriven"
 		"AbilityTextureName"			"item_abyssal_blade_v2"
-		"ScriptFile"					"items/item_abyssal_blade_v2"												// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ScriptFile"					"items/item_abyssal_blade_v2"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
@@ -2699,21 +2699,70 @@
 
 		"AbilityValues"
 		{
-			"bonus_damage"			"80"	// tooltip, real value in modifier_item_abyssal_blade_v2_stats
+			// 攻击力、力量与概率眩晕由原版深渊之刃 modifier 按下面同名字段提供
+			"bonus_damage"			"80"
+			"bonus_strength"		"20"
+			"bash_chance_melee"		"25"
+			"bash_chance_ranged"	"10"
+			"bash_duration"			"1.2"
+			"bash_cooldown"			"1.5"
+			"bonus_chance_damage"	"240"
+			"base_attack_range_melee"	"0"
+			// 生命、生命回复、格挡由自己的 Properties 提供
 			"bonus_health"			"600"
 			"bonus_health_regen"	"20"
-			"bonus_strength"		"20"	// tooltip, real value in modifier_item_abyssal_blade_v2_stats
+			"block_chance"			"100"	// tooltip
+			"block_damage"			"120"
 			// active
 			"stun_m"				"1.6"
 			"active_damage_base"	"200"
 			"active_damage_multi"	"1"
-			// Passive
-			"stun"					"1.2"
-			"ch_m"					"25"
-			"ch_r"					"10"
-			"block_chance"			"100"	// tooltip
-			"block_damage"			"120"
-			"damatt"				"240"
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_abyssal_blade_v2"
+				"Function"		"AbyssalBladeV2OnSpellStart"
+			}
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_abyssal_blade_v2"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_BONUS"				"%bonus_health"
+					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"		"%bonus_health_regen"
+					"MODIFIER_PROPERTY_PHYSICAL_CONSTANT_BLOCK"	"%block_damage"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_abyssal_blade_v2"
+						"Function"		"AbyssalBladeV2OnCreated"
+					}
+				}
+
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_abyssal_blade_v2"
+						"Function"		"AbyssalBladeV2OnDestroy"
+					}
+				}
+			}
 		}
 	}
 
@@ -3059,9 +3108,9 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"ID"									"10370"
-		"BaseClass"								"item_lua"
+		"BaseClass"								"item_datadriven"
 		"AbilityTextureName"					"item_blue_fantasy"
-		"ScriptFile"							"items/item_blue_fantasy"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ScriptFile"							"items/item_blue_fantasy"
 		"AbilityBehavior"						"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"AbilityUnitTargetTeam"					"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"					"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
@@ -3093,20 +3142,87 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-				"bonus_damage"			"80"	// tooltip, real value is set in modifier_item_blue_fantasy_stats
-				"agi"					"50"	// tooltip, real value is set in modifier_item_blue_fantasy_stats
-				"int"					"25"	// tooltip, real value is set in modifier_item_blue_fantasy_stats
-				"bonus_armor"			"10"	// tooltip, real value is set in modifier_item_blue_fantasy_stats
+				// 属性与燃魔由原版散魂剑 modifier 按下面同名字段提供
+				"bonus_damage"			"80"
+				"bonus_agility"			"50"
+				"bonus_intellect"		"25"
+				"feedback_mana_burn"	"100"
+				"damage_per_burn"		"1.0"
+				// 护甲与生命回复由自己的 Properties 提供
+				"bonus_armor"			"10"
 				"bonus_regen"			"10"
 
-				"mana_base"				"100"
-				// debuff
+				// debuff, tooltip, real value is set in modifier_item_blue_fantasy_debuff
 				"mute_duration"			"4.0"
 				"projectile_speed"		"1800"
 				"slow_pct"				"-60"
 				"attack_slow"			"-200"
 				"max_hp_dmg_pct"		"4"
 				"hp_regen_reduction"	"-80"
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_blue_fantasy"
+				"Function"		"BlueFantasyOnSpellStart"
+			}
+			"TrackingProjectile"
+			{
+				"Target"			"TARGET"
+				"EffectName"		"particles/items4_fx/nullifier_proj.vpcf"
+				"Dodgeable"			"0"
+				"ProvidesVision"	"1"
+				"VisionRadius"		"400"
+				"MoveSpeed"			"%projectile_speed"
+			}
+		}
+
+		"OnProjectileHitUnit"
+		{
+			"DeleteOnHit"	"1"
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_blue_fantasy"
+				"Function"		"BlueFantasyOnProjectileHit"
+			}
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_blue_fantasy"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"		"%bonus_armor"
+					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"		"%bonus_regen"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_blue_fantasy"
+						"Function"		"BlueFantasyOnCreated"
+					}
+				}
+
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_blue_fantasy"
+						"Function"		"BlueFantasyOnDestroy"
+					}
+				}
+			}
 		}
 	}
 
