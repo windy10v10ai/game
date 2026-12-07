@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" width="1400" height="700" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect width="1400" height="700" fill="#fcfcfb"/>
+<text x="40" y="52" font-size="30" font-weight="700" fill="#0b0b0b">苍蓝幻想与一闪：改了什么</text>
+<text x="40" y="100" font-size="24" font-weight="700" fill="#eb6834">修改前</text>
+<rect x="40" y="120" width="220" height="110" rx="12" fill="#f1efe8" stroke="#898781" stroke-width="3"/>
+<text x="150" y="171" font-size="22" font-weight="700" fill="#0b0b0b" text-anchor="middle">持有者每次普攻</text>
+<text x="150" y="201" font-size="16" fill="#52514e" text-anchor="middle">命中时通知脚本</text>
+<rect x="300" y="120" width="520" height="110" rx="12" fill="#faece7" stroke="#eb6834" stroke-width="3"/>
+<text x="560" y="165" font-size="22" font-weight="700" fill="#0b0b0b" text-anchor="middle">Lua 脚本：燃魔 / 概率眩晕</text>
+<text x="560" y="197" font-size="16" fill="#52514e" text-anchor="middle">每次普攻都进一次脚本，再自己算概率与冷却</text>
+<rect x="860" y="120" width="500" height="110" rx="12" fill="#faece7" stroke="#eb6834" stroke-width="3"/>
+<text x="1110" y="165" font-size="22" font-weight="700" fill="#0b0b0b" text-anchor="middle">Lua 脚本减益：毁灭终曲</text>
+<text x="1110" y="197" font-size="16" fill="#52514e" text-anchor="middle">每个被命中的敌人身上挂一个，每秒回调脚本</text>
+<line x1="260" y1="175" x2="296" y2="175" stroke="#898781" stroke-width="4"/>
+<text x="40" y="312" font-size="24" font-weight="700" fill="#2a78d6">修改后</text>
+<rect x="40" y="332" width="220" height="110" rx="12" fill="#f1efe8" stroke="#898781" stroke-width="3"/>
+<text x="150" y="383" font-size="22" font-weight="700" fill="#0b0b0b" text-anchor="middle">持有者每次普攻</text>
+<text x="150" y="413" font-size="16" fill="#52514e" text-anchor="middle">引擎原生处理</text>
+<rect x="300" y="332" width="520" height="110" rx="12" fill="#eaf3de" stroke="#3b6d11" stroke-width="3"/>
+<text x="560" y="377" font-size="22" font-weight="700" fill="#0b0b0b" text-anchor="middle">游戏自带「散魂剑」「深渊之刃」效果</text>
+<text x="560" y="409" font-size="16" fill="#52514e" text-anchor="middle">燃魔、概率眩晕、攻击力与属性由原版计算，不进脚本</text>
+<rect x="860" y="332" width="500" height="110" rx="12" fill="#e6f1fb" stroke="#2a78d6" stroke-width="3"/>
+<text x="1110" y="377" font-size="22" font-weight="700" fill="#0b0b0b" text-anchor="middle">配置里的「毁灭终曲」减益</text>
+<text x="1110" y="409" font-size="16" fill="#52514e" text-anchor="middle">状态与减速写在配置里，只有每秒一次的伤害进脚本</text>
+<line x1="260" y1="387" x2="296" y2="387" stroke="#898781" stroke-width="4"/>
+<text x="40" y="500" font-size="18" font-weight="700" fill="#0b0b0b">玩家看到的效果基本不变：普攻不再逐次进脚本，被命中的敌人身上也不再挂脚本减益。</text>
+<text x="40" y="540" font-size="16" fill="#52514e">代码名对照：苍蓝幻想 item_blue_fantasy（原版 modifier_item_disperser）、一闪 item_abyssal_blade_v2（原版 modifier_item_abyssal_blade）、</text>
+<text x="40" y="566" font-size="16" fill="#52514e">毁灭终曲 modifier_item_blue_fantasy_debuff（npc_items_modifier.txt 里的 DataDriven modifier）。</text>
+</svg>
