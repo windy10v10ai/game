@@ -8467,11 +8467,11 @@
 			"disarm_after_stun"			"2.0"
 			"radius"
 			{
-				"value"					"600"
+				"value"					"500"
 				"affected_by_aoe_increase"	"1"
 			}
 			"splash_duration"			"4.0"
-			"splash_damage_pct"		"50"
+			"splash_damage_pct"		"30"
 
 			// 只供说明文字引用，毁灭终曲与减速的真实数值在各自的 modifier 里
 			"slow_pct"					"60"
