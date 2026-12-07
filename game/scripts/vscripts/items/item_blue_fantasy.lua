@@ -72,8 +72,7 @@ end
 function modifier_item_blue_fantasy:DeclareFunctions()
     return
     {
-        MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT,
-        MODIFIER_EVENT_ON_ATTACK_LANDED
+        MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT
     }
 end
 
@@ -88,6 +87,9 @@ function modifier_item_blue_fantasy:OnCreated()
     self.mana_base = self.ability:GetSpecialValueFor("mana_base")
     self.dam = 0
     if IsServer() then
+        ModifierEventRegisterAttackLandedByAttacker(self.parent, self, function(params)
+            self:OnAttackLanded(params)
+        end)
         RefreshItemDataDrivenModifier(_, self:GetAbility(), self.stats_modifier_name)
         for _, mod in pairs(self:GetParent():FindAllModifiersByName(self:GetName())) do
             mod:GetAbility():SetSecondaryCharges(_)
@@ -97,6 +99,7 @@ end
 
 function modifier_item_blue_fantasy:OnDestroy()
     if IsServer() then
+        ModifierEventUnregisterAttackLandedByAttacker(self:GetParent(), self)
         RefreshItemDataDrivenModifier(_, self:GetAbility(), self.stats_modifier_name)
         for _, mod in pairs(self:GetParent():FindAllModifiersByName(self:GetName())) do
             mod:GetAbility():SetSecondaryCharges(_)
