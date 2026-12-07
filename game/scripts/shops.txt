@@ -318,6 +318,7 @@
 
 		"item"		"item_sacred_six_vein"		// 六脉神剑
 		"item"      "item_shadow_judgment"      // 暗影裁决
+		"item"      "item_war_lament"      // 止战之殇
 		"item"      "item_hawkeye_fighter"      // 鹰眼战机
 		"item"      "item_swift_glove"      // 无限手套
 	}

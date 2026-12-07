@@ -8611,4 +8611,177 @@
 			"cast_range_bonus"			"100"	// 原版 360
 		}
 	}
+
+	//=================================================================================================================
+	// 止战之殇 一闪+苍蓝幻想+破天之矛，接替暗影裁决、禁忌战刃与无锋战戟
+	//=================================================================================================================
+	"item_recipe_war_lament"
+	{
+		"BaseClass"					"item_datadriven"
+		"ID"						"10499"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+		"AbilityTextureName"		"item_recipe_shadow_judgment"
+
+		"ItemCost"					"2500"
+		"ItemShopTags"				""
+
+		"ItemRecipe"				"1"
+		"ItemResult"				"item_war_lament"
+		"ItemRequirements"
+		{
+			"01"					"item_abyssal_blade_v2;item_blue_fantasy;item_skypiercer"
+		}
+	}
+
+	"item_war_lament"
+	{
+		"BaseClass"					"item_datadriven"
+		"ID"						"10500"
+		"ScriptFile"				"items/item_war_lament"
+		"AbilityTextureName"		"anyingcaijue"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitTargetFlags"	"DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"	// 允许选中魔免目标，眩晕与伤害穿透魔免
+		"FightRecapLevel"			"1"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"
+
+		"ItemCost"					"36000"
+		"ItemShopTags"				"damage;hard_to_tag"
+		"ItemQuality"				"epic"
+		"ItemAliases"				"lament of war;war lament;flash;abyssal blade;blue fantasy;skypiercer"
+		"ItemPurchasable"			"1"
+		"ItemSellable"				"1"
+		"ItemDeclarations"			"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
+		"ShouldBeSuggested"			"1"
+
+		"AbilityCooldown"			"25"
+		"AbilityManaCost"			"300"
+		"AbilityCastRange"			"900"
+		"AbilityCastPoint"			"0.0"
+		"AbilitySharedCooldown"		"war_lament"
+
+		"precache"
+		{
+			"particle"				"particles/econ/events/ti9/blink_dagger_ti9_start_lvl2.vpcf"
+			"particle"				"particles/econ/events/ti9/blink_dagger_ti9_lvl2_end.vpcf"
+			"particle"				"particles/econ/items/juggernaut/jugg_arcana/juggernaut_arcana_v2_omni_slash_tgt.vpcf"
+			"particle"				"particles/items4_fx/nullifier_mute.vpcf"
+			"particle"				"particles/items4_fx/nullifier_mute_debuff.vpcf"
+			"particle"				"particles/status_fx/status_effect_nullifier.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			// 力量、敏捷、攻击力、生命由自己的 Properties 提供。bonus_strength、bonus_agility、bonus_damage
+			// 同时被原版破天之矛、散魂剑、深渊之刃按原字段名读取，所以这里不能写
+			"bonus_strength_passive"	"100"
+			"bonus_agility_passive"		"60"
+			"bonus_damage_passive"		"200"
+			"bonus_health_passive"		"800"
+
+			// 原版破天之矛 modifier 按下面同名字段提供护甲、回复、闪避、减速抗性与还击
+			"bonus_armor"				"30"
+			"bonus_health_regen"		"50"
+			"bonus_evasion"				"50"
+			"slow_resistance"			"50"
+			"hp_regen_amp"				"50"
+			"close_radius"				"1000"
+			"buff_cooldown_acceleration_pct"	"150"
+			// 原版散魂剑 modifier：智力与燃魔
+			"bonus_intellect"			"30"
+			"feedback_mana_burn"		"100"
+			"damage_per_burn"			"1.0"
+			// 原版深渊之刃 modifier：概率眩晕
+			"bash_chance_melee"			"25"
+			"bash_chance_ranged"		"10"
+			"bash_duration"				"1.2"
+			"bash_cooldown"				"1.5"
+			"bonus_chance_damage"		"240"
+			"base_attack_range_melee"	"0"
+
+			// 主动：天堂终曲
+			"stun_duration"				"2.0"
+			"active_damage_base"
+			{
+				"value"					"200"
+				"CalculateSpellDamageTooltip"	"1"
+			}
+			"active_damage_multi"		"1.0"
+			"mute_duration"				"4.0"
+			"disarm_after_stun"			"2.0"
+			"radius"
+			{
+				"value"					"450"
+				"affected_by_aoe_increase"	"1"
+			}
+			"splash_disarm_duration"	"3.0"
+			"splash_slow_duration"		"3.0"
+
+			// 只供说明文字引用，毁灭终曲与减速的真实数值在各自的 modifier 里
+			"slow_pct"					"60"
+			"hp_regen_reduction"		"80"
+			"max_hp_dmg_pct"			"4"
+			"splash_slow_pct"			"60"
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_war_lament"
+				"Function"		"WarLamentOnSpellStart"
+			}
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_war_lament"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"		"%bonus_strength_passive"
+					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"			"%bonus_agility_passive"
+					"MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE"		"%bonus_damage_passive"
+					"MODIFIER_PROPERTY_HEALTH_BONUS"				"%bonus_health_passive"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_war_lament"
+						"Function"		"WarLamentOnCreated"
+					}
+				}
+
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_war_lament"
+						"Function"		"WarLamentOnDestroy"
+					}
+				}
+			}
+
+			"modifier_item_war_lament_slow"
+			{
+				"IsDebuff"				"1"
+				"IsPurgable"			"1"
+				"TextureName"			"anyingcaijue"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"	"-60"
+				}
+			}
+		}
+	}
 }

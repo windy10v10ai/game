@@ -49,6 +49,7 @@ import { SPECS as solarCrest } from './item_solar_crest';
 import { SPECS as soulRing } from './item_soul_ring';
 import { SPECS as undyingHeart } from './item_undying_heart';
 import { SPECS as veilOfDiscord } from './item_veil_of_discord';
+import { SPECS as warLament } from './item_war_lament';
 import { SPECS as waspCallous } from './item_wasp_callous';
 
 /**
@@ -114,6 +115,7 @@ export function registerItemSpecs(): void {
   ItemRegistry.registerAll(dagon);
   ItemRegistry.registerAll(etherealBlade);
   ItemRegistry.registerAll(shadowJudgment);
+  ItemRegistry.registerAll(warLament);
   ItemRegistry.registerAll(shadowImpact);
   ItemRegistry.registerAll(forbiddenBlade);
   ItemRegistry.registerAll(hurricanePike2);

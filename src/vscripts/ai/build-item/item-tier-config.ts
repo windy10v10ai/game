@@ -1239,6 +1239,13 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     cost: 47175,
     baseItems: ['item_abyssal_blade_v2'],
   },
+  item_war_lament: {
+    name: 'item_war_lament',
+    nameCN: '止战之殇',
+    tier: ItemTier.T5,
+    cost: 36000,
+    baseItems: ['item_abyssal_blade_v2', 'item_blue_fantasy', 'item_skypiercer'],
+  },
   item_dracula_mask: {
     name: 'item_dracula_mask',
     nameCN: '生命之盔',

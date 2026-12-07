@@ -26,22 +26,18 @@ function AbyssalBladeV2OnDestroy(keys)
     ability.abyssalModifier = nil
 end
 
-function AbyssalBladeV2OnSpellStart(keys)
-    if not IsServer() then return end
-
-    local caster = keys.caster
-    local target = keys.target
-    local ability = keys.ability
-    if not caster or not target or not ability then return end
+-- 一闪与止战之殇共用：瞬移到目标面前、眩晕、造成纯粹伤害。beforeDamage 在伤害结算前执行，
+-- 目标被伤害打死后就没法再挂减益，所以主目标的其余减益都放在这里。被技能吸收时返回 false
+function AbyssalBladeV2BlinkStrike(caster, target, ability, stunDuration, damage, beforeDamage)
+    if not IsServer() then return false end
 
     if target:TriggerSpellAbsorb(ability) then
-        return
+        return false
     end
 
     EmitSoundOn("DOTA_Item.AbyssalBlade.Activate", target)
 
-    local duration = ability:GetSpecialValueFor("stun_m") * (1 - target:GetStatusResistance())
-    target:AddNewModifier(caster, ability, "modifier_stunned", { duration = duration })
+    target:AddNewModifier(caster, ability, "modifier_stunned", { duration = stunDuration })
 
     local tpos = target:GetAbsOrigin()
     ExecuteOrderFromTable({
@@ -67,8 +63,10 @@ function AbyssalBladeV2OnSpellStart(keys)
     ParticleManager:SetParticleControl(hit_particle, 0, target:GetAbsOrigin())
     ParticleManager:ReleaseParticleIndex(hit_particle)
 
-    local damage = caster:GetStrength() * ability:GetSpecialValueFor("active_damage_multi") +
-        ability:GetSpecialValueFor("active_damage_base")
+    if beforeDamage then
+        beforeDamage()
+    end
+
     ApplyDamage({
         victim = target,
         attacker = caster,
@@ -76,4 +74,19 @@ function AbyssalBladeV2OnSpellStart(keys)
         damage_type = DAMAGE_TYPE_PURE,
         ability = ability,
     })
+    return true
+end
+
+function AbyssalBladeV2OnSpellStart(keys)
+    if not IsServer() then return end
+
+    local caster = keys.caster
+    local target = keys.target
+    local ability = keys.ability
+    if not caster or not target or not ability then return end
+
+    local duration = ability:GetSpecialValueFor("stun_m") * (1 - target:GetStatusResistance())
+    local damage = caster:GetStrength() * ability:GetSpecialValueFor("active_damage_multi") +
+        ability:GetSpecialValueFor("active_damage_base")
+    AbyssalBladeV2BlinkStrike(caster, target, ability, duration, damage)
 end
