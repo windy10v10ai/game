@@ -82,6 +82,11 @@ function BlueFantasyDebuffOnThink(keys)
     if not target or target:IsNull() or not target:IsAlive() then return end
 
     target:Purge(true, false, false, false, false)
+    -- 炼魂瓶减益可被驱散，毁灭终曲还在就按剩余时间补挂
+    local modifier = target:FindModifierByName(DEBUFF_MODIFIER)
+    if modifier and not target:HasModifier(HEAL_REDUCTION_MODIFIER) then
+        target:AddNewModifier(attacker, ability, HEAL_REDUCTION_MODIFIER, { duration = modifier:GetRemainingTime() })
+    end
     local pct = ability:GetSpecialValueFor(DEBUFF_VALUE_PREFIX .. "max_hp_dmg_pct") * 0.01
     ApplyDamage({
         attacker = (attacker and not attacker:IsNull()) and attacker or target,
