@@ -1,0 +1,282 @@
+// 属性 Tab 样式：只读的属性点与属性进度
+@import "../../../../../shared/styles/tokens.less";
+
+.attr-root {
+  width: 100%;
+  height: 100%;
+  flow-children: down;
+}
+
+/* ========== 头部：点数计数器、提示、按钮 ========== */
+/* 底色与左侧金线取自觉醒页的说明区 */
+.attr-top {
+  width: 100%;
+  height: 60px;
+  flow-children: right;
+  margin-bottom: 12px;
+  padding: 0px 16px 0px 14px;
+  background-color: #0c0618f0;
+  border-left: 3px solid @color-gold-soft;
+  border-radius: @radius-lg;
+}
+
+.attr-points {
+  flow-children: right;
+  vertical-align: center;
+}
+
+.attr-num {
+  min-width: 60px;
+  height: 42px;
+  padding: 0px 10px;
+  vertical-align: center;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: @color-gold;
+  text-shadow: @text-shadow-soft;
+  background-color: gradient(linear, 0% 0%, 0% 100%, from(#3a3a3a), to(#222222));
+  border: 1px solid @color-gold-muted;
+  border-radius: @radius-lg;
+}
+
+.attr-num-zero {
+  color: #ffffff55;
+  border: 1px solid @color-gold-muted-soft;
+}
+
+.attr-points-text {
+  flow-children: down;
+  margin-left: 12px;
+  vertical-align: center;
+}
+
+.attr-points-label {
+  font-size: @font-size-lg;
+  color: @color-text;
+}
+
+.attr-points-total {
+  font-size: @font-size-md;
+  color: @color-text-muted;
+}
+
+.attr-top-divider {
+  width: 2px;
+  height: 34px;
+  margin: 0px 16px;
+  vertical-align: center;
+  background-color: #ffffff26;
+}
+
+.attr-hint {
+  width: fill-parent-flow(1);
+  flow-children: down;
+  vertical-align: center;
+}
+
+.attr-hint-title {
+  font-size: @font-size-lg;
+  font-weight: bold;
+  color: @color-gold;
+  text-shadow: @text-shadow-soft;
+}
+
+.attr-hint-title-done {
+  color: #ffffffd0;
+}
+
+.attr-hint-desc {
+  font-size: @font-size-md;
+  color: @color-text-muted;
+  text-overflow: ellipsis;
+}
+
+.attr-actions {
+  flow-children: right;
+  vertical-align: center;
+}
+
+.attr-updated {
+  margin-right: 12px;
+  vertical-align: center;
+  font-size: @font-size-md;
+  color: @color-safe;
+}
+
+.btn-ghost.attr-refresh-btn {
+  width: 130px;
+  margin-right: 12px;
+  vertical-align: center;
+}
+
+/* ========== 属性分组 ========== */
+.attr-scroll {
+  width: 100%;
+  height: fill-parent-flow(1);
+  flow-children: down;
+  overflow: squish scroll;
+}
+
+/* 右边留一条给滚动条，不压到格子 */
+.attr-group {
+  width: 100%;
+  flow-children: down;
+  padding-right: 16px;
+  margin-bottom: 20px;
+}
+
+.attr-group-header {
+  width: 100%;
+  flow-children: right;
+  margin: 4px 0px 10px 0px;
+  padding: 4px 12px 8px 12px;
+  background-color: #0c0618e6;
+  border-radius: 0px @radius-sm @radius-sm 0px;
+  border-left: 4px solid @color-gold;
+  border-bottom: 1px solid @color-gold-soft;
+}
+
+.attr-group-title {
+  vertical-align: bottom;
+  margin-right: 16px;
+  font-size: 22px;
+  font-weight: bold;
+  color: @color-gold;
+  text-shadow: @text-shadow-soft;
+}
+
+.attr-group-hint {
+  vertical-align: bottom;
+  font-size: @font-size-md;
+  color: @color-text-muted;
+}
+
+/* ========== 属性格：每行三格均分，宽度跟随面板 ========== */
+.attr-row {
+  width: 100%;
+  flow-children: right;
+  margin-bottom: 10px;
+}
+
+.attr-tile,
+.attr-tile-empty {
+  width: fill-parent-flow(1);
+  height: 92px;
+}
+
+.attr-tile-gap {
+  margin-right: 12px;
+}
+
+.attr-tile {
+  flow-children: right;
+  background-color: #120a22e6;
+  border: 1px solid #daa52033;
+  border-left: 3px solid #ffffff33;
+  border-radius: 6px;
+}
+
+.attr-tile-zero {
+  background-color: #120a22d9;
+  border: 1px solid #daa52022;
+  border-left: 3px solid #daa52022;
+}
+
+.attr-tile-icon {
+  width: 64px;
+  height: 64px;
+  margin-left: 12px;
+  vertical-align: center;
+  border: 1px solid #ffffff55;
+  border-radius: 5px;
+  box-shadow: 1px 2px 5px 0px #000000cc;
+}
+
+.attr-tile-zero .attr-tile-icon {
+  opacity: 0.5;
+}
+
+.attr-tile-text {
+  width: fill-parent-flow(1);
+  flow-children: down;
+  margin: 0px 16px 0px 14px;
+  vertical-align: center;
+}
+
+.attr-tile-title {
+  width: 100%;
+  flow-children: right;
+  margin-bottom: 10px;
+}
+
+.attr-tile-name {
+  width: fill-parent-flow(1);
+  vertical-align: center;
+  font-size: 19px;
+  font-weight: medium;
+  color: @color-text;
+  text-overflow: ellipsis;
+}
+
+.attr-tile-zero .attr-tile-name {
+  color: @color-text-muted;
+}
+
+.attr-tile-max {
+  margin: 0px 8px;
+  padding: 3px 7px;
+  vertical-align: center;
+  font-size: @font-size-sm;
+  background-color: #00000055;
+  border-radius: @radius-sm;
+}
+
+.attr-tile-value {
+  vertical-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: @color-gold;
+  text-shadow: 1px 1px 2px #000000cc;
+}
+
+.attr-tile-value-ok {
+  font-size: @font-size-lg;
+  color: @color-safe;
+}
+
+.attr-tile-zero .attr-tile-value {
+  font-weight: normal;
+  color: #ffffff55;
+  text-shadow: none;
+}
+
+/* ========== 进度格 ========== */
+.attr-cells {
+  width: 100%;
+  height: 10px;
+  flow-children: right;
+}
+
+.attr-cell {
+  width: fill-parent-flow(1);
+  height: 100%;
+  margin-right: 4px;
+  background-color: #ffffff12;
+  border-radius: 2px;
+}
+
+.attr-cell-last {
+  margin-right: 0px;
+}
+
+.attr-cells-one {
+  background-color: #ffffff12;
+  border-radius: 5px;
+}
+
+.attr-cells-one-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+}

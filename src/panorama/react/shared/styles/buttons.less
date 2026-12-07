@@ -89,6 +89,42 @@
   brightness: 0.6;
 }
 
+// 去网站操作的按钮（杏色渐变、白字）；字重用 medium，粗体在深色渐变上太重
+.btn-web {
+  height: 40px;
+  padding: 0px 20px;
+  flow-children: right;
+  vertical-align: center;
+  background-color: @color-web-btn;
+  border: 1px solid @color-web-btn-border;
+  border-radius: @radius-sm;
+  transition-property: brightness;
+  transition-duration: @transition-fast;
+
+  &:hover {
+    brightness: 1.2;
+  }
+
+  &:active {
+    brightness: 0.9;
+  }
+}
+
+.btn-web-label {
+  vertical-align: center;
+  font-size: @font-size-md;
+  font-weight: medium;
+  color: @color-text;
+  text-shadow: 0px 1px 4px #00000088;
+}
+
+.btn-web-icon {
+  width: 14px;
+  height: 14px;
+  margin-left: 8px;
+  vertical-align: center;
+}
+
 // 禁用按钮
 .btn-disabled {
   .btn-base;

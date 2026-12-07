@@ -29,6 +29,7 @@ global.GameRules = { GetGameTime: () => 100, GetDOTATime: () => 100 };
 const mockHero = {
   AddItem: jest.fn(),
   GetUnitName: () => 'npc_dota_hero_axe',
+  FindAbilityByName: jest.fn(() => undefined),
   GetTeamNumber: () => 2,
 };
 global.PlayerResource = {
@@ -136,12 +137,28 @@ describe('ItemLottery', () => {
     });
 
     it('候选无重复', () => {
-      // 落到含多个物品的档（DEFAULT 下 50 命中 T2），去重逻辑才有验证意义
-      global.RandomInt = jest.fn(() => 50);
+      // 落到含多个物品的档（DEFAULT 下 50 命中 T2），去重逻辑才有验证意义，档内依次挑第 0、1、2… 件
+      let pick = 0;
+      global.RandomInt = jest.fn((min: number, max: number) =>
+        min === 0 ? pick++ % (max + 1) : 50,
+      );
       lottery.onTriggered(humanOpener);
       const entry = netTable['lottery_item']['3'] as { candidates: { name: string }[] };
       const names = entry.candidates.map((c) => c.name);
       expect(new Set(names).size).toBe(names.length);
+    });
+
+    it('keeps the pending chest round and queues a new trigger until it is picked', () => {
+      lottery.onTriggered(humanOpener);
+      const first = activeRound();
+      lottery.onTriggered(humanOpener);
+
+      expect(activeRound()).toBe(first);
+      pick();
+      expect(activeRound()).not.toBe(first);
+      expect(activeRound().candidates).toHaveLength(ItemLottery.CANDIDATE_COUNT);
+      pick();
+      expect(activeRound().candidates).toEqual([]);
     });
   });
 
@@ -286,6 +303,8 @@ describe('ItemLottery', () => {
       expect(netTable['lottery_item']['3'].paidRefreshCount).toBe(1);
 
       lottery.onTriggered(humanOpener);
+      expect(netTable['lottery_item']['3'].paidRefreshCount).toBe(1);
+      pick();
 
       expect(netTable['lottery_item']['3'].isRefreshed).toBe(false);
       expect(netTable['lottery_item']['3'].paidRefreshCount).toBe(0);
