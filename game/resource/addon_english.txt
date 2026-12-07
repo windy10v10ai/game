@@ -3932,10 +3932,6 @@
 		"DOTA_Tooltip_ability_item_skill_reset_Description"								"<h1>Use: Forget</h1>Choose one extra passive ability gained from the Passive Skill Tome to forget. Refunds its spent skill points and one Passive Skill Tome use.\nHero innate abilities and abilities from the starting lottery cannot be forgotten."
 		"DOTA_Tooltip_ability_item_skill_reset_Lore"									"A pill for regrets."
 
-		"DOTA_Tooltip_Ability_item_rune_transmuter_random"								"Rune Signer"
-		"DOTA_Tooltip_ability_item_rune_transmuter_random_Description"					"<h1>Use: Re-sign</h1>Re-signs the owner mark on all runes in your inventory.<br><br>Only affects runes not owned by you; has no effect on your own runes."
-		"DOTA_Tooltip_ability_item_rune_transmuter_random_Lore"							"Curiosity is best saved for runes that are not yours."
-
 		"DOTA_Tooltip_Ability_item_rune_transmuter_advanced"							"Advanced Rune Transmuter"
 		"DOTA_Tooltip_ability_item_rune_transmuter_advanced_Description"				"<h1>Use: Transmute</h1>Smelts all runes in your inventory and transforms them into random types, ignoring original owner.<br><br><font color='#4CAF50'>Cannot fail, and prioritizes transforming into rune types not currently in your inventory.</font>"
 		"DOTA_Tooltip_ability_item_rune_transmuter_advanced_Lore"						"A carefully refined transmuter stone capable of stably altering rune properties."

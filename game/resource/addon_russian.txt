@@ -3934,10 +3934,6 @@
 		"DOTA_Tooltip_ability_item_skill_reset_Description"								"<h1>Применение: Забыть навык</h1>Выберите один дополнительный пассивный навык, полученный из Тома пассивного навыка, и забудьте его. Возвращает потраченные очки навыков и одно использование Тома пассивного навыка.\nВрождённые способности героя и способности из стартовой лотереи нельзя забыть."
 		"DOTA_Tooltip_ability_item_skill_reset_Lore"									"Таблетка от сожалений."
 
-		"DOTA_Tooltip_Ability_item_rune_transmuter_random"								"Камень перековки рун"
-		"DOTA_Tooltip_ability_item_rune_transmuter_random_Description"					"<h1>Применение: Смена владельца</h1>Сбрасывает метку владельца у всех рун в инвентаре.<br><br>Сбрасывает метку только у рун, владельцем которых вы не являетесь; на ваши собственные руны не действует."
-		"DOTA_Tooltip_ability_item_rune_transmuter_random_Lore"							"Если руна не ваша, лучше не любопытствуйте."
-
 		"DOTA_Tooltip_Ability_item_rune_transmuter_advanced"							"Продвинутый преобразователь рун"
 		"DOTA_Tooltip_ability_item_rune_transmuter_advanced_Description"				"<h1>Применение: Преобразование</h1>Переплавляет все руны в инвентаре, превращая их в случайные типы, не считаясь с прежним владельцем.<br><br><font color='#4CAF50'>Не может провалиться и в первую очередь превращает руны в типы, которых у вас в инвентаре нет.</font>"
 		"DOTA_Tooltip_ability_item_rune_transmuter_advanced_Lore"						"Может, от грубой силы и чудо случится."

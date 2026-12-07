@@ -121,7 +121,6 @@
 			<Image id="revenants_brooch_2" class="SeqImg" src="file://{images}/items/revenants_brooch_2.png" />
 			<Image id="revenants_brooch_ultra" class="SeqImg" src="file://{images}/items/revenants_brooch_ultra.png" />
 			<Image id="rune_transmuter_advanced" class="SeqImg" src="file://{images}/items/rune_transmuter_advanced.png" />
-			<Image id="rune_transmuter_random" class="SeqImg" src="file://{images}/items/rune_transmuter_random.png" />
 			<Image id="sacred_six_vein" class="SeqImg" src="file://{images}/items/sacred_six_vein.png" />
 			<Image id="sacred_trident" class="SeqImg" src="file://{images}/items/sacred_trident.png" />
 			<Image id="saint_orb" class="SeqImg" src="file://{images}/items/saint_orb.png" />
