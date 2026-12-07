@@ -10,6 +10,8 @@ local VANILLA_MODIFIERS = {
 local DEBUFF_MODIFIER = "modifier_item_blue_fantasy_debuff"
 local DISARM_MODIFIER = "modifier_heavens_halberd_debuff"
 local SPLASH_SLOW_MODIFIER = "modifier_item_war_lament_slow"
+-- KV 的治疗降低属性不生效，借原版炼魂瓶的减益提供，它的数值读施放物品的 AbilityValues
+local HEAL_REDUCTION_MODIFIER = "modifier_item_spirit_vessel_damage"
 
 function WarLamentOnCreated(keys)
     if not IsServer() then return end
@@ -60,19 +62,30 @@ local function ResistedDuration(duration, unit)
     return duration * (1 - unit:GetStatusResistance())
 end
 
--- 主目标周围的其他敌人在施放时结算一次：驱散增益、缴械、减速
-local function ApplySplash(caster, ability, target, center)
+-- 主目标周围的其他敌人在施放时结算一次：驱散增益、伤害、缴械、减速、治疗降低
+local function ApplySplash(caster, ability, target, center, damage)
     local enemies = FindUnitsInRadius(
         caster:GetTeamNumber(), center, nil, ability:GetSpecialValueFor("radius"),
         DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC,
         DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)
-    local disarm = ability:GetSpecialValueFor("splash_disarm_duration")
-    local slow = ability:GetSpecialValueFor("splash_slow_duration")
+    local duration = ability:GetSpecialValueFor("splash_duration")
+    local splashDamage = damage * ability:GetSpecialValueFor("splash_damage_pct") * 0.01
     for _, unit in ipairs(enemies) do
         if unit ~= target and not IsImmune(unit) then
             unit:Purge(true, false, false, false, false)
-            unit:AddNewModifier(caster, ability, DISARM_MODIFIER, { duration = ResistedDuration(disarm, unit) })
-            ability:ApplyDataDrivenModifier(caster, unit, SPLASH_SLOW_MODIFIER, { duration = ResistedDuration(slow, unit) })
+            ApplyDamage({
+                victim = unit,
+                attacker = caster,
+                damage = splashDamage,
+                damage_type = DAMAGE_TYPE_PURE,
+                ability = ability,
+            })
+            if unit:IsAlive() then
+                local resisted = ResistedDuration(duration, unit)
+                unit:AddNewModifier(caster, ability, DISARM_MODIFIER, { duration = resisted })
+                ability:ApplyDataDrivenModifier(caster, unit, SPLASH_SLOW_MODIFIER, { duration = resisted })
+                unit:AddNewModifier(caster, ability, HEAL_REDUCTION_MODIFIER, { duration = resisted })
+            end
         end
     end
 end
@@ -102,5 +115,5 @@ function WarLamentOnSpellStart(keys)
     end)
     if not struck then return end
 
-    ApplySplash(caster, ability, target, center)
+    ApplySplash(caster, ability, target, center, damage)
 end

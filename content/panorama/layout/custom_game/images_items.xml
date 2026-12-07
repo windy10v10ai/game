@@ -11,7 +11,6 @@
 			<Image id="aeon_pendant" class="SeqImg" src="file://{images}/items/aeon_pendant.png" />
 			<Image id="aether_lens_2" class="SeqImg" src="file://{images}/items/aether_lens_2.png" />
 			<Image id="aghanim_bundle" class="SeqImg" src="file://{images}/items/aghanim_bundle.png" />
-			<Image id="anyingcaijue" class="SeqImg" src="file://{images}/items/anyingcaijue.png" />
 			<Image id="arcane_blink_2" class="SeqImg" src="file://{images}/items/arcane_blink_2.png" />
 			<Image id="arcane_octarine_core" class="SeqImg" src="file://{images}/items/arcane_octarine_core.png" />
 			<Image id="armlet_artifact" class="SeqImg" src="file://{images}/items/armlet_artifact.png" />
@@ -49,7 +48,6 @@
 			<Image id="dagon_ultra_copy" class="SeqImg" src="file://{images}/items/dagon_ultra_copy.png" />
 			<Image id="dark_part" class="SeqImg" src="file://{images}/items/dark_part.png" />
 			<Image id="devastator_2" class="SeqImg" src="file://{images}/items/devastator_2.png" />
-			<Image id="disperser_chaos" class="SeqImg" src="file://{images}/items/disperser_chaos.png" />
 			<Image id="dodo_desolator" class="SeqImg" src="file://{images}/items/dodo_desolator.png" />
 			<Image id="dragon_ball_1" class="SeqImg" src="file://{images}/items/dragon_ball_1.png" />
 			<Image id="dragon_ball_2" class="SeqImg" src="file://{images}/items/dragon_ball_2.png" />
@@ -159,6 +157,7 @@
 			<Image id="undying_heart" class="SeqImg" src="file://{images}/items/undying_heart.png" />
 			<Image id="veil_of_discord_2" class="SeqImg" src="file://{images}/items/veil_of_discord_2.png" />
 			<Image id="vladmir_2" class="SeqImg" src="file://{images}/items/vladmir_2.png" />
+			<Image id="war_lament" class="SeqImg" src="file://{images}/items/war_lament.png" />
 			<Image id="wasp_callous" class="SeqImg" src="file://{images}/items/wasp_callous.png" />
 			<Image id="wasp_despotic" class="SeqImg" src="file://{images}/items/wasp_despotic.png" />
 			<Image id="wasp_golden" class="SeqImg" src="file://{images}/items/wasp_golden.png" />
