@@ -142,6 +142,7 @@ export function CheckInPage() {
           <Panel className="checkin-side">
             <Image
               className="checkin-art"
+              scaling="stretch-to-fit-preserve-aspect"
               src="file://{images}/custom_game/check_in/check_in_header.png"
             />
             <Panel className="checkin-side-text">
