@@ -14,7 +14,6 @@ import {
   getCells,
   getPlaque,
   getRevealFace,
-  isComplete,
   toBoardView,
 } from './checkin-ui';
 
@@ -32,6 +31,8 @@ function plaqueText(plaque: ReturnType<typeof getPlaque>): string {
   switch (plaque.kind) {
     case 'tap':
       return $.Localize('#check_in_plaque_tap');
+    case 'complete':
+      return $.Localize('#check_in_complete');
     case 'todayPrize':
       return format('#check_in_plaque_today_prize', { prize: prizeName(plaque.prize) });
     default:
@@ -174,10 +175,14 @@ export function CheckInPage() {
               <Panel className="checkin-corner checkin-corner-br" />
               <Panel className="checkin-album-content">
                 <Panel
-                  className="checkin-plaque"
-                  style={{ visibility: plaque ? 'visible' : 'collapse' }}
+                  className={`checkin-plaque ${failed ? 'checkin-plaque-error' : ''}`}
+                  style={{ opacity: plaque || failed ? '1' : '0' }}
                 >
-                  <Label className="checkin-plaque-text" html={true} text={plaqueText(plaque)} />
+                  <Label
+                    className="checkin-plaque-text"
+                    html={true}
+                    text={failed ? $.Localize('#check_in_failed') : plaqueText(plaque)}
+                  />
                 </Panel>
                 {ROWS.map((r) => (
                   <Panel key={r} className="checkin-shelf-wrap">
@@ -217,19 +222,6 @@ export function CheckInPage() {
               >
                 <Label className="btn-web-label" text={$.Localize('#check_in_go_website')} />
               </Button>
-            </Panel>
-
-            <Panel className="checkin-status">
-              <Label
-                className="checkin-complete"
-                text={$.Localize('#check_in_complete')}
-                style={{ visibility: isComplete(view) ? 'visible' : 'collapse' }}
-              />
-              <Label
-                className="checkin-error"
-                text={$.Localize('#check_in_failed')}
-                style={{ visibility: failed ? 'visible' : 'collapse' }}
-              />
             </Panel>
           </Panel>
         </Panel>

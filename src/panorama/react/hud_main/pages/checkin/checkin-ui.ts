@@ -91,22 +91,20 @@ export function getCells(view: BoardView): CellView[] {
 export type Plaque =
   | { kind: 'tap' }
   | { kind: 'todayPrize'; prize: CheckInPrizeDto }
-  | { kind: 'next'; days: number; prize: CheckInPrizeDto };
+  | { kind: 'next'; days: number; prize: CheckInPrizeDto }
+  | { kind: 'complete' };
 
-/** 签满或还没读到数据时不显示铭牌 */
+/** 还没读到数据时不显示铭牌 */
 export function getPlaque(view: BoardView): Plaque | null {
   const count = view.flips.length;
-  if (view.load !== 'ready' || count >= BOARD_SIZE) return null;
+  if (view.load !== 'ready') return null;
+  if (count >= BOARD_SIZE) return { kind: 'complete' };
   if (!view.checkedToday) {
     const slot = view.prizes.find((p) => p.at === count + 1);
     return slot ? { kind: 'todayPrize', prize: slot } : { kind: 'tap' };
   }
   const next = view.prizes.filter((p) => p.at > count).sort((a, b) => a.at - b.at)[0];
   return next ? { kind: 'next', days: next.at - count, prize: next } : null;
-}
-
-export function isComplete(view: BoardView): boolean {
-  return view.load === 'ready' && view.flips.length >= BOARD_SIZE;
 }
 
 /** 今天那格是否可以点：读完、今天没签、不在签到途中 */

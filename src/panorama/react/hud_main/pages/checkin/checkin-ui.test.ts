@@ -9,7 +9,6 @@ import {
   getCells,
   getPlaque,
   getRevealFace,
-  isComplete,
   toBoardView,
 } from './checkin-ui';
 
@@ -111,7 +110,6 @@ describe('getCells', () => {
     expect(getCells(view).every((c) => ['season', 'member', 'prizeDone'].includes(c.kind))).toBe(
       true,
     );
-    expect(isComplete(view)).toBe(true);
   });
 });
 
@@ -135,8 +133,11 @@ describe('getPlaque', () => {
     });
   });
 
-  it('签满与读取中不显示铭牌', () => {
-    expect(getPlaque(toBoardView(entry(28, true)))).toBeNull();
+  it('签满', () => {
+    expect(getPlaque(toBoardView(entry(28, true)))).toEqual({ kind: 'complete' });
+  });
+
+  it('读取中不显示铭牌', () => {
     expect(getPlaque(toBoardView(null))).toBeNull();
   });
 });
