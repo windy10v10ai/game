@@ -16,7 +16,7 @@ disable-model-invocation: true
 | 执行者（子代理） | 默认执行者，用谁由用户的全局约定决定。同一个会话里一口气做完：切分支、实现、验收、开 PR（先草稿）、实机验证、把证据写进 PR。只做能机械判定的事，截图只交图不下结论 |
 | 升级执行者 | 默认执行者退回两轮仍不过时接手同一个 PR，用谁同样看用户的全局约定，没有约定就用 Agent 工具派子代理 |
 | 审查子代理 | 第 4 步每条 PR 审一次 |
-| 用户 | 发版前按 release PR 的 Checklist 测「用户判定」层的项（手感、动画） |
+| 用户 | 发版前按各功能 PR「等你处理」的「发版前」测「用户判定」层的项（手感、动画） |
 
 每批在一个新对话里跑（用户新开对话后调用本 skill）：调度员每一步都要重读整段上下文，背着之前的讨论跑会成倍增加开销。调度员要做的判断都被执行说明和本 skill 的规则框住，拿不准的记为「待你决定」，不靠更强的模型硬判。
 
@@ -157,7 +157,7 @@ gh project item-list 3 --owner windy10v10ai --limit 200 --format json -q '.items
 
 ```bash
 gh issue edit <id> -R windy10v10ai/game --remove-label agent-todo --add-label agent-done
-gh issue comment <id> -R windy10v10ai/game --body "已合入 develop：<PR 链接>，发版前要看的 N 项已写进 release PR 的 Checklist。"   # 没合并时写：已开 PR：<链接>，没合并的原因：<一句话>
+gh issue comment <id> -R windy10v10ai/game --body "已合入 develop：<PR 链接>，发版前要看的 N 项在 PR 的「等你处理」里。"   # 没合并时写：已开 PR：<链接>，没合并的原因：<一句话>
 ```
 
 整条做不了的改打 `agent-block`，留言第一句写 `卡住：`，写明卡在哪、缺什么。做到正文「步骤」里的 `⏸ 停点` 时同样打 `agent-block`，留言第一句写 `⏸ 停点：<步骤名>` 并汇报结论，不开 PR，不算失败；步骤的写法与勾选规则见 `agent-issue.md`「步骤与停点」。领到 issue 时从第一个没勾的步骤开始。
@@ -166,7 +166,7 @@ gh issue comment <id> -R windy10v10ai/game --body "已合入 develop：<PR 链�
 
 ## 7. 汇报
 
-按计划表的顺序逐个列出：PR 链接、合并了没有（没合并的写原因）、写进 Checklist 的条数、审查结论、实机验证结果、CI 状态、`agent-block` 的原因（卡住或停点）。末尾附 release PR 链接。只展开需要用户决策的地方（待你决定、严重问题），通过的项一句带过；数据对比画图，格式见 `perf-bench.md`「报告格式」。
+按计划表的顺序逐个列出：PR 链接、合并了没有（没合并的写原因）、「发版前」的条数、审查结论、实机验证结果、CI 状态、`agent-block` 的原因（卡住或停点）。末尾附 release PR 链接。只展开需要用户决策的地方（待你决定、严重问题），通过的项一句带过；数据对比画图，格式见 `perf-bench.md`「报告格式」。
 
 末尾附记账表，用来判断哪类 issue 值得外包、skill 该往哪改：
 
