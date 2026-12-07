@@ -223,8 +223,6 @@
 		"item"		"item_forbidden_staff"		// 禁忌法锤
 		"item"		"item_magic_crit_blade"		// 魔龙狂舞
 		"item"		"item_shadow_impact"		// 暗影法杖
-
-		"item"		"item_ethereal_blade"		// 虚灵之刃
 	}
 
 	// Level 4 - Purple Recipes 防具
