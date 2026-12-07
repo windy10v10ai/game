@@ -7,7 +7,7 @@ local VANILLA_MODIFIERS = {
     "modifier_item_disperser",
     "modifier_item_abyssal_blade",
 }
-local DEBUFF_MODIFIER = "modifier_item_blue_fantasy_debuff"
+local DEBUFF_MODIFIER = "modifier_item_war_lament_debuff"
 local DISARM_MODIFIER = "modifier_heavens_halberd_debuff"
 local SPLASH_SLOW_MODIFIER = "modifier_item_war_lament_slow"
 -- KV 的治疗降低属性不生效，借原版炼魂瓶的减益提供，它的数值读施放物品的 AbilityValues

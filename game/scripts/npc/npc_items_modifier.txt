@@ -175,6 +175,52 @@
 					}
 				}
 			}
+			// 止战之殇的主目标减益：效果同苍蓝幻想，另起一份才能有自己的名字和图标
+			"modifier_item_war_lament_debuff"
+			{
+				"IsDebuff"				"1"
+				"IsHidden"				"0"
+				"IsPurgable"			"0"
+				"TextureName"			"item_war_lament"
+				"EffectName"			"particles/items4_fx/nullifier_mute.vpcf"
+				"EffectAttachType"		"follow_overhead"
+				"StatusEffectName"		"particles/status_fx/status_effect_nullifier.vpcf"
+				"StatusEffectPriority"	"20"
+
+				"States"
+				{
+					"MODIFIER_STATE_MUTED"				"MODIFIER_STATE_VALUE_ENABLED"
+					"MODIFIER_STATE_PASSIVES_DISABLED"	"MODIFIER_STATE_VALUE_ENABLED"
+					"MODIFIER_STATE_EVADE_DISABLED"		"MODIFIER_STATE_VALUE_ENABLED"
+				}
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"		"%item_blue_fantasy_slow_pct"
+					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"		"%item_blue_fantasy_attack_slow"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_blue_fantasy"
+						"Function"		"BlueFantasyDebuffOnCreated"
+						"ModifierName"	"modifier_item_war_lament_debuff"
+					}
+				}
+
+				"ThinkInterval"			"1.0"
+				"OnIntervalThink"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_blue_fantasy"
+						"Function"		"BlueFantasyDebuffOnThink"
+						"ModifierName"	"modifier_item_war_lament_debuff"
+					}
+				}
+			}
 			"modifier_item_saint_orb_stats"
 			{
 				"Passive"				"1"

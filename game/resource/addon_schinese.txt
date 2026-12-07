@@ -2925,8 +2925,8 @@
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_armor"						"+$armor"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_regen"						"+$hp_regen"
 		"DOTA_Tooltip_ability_item_blue_fantasy_Lore" 								"黄泉之音，闻者命不久矣"
-		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff"  							"残响震荡"
-		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff_Description"  				"装备被禁用，被动技能被禁用，生命恢复和受到的治疗降低%dMODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE%%%，并持续驱散增益效果。移动速度降低%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%，攻击速度降低%dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%。每秒受到自身4%%的最大生命值的魔法伤害。"
+		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff"  							"毁灭终曲"
+		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff_Description"  				"装备禁用，被动失效，闪避失效，持续驱散增益。移动速度降低%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%，攻击速度降低%dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%，生命回复和治疗降低80%%。每秒受到最大生命值4%%的纯粹伤害。"
 
 		// item_wasp_despotic 大核荣耀
 		"DOTA_Tooltip_ability_item_wasp_despotic"					"大核荣耀暴虐"
@@ -3767,7 +3767,7 @@
 
 		// item_war_lament 止战之殇
 		"DOTA_Tooltip_Ability_item_war_lament"									"止战之殇"
-		"DOTA_Tooltip_ability_item_war_lament_Description"									"<h1><font color='#FFFF00'>主动：天堂终曲</font></h1>瞬移到目标面前，将其<font color='#2DD5E4'>眩晕</font>%stun_duration%秒，造成%active_damage_base%+%active_damage_multi%x[主属性]的<font color='#FFE56E'>纯粹伤害</font>，并施加持续%mute_duration%秒的<font color='#f15b47'>毁灭终曲</font>。<br><br>同时<font color='#FFFFFF'>驱散</font>目标周围%radius%范围内其他敌人的增益，对其造成%splash_damage_pct%%%的伤害，并在%splash_duration%秒内使其<font color='#f15b47'>缴械</font>，移动速度降低%splash_slow_pct%%%，生命回复和治疗降低%hp_regen_reduction%%%。<br><br><font color='#f15b47'>毁灭终曲</font>：<font color='#f15b47'>缴械，装备禁用，被动失效，闪避失效</font>，持续驱散增益，移动速度降低%slow_pct%%%，生命回复和治疗降低%hp_regen_reduction%%%，每秒受到最大生命值<font color='#ffcc33'>%max_hp_dmg_pct%%%</font>的<font color='#FFE56E'>纯粹伤害</font>。<br><br>施法距离：%abilitycastrange%\n<h1><font color='#5CB8FF'>被动：蚕食进行曲</font></h1>每次攻击燃烧目标%feedback_mana_burn%点魔法并造成等量的物理伤害。\n<h1><font color='#F19B8F'>被动：圣嘉然之力</font></h1>攻击时近战有%bash_chance_melee%%%，远程有%bash_chance_ranged%%%概率将目标<font color='#2DD5E4'>击晕</font>%bash_duration%秒，并额外造成%bonus_chance_damage%点物理伤害。\n<h1><font color='#E8A33D'>被动：还击</font></h1>%close_radius%范围内有敌方英雄时，天堂终曲的冷却速度加快%buff_cooldown_acceleration_pct%%%。"
+		"DOTA_Tooltip_ability_item_war_lament_Description"									"<h1><font color='#FFFF00'>主动：天堂终曲</font></h1>瞬移到目标面前，将其<font color='#2DD5E4'>眩晕</font>%stun_duration%秒，造成%active_damage_base%+%active_damage_multi%x[主属性]的<font color='#FFE56E'>纯粹伤害</font>，并施加持续%mute_duration%秒的<font color='#f15b47'>天堂终曲</font>。<br><br>同时<font color='#FFFFFF'>驱散</font>目标周围%radius%范围内其他敌人的增益，对其造成%splash_damage_pct%%%的伤害，并在%splash_duration%秒内使其<font color='#f15b47'>缴械</font>，移动速度降低%splash_slow_pct%%%，生命回复和治疗降低%hp_regen_reduction%%%。<br><br><font color='#f15b47'>天堂终曲</font>：<font color='#f15b47'>缴械，装备禁用，被动失效，闪避失效</font>，持续驱散增益，移动速度降低%slow_pct%%%，生命回复和治疗降低%hp_regen_reduction%%%，每秒受到最大生命值<font color='#ffcc33'>%max_hp_dmg_pct%%%</font>的<font color='#FFE56E'>纯粹伤害</font>。<br><br>施法距离：%abilitycastrange%\n<h1><font color='#5CB8FF'>被动：蚕食进行曲</font></h1>每次攻击燃烧目标%feedback_mana_burn%点魔法并造成等量的物理伤害。\n<h1><font color='#F19B8F'>被动：圣嘉然之力</font></h1>攻击时近战有%bash_chance_melee%%%，远程有%bash_chance_ranged%%%概率将目标<font color='#2DD5E4'>击晕</font>%bash_duration%秒，并额外造成%bonus_chance_damage%点物理伤害。\n<h1><font color='#E8A33D'>被动：还击</font></h1>%close_radius%范围内有敌方英雄时，天堂终曲的冷却速度加快%buff_cooldown_acceleration_pct%%%。"
 		"DOTA_Tooltip_ability_item_war_lament_Lore"									"以战止战，终有一殇。"
 		"DOTA_Tooltip_ability_item_war_lament_Note0"									"主目标的眩晕和伤害无视魔法免疫，其余效果对魔法免疫的目标无效。"
 		"DOTA_Tooltip_ability_item_war_lament_bonus_strength_passive"									"+$str"
@@ -3781,6 +3781,8 @@
 		"DOTA_Tooltip_ability_item_war_lament_bonus_evasion"									"%+$evasion"
 		"DOTA_Tooltip_ability_item_war_lament_slow_resistance"									"%+<font color='#9EC8E3'>减速抗性</font>"
 
+		"DOTA_Tooltip_modifier_item_war_lament_debuff"									"天堂终曲"
+		"DOTA_Tooltip_modifier_item_war_lament_debuff_Description"									"装备禁用，被动失效，闪避失效，持续驱散增益。移动速度降低%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%，攻击速度降低%dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%，生命回复和治疗降低80%%。每秒受到最大生命值4%%的纯粹伤害。"
 		"DOTA_Tooltip_modifier_item_war_lament_slow"									"天堂终曲"
 		"DOTA_Tooltip_modifier_item_war_lament_slow_Description"									"移动速度降低%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%。"
 
