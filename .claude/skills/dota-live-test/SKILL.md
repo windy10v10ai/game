@@ -88,7 +88,8 @@ end)
 - 检查脚本有语法错误时 `-run` 报的是 module not found，不是语法错误
 - 电脑会主动攻击野怪目标，脚本里先 `GameRules.AI.BotTeam:SetNativeThinking(false)` 并置 `require("modules.debug.perf-sampler").PerfSampler.aiThinkDisabled = true`
 - 对看不见的野怪施法要先 `AddFOWViewer`，测燃魔要给野怪 `SetMaxMana`
-- 装备带属性时，「攻击力 +N」的增量会多出属性换算的部分（一闪 +20 力量在 Axe 上多 20，苍蓝幻想 +50 敏捷 +25 智力在 Axe 上多 24），预期值按改动前的实测定
+- 装备带属性时，「攻击力 +N」的增量会多出属性换算的部分（一闪 +20 力量在 Axe 上多 20），预期值按改动前的实测定
+- 测属性增量用 Juggernaut，不用 Axe：Axe 的力量读数会随装备给的护甲、敏捷一起涨（止战之殇 +100 力量读成 +156.25，苍蓝幻想不加力量也多出 24 攻击力），Juggernaut 读数与 KV 一致
 - 跑完 Dota Tools 可能重新编译 `game/` 下的资源（如 `.vsndevts_c`），`git status` 出现无关改动时用 `git checkout -- <文件>` 还原
 
 ## 派子代理跑

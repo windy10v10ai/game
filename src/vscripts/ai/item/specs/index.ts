@@ -22,6 +22,7 @@ import { SPECS as gungir2 } from './item_gungir_2';
 import { SPECS as handOfGroup } from './item_hand_of_group';
 import { SPECS as hawkeyeFighter } from './item_hawkeye_fighter';
 import { SPECS as hawkeyeTurret } from './item_hawkeye_turret';
+import { SPECS as heavensHalberd } from './item_heavens_halberd';
 import { SPECS as holyLocket } from './item_holy_locket';
 import { SPECS as hurricanePike2 } from './item_hurricane_pike_2';
 import { SPECS as insightArmor } from './item_insight_armor';
@@ -103,6 +104,7 @@ export function registerItemSpecs(): void {
   ItemRegistry.registerAll(sheepstick);
   ItemRegistry.registerAll(abyssalBladeV2);
   ItemRegistry.registerAll(warLament);
+  ItemRegistry.registerAll(heavensHalberd);
   ItemRegistry.registerAll(rodOfAtos);
 
   // D：对敌英雄伤害类（不检控制）
