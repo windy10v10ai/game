@@ -133,6 +133,7 @@
 		"check_in_checking"						"Checking in..."
 		"check_in_failed"							"Check-in didn't go through. Please try again."
 		"check_in_complete"						"All check-ins done this month"
+		"check_in_loading"						"Loading data…"
 		"check_in_load_failed"					"Couldn't load the data"
 		"check_in_go_website"						"Check in on the website"
 

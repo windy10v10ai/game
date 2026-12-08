@@ -133,6 +133,7 @@
 		"check_in_checking"						"Идёт отметка…"
 		"check_in_failed"							"Не удалось отметиться, попробуйте снова"
 		"check_in_complete"						"Все отметки за месяц собраны"
+		"check_in_loading"						"Загрузка данных…"
 		"check_in_load_failed"					"Не удалось загрузить данные"
 		"check_in_go_website"						"Отметиться на сайте"
 

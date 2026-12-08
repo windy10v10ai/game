@@ -133,6 +133,7 @@
 		"check_in_checking"						"正在签到…"
 		"check_in_failed"							"签到失败，请重试"
 		"check_in_complete"						"本月已签满"
+		"check_in_loading"						"数据加载中"
 		"check_in_load_failed"					"数据加载失败"
 		"check_in_go_website"						"去官网签到"
 

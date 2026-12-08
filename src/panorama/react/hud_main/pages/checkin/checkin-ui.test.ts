@@ -137,8 +137,8 @@ describe('getPlaque', () => {
     expect(getPlaque(toBoardView(entry(28, true)))).toEqual({ kind: 'complete' });
   });
 
-  it('读取中不显示铭牌', () => {
-    expect(getPlaque(toBoardView(null))).toBeNull();
+  it('读取中', () => {
+    expect(getPlaque(toBoardView(null))).toEqual({ kind: 'loading' });
   });
 });
 

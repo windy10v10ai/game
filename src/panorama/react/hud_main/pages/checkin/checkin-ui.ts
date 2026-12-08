@@ -92,11 +92,13 @@ export type Plaque =
   | { kind: 'tap' }
   | { kind: 'todayPrize'; prize: CheckInPrizeDto }
   | { kind: 'next'; days: number; prize: CheckInPrizeDto }
-  | { kind: 'complete' };
+  | { kind: 'complete' }
+  | { kind: 'loading' };
 
-/** 还没读到数据时不显示铭牌 */
+/** 读取失败时不显示铭牌，那时整块签到板换成失败提示 */
 export function getPlaque(view: BoardView): Plaque | null {
   const count = view.flips.length;
+  if (view.load === 'loading') return { kind: 'loading' };
   if (view.load !== 'ready') return null;
   if (count >= BOARD_SIZE) return { kind: 'complete' };
   if (!view.checkedToday) {

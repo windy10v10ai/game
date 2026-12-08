@@ -31,6 +31,8 @@ function plaqueText(plaque: ReturnType<typeof getPlaque>): string {
   switch (plaque.kind) {
     case 'tap':
       return $.Localize('#check_in_plaque_tap');
+    case 'loading':
+      return $.Localize('#check_in_loading');
     case 'complete':
       return $.Localize('#check_in_complete');
     case 'todayPrize':
@@ -151,7 +153,7 @@ export function CheckInPage() {
                 <Label className="checkin-subtitle" text={$.Localize('#check_in_subtitle')} />
                 <Panel
                   className="checkin-count"
-                  style={{ visibility: loadFailed ? 'collapse' : 'visible' }}
+                  style={{ visibility: view.load === 'ready' ? 'visible' : 'collapse' }}
                 >
                   <Label
                     className="checkin-count-caption"
