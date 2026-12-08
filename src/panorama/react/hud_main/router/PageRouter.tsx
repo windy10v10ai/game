@@ -3,6 +3,7 @@ import { useNavigation } from '../store/NavigationContext';
 import { ProfilePage } from '../pages/profile';
 import { ProfileTabId } from '../pages/profile/ProfilePage';
 import { ShopPage } from '../pages/shop';
+import { CheckInPage } from '../pages/checkin';
 
 /**
  * 根据当前 currentPage 渲染对应 Page 组件。
@@ -17,6 +18,8 @@ export function PageRouter() {
       return <ProfilePage initialTab={currentParam as ProfileTabId | undefined} />;
     case 'shop':
       return <ShopPage />;
+    case 'checkin':
+      return <CheckInPage />;
     default: {
       // 编译期穷尽性检查：新增 PageId 未处理时 TS 会报错
       const _exhaustive: never = currentPage;

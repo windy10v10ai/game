@@ -9,6 +9,8 @@ import { FeedbackApi } from '../api/feedback';
 import { FeedbackProxy } from '../api/feedback-proxy';
 import { PlayerStatsRadarApi } from '../api/player-stats-radar';
 import { PlayerStatsRadarProxy } from '../api/player-stats-radar-proxy';
+import { CheckInBoardApi } from '../api/check-in-board';
+import { CheckInBoardProxy } from '../api/check-in-board-proxy';
 import { DailyTaskProxy } from '../api/daily-task-proxy';
 import { GameProbeProxy } from '../api/game-probe-proxy';
 import { GameEndProxy } from '../api/game-end-proxy';
@@ -82,6 +84,7 @@ export function ActivateModules() {
 
     // 玩家相关事件监听：property 升级/重置 + setting 保存 + player info 刷新
     new PlayerInfoApi();
+    new CheckInBoardApi();
     new PlayerPropertyApi();
     new PlayerSettingApi();
     new PlayerGamePresetApi();
@@ -104,6 +107,7 @@ export function ActivateModules() {
     GameStartProxy.Register();
     PlayerInfoProxy.Register();
     DailyTaskProxy.Register();
+    CheckInBoardProxy.Register();
     PlayerWriteProxy.Register();
     AlipayProxy.Register();
     FeedbackProxy.Register();

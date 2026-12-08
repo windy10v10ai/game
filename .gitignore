@@ -26,6 +26,7 @@ game/panorama/images/custom_game/sns
 game/panorama/images/custom_game/website
 game/panorama/images/custom_game/feedback
 game/panorama/images/custom_game/property
+game/panorama/images/custom_game/check_in
 
 # tstl output
 game/scripts/vscripts/lualib_bundle.lua

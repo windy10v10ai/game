@@ -11,7 +11,7 @@ const WEBSITE_ICON = 'file://{images}/custom_game/website/icon_website.png';
 const FEEDBACK_ICON = 'file://{images}/custom_game/feedback/icon_feedback.png';
 const CHECK_IN_ICON = 'file://{images}/custom_game/website/icon_check_in_cake.png';
 
-// 12 月网站签到活动期间占用反馈入口的位置，反馈仍可从个人主页进入；载入时定一次，避免挂到 Dota 按钮栏的按钮中途增删
+// 12 月签到活动期间占用反馈入口的位置，反馈仍可从个人主页进入；载入时定一次，避免挂到 Dota 按钮栏的按钮中途增删
 const CHECK_IN_OPEN = Date.now() < Date.UTC(2027, 0, 1);
 
 /** 按钮栏里的自定义入口，按这里的先后排列 */
@@ -59,7 +59,7 @@ export function ButtonBarEntries() {
           id="checkInButton"
           icon={CHECK_IN_ICON}
           tooltip={$.Localize('#check_in_button_tooltip')}
-          onActivate={() => $.DispatchEvent('ExternalBrowserGoToURL', GetWebsiteUrl())}
+          onActivate={() => (currentPage !== null ? closePage() : openPage('checkin'))}
         />
       ) : (
         <ButtonBarEntry
