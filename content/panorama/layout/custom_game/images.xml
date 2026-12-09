@@ -40,6 +40,9 @@
 			<Image id="snsQqQrCode2" class="SeqImg" src="file://{images}/custom_game/sns/qq_qr_code2.png" />
 			<Image id="websiteIcon" class="SeqImg" src="file://{images}/custom_game/website/icon_website.png" />
 			<Image id="checkInCakeIcon" class="SeqImg" src="file://{images}/custom_game/website/icon_check_in_cake.png" />
+			<Image id="checkInHeader" class="SeqImg" src="file://{images}/custom_game/check_in/check_in_header.png" />
+			<Image id="checkInCardBack" class="SeqImg" src="file://{images}/custom_game/check_in/check_in_card_back.png" />
+			<Image id="checkInResetVoucher" class="SeqImg" src="file://{images}/custom_game/check_in/icon_reset_voucher.png" />
 			<Image id="feedbackIcon" class="SeqImg" src="file://{images}/custom_game/feedback/icon_feedback.png" />
 			<Image id="propertyIconAgi" class="SeqImg" src="file://{images}/custom_game/property/agi.png" />
 			<Image id="propertyIconAmp" class="SeqImg" src="file://{images}/custom_game/property/amp.png" />

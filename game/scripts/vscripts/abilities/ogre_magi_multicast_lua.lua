@@ -98,6 +98,7 @@ no_support_abilitys = {
 	void_spirit_dissimilate = 1,         -- 虚无之灵 异化
 	puck_illusory_orb = 1,               -- 帕克 幻象法球
 	spirit_breaker_charge_of_darkness = 1, -- 裂魂人 暗影冲刺
+	spirit_breaker_charge_of_darkness_awaken = 1,
 	rattletrap_hookshot = 1,             -- 发条技师 发射钩爪
 	shredder_timber_chain = 1,           -- 伐木机 伐木锯链
 	huskar_life_break = 1,               -- 哈斯卡 牺牲

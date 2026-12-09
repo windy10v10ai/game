@@ -24,6 +24,11 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
     freeTrial: true,
   },
   {
+    heroName: 'npc_dota_hero_spirit_breaker',
+    abilityName: 'spirit_breaker_charge_of_darkness_awaken',
+    freeTrial: true,
+  },
+  {
     heroName: 'npc_dota_hero_morphling',
     abilityName: 'special_bonus_unique_morphling_upgrade',
     freeTrial: true,

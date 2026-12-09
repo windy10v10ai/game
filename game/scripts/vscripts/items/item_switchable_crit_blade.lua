@@ -72,6 +72,10 @@ function modifier_item_switchable_crit_blade:OnCreated(params)
     self:OnRefresh(params)
 
     if IsServer() then
+        ModifierEventRegisterAttackLandedByAttacker(self:GetParent(), self, function(params)
+            self:OnAttackLanded(params)
+        end)
+
         local ability = self:GetAbility()
         if not ability then return end
 
@@ -108,13 +112,13 @@ end
 
 function modifier_item_switchable_crit_blade:OnDestroy()
     if IsServer() then
+        ModifierEventUnregisterAttackLandedByAttacker(self:GetParent(), self)
         RefreshItemDataDrivenModifier(_, self:GetAbility(), self.stats_modifier_name)
     end
 end
 
 function modifier_item_switchable_crit_blade:DeclareFunctions()
     return {
-        MODIFIER_EVENT_ON_ATTACK_LANDED,
         MODIFIER_PROPERTY_TOOLTIP,
         MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE,
     }

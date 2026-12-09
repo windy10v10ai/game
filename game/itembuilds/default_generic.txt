@@ -83,7 +83,7 @@
 		    "item"		"item_saint_orb"  //圣女白莲
 		    "item"		"item_shivas_guard_2"  //雅典娜的守护
 		    "item"		"item_undying_heart"  //不朽之心
-		    "item"		"item_heavens_halberd_v2"  //无锋战戟
+		    "item"		"item_skypiercer"  //破天之矛
 		}
 
 		"#dota_item_build_windy_melee_items"

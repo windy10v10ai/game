@@ -2670,9 +2670,9 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"ID"							"10360"
-		"BaseClass"						"item_lua"
+		"BaseClass"						"item_datadriven"
 		"AbilityTextureName"			"item_abyssal_blade_v2"
-		"ScriptFile"					"items/item_abyssal_blade_v2"												// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ScriptFile"					"items/item_abyssal_blade_v2"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
@@ -2699,99 +2699,70 @@
 
 		"AbilityValues"
 		{
-			"bonus_damage"			"80"	// tooltip, real value in modifier_item_abyssal_blade_v2_stats
+			// 攻击力、力量与概率眩晕由原版深渊之刃 modifier 按下面同名字段提供
+			"bonus_damage"			"80"
+			"bonus_strength"		"20"
+			"bash_chance_melee"		"25"
+			"bash_chance_ranged"	"10"
+			"bash_duration"			"1.2"
+			"bash_cooldown"			"1.5"
+			"bonus_chance_damage"	"240"
+			"base_attack_range_melee"	"0"
+			// 生命、生命回复、格挡由自己的 Properties 提供
 			"bonus_health"			"600"
 			"bonus_health_regen"	"20"
-			"bonus_strength"		"20"	// tooltip, real value in modifier_item_abyssal_blade_v2_stats
+			"block_chance"			"100"	// tooltip
+			"block_damage"			"120"
 			// active
 			"stun_m"				"1.6"
 			"active_damage_base"	"200"
 			"active_damage_multi"	"1"
-			// Passive
-			"stun"					"1.2"
-			"ch_m"					"25"
-			"ch_r"					"10"
-			"block_chance"			"100"	// tooltip
-			"block_damage"			"120"
-			"damatt"				"240"
-		}
-	}
-
-	//=================================================================================================================
-	// recipe heavens halberd v2 大天堂 无锋战戟
-	//=================================================================================================================
-	"item_recipe_heavens_halberd_v2"
-	{
-		// General
-		//-------------------------------------------------------------------------------------------------------------
-		"ID"									"10361"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
-		"Model"									"models/props_gameplay/recipe.vmdl"
-		"BaseClass"								"item_datadriven"
-		"AbilityTextureName"					"item_recipe_heavens_halberd_v2"
-		"AbilityBehavior"						"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		// Item Info
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"								"4200"
-		"ItemShopTags"							""
-
-
-		// Recipe
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemRecipe"							"1"
-		"ItemResult"							"item_heavens_halberd_v2"
-		"ItemRequirements"
-		{
-			"01"								"item_heavens_halberd"
-		}
-	}
-
-	//=================================================================================================================
-	// heavens halberd v2
-	//=================================================================================================================
-	"item_heavens_halberd_v2"
-	{
-		// General
-		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"10362"
-		"BaseClass"						"item_lua"
-		"AbilityTextureName"			"item_heavens_halberd_v2"
-		"ScriptFile"					"items/ts_items/item_heavens_halberd_v2"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL | DOTA_ABILITY_BEHAVIOR_IGNORE_PSEUDO_QUEUE"
-
-		// Stats
-		//-------------------------------------------------------------------------------------------------------------
-		"AbilityCooldown"				"25"
-		"AbilityManaCost"				"150"
-
-		// Item Info
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"6600"
-		"ItemShopTags"					"armor;boost_armor"
-		"ItemQuality"					"rare"
-		"ItemAliases"					"jinkela;heaven's halberd;heaven's lament;heavens halberd;heavens lament"
-		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
-
-		"precache"
-		{
-			"particle"	"particles/neutral_fx/roshan_slam.vpcf"
 		}
 
-		"AbilityValues"
+		"OnSpellStart"
 		{
-			"bonus_evasion"			"30"
-			"bonus_strength"		"50"	// tooltip, real value in item_heavens_halberd_v2_bonus_strength
-			"disarm_con_base"		"2"
-			"disarm_con_per_str"	"300"
-			"disarm_con_max"		"4"
-			"hp_regen_amp"			"30"
-			"attch"					"25"
-			"disarm"				"1"
-			"status_resistance"		"20"
-			"spell_resist"			"30"
-			"knockback_range"		"450"
-			"knockback_distance"	"150"
-			"spell_lifesteal"		"20"
-			"mana_re"				"7.6"
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_abyssal_blade_v2"
+				"Function"		"AbyssalBladeV2OnSpellStart"
+			}
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_abyssal_blade_v2"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_BONUS"				"%bonus_health"
+					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"		"%bonus_health_regen"
+					"MODIFIER_PROPERTY_PHYSICAL_CONSTANT_BLOCK"	"%block_damage"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_abyssal_blade_v2"
+						"Function"		"AbyssalBladeV2OnCreated"
+					}
+				}
+
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_abyssal_blade_v2"
+						"Function"		"AbyssalBladeV2OnDestroy"
+					}
+				}
+			}
 		}
 	}
 
@@ -3059,9 +3030,9 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"ID"									"10370"
-		"BaseClass"								"item_lua"
+		"BaseClass"								"item_datadriven"
 		"AbilityTextureName"					"item_blue_fantasy"
-		"ScriptFile"							"items/item_blue_fantasy"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ScriptFile"							"items/item_blue_fantasy"
 		"AbilityBehavior"						"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"AbilityUnitTargetTeam"					"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"					"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
@@ -3093,20 +3064,87 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-				"bonus_damage"			"80"	// tooltip, real value is set in modifier_item_blue_fantasy_stats
-				"agi"					"50"	// tooltip, real value is set in modifier_item_blue_fantasy_stats
-				"int"					"25"	// tooltip, real value is set in modifier_item_blue_fantasy_stats
-				"bonus_armor"			"10"	// tooltip, real value is set in modifier_item_blue_fantasy_stats
+				// 属性与燃魔由原版散魂剑 modifier 按下面同名字段提供
+				"bonus_damage"			"80"
+				"bonus_agility"			"50"
+				"bonus_intellect"		"25"
+				"feedback_mana_burn"	"100"
+				"damage_per_burn"		"1.0"
+				// 护甲与生命回复由自己的 Properties 提供
+				"bonus_armor"			"10"
 				"bonus_regen"			"10"
 
-				"mana_base"				"100"
-				// debuff
+				// debuff, tooltip, real value is set in modifier_item_blue_fantasy_debuff
 				"mute_duration"			"4.0"
 				"projectile_speed"		"1800"
 				"slow_pct"				"-60"
 				"attack_slow"			"-200"
 				"max_hp_dmg_pct"		"4"
 				"hp_regen_reduction"	"-80"
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_blue_fantasy"
+				"Function"		"BlueFantasyOnSpellStart"
+			}
+			"TrackingProjectile"
+			{
+				"Target"			"TARGET"
+				"EffectName"		"particles/items4_fx/nullifier_proj.vpcf"
+				"Dodgeable"			"0"
+				"ProvidesVision"	"1"
+				"VisionRadius"		"400"
+				"MoveSpeed"			"%projectile_speed"
+			}
+		}
+
+		"OnProjectileHitUnit"
+		{
+			"DeleteOnHit"	"1"
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_blue_fantasy"
+				"Function"		"BlueFantasyOnProjectileHit"
+			}
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_blue_fantasy"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"		"%bonus_armor"
+					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"		"%bonus_regen"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_blue_fantasy"
+						"Function"		"BlueFantasyOnCreated"
+					}
+				}
+
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_blue_fantasy"
+						"Function"		"BlueFantasyOnDestroy"
+					}
+				}
+			}
 		}
 	}
 
@@ -5882,40 +5920,8 @@
 	}
 
 	//=================================================================================================================
-	// 洗炼石/转化石
-	//=================================================================================================================
-	// 洗炼石
-	"item_rune_transmuter_random"
-	{
-		"BaseClass"					"item_lua"
-		"ID"						"10425"
-		"ScriptFile"				"items/item_rune_transmuter_random"
-		"AbilityTextureName"		"rune_transmuter_random"
-		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
-
-		"ItemCost"					"2000"
-		"ItemIsNeutralDrop"			"0"
-		"ItemPurchasable"			"1"
-		"ItemKillable"				"0"
-		"ItemSellable"				"0"
-		"ItemShareability"			"ITEM_FULLY_SHAREABLE"
-		"ItemPermanent"				"0"
-		"ItemDroppable"				"1"
-		"ItemStackable"				"1"
-		"ItemInitialCharges"		"1"
-		"ItemDisassembleRule"		"DOTA_ITEM_DISASSEMBLE_NEVER"
-
-		"ItemInitialStockTime"		"360"	// 5分钟开卖（含-60秒准备期）
-		"ItemStockInitial"			"0"
-		"ItemStockMax"				"1"
-		"ItemStockTime"				"300"	// 5分钟补货CD
-
-		"ItemShopTags"				"consumable"
-		"ItemQuality"				"consumable"
-		"IsTempestDoubleClonable"	"0"
-	}
-
 	// 转化石
+	//=================================================================================================================
 	"item_rune_transmuter_advanced"
 	{
 		"BaseClass"					"item_lua"
@@ -6248,82 +6254,6 @@
 			"particle"				"particles/items4_fx/meteor_hammer_spell.vpcf"
 			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_necrolyte.vsndevts"
 			"particle"					"particles/units/heroes/hero_necrolyte/necrolyte_pulse.vpcf"
-		}
-	}
-
-	//=================================================================================================================
-	// 禁忌战刃
-	//=================================================================================================================
-	"item_recipe_forbidden_blade"
-	{
-		"BaseClass"					"item_datadriven"
-		"ID"						"10433"
-		"Model"						"models/props_gameplay/recipe.vmdl"
-		"AbilityTextureName"		"jinjizhanren"
-
-		"ItemCost"					"0"
-		"ItemShopTags"				""
-
-		"ItemRecipe"				"1"
-		"ItemResult"				"item_forbidden_blade"
-		"ItemRequirements"
-		{
-			"01"					"item_abyssal_blade_v2;item_gungir_2;item_blue_fantasy;item_fusion_forbidden"
-		}
-	}
-
-	"item_forbidden_blade"
-	{
-		"BaseClass"					"item_lua"
-		"ID"						"10434"
-		"ScriptFile"				"items/item_forbidden_blade"
-		"AbilityTextureName"		"jinjizhanren"
-		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
-		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
-		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
-
-		"ItemShopTags"				"damage;str;hard_to_tag"
-		"ItemQuality"				"epic"
-		"ItemPurchasable"			"1"
-		"ItemSellable"				"0"
-
-		"AbilityCooldown"			"50"
-		"AbilityManaCost"			"300"
-		"AbilityCastRange"			"800"	// 添加施法距离
-		"AbilityCastPoint"			"0.2"	// 添加施法前摇
-
-		"AOERadius"					"300"	// 添加固定的 AOE 指示器
-		"AbilityValues"
-		{
-			// 主动效果
-			"radius"
-			{
-				"value"					"450"
-				"affected_by_aoe_increase"	"1"
-			}
-			"active_damage_base"
-			{
-				"value"					"200"
-				"CalculateSpellDamageTooltip"	"1"	// 启用技能伤害计算
-			}
-			"active_damage_multi"		"0.6"
-			"stun_duration"			"2.0"
-			// 闪电风暴伤害
-			"lightning_damage"
-			{
-				"value"					"1000"
-				"CalculateSpellDamageTooltip"	"1"	// 启用技能伤害计算
-			}
-			"mute_duration"			"4.0"
-
-			// 被动属性（已迁移到 item_apply_modifiers 的 DataDriven，仅用于 tooltip 显示）
-			"bonus_strength"			"35"	// tooltip only - 力量（一闪20 + 额外15）
-			"bonus_agility"				"65"	// tooltip only - 敏捷（苍蓝幻想50 + 额外15）
-			"bonus_damage"				"180"	// tooltip only - 攻击力（一闪80 + 苍蓝幻想80 + 额外20）
-			"bonus_armor"				"15"	// tooltip only - 护甲（一闪5 + 苍蓝幻想10）
-			"bonus_attack_speed"		"80"	// tooltip only - 攻击速度（风暴之锤）
-			"bonus_health"				"600"	// tooltip only - 生命值（一闪）
-			"spell_amp"					"20"	// tooltip only - 法术增强
 		}
 	}
 
@@ -6666,97 +6596,6 @@
 			"bonus_health"				"2000"	// tooltip only - 生命值
 			"bonus_damage"				"200"	// tooltip only - 攻击力
 			"bonus_health_regen"		"0"		// tooltip only - 生命回复
-		}
-	}
-
-	//=================================================================================================================
-	// 暗影裁决
-	//=================================================================================================================
-	// 一闪+苍蓝幻想+变态辣 融合所有debuff，cd适当短，但不能无限
-	"item_recipe_shadow_judgment"
-	{
-		"BaseClass"					"item_datadriven"
-		"ID"						"10443"
-		"Model"						"models/props_gameplay/recipe.vmdl"
-		"AbilityTextureName"		"item_recipe_shadow_judgment"
-
-		"ItemCost"					"0"
-		"ItemShopTags"				""
-
-		"ItemRecipe"				"1"
-		"ItemResult"				"item_shadow_judgment"
-		"ItemRequirements"
-		{
-			"01"					"item_abyssal_blade_v2;item_blue_fantasy;item_bloodthorn_ultra;item_fusion_shadow"
-		}
-	}
-
-	"item_shadow_judgment"
-	{
-		"BaseClass"					"item_lua"
-		"ID"						"10444"
-		"ScriptFile"				"items/item_shadow_judgment"
-		"AbilityTextureName"		"anyingcaijue"
-		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
-		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
-		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
-		"AbilityUnitTargetFlags"	"DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"	// 允许选中魔免目标
-		"FightRecapLevel"			"1"
-		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"	// 一闪效果穿透魔免
-
-		"ItemShopTags"				"damage;hard_to_tag"
-		"ItemQuality"				"epic"
-		"ItemPurchasable"			"1"
-		"ItemSellable"				"0"
-
-		"AbilityCooldown"			"12"
-		"AbilityManaCost"			"800"
-		"AbilityCastRange"			"900"
-		"AbilityCastPoint"			"0.2"
-		// 添加这个precache部分
-		"precache"
-		{
-			"particle"				"particles/items4_fx/nullifier_slow.vpcf"
-			"particle"				"particles/items4_fx/nullifier_mute_debuff.vpcf"
-			"particle"				"particles/status_fx/status_effect_nullifier.vpcf"
-			"particle"				"particles/items4_fx/nullifier_mute.vpcf"
-			"particle"				"particles/items4_fx/bloodthorn_pop.vpcf"
-			"particle"				"particles/econ/items/shadow_fiend/sf_fire_arcana/sf_fire_arcana_requiem.vpcf"
-			"particle"				"particles/econ/events/ti9/blink_dagger_ti9_start_lvl2.vpcf"
-			"particle"				"particles/econ/events/ti9/blink_dagger_ti9_lvl2_end.vpcf"
-		}
-		"AbilityValues"
-		{
-			// 一闪效果
-			"stun_duration"			"2.0"
-			"active_damage_base"
-			{
-				"value"					"200"
-				"CalculateSpellDamageTooltip"	"1"
-			}
-			"active_damage_multi"	"1.0"
-
-			// 苍蓝幻想效果
-			"mute_duration"			"4.0"
-			"slow_pct"				"-60"
-			"attack_slow"			"-200"
-			"max_hp_dmg_pct"		"4"		// 添加这个参数
-			"hp_regen_reduction"	"-80"	// 添加这个参数
-
-			// 变态辣效果
-			"silence_duration"		"5.0"
-			"silence_damage_percent"	"30"
-
-			// 被动属性（已迁移到 item_apply_modifiers 的 DataDriven，仅用于 tooltip 显示）
-			"bonus_strength"		"55"	// tooltip only - 力量
-			"bonus_agility"			"115"	// tooltip only - 敏捷
-			"bonus_intellect"		"85"	// tooltip only - 智力
-			"bonus_damage"			"360"	// tooltip only - 攻击力
-			"bonus_armor"			"25"	// tooltip only - 护甲
-			"bonus_attack_speed"	"150"	// tooltip only - 攻击速度
-			"bonus_health"			"600"	// tooltip only - 生命值
-			"bonus_mana_regen"		"25"	// tooltip only - 魔法恢复
-			"spell_amp"				"50"	// tooltip only - 法术增强
 		}
 	}
 	//=================================================================================================================
@@ -8525,6 +8364,184 @@
 			"damage_delay"				"0"	// 原版 0
 			"mana_cost_tooltip"			"600"	// 原版 1600
 			"cast_range_bonus"			"100"	// 原版 360
+		}
+	}
+
+	//=================================================================================================================
+	// 止战之殇 一闪+苍蓝幻想+破天之矛，接替暗影裁决、禁忌战刃与无锋战戟
+	//=================================================================================================================
+	"item_recipe_war_lament"
+	{
+		"BaseClass"					"item_datadriven"
+		"ID"						"10499"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+		"AbilityTextureName"		"item_recipe_war_lament"
+
+		"ItemCost"					"2500"
+		"ItemShopTags"				""
+
+		"ItemRecipe"				"1"
+		"ItemResult"				"item_war_lament"
+		"ItemRequirements"
+		{
+			"01"					"item_abyssal_blade_v2;item_blue_fantasy;item_skypiercer"
+		}
+	}
+
+	"item_war_lament"
+	{
+		"BaseClass"					"item_datadriven"
+		"ID"						"10500"
+		"ScriptFile"				"items/item_war_lament"
+		"AbilityTextureName"		"item_war_lament"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitTargetFlags"	"DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"	// 允许选中魔免目标，眩晕与伤害穿透魔免
+		"FightRecapLevel"			"1"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"
+
+		"ItemCost"					"36000"
+		"ItemShopTags"				"damage;hard_to_tag"
+		"ItemQuality"				"epic"
+		"ItemAliases"				"lament of war;war lament;flash;abyssal blade;blue fantasy;skypiercer"
+		"ItemPurchasable"			"1"
+		"ItemSellable"				"1"
+		"ItemDeclarations"			"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
+		"ShouldBeSuggested"			"1"
+
+		"AbilityCooldown"			"25"
+		"AbilityManaCost"			"300"
+		"AbilityCastRange"			"900"
+		"AbilityCastPoint"			"0.0"
+		"AbilitySharedCooldown"		"war_lament"
+
+		"precache"
+		{
+			"particle"				"particles/econ/events/ti9/blink_dagger_ti9_start_lvl2.vpcf"
+			"particle"				"particles/econ/events/ti9/blink_dagger_ti9_lvl2_end.vpcf"
+			"particle"				"particles/econ/items/juggernaut/jugg_arcana/juggernaut_arcana_v2_omni_slash_tgt.vpcf"
+			"particle"				"particles/items4_fx/nullifier_mute.vpcf"
+			"particle"				"particles/items4_fx/nullifier_mute_debuff.vpcf"
+			"particle"				"particles/status_fx/status_effect_nullifier.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			// 属性字段的先后就是说明里属性行的顺序。力量、敏捷、攻击力、生命由自己的 Properties 提供：
+			// bonus_strength、bonus_agility、bonus_damage 会被破天之矛、散魂剑、深渊之刃的 modifier 按同名字段读取，不能写
+			"bonus_strength_passive"	"100"
+			"bonus_agility_passive"		"60"
+			"bonus_intellect"			"30"
+			"bonus_damage_passive"		"200"
+			"bonus_health_passive"		"800"
+			"bonus_armor"				"30"
+			"bonus_health_regen"		"50"
+			"hp_regen_amp"				"50"
+			"bonus_evasion"				"50"
+			"slow_resistance"			"50"
+
+			// 破天之矛 modifier 的还击，它同时读上面的护甲、回复、闪避、减速抗性
+			"close_radius"				"1000"
+			"buff_cooldown_acceleration_pct"	"150"
+			// 散魂剑 modifier 的燃魔，它同时读上面的智力
+			"feedback_mana_burn"		"100"
+			"damage_per_burn"			"1.0"
+			// 原版深渊之刃 modifier：概率眩晕
+			"bash_chance_melee"			"25"
+			"bash_chance_ranged"		"10"
+			"bash_duration"				"1.2"
+			"bash_cooldown"				"1.5"
+			"bonus_chance_damage"		"240"
+			"base_attack_range_melee"	"0"
+
+			// 主动：天堂终曲
+			"stun_duration"				"2.0"
+			"active_damage_base"
+			{
+				"value"					"200"
+				"CalculateSpellDamageTooltip"	"1"
+			}
+			"active_damage_multi"		"1.0"
+			"mute_duration"				"4.0"
+			"disarm_after_stun"			"2.0"
+			"radius"
+			{
+				"value"					"500"
+				"affected_by_aoe_increase"	"1"
+			}
+			"splash_duration"			"4.0"
+			"splash_damage_pct"		"30"
+
+			// 只供说明文字引用，减益与减速的真实数值在各自的 modifier 里
+			"hp_regen_reduction"		"80"
+			"max_hp_dmg_pct"			"4"
+			"splash_slow_pct"			"60"
+
+			// 群体治疗降低借原版炼魂瓶减益提供，它按下面同名字段读数值，只留治疗降低
+			"restoration_reduction_enemy"	"80"
+			"enemy_hp_drain"			"0"
+			"soul_damage_amount"		"0"
+			"enemy_slow_pct"			"0"
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_war_lament"
+				"Function"		"WarLamentOnSpellStart"
+			}
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_war_lament"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"		"%bonus_strength_passive"
+					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"			"%bonus_agility_passive"
+					"MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE"		"%bonus_damage_passive"
+					"MODIFIER_PROPERTY_HEALTH_BONUS"				"%bonus_health_passive"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_war_lament"
+						"Function"		"WarLamentOnCreated"
+					}
+				}
+
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_war_lament"
+						"Function"		"WarLamentOnDestroy"
+					}
+				}
+			}
+
+			"modifier_item_war_lament_slow"
+			{
+				"IsDebuff"				"1"
+				"IsPurgable"			"1"
+				"TextureName"			"item_war_lament"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"	"-60"
+				}
+			}
 		}
 	}
 }

@@ -1,11 +1,11 @@
 import { TargetSide } from '../../ability/ability-spec';
 import { ItemPriority, ItemSpec } from '../item-spec';
 
-/** 禁忌战刃：T5 纯伤害，不检控制。 */
+/** 止战之殇：瞬移加控制，直接对敌方英雄放。 */
 export const SPECS: ItemSpec[] = [
   {
-    itemName: 'item_forbidden_blade',
-    priority: ItemPriority.Damage,
+    itemName: 'item_war_lament',
+    priority: ItemPriority.Control,
     targetSide: TargetSide.EnemyHero,
   },
 ];

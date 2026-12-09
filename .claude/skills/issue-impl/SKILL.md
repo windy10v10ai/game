@@ -89,7 +89,7 @@ git switch -c <fix|feature>/<issue-id>-<3–6 个英文小写单词>   # Bug 用
   - Checklist：「验收」每一条与执行说明「实机验证」的每一项
   - 「实现思路」一节：一张 SVG 前后示意图（左改前、右改后，改前橙、改后蓝，样例 PR #2725 的 `mechanism.svg`），图里只用白话名，图下只有一行代码名对照。顶部一句话已说明改了什么和玩家影响，图下不再重复文字；没有机制变化的纯文案、数值改动不画。图在 PR 创建后按 `create-pr/references/screenshots.md` 推到 `assets` 分支 `pr/<PR 编号>/`，再 `gh pr edit` 写进正文
   - 验证记录评论写：测试视角、每条验收命令与结果
-  - 「等你处理」：「待你决定」（挡合并）「发版前」（合并后写进 release PR，四种写法见 `agent-issue.md`「写进 release PR」）两组，每条 checkbox 一句话写清看什么、选什么，都空写「无」；放在正文最下方「验收结果」一节的结论之后，不单独成节
+  - 「等你处理」：「待你决定」（挡合并）「发版前」（不挡合并，合并后留在本 PR 由用户确认，四种写法见 `agent-issue.md`「发版前各条」）两组，每条 checkbox 一句话写清看什么、选什么，都空写「无」；放在正文最下方「验收结果」一节的结论之后，不单独成节
   - 按默认做的取舍、顺手改动各写一句，放在「等你处理」之前，不用用户处理
   - Release Note 按 issue 正文的「Release Note」一节：「不写」删占位段，「要写」把要点原文贴进该段，不改写，第 10 步调用 `release-note`，不再问用户
 - 执行说明「改动范围」写「无」的测量类 issue：不 commit、不开 PR，数据写进 issue 留言，报告格式见 `agent-issue.md`「从 L4 拆出测量子 issue」
@@ -145,10 +145,10 @@ PR 正文是用户判断的唯一入口，不靠对话补充：只看正文就�
 
 1. 不论 Release Note 写不写，先按 `release-note` 第 1 步「同步 `GAME_VERSION`」核对，不一致就改成目标版本，提交进该 PR 并等 CI 重跑；已一致就跳过。聚合 release PR 还没创建、且 issue 正文 Release Note 要写时，再调用 `release-note`（来源：该 PR，写回：「仅写入功能 PR」），要点以该节为准，不另拟
 2. 按「合入 develop」的命令等 CI 并合并
-3. 合并后读一次 release PR 正文，一次改完两节：「Release Note」节（要写且还没写入的，调用 `release-note`，写回：该节定的写回方式；版本号已在第 1 步处理，这里不再改代码）和「Checklist」节（「发版前」各条追加）
+3. 合并后读一次 release PR 正文，一次改完两节：「Release Note」节（要写且还没写入的，调用 `release-note`，写回：该节定的写回方式；版本号已在第 1 步处理，这里不再改代码）和「Checklist」节（按 `release-note`「同步 `GAME_VERSION`」勾上「更新游戏版本号」；「发版前」各条留在功能 PR，不追加到这里）
 4. 按 `.claude/references/git-workflow.md`「合并与清理」删本地分支，主目录回到 `develop`；在 worktree 里做的，先 `cmd //c rmdir <path>/node_modules` 拆掉链接再删 worktree
 
-完成条件：PR 已合并、「发版前」各条都在 release PR 的 Checklist 里、主目录在 `develop` 且干净；或 PR 开着且「等你处理」写明了不合并的原因。
+完成条件：PR 已合并、release PR 的「更新游戏版本号」已按 `develop` 上的 `GAME_VERSION` 勾选、主目录在 `develop` 且干净；或 PR 开着且「等你处理」写明了不合并的原因。
 
 ## 已知陷阱
 

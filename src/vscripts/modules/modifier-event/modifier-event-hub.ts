@@ -218,6 +218,26 @@ _G.ModifierEventUnregisterDamageByAttacker = (attacker, owner) =>
   ModifierEventHub.UnregisterDamageByAttacker(attacker, owner);
 
 declare global {
+  /** 供 Lua 物品登记攻击者普攻命中时的处理 */
+  function ModifierEventRegisterAttackLandedByAttacker(
+    this: void,
+    attacker: CDOTA_BaseNPC,
+    owner: object,
+    handler: (this: void, event: ModifierAttackEvent) => void,
+  ): void;
+  function ModifierEventUnregisterAttackLandedByAttacker(
+    this: void,
+    attacker: CDOTA_BaseNPC,
+    owner: object,
+  ): void;
+}
+
+_G.ModifierEventRegisterAttackLandedByAttacker = (attacker, owner, handler) =>
+  ModifierEventHub.RegisterAttackLandedByAttacker(attacker, owner, handler);
+_G.ModifierEventUnregisterAttackLandedByAttacker = (attacker, owner) =>
+  ModifierEventHub.UnregisterAttackLandedByAttacker(attacker, owner);
+
+declare global {
   /** 供 Lua 物品登记单位被加 modifier 时的处理 */
   function ModifierEventRegisterModifierAdded(
     this: void,
