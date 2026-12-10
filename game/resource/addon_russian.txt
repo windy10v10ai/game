@@ -1315,6 +1315,7 @@
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note0"				"Атаки вихря могут наносить критические удары и применять модификаторы атаки, но могут и промахнуться."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note1"				"Цель нельзя выбрать снова в течение следующих %repeat_block_count% атак, если нет других целей."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note2"				"Атаки приостанавливаются при обезоруживании, оглушении, превращении или поддержании. Постройки, варды, неуязвимые, невидимые и незримые цели не атакуются."
+		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note3"				"Во время каждого применения «Вихря» эффект таланта 25 уровня, сокращающий перезарядку за убийство, срабатывает только один раз."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_duration"			"Длительность:"
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_attacks_per_second"	"Атак в секунду:"
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_damage_reduction"	"%Снижение урона от атаки:"
