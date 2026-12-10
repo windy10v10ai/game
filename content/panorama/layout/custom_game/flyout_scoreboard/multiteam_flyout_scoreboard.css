@@ -255,7 +255,7 @@
   background-size: 100%;
   background-repeat: no-repeat;
   background-position: 50% 50%;
-  background-image: url("s2r://panorama/images/custom_game/button_audio_on_psd.vtex");
+  background-image: url("s2r://panorama/images/custom_game/button_audio_on_png.vtex");
   visibility: collapse;
   opacity: 0.8;
 }
@@ -269,7 +269,7 @@
 }
 
 .player_muted #MuteButton {
-  background-image: url("s2r://panorama/images/custom_game/button_audio_off_psd.vtex");
+  background-image: url("s2r://panorama/images/custom_game/button_audio_off_png.vtex");
 }
 
 #TeammateGoldAmount {
