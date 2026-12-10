@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Arial, 'Microsoft YaHei', sans-serif">
+  <rect x="10" y="10" width="420" height="280" rx="10" fill="#fff4e5" stroke="#e8820c" stroke-width="2"/>
+  <text x="220" y="42" text-anchor="middle" font-size="20" font-weight="bold" fill="#b45f06">改前</text>
+  <rect x="40" y="62" width="360" height="52" rx="6" fill="#ffd9a8" stroke="#e8820c"/>
+  <text x="220" y="94" text-anchor="middle" font-size="16" fill="#5a3200">仓库里提交了 54 个编译好的界面图片</text>
+  <rect x="40" y="130" width="360" height="52" rx="6" fill="#ffd9a8" stroke="#e8820c"/>
+  <text x="220" y="162" text-anchor="middle" font-size="16" fill="#5a3200">其中 28 张没有源图，换图只能换成品</text>
+  <rect x="40" y="198" width="360" height="52" rx="6" fill="#ffd9a8" stroke="#e8820c"/>
+  <text x="220" y="230" text-anchor="middle" font-size="16" fill="#5a3200">每加一个目录，忽略规则多一行</text>
+  <rect x="470" y="10" width="420" height="280" rx="10" fill="#e8f1fc" stroke="#2f6fd6" stroke-width="2"/>
+  <text x="680" y="42" text-anchor="middle" font-size="20" font-weight="bold" fill="#1d4f9f">改后</text>
+  <rect x="500" y="62" width="360" height="52" rx="6" fill="#bcd5f7" stroke="#2f6fd6"/>
+  <text x="680" y="94" text-anchor="middle" font-size="16" fill="#10305f">50 张图的源图都在仓库里，登记进图片清单</text>
+  <rect x="500" y="130" width="360" height="52" rx="6" fill="#bcd5f7" stroke="#2f6fd6"/>
+  <text x="680" y="162" text-anchor="middle" font-size="16" fill="#10305f">Dota Tools 打开时在本地自动编译</text>
+  <rect x="500" y="198" width="360" height="52" rx="6" fill="#bcd5f7" stroke="#2f6fd6"/>
+  <text x="680" y="230" text-anchor="middle" font-size="16" fill="#10305f">编译成品不提交，只一条忽略规则</text>
+  <path d="M432 150 L468 150" stroke="#555" stroke-width="3"/>
+  <path d="M460 142 L470 150 L460 158 Z" fill="#555"/>
+</svg>
