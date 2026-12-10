@@ -141,7 +141,7 @@ export class modifier_windrunner_whirlwind_custom extends BaseModifier {
     delete this.whirlwindAttackRecords[event.record];
   }
 
-  // 对应原版集中火力的 25 级天赋，击杀不限于旋风射出的箭
+  // Mirrors vanilla Focus Fire's level 25 talent; any kill during Whirlwind counts, not only its arrows
   OnDeath(event: ModifierInstanceEvent): void {
     if (!IsServer() || this.killCooldownUsed) return;
 

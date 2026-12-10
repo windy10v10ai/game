@@ -1315,7 +1315,7 @@
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note0"									"Whirlwind attacks can critically strike and trigger attack modifiers, but can also miss."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note1"									"A target cannot be selected again for the next %repeat_block_count% attacks unless no other target is available."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note2"									"Attacks pause while disarmed, stunned, hexed, or channeling. Buildings, wards, invulnerable, invisible, and unseen units are ignored."
-		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note3"									"During each Whirlwind, the level 25 talent kill cooldown reduction only takes effect once."
+		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note3"									"The level 25 talent's kill cooldown reduction can only trigger once per Whirlwind."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_duration"									"DURATION:"
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_attacks_per_second"							"ATTACKS PER SECOND:"
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_damage_reduction"								"%ATTACK DAMAGE REDUCTION:"
