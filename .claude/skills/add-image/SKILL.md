@@ -75,4 +75,4 @@ npm run lint:images
 
 ## 发布前提醒
 
-编译产物 `game/panorama/images/items/*.vtex_c` 已 gitignore，由 Dota tools 本地生成。**换机器 clone 后必须先用 Dota tools 完整编译一次才能发布**，否则 workshop 包会缺图标 —— `custom_game/` 下 lottery、profile、member 等目录同理。
+`game/panorama/images/` 下全部 `.vtex_c` 都不提交（`.gitignore` 一条通配规则 `game/panorama/images/**/*.vtex_c` 管着），由 Dota tools 根据 `images.xml` 登记的源图本地生成，加新图只改 `images.xml`，不用动 `.gitignore`。**换机器 clone 后必须先用 Dota tools 完整编译一次才能发布**，否则 workshop 包会缺图。覆盖原版同路径的图（英雄头像、选人立绘、滚滚技能图标等）也一样：源图放 `content/` 同路径、登记进 `images.xml`，编译产物路径与原版相同，引擎按原版路径取图，代码里搜不到引用也在生效。
