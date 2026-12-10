@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" font-family="sans-serif" font-size="14">
+  <rect width="760" height="260" fill="#ffffff"/>
+  <text x="190" y="28" text-anchor="middle" font-size="16" font-weight="bold">改前</text>
+  <text x="570" y="28" text-anchor="middle" font-size="16" font-weight="bold">改后</text>
+  <rect x="20" y="45" width="340" height="195" rx="8" fill="#fff3e0" stroke="#e8890c"/>
+  <rect x="400" y="45" width="340" height="195" rx="8" fill="#e3f0ff" stroke="#2f7be0"/>
+  <rect x="40" y="70" width="140" height="44" rx="6" fill="#ffffff" stroke="#e8890c"/>
+  <text x="110" y="97" text-anchor="middle">旋风期间击杀英雄</text>
+  <rect x="220" y="70" width="120" height="44" rx="6" fill="#ffffff" stroke="#e8890c"/>
+  <text x="280" y="97" text-anchor="middle">没有任何反应</text>
+  <line x1="180" y1="92" x2="220" y2="92" stroke="#e8890c" stroke-width="2"/>
+  <text x="190" y="160" text-anchor="middle">25 级天赋写在原版集中火力上，</text>
+  <text x="190" y="184" text-anchor="middle">觉醒后旋风读不到，点了也没效果</text>
+  <rect x="420" y="70" width="140" height="44" rx="6" fill="#ffffff" stroke="#2f7be0"/>
+  <text x="490" y="97" text-anchor="middle">旋风期间击杀英雄</text>
+  <rect x="590" y="70" width="130" height="44" rx="6" fill="#ffffff" stroke="#2f7be0"/>
+  <text x="655" y="97" text-anchor="middle">旋风冷却 -16 秒</text>
+  <line x1="560" y1="92" x2="590" y2="92" stroke="#2f7be0" stroke-width="2"/>
+  <text x="570" y="150" text-anchor="middle">只算敌方真英雄，每次旋风最多一次</text>
+  <text x="570" y="174" text-anchor="middle">减免随冷却缩减等比缩放</text>
+  <text x="570" y="198" text-anchor="middle">剩余冷却不足时直接结束冷却</text>
+</svg>
