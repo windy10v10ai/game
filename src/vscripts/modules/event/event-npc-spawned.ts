@@ -113,7 +113,7 @@ export class EventNpcSpawned {
     }
 
     // 英雄出生
-    if (PlayerHelper.IsPlayerHero(npc) && keys.is_respawn === 0) {
+    if (npc.IsRealHero() && keys.is_respawn === 0) {
       const hero = npc as CDOTA_BaseNPC_Hero;
       this.OnRealHeroSpawned(hero);
     }
@@ -131,6 +131,11 @@ export class EventNpcSpawned {
   private SetHeroSpawnPoint(hero: CDOTA_BaseNPC_Hero): void {
     // 调试面板生成的英雄应停留在用户指定位置，不能被自动拉回基地。
     if (IsHeroDemoDebugHero(hero)) {
+      return;
+    }
+
+    // 小熊由德鲁伊技能召唤在身边，不能当电脑英雄传回基地
+    if (PlayerHelper.IsSpiritBear(hero)) {
       return;
     }
 

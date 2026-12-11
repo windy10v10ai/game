@@ -1,7 +1,7 @@
 import { normalizeControlTime } from '../event/game-end/game-end-point';
 
 export class PlayerHelper {
-  // 小熊挂着德鲁伊的玩家 ID，且部分接口会把它当成真英雄，按英雄处理会触发出生传送、bot AI 与复活时间改写
+  // 小熊挂着德鲁伊的玩家 ID，且 IsRealHero 对它返回 true，电脑方的小熊按英雄处理会被传回基地、挂 bot AI、改写复活时间
   static IsSpiritBear(npc: CDOTA_BaseNPC | undefined): boolean {
     return npc !== undefined && npc.GetUnitName().startsWith('npc_dota_lone_druid_bear');
   }
@@ -11,8 +11,9 @@ export class PlayerHelper {
     return npc !== undefined && npc.IsRealHero() && !this.IsSpiritBear(npc);
   }
 
+  // 玩家的小熊保持算玩家单位：玩家属性、会员、近战加成等玩家加成原本就挂在小熊身上，不能因修传送顺带取消
   static IsHumanPlayer(npc: CDOTA_BaseNPC | undefined): boolean {
-    if (this.IsPlayerHero(npc)) {
+    if (npc && npc.IsRealHero()) {
       const playerId = npc.GetPlayerOwnerID();
       if (playerId >= 0) {
         return this.IsHumanPlayerByPlayerId(playerId);
