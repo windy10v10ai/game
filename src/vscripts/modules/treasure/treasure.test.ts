@@ -221,7 +221,7 @@ describe('Treasure', () => {
   });
 
   describe('物品抽奖池映射', () => {
-    it('第 1 个藏宝箱使用 INITIAL 池', () => {
+    it('uses the initial pool for the opening chest', () => {
       expect(Treasure.mapToLotteryPool(1)).toBe(ItemLotteryPool.INITIAL);
     });
 

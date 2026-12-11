@@ -9,12 +9,15 @@ import { FeedbackApi } from '../api/feedback';
 import { FeedbackProxy } from '../api/feedback-proxy';
 import { PlayerStatsRadarApi } from '../api/player-stats-radar';
 import { PlayerStatsRadarProxy } from '../api/player-stats-radar-proxy';
+import { CheckInBoardApi } from '../api/check-in-board';
+import { CheckInBoardProxy } from '../api/check-in-board-proxy';
 import { DailyTaskProxy } from '../api/daily-task-proxy';
 import { GameProbeProxy } from '../api/game-probe-proxy';
 import { GameEndProxy } from '../api/game-end-proxy';
 import { GameStartProxy } from '../api/game-start-proxy';
 import { HeroItemUsage } from '../api/analytics/hero-item-usage';
 import { HeroItemUsageApi } from '../api/hero-item-usage';
+import { LotteryRoundsApi } from '../api/lottery-rounds';
 import { PlayerHeroAwakeningApi } from '../api/player-hero-awakening';
 import { PlayerInfoApi } from '../api/player-info';
 import { PlayerInfoProxy } from '../api/player-info-proxy';
@@ -28,8 +31,10 @@ import { HeroDebugPanel } from './debug-panel/hero-debug-panel';
 import { Debug } from './debug/Debug';
 import { Event } from './event/event';
 import { DragonWishFilter } from './filter/dragon-wish-filter';
+import { publishTreasuredShopRecipes } from './filter/treasured-shop';
 import { GoldXPFilter } from './filter/gold-xp-filter';
 import { Lottery } from './lottery/lottery';
+import { CollectiblePurchaser } from './item-purchaser/collectible-purchaser';
 import { Option } from './option';
 import { PropertyController } from './property/property_controller';
 import { Treasure } from './treasure/treasure';
@@ -70,12 +75,16 @@ export function ActivateModules() {
 
     new PropertyController();
 
+    new CollectiblePurchaser();
+
     new DragonWishFilter();
+    publishTreasuredShopRecipes();
 
     new VirtualGoldBank();
 
     // 玩家相关事件监听：property 升级/重置 + setting 保存 + player info 刷新
     new PlayerInfoApi();
+    new CheckInBoardApi();
     new PlayerPropertyApi();
     new PlayerSettingApi();
     new PlayerGamePresetApi();
@@ -93,10 +102,12 @@ export function ActivateModules() {
     GameProbeProxy.Register();
     GameEndProxy.Register();
     HeroItemUsageApi.Register();
+    LotteryRoundsApi.Register();
     HeroItemUsage.Initialize();
     GameStartProxy.Register();
     PlayerInfoProxy.Register();
     DailyTaskProxy.Register();
+    CheckInBoardProxy.Register();
     PlayerWriteProxy.Register();
     AlipayProxy.Register();
     FeedbackProxy.Register();

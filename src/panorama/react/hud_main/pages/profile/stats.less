@@ -33,7 +33,7 @@
 
 .stats-player-card {
   .stats-card;
-  width: 200px;
+  width: 236px;
   height: 100%;
   flow-children: down;
   padding: 24px 16px;
@@ -325,4 +325,126 @@
   color: @color-text-muted;
   text-align: center;
   vertical-align: center;
+}
+
+/* ========== 玩家卡：等级进度与入口 ========== */
+.stats-level {
+  width: 100%;
+  flow-children: down;
+  margin-top: 12px;
+}
+
+.stats-level-head {
+  width: 100%;
+  flow-children: right;
+}
+
+.stats-level-label {
+  width: fill-parent-flow(1);
+  font-size: @font-size-md;
+  color: @color-text;
+}
+
+.stats-level-number {
+  font-size: @font-size-xl;
+  font-weight: bold;
+}
+
+.stats-level-number-battle {
+  color: @color-secondary;
+}
+
+.stats-level-number-member {
+  color: @color-gold;
+}
+
+.stats-level-bar {
+  width: 100%;
+  height: 8px;
+  margin: 4px 0px;
+  background-color: #ffffff1f;
+  border-radius: 4px;
+}
+
+.stats-level-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.stats-level-fill-battle {
+  background-color: @color-accent;
+}
+
+.stats-level-fill-member {
+  background-color: @color-gold;
+}
+
+.stats-level-remaining {
+  font-size: @font-size-sm;
+  color: @color-text-muted;
+}
+
+.stats-entries {
+  width: 100%;
+  flow-children: down;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid @color-gold-soft;
+}
+
+.stats-entry {
+  width: 100%;
+  height: 52px;
+  flow-children: right;
+  margin-bottom: 6px;
+  padding: 0px 8px;
+  background-color: #00000040;
+  border: 1px solid #ffffff14;
+  border-radius: 4px;
+  transition-property: background-color, border;
+  transition-duration: @transition-fast;
+
+  &:hover {
+    background-color: #daa52022;
+    border: 1px solid #daa52066;
+  }
+
+  &:active {
+    background-color: #daa52044;
+  }
+}
+
+.stats-entry-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  vertical-align: center;
+}
+
+.stats-entry-text {
+  width: fill-parent-flow(1);
+  flow-children: down;
+  vertical-align: center;
+}
+
+.stats-entry-title {
+  font-size: @font-size-md;
+  color: @color-text;
+}
+
+.stats-entry-value {
+  font-size: @font-size-sm;
+  color: #ffffffb0;
+  text-overflow: ellipsis;
+}
+
+.stats-entry-value-dim {
+  color: #ffffff60;
+}
+
+.stats-entry-arrow {
+  margin-left: 4px;
+  vertical-align: center;
+  font-size: @font-size-xl;
+  color: #ffffff80;
 }

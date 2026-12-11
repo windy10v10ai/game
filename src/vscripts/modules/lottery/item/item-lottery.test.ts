@@ -29,6 +29,7 @@ global.GameRules = { GetGameTime: () => 100, GetDOTATime: () => 100 };
 const mockHero = {
   AddItem: jest.fn(),
   GetUnitName: () => 'npc_dota_hero_axe',
+  FindAbilityByName: jest.fn(() => undefined),
   GetTeamNumber: () => 2,
 };
 global.PlayerResource = {
@@ -38,7 +39,12 @@ global.PlayerResource = {
 };
 
 // CreateItem 全局函数 mock：返回一个带 name 字段的伪 item 用于断言
-global.CreateItem = jest.fn((name: string) => ({ name, SetPurchaser: jest.fn() }));
+global.CreateItem = jest.fn((name: string) => ({
+  name,
+  SetPurchaser: jest.fn(),
+  IsNull: () => false,
+}));
+global.IsValidEntity = jest.fn(() => true);
 
 jest.mock('../../helper/player-helper', () => ({
   PlayerHelper: {
@@ -47,8 +53,8 @@ jest.mock('../../helper/player-helper', () => ({
   },
 }));
 
-jest.mock('../../../api/analytics/ga4/ga4-pick-item-tracker', () => ({
-  GA4PickItemTracker: { SendPick: jest.fn() },
+jest.mock('../../../api/analytics/lottery-round-stats', () => ({
+  LotteryRoundStats: { OnShown: jest.fn(), OnPicked: jest.fn() },
 }));
 
 const mockGetMemberLevel = jest.fn((_steamId: number) => 1); // 默认 NORMAL
@@ -84,9 +90,18 @@ describe('ItemLottery', () => {
   let lottery: ItemLottery;
   const humanOpener = { _human: true, GetPlayerOwnerID: () => 3 } as any;
   const botOpener = { _human: false, GetPlayerOwnerID: () => 5 } as any;
+  const activeRound = () => netTable['lottery_item']?.['3'];
+  const activeRoundId = () => activeRound()?.roundId ?? 0;
+  const pick = (round = activeRound()) =>
+    lottery.pickItem(3 as PlayerID, { ...round.candidates[0], roundId: round.roundId });
+
+  const passiveTomeStub = { isShowing: jest.fn(() => false), showQueued: jest.fn(() => false) };
 
   beforeEach(() => {
     for (const k of Object.keys(netTable)) delete netTable[k];
+    passiveTomeStub.isShowing.mockReturnValue(false);
+    passiveTomeStub.showQueued.mockClear();
+    global.GameRules.Lottery = { PassiveTome: passiveTomeStub };
     mockHero.AddItem.mockClear();
     mockGetMemberLevel.mockReturnValue(1); // 默认 NORMAL
     mockGetUseableMemberPoint.mockReturnValue(0);
@@ -122,12 +137,28 @@ describe('ItemLottery', () => {
     });
 
     it('候选无重复', () => {
-      // 落到含多个物品的档（DEFAULT 下 50 命中 T2），去重逻辑才有验证意义
-      global.RandomInt = jest.fn(() => 50);
+      // 落到含多个物品的档（DEFAULT 下 50 命中 T2），去重逻辑才有验证意义，档内依次挑第 0、1、2… 件
+      let pick = 0;
+      global.RandomInt = jest.fn((min: number, max: number) =>
+        min === 0 ? pick++ % (max + 1) : 50,
+      );
       lottery.onTriggered(humanOpener);
       const entry = netTable['lottery_item']['3'] as { candidates: { name: string }[] };
       const names = entry.candidates.map((c) => c.name);
       expect(new Set(names).size).toBe(names.length);
+    });
+
+    it('keeps the pending chest round and queues a new trigger until it is picked', () => {
+      lottery.onTriggered(humanOpener);
+      const first = activeRound();
+      lottery.onTriggered(humanOpener);
+
+      expect(activeRound()).toBe(first);
+      pick();
+      expect(activeRound()).not.toBe(first);
+      expect(activeRound().candidates).toHaveLength(ItemLottery.CANDIDATE_COUNT);
+      pick();
+      expect(activeRound().candidates).toEqual([]);
     });
   });
 
@@ -141,7 +172,7 @@ describe('ItemLottery', () => {
       lottery.pickItem(
         3 as PlayerID,
         {
-          PlayerID: 3 as PlayerID,
+          roundId: activeRoundId(),
           name: target.name,
           level: target.level,
         } as any,
@@ -155,7 +186,10 @@ describe('ItemLottery', () => {
     });
 
     it('无 pending 抽奖时 noop', () => {
-      lottery.pickItem(3 as PlayerID, { PlayerID: 3, name: 'item_anything', level: 1 } as any);
+      lottery.pickItem(
+        3 as PlayerID,
+        { roundId: activeRoundId(), name: 'item_anything', level: 1 } as any,
+      );
       expect(mockHero.AddItem).not.toHaveBeenCalled();
     });
 
@@ -164,7 +198,7 @@ describe('ItemLottery', () => {
       lottery.pickItem(
         3 as PlayerID,
         {
-          PlayerID: 3,
+          roundId: activeRoundId(),
           name: 'item_rapier_fake',
           level: 99,
         } as any,
@@ -183,7 +217,7 @@ describe('ItemLottery', () => {
       lottery.pickItem(
         3 as PlayerID,
         {
-          PlayerID: 3,
+          roundId: activeRoundId(),
           name: candidate.name,
           level: candidate.level + 99,
         } as any,
@@ -199,7 +233,7 @@ describe('ItemLottery', () => {
       const before = netTable['lottery_item']['3'];
       expect(before.isRefreshed).toBe(false);
 
-      lottery.refreshItem(3 as PlayerID);
+      lottery.refreshItem(3 as PlayerID, activeRoundId());
 
       const after = netTable['lottery_item']['3'];
       expect(after.isRefreshed).toBe(true);
@@ -210,7 +244,7 @@ describe('ItemLottery', () => {
     it('NORMAL 会员刷新被拒绝', () => {
       mockGetMemberLevel.mockReturnValue(1); // NORMAL
       lottery.onTriggered(humanOpener);
-      lottery.refreshItem(3 as PlayerID);
+      lottery.refreshItem(3 as PlayerID, activeRoundId());
       expect(netTable['lottery_item']['3'].isRefreshed).toBe(false);
     });
 
@@ -218,10 +252,10 @@ describe('ItemLottery', () => {
       mockGetMemberLevel.mockReturnValue(2);
       mockGetUseableMemberPoint.mockReturnValue(10);
       lottery.onTriggered(humanOpener);
-      lottery.refreshItem(3 as PlayerID);
+      lottery.refreshItem(3 as PlayerID, activeRoundId());
       const afterFirst = netTable['lottery_item']['3'].candidates;
 
-      lottery.refreshItem(3 as PlayerID);
+      lottery.refreshItem(3 as PlayerID, activeRoundId());
 
       expect(netTable['lottery_item']['3'].candidates).not.toBe(afterFirst);
       expect(netTable['lottery_item']['3'].paidRefreshCount).toBe(1);
@@ -233,10 +267,10 @@ describe('ItemLottery', () => {
       mockGetMemberLevel.mockReturnValue(2);
       mockGetUseableMemberPoint.mockReturnValue(9);
       lottery.onTriggered(humanOpener);
-      lottery.refreshItem(3 as PlayerID);
+      lottery.refreshItem(3 as PlayerID, activeRoundId());
       const afterFirst = netTable['lottery_item']['3'].candidates;
 
-      lottery.refreshItem(3 as PlayerID);
+      lottery.refreshItem(3 as PlayerID, activeRoundId());
 
       expect(netTable['lottery_item']['3'].candidates).toBe(afterFirst);
       expect(netTable['lottery_item']['3'].paidRefreshCount).toBe(0);
@@ -248,11 +282,11 @@ describe('ItemLottery', () => {
       mockGetMemberLevel.mockReturnValue(2);
       mockGetUseableMemberPoint.mockReturnValue(999);
       lottery.onTriggered(humanOpener);
-      lottery.refreshItem(3 as PlayerID);
+      lottery.refreshItem(3 as PlayerID, activeRoundId());
       netTable['lottery_item']['3'].paidRefreshCount = 5;
       const afterFirst = netTable['lottery_item']['3'].candidates;
 
-      lottery.refreshItem(3 as PlayerID);
+      lottery.refreshItem(3 as PlayerID, activeRoundId());
 
       expect(netTable['lottery_item']['3'].candidates).toBe(afterFirst);
       expect(netTable['lottery_item']['3'].paidRefreshCount).toBe(5);
@@ -264,11 +298,13 @@ describe('ItemLottery', () => {
       mockGetMemberLevel.mockReturnValue(2);
       mockGetUseableMemberPoint.mockReturnValue(10);
       lottery.onTriggered(humanOpener);
-      lottery.refreshItem(3 as PlayerID);
-      lottery.refreshItem(3 as PlayerID);
+      lottery.refreshItem(3 as PlayerID, activeRoundId());
+      lottery.refreshItem(3 as PlayerID, activeRoundId());
       expect(netTable['lottery_item']['3'].paidRefreshCount).toBe(1);
 
       lottery.onTriggered(humanOpener);
+      expect(netTable['lottery_item']['3'].paidRefreshCount).toBe(1);
+      pick();
 
       expect(netTable['lottery_item']['3'].isRefreshed).toBe(false);
       expect(netTable['lottery_item']['3'].paidRefreshCount).toBe(0);
@@ -280,16 +316,102 @@ describe('ItemLottery', () => {
       const target = netTable['lottery_item']['3'].candidates[0];
       lottery.pickItem(
         3 as PlayerID,
-        { PlayerID: 3, name: target.name, level: target.level } as any,
+        { roundId: activeRoundId(), name: target.name, level: target.level } as any,
       );
-      lottery.refreshItem(3 as PlayerID);
+      lottery.refreshItem(3 as PlayerID, activeRoundId());
       expect(netTable['lottery_item']['3'].candidates).toEqual([]);
     });
 
     it('无 pending 抽奖时 noop', () => {
       mockGetMemberLevel.mockReturnValue(2);
-      lottery.refreshItem(3 as PlayerID);
+      lottery.refreshItem(3 as PlayerID, activeRoundId());
       expect(netTable['lottery_item']?.['3']).toBeUndefined();
+    });
+  });
+
+  describe('attribute tome choice', () => {
+    it('keeps the current chest round and offers the attribute tomes after the pick', () => {
+      lottery.onTriggered(humanOpener);
+      const chest = activeRound();
+      lottery.onAttributeTomeUsed(3 as PlayerID);
+
+      expect(activeRound()).toBe(chest);
+      pick();
+      expect(activeRound().candidates.map(({ name }: { name: string }) => name)).toEqual([
+        'item_tome_of_strength',
+        'item_tome_of_agility',
+        'item_tome_of_intelligence',
+      ]);
+      pick();
+      expect(activeRound().candidates).toEqual([]);
+    });
+
+    it('retains both chests triggered while the attribute tome choice is active', () => {
+      lottery.onAttributeTomeUsed(3 as PlayerID);
+      const tome = activeRound();
+      lottery.onTriggered(humanOpener);
+      lottery.onTriggered(humanOpener);
+
+      expect(activeRound()).toBe(tome);
+      pick();
+      expect(activeRound().isAttributeTome).toBe(0);
+      const firstChest = activeRound();
+      pick();
+      expect(activeRound()).not.toBe(firstChest);
+      expect(activeRound().candidates).toHaveLength(ItemLottery.CANDIDATE_COUNT);
+      pick();
+      expect(activeRound().candidates).toEqual([]);
+    });
+
+    it('denies refreshing the choice and rejects picks from a previous choice', () => {
+      mockGetMemberLevel.mockReturnValue(2);
+      lottery.onAttributeTomeUsed(3 as PlayerID);
+      const first = activeRound();
+      lottery.onAttributeTomeUsed(3 as PlayerID);
+
+      lottery.refreshItem(3 as PlayerID, first.roundId);
+      expect(activeRound()).toBe(first);
+      pick();
+      const second = activeRound();
+      pick(first);
+      expect(activeRound()).toBe(second);
+    });
+  });
+
+  describe('shared window with passive tome', () => {
+    it('queues the attribute tome while the passive tome window is open', () => {
+      passiveTomeStub.isShowing.mockReturnValue(true);
+      lottery.onAttributeTomeUsed(3 as PlayerID);
+      expect(activeRound()).toBeUndefined();
+      expect(lottery.isShowing(3 as PlayerID)).toBe(false);
+
+      passiveTomeStub.isShowing.mockReturnValue(false);
+      expect(lottery.showQueued(3 as PlayerID)).toBe(true);
+      expect(activeRound().isAttributeTome).toBe(1);
+      expect(lottery.showQueued(3 as PlayerID)).toBe(false);
+    });
+
+    it('queues a chest round while the passive tome window is open', () => {
+      passiveTomeStub.isShowing.mockReturnValue(true);
+      lottery.onTriggered(humanOpener);
+      expect(activeRound()).toBeUndefined();
+      expect(lottery.showQueued(3 as PlayerID)).toBe(true);
+      expect(activeRound().candidates).toHaveLength(ItemLottery.CANDIDATE_COUNT);
+    });
+
+    it('hands the window to the passive tome once its own queue is empty', () => {
+      lottery.onAttributeTomeUsed(3 as PlayerID);
+      pick();
+      expect(passiveTomeStub.showQueued).toHaveBeenCalledWith(3);
+      expect(activeRound().candidates).toEqual([]);
+    });
+
+    it('does not call the passive tome while its own queue still has rounds', () => {
+      lottery.onAttributeTomeUsed(3 as PlayerID);
+      lottery.onAttributeTomeUsed(3 as PlayerID);
+      pick();
+      expect(passiveTomeStub.showQueued).not.toHaveBeenCalled();
+      expect(lottery.isShowing(3 as PlayerID)).toBe(true);
     });
   });
 

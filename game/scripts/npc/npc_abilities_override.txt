@@ -13267,6 +13267,117 @@
 			}
 		}
 	}
+	//=================================================================================================================
+	// Bex: 贝格至友 小贝 波格
+	//=================================================================================================================
+	// 寰宇魔物
+	"bex_cosmic_horrors"
+	{
+		"MaxLevel"						"5"
+		"AbilityManaCost"				"90 110 130 150 170"	// 90 110 130 150 延伸
+		"AbilityValues"
+		{
+			"impact_damage"				"50 75 100 125 150"	// 50 75 100 125 延伸
+			"root_duration"				"1 1.5 2 2.5 3"	// 1.0 1.5 2.0 2.5 延伸
+			"horror_health"
+			{
+				"value"					"110 160 210 260 310"	// 110 160 210 260 延伸
+			}
+			"horror_damage_tooltip"
+			{
+				"value"					"18 24 30 36 42"	// 18 24 30 36 延伸
+			}
+			"horror_damage_min"
+			{
+				"value"					"16 22 28 34 40"	// 16 22 28 34 延伸
+			}
+			"horror_damage_max"
+			{
+				"value"					"20 26 32 38 44"	// 20 26 32 38 延伸
+			}
+			"horror_speed"
+			{
+				"value"					"350 360 370 380 390"	// 350 360 370 380 延伸
+			}
+		}
+	}
+	// 邪异之握
+	"bex_eldritch_grasp"
+	{
+		"MaxLevel"						"5"
+		"AbilityManaCost"				"80 90 100 110 120"	// 80 90 100 110 延伸
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value"					"26 22 18 14 10"	// 26 22 18 14 延伸
+			}
+			"tentacle_range"
+			{
+				"value"					"425 475 525 575 625"	// 425 475 525 575 延伸
+			}
+			"latch_range"
+			{
+				"value"					"650 700 750 800 850"	// 650 700 750 800 延伸
+			}
+			"damage_per_second"			"10 15 20 25 30"	// 10 15 20 25 延伸
+			"pull_damage"				"60 90 120 150 180"	// 60 90 120 150 延伸
+			"slow_pct"					"25 30 35 40 45"	// 25 30 35 40 延伸
+		}
+	}
+	// 舒格斯尖啸
+	"bex_shriek"
+	{
+		"MaxLevel"						"5"
+		"AbilityManaCost"				"100 110 120 130 140"	// 100 110 120 130 延伸
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value"					"24 21 18 15 12"	// 21 18 15 12 延伸
+			}
+			"damage"
+			{
+				"value"					"10 20 30 40 50"	// 10 20 30 40 延伸
+			}
+			"damage_per_second_tooltip"	"50 100 150 200 250"	// 50 100 150 200 延伸
+		}
+	}
+	// 神嚎之沌
+	"bex_howling_mass"
+	{
+		"MaxLevel"						"4"
+		"AbilityManaCost"				"200 275 350 425"	// 200 275 350 延伸
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value"					"110 100 90 80"	// 110 100 90 延伸
+			}
+			"duration"
+			{
+				"value"					"12 13 14 15"	// 12 13 14 延伸
+			}
+			"shield_base"
+			{
+				"value"					"600 1200 1800 2400"	// 600 1200 1800 延伸
+			}
+			"damage_per_second"			"100 140 180 220"	// 100 140 180 延伸
+			"madness_per_second"		"18 20 22 24"	// 18 20 22 延伸
+		}
+	}
+	// 鲸吞 随大招升级
+	"bex_engorge"
+	{
+		"MaxLevel"						"4"
+		"AbilityValues"
+		{
+			"engorge_damage"
+			{
+				"value"					"150 225 300 375"	// 150 225 300 延伸
+			}
+		}
+	}
 	// 凤凰 消逝之光 先天
 	"phoenix_dying_light"
 	{

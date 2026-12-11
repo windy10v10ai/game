@@ -15,16 +15,8 @@ game/panorama_debugger.cfg
 game/panorama/layout/custom_game/
 game/panorama/scripts/custom_game/
 game/panorama/styles/
-game/panorama/images/heroes/**/*.vxml_c
-game/panorama/images/items
-game/panorama/images/custom_game/lottery
-game/panorama/images/custom_game/profile
-game/panorama/images/custom_game/member
-game/panorama/images/custom_game/conduct
-game/panorama/images/custom_game/hud
-game/panorama/images/custom_game/sns
-game/panorama/images/custom_game/website
-game/panorama/images/custom_game/feedback
+game/panorama/images/**/*.vtex_c
+game/panorama/images/**/*.vxml_c
 
 # tstl output
 game/scripts/vscripts/lualib_bundle.lua

@@ -130,6 +130,9 @@ type DeathPactBonus = { health: number; damage: number };
 @registerModifier('abilities/ts_abilities/clinkz_death_pact_custom')
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export class modifier_clinkz_death_pact_custom extends BaseModifier {
+  // Stats go straight into the unit's base values and are reverted on removal: a modifier that
+  // declares EXTRA_HEALTH_BONUS / PREATTACK_BONUS_DAMAGE costs a Lua callback per query, which adds
+  // up on every attack when many heroes carry it.
   private health = 0;
   private damage = 0;
 
@@ -147,36 +150,36 @@ export class modifier_clinkz_death_pact_custom extends BaseModifier {
 
   OnCreated(data: Partial<DeathPactBonus>): void {
     if (!IsServer()) return;
-    this.health = data.health ?? 0;
-    this.damage = data.damage ?? 0;
-    this.SetHasCustomTransmitterData(true);
+    this.applyBonus(data);
   }
 
   OnRefresh(data: Partial<DeathPactBonus>): void {
     if (!IsServer()) return;
-    this.health = data.health ?? 0;
-    this.damage = data.damage ?? 0;
-    this.SendBuffRefreshToClients();
+    this.revertBonus();
+    this.applyBonus(data);
   }
 
-  AddCustomTransmitterData(): DeathPactBonus {
-    return { health: this.health, damage: this.damage };
+  OnDestroy(): void {
+    if (!IsServer()) return;
+    this.revertBonus();
   }
 
-  HandleCustomTransmitterData(data: DeathPactBonus): void {
-    this.health = data.health;
-    this.damage = data.damage;
+  private applyBonus(data: Partial<DeathPactBonus>): void {
+    const parent = this.GetParent();
+    this.health = math.floor(data.health ?? 0);
+    this.damage = math.floor(data.damage ?? 0);
+    parent.SetBaseMaxHealth(parent.GetBaseMaxHealth() + this.health);
+    parent.SetBaseDamageMin(parent.GetBaseDamageMin() + this.damage);
+    parent.SetBaseDamageMax(parent.GetBaseDamageMax() + this.damage);
   }
 
-  DeclareFunctions(): ModifierFunction[] {
-    return [ModifierFunction.EXTRA_HEALTH_BONUS, ModifierFunction.PREATTACK_BONUS_DAMAGE];
-  }
-
-  GetModifierExtraHealthBonus(): number {
-    return this.health;
-  }
-
-  GetModifierPreAttack_BonusDamage(): number {
-    return this.damage;
+  private revertBonus(): void {
+    const parent = this.GetParent();
+    if (parent === undefined || parent.IsNull()) return;
+    parent.SetBaseMaxHealth(parent.GetBaseMaxHealth() - this.health);
+    parent.SetBaseDamageMin(parent.GetBaseDamageMin() - this.damage);
+    parent.SetBaseDamageMax(parent.GetBaseDamageMax() - this.damage);
+    this.health = 0;
+    this.damage = 0;
   }
 }

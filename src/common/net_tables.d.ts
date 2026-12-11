@@ -1,4 +1,5 @@
 import { GamePresetCustomOptions, PlayerInfoDto, PointInfoDto } from '../vscripts/api/player';
+import { CheckInBoardNetTableEntry } from './dto/check-in-board';
 import { DailyTaskNetTableEntry, TaskCandidateDto } from './dto/daily-task';
 import { LotteryDto } from './dto/lottery';
 import { LotteryStatusDto } from './dto/lottery-status';
@@ -59,6 +60,9 @@ declare global {
     server_env: {
       server_env: { is_local_host: number };
     };
+    treasured_shop: {
+      [itemId: string]: TreasuredShopComponent;
+    };
     ending_status: {
       ending_status: { status: number };
       ending_data: { winner_team_id: number };
@@ -81,10 +85,11 @@ declare global {
     lottery_status: {
       [steamAccountID: string]: LotteryStatusDto;
     };
-    // 物品抽奖（藏宝箱触发，瞬时事件，key = playerId）
     lottery_item: {
       [playerId: string]: {
         candidates: LotteryDto[];
+        roundId: number;
+        isAttributeTome: 0 | 1;
         isRefreshed: boolean;
         // 已使用会员积分刷新的次数；每个藏宝箱单独计算，新藏宝箱从 0 开始。
         paidRefreshCount: number;
@@ -135,7 +140,19 @@ declare global {
     daily_task_progress: {
       [playerId: string]: { taskId: string; value: number };
     };
+    // 游戏内签到板：读取状态、本次签到状态与签到板内容，key = playerId，只在玩家打开签到界面后才有
+    check_in_board: {
+      [playerId: string]: CheckInBoardNetTableEntry;
+    };
   }
+}
+
+export interface TreasuredShopComponent {
+  name: string;
+  id: number;
+  cost: number;
+  treasured: number;
+  recipes?: number[][];
 }
 
 export type AlipayOrderStatus =

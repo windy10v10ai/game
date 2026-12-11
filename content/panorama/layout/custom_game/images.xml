@@ -10,6 +10,8 @@
 			<Image id="profileIcon" class="SeqImg" src="file://{images}/custom_game/profile/icon_profile.png" />
 			<Image id="profileAvatarBorderGold" class="SeqImg" src="file://{images}/custom_game/profile/avatar-square-gold-border.png" />
 			<Image id="profileAvatarBorderNormal" class="SeqImg" src="file://{images}/custom_game/profile/avatar-square-normal-border.png" />
+			<Image id="profileEntryAttributes" class="SeqImg" src="file://{images}/custom_game/profile/icon_entry_attributes.png" />
+			<Image id="profileEntryAwaken" class="SeqImg" src="file://{images}/custom_game/profile/icon_entry_awaken.png" />
 			<Image id="memberKofiLogoLong" class="SeqImg" src="file://{images}/custom_game/member/ko-fi-logo-long.png" />
 			<Image id="memberKofiLogoSmall" class="SeqImg" src="file://{images}/custom_game/member/ko-fi-logo-small.png" />
 			<Image id="memberAlipayLogo" class="SeqImg" src="file://{images}/custom_game/member/alipay-logo.png" />
@@ -37,7 +39,87 @@
 			<Image id="snsQqQrCode1" class="SeqImg" src="file://{images}/custom_game/sns/qq_qr_code1.png" />
 			<Image id="snsQqQrCode2" class="SeqImg" src="file://{images}/custom_game/sns/qq_qr_code2.png" />
 			<Image id="websiteIcon" class="SeqImg" src="file://{images}/custom_game/website/icon_website.png" />
+			<Image id="checkInCakeIcon" class="SeqImg" src="file://{images}/custom_game/website/icon_check_in_cake.png" />
+			<Image id="checkInHeader" class="SeqImg" src="file://{images}/custom_game/check_in/check_in_header.png" />
+			<Image id="checkInCardBack" class="SeqImg" src="file://{images}/custom_game/check_in/check_in_card_back.png" />
+			<Image id="checkInResetVoucher" class="SeqImg" src="file://{images}/custom_game/check_in/icon_reset_voucher.png" />
 			<Image id="feedbackIcon" class="SeqImg" src="file://{images}/custom_game/feedback/icon_feedback.png" />
+			<Image id="propertyIconAgi" class="SeqImg" src="file://{images}/custom_game/property/agi.png" />
+			<Image id="propertyIconAmp" class="SeqImg" src="file://{images}/custom_game/property/amp.png" />
+			<Image id="propertyIconAoe" class="SeqImg" src="file://{images}/custom_game/property/aoe.png" />
+			<Image id="propertyIconArmor" class="SeqImg" src="file://{images}/custom_game/property/armor.png" />
+			<Image id="propertyIconAtk" class="SeqImg" src="file://{images}/custom_game/property/atk.png" />
+			<Image id="propertyIconAtkrange" class="SeqImg" src="file://{images}/custom_game/property/atkrange.png" />
+			<Image id="propertyIconAtkspeed" class="SeqImg" src="file://{images}/custom_game/property/atkspeed.png" />
+			<Image id="propertyIconCastrange" class="SeqImg" src="file://{images}/custom_game/property/castrange.png" />
+			<Image id="propertyIconCd" class="SeqImg" src="file://{images}/custom_game/property/cd.png" />
+			<Image id="propertyIconDmgreduce" class="SeqImg" src="file://{images}/custom_game/property/dmgreduce.png" />
+			<Image id="propertyIconEvasion" class="SeqImg" src="file://{images}/custom_game/property/evasion.png" />
+			<Image id="propertyIconFlying" class="SeqImg" src="file://{images}/custom_game/property/flying.png" />
+			<Image id="propertyIconHpregen" class="SeqImg" src="file://{images}/custom_game/property/hpregen.png" />
+			<Image id="propertyIconInt" class="SeqImg" src="file://{images}/custom_game/property/int.png" />
+			<Image id="propertyIconLifesteal" class="SeqImg" src="file://{images}/custom_game/property/lifesteal.png" />
+			<Image id="propertyIconMagicres" class="SeqImg" src="file://{images}/custom_game/property/magicres.png" />
+			<Image id="propertyIconMove" class="SeqImg" src="file://{images}/custom_game/property/move.png" />
+			<Image id="propertyIconMpregen" class="SeqImg" src="file://{images}/custom_game/property/mpregen.png" />
+			<Image id="propertyIconMslimit" class="SeqImg" src="file://{images}/custom_game/property/mslimit.png" />
+			<Image id="propertyIconSkillpoint" class="SeqImg" src="file://{images}/custom_game/property/skillpoint.png" />
+			<Image id="propertyIconSlowimmune" class="SeqImg" src="file://{images}/custom_game/property/slowimmune.png" />
+			<Image id="propertyIconSpelllifesteal" class="SeqImg" src="file://{images}/custom_game/property/spelllifesteal.png" />
+			<Image id="propertyIconStatusres" class="SeqImg" src="file://{images}/custom_game/property/statusres.png" />
+			<Image id="propertyIconStr" class="SeqImg" src="file://{images}/custom_game/property/str.png" />
+			<Image id="propertyIconTruestrike" class="SeqImg" src="file://{images}/custom_game/property/truestrike.png" />
+			<Image id="propertyIconVision" class="SeqImg" src="file://{images}/custom_game/property/vision.png" />
+			<Image id="legacyAfdian" class="SeqImg" src="file://{images}/custom_game/afdian.png" />
+			<Image id="legacyBattlepassChargePoint" class="SeqImg" src="file://{images}/custom_game/battlepass/charge_point.png" />
+			<Image id="legacyBattlepassPtsEarned" class="SeqImg" src="file://{images}/custom_game/battlepass/pts_earned.png" />
+			<Image id="legacyButtonAudioOff" class="SeqImg" src="file://{images}/custom_game/button_audio_off.png" />
+			<Image id="legacyButtonAudioOn" class="SeqImg" src="file://{images}/custom_game/button_audio_on.png" />
+			<Image id="legacyDisableHelpOff" class="SeqImg" src="file://{images}/custom_game/disable_help_off.png" />
+			<Image id="legacyDisableHelpOn" class="SeqImg" src="file://{images}/custom_game/disable_help_on.png" />
+			<Image id="legacyGamemode" class="SeqImg" src="file://{images}/custom_game/gamemode.png" />
+			<Image id="legacyIconArmor" class="SeqImg" src="file://{images}/custom_game/icon_armor.png" />
+			<Image id="legacyIconDamage" class="SeqImg" src="file://{images}/custom_game/icon_damage.png" />
+			<Image id="legacyIconDisconnect" class="SeqImg" src="file://{images}/custom_game/icon_disconnect.png" />
+			<Image id="legacyMuteVoiceOff" class="SeqImg" src="file://{images}/custom_game/mute_voice_off.png" />
+			<Image id="legacyMuteVoiceOn" class="SeqImg" src="file://{images}/custom_game/mute_voice_on.png" />
+			<Image id="legacyShareHeroOff" class="SeqImg" src="file://{images}/custom_game/share_hero_off.png" />
+			<Image id="legacyShareHeroOn" class="SeqImg" src="file://{images}/custom_game/share_hero_on.png" />
+			<Image id="legacyShareUnitOff" class="SeqImg" src="file://{images}/custom_game/share_unit_off.png" />
+			<Image id="legacyShareUnitOn" class="SeqImg" src="file://{images}/custom_game/share_unit_on.png" />
+			<Image id="legacyHeroesIconsBrewmaster" class="SeqImg" src="file://{images}/heroes/icons/npc_dota_hero_brewmaster.png" />
+			<Image id="legacyHeroesIconsBroodmother" class="SeqImg" src="file://{images}/heroes/icons/npc_dota_hero_broodmother.png" />
+			<Image id="legacyHeroesIconsChen" class="SeqImg" src="file://{images}/heroes/icons/npc_dota_hero_chen.png" />
+			<Image id="legacyHeroesIconsDarkSeer" class="SeqImg" src="file://{images}/heroes/icons/npc_dota_hero_dark_seer.png" />
+			<Image id="legacyHeroesIconsMeepo" class="SeqImg" src="file://{images}/heroes/icons/npc_dota_hero_meepo.png" />
+			<Image id="legacyHeroesIconsPangolier" class="SeqImg" src="file://{images}/heroes/icons/npc_dota_hero_pangolier.png" />
+			<Image id="legacyHeroesIconsPhantomLancer" class="SeqImg" src="file://{images}/heroes/icons/npc_dota_hero_phantom_lancer.png" />
+			<Image id="legacyHeroesIconsTechiesAlt1" class="SeqImg" src="file://{images}/heroes/icons/npc_dota_hero_techies_alt1.png" />
+			<Image id="legacyHeroesIconsTechies" class="SeqImg" src="file://{images}/heroes/icons/npc_dota_hero_techies.png" />
+			<Image id="legacyHeroesIconsVisage" class="SeqImg" src="file://{images}/heroes/icons/npc_dota_hero_visage.png" />
+			<Image id="legacyHeroesBrewmasterCustom" class="SeqImg" src="file://{images}/heroes/npc_dota_hero_brewmaster_custom.png" />
+			<Image id="legacyHeroesBroodmotherCustom" class="SeqImg" src="file://{images}/heroes/npc_dota_hero_broodmother_custom.png" />
+			<Image id="legacyHeroesChenCustom" class="SeqImg" src="file://{images}/heroes/npc_dota_hero_chen_custom.png" />
+			<Image id="legacyHeroesDarkSeerCustom" class="SeqImg" src="file://{images}/heroes/npc_dota_hero_dark_seer_custom.png" />
+			<Image id="legacyHeroesMeepoCustom" class="SeqImg" src="file://{images}/heroes/npc_dota_hero_meepo_custom.png" />
+			<Image id="legacyHeroesPangolierCustom" class="SeqImg" src="file://{images}/heroes/npc_dota_hero_pangolier_custom.png" />
+			<Image id="legacyHeroesPhantomLancerCustom" class="SeqImg" src="file://{images}/heroes/npc_dota_hero_phantom_lancer_custom.png" />
+			<Image id="legacyHeroesTechiesCustom" class="SeqImg" src="file://{images}/heroes/npc_dota_hero_techies_custom.png" />
+			<Image id="legacyHeroesVisageCustom" class="SeqImg" src="file://{images}/heroes/npc_dota_hero_visage_custom.png" />
+			<Image id="legacyHeroesSelectionBrewmaster" class="SeqImg" src="file://{images}/heroes/selection/npc_dota_hero_brewmaster.png" />
+			<Image id="legacyHeroesSelectionBroodmother" class="SeqImg" src="file://{images}/heroes/selection/npc_dota_hero_broodmother.png" />
+			<Image id="legacyHeroesSelectionChen" class="SeqImg" src="file://{images}/heroes/selection/npc_dota_hero_chen.png" />
+			<Image id="legacyHeroesSelectionDarkSeer" class="SeqImg" src="file://{images}/heroes/selection/npc_dota_hero_dark_seer.png" />
+			<Image id="legacyHeroesSelectionMeepo" class="SeqImg" src="file://{images}/heroes/selection/npc_dota_hero_meepo.png" />
+			<Image id="legacyHeroesSelectionPangolier" class="SeqImg" src="file://{images}/heroes/selection/npc_dota_hero_pangolier.png" />
+			<Image id="legacyHeroesSelectionPhantomLancer" class="SeqImg" src="file://{images}/heroes/selection/npc_dota_hero_phantom_lancer.png" />
+			<Image id="legacyHeroesSelectionTechies" class="SeqImg" src="file://{images}/heroes/selection/npc_dota_hero_techies.png" />
+			<Image id="legacyHeroesSelectionVisage" class="SeqImg" src="file://{images}/heroes/selection/npc_dota_hero_visage.png" />
+			<Image id="legacySpelliconsPangolierGyroshell" class="SeqImg" src="file://{images}/spellicons/pangolier_gyroshell.png" />
+			<Image id="legacySpelliconsPangolierGyroshellStop" class="SeqImg" src="file://{images}/spellicons/pangolier_gyroshell_stop.png" />
+			<Image id="legacySpelliconsPangolierShieldCrash" class="SeqImg" src="file://{images}/spellicons/pangolier_shield_crash.png" />
+			<Image id="legacySpelliconsPangolierSwashbuckle" class="SeqImg" src="file://{images}/spellicons/pangolier_swashbuckle.png" />
+			<Image id="legacyXClose" class="SeqImg" src="file://{images}/x_close.png" />
 		</Panel>
 	</Panel>
 </root>

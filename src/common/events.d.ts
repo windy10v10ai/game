@@ -23,8 +23,8 @@ interface CustomGameEventDeclarations {
   save_bind_ability_key: SaveBindAbilityKeyEventData;
   save_game_preset: SaveGamePresetEventData;
   lottery_reset_ability: LotteryRefreshEventData;
-  lottery_pick_item: LotteryPickItemEventData;
-  lottery_refresh_item: Record<string, never>;
+  lottery_pick_item: LotteryItemPickEventData;
+  lottery_refresh_item: { roundId: number };
   lottery_pick_passive_tome: LotteryPickItemEventData;
   lottery_refresh_passive_tome: Record<string, never>;
   lottery_forget_passive_tome: LotteryForgetPassiveTomeEventData;
@@ -53,6 +53,9 @@ interface CustomGameEventDeclarations {
   dailytask_select_candidate: DailyTaskSelectCandidateEventData;
   dailytask_refresh_candidates: Record<string, never>;
   dailytask_load_history: Record<string, never>;
+
+  check_in_board_load: Record<string, never>;
+  check_in_board_check_in: Record<string, never>;
 
   api_html_proxy_ready: ApiHtmlProxyReadyEventData;
   api_html_proxy_ack: ApiHtmlProxyReadyEventData;
@@ -151,6 +154,10 @@ interface LotteryPickEventData {
 
 interface LotteryRefreshEventData {
   type: string;
+}
+
+interface LotteryItemPickEventData extends LotteryPickItemEventData {
+  roundId: number;
 }
 
 interface LotteryPickItemEventData {

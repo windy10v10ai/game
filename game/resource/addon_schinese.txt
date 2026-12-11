@@ -105,9 +105,37 @@
 		"website_local_host_notice"		"属性加点和觉醒请在网站完成，点击刷新后生效。"
 		"website_local_host_notice_offline"		"属性加点和觉醒请在网站完成，地图下次更新后生效。"
 		"website_open_button"				"前往网站"
-		"website_open_property_button"		"前往网站"
 		"website_open_awaken_button"		"网站觉醒"
+		"check_in_button_tooltip"			"6周年签到活动<br>12月每天签到领奖励"
 		"player_info_refresh"				"刷新"
+
+		// 游戏内签到
+		"check_in_title"							"6周年签到活动"
+		"check_in_subtitle"						"感谢一路同行"
+		"check_in_total_caption"					"累计签到天数"
+		"check_in_refresh"						"每天早上8点刷新（北京时间）"
+		"check_in_today"							"今天"
+		"check_in_today_reward"					"今日奖励"
+		"check_in_rare"							"稀有"
+		"check_in_unit_season"					"勇士积分"
+		"check_in_unit_member"					"会员积分"
+		"check_in_plaque_tap"						"点今天的格子签到"
+		"check_in_plaque_today_prize"				"今天签到就能领取<font color='#f0c96a'>{prize}</font>"
+		"check_in_plaque_next"					"还有<b>{days}</b>天，可以领取<font color='#f0c96a'>{prize}</font>"
+		"check_in_prize_member"					"{days}天会员"
+		"check_in_prize_member_short"				"{days}天会员"
+		"check_in_prize_voucher"					"洗点券"
+		"check_in_prize_voucher_short"			"洗点券"
+		"check_in_tip_season"						"第{n}次签到，获得{amount}勇士积分"
+		"check_in_tip_member"						"第{n}次签到，获得{amount}会员积分"
+		"check_in_tip_prize_done"					"第{n}次签到，领取了{prize}"
+		"check_in_tip_prize_locked"				"累计签到{n}天，可以领取{prize}"
+		"check_in_checking"						"正在签到…"
+		"check_in_failed"							"签到失败，请重试"
+		"check_in_complete"						"本月已签满"
+		"check_in_loading"						"数据加载中"
+		"check_in_load_failed"					"数据加载失败"
+		"check_in_go_website"						"去官网签到"
 
 		// 相关链接
 		"anime_version_button"			"二次元版"
@@ -124,10 +152,10 @@
 		"loading_faq_players_instant_revive_answer"		"玩家数超过 6 名，场上幻象或召唤单位过多，或在自定义模式中选择秒活等极端设置，都会明显增加服务器负担并导致卡顿。"
 		"loading_faq_illusions_summons_question"		"部分幻象和召唤技能已削弱或移除"
 		"loading_faq_illusions_summons_answer"			"幻象和大量召唤单位会明显增加卡顿，因此相关技能已削弱或移除。"
-		"loading_faq_launch_mode_question"			"游廊开局能记录积分吗？"
-		"loading_faq_launch_mode_answer"				"可以。游廊和启动器开局都能正常记录积分。偶尔连不上服务器时会进入离线模式，沿用之前的数据。"
+		"loading_faq_launch_mode_question"			"从游廊启动能记录积分吗？"
+		"loading_faq_launch_mode_answer"				"可以。两种启动方式都能正常记录积分。偶尔连不上服务器时会进入离线模式，沿用之前的数据。"
 		"loading_faq_pause_question"				"暂停时间可以延长吗？"
-		"loading_faq_pause_answer"				"从游廊开局可以。用启动器开局时游戏跑在服务器主机上，暂停时间无法延长，需要长时间暂停请从游廊开局。"
+		"loading_faq_pause_answer"				"从游廊启动可以。用启动器启动时游戏跑在服务器主机上，暂停时间无法延长，需要长时间暂停请从游廊启动。"
 		"loading_faq_attributes_question"			"加的属性点什么时候生效？"
 		"loading_faq_attributes_answer"				"大多数属性会在英雄达到 2、4、6 级等时逐级生效，详情请查看属性面板说明。"
 		"loading_faq_hero_bounty_question"			"击杀英雄提示的金币，和实际到账一致吗？"
@@ -211,70 +239,8 @@
 		//			数据面板 Data Panel
 		//
 		///////////////////////////////////////////////////
-		"data_panel_button"				"主页"
 		"data_panel_member_point"		"会员积分 (可用/总数)"
 		"data_panel_season_point"		"勇士积分 (可用/总数)"
-		"data_panel_property_point"		"属性点 (可用/总数)"
-		"data_panel_point_total_prefix"	"累计"
-		"data_panel_season_point_tooltip"	"<font color='#9B5DE0'>累计勇士积分：{total}</font>，决定勇士等级与属性点，只增不减，任何花费都不会让它下降。"
-		"data_panel_member_point_tooltip"	"<font color='#FFD700'>累计会员积分：{total}</font>，决定会员等级与属性点，只增不减，任何花费都不会让它下降。"
-
-		"data_panel_data_button"		"数据"
-		"data_panel_property_button"	"属性"
-		"data_panel_property_list"		"添加属性"
-		"data_panel_property_reset"		"重置属性"
-
-		"data_panel_season_level"		"勇士等级"
-		"data_panel_season_level_tooltip"		"通过<font color='#9B5DE0'>累计勇士积分</font>提升等级，每升一级即可获得1点属性点<br>可在<font color='#FFD700'>属性</font>面板中用于升级英雄属性。<br>每提升一级，升级所需经验增加<font color='#FFD700'>100</font>点。"
-		"data_panel_member_level"		"会员等级"
-		"data_panel_member_level_tooltip"		"通过<font color='#FFD700'>累计会员积分</font>提升等级，每升一级即可获得1点属性点<br>可在<font color='#FFD700'>属性</font>面板中用于升级英雄属性。<br>每提升一级，升级所需经验增加<font color='#FFD700'>50</font>点。"
-		"data_panel_level_progress"		"升级进度"
-		"data_panel_link_rule"			"经验属性规则说明"
-
-		"reset_property_use_season_point"		"消耗2000可用勇士积分重置<br>(不会降低等级)"
-		"reset_property_use_member_point"		"消耗1000可用会员积分重置<br>(不会降低等级)"
-
-		"data_panel_player_property_label"		"使用属性点增强英雄。加点永久保留，每一局都带着。"
-		"data_panel_player_property_label_2"		"本地主机无法加点，请使用服务器主机进行游戏。"
-		"data_panel_player_property_label_3"		"英雄每2级将激活1级属性"
-		"data_panel_player_property_label_3_tooltip"		"英雄将在2，4，6，8，10，12，14，16级时，获得相应效果，直至该属性的最高等级。<br>如，施法距离点了2次+50时，英雄在2级时获得+25，4级时获得+50的效果。<br>部分属性除外"
-
-		"data_panel_player_property_cooldown_percentage"		"冷却时间 ( % )"
-		"data_panel_player_property_cast_range_bonus_stacking"	"施法距离"
-		"data_panel_player_property_aoe_bonus_constant_stacking"	"作用范围"
-		"data_panel_player_property_spell_amplify_percentage"	"技能增强 ( % )"
-		"data_panel_player_property_status_resistance_stacking"	"状态抗性 ( % )"
-		"data_panel_player_property_evasion_constant"			"闪避 ( % )"
-		"data_panel_player_property_magical_resistance_bonus"	"魔法抗性 ( % )"
-		"data_panel_player_property_incoming_damage_percentage"	"伤害减免 ( % )"
-		"data_panel_player_property_attack_range_bonus"			"攻击距离 (仅远程英雄)"
-		"data_panel_player_property_physical_armor_bonus"		"物理护甲"
-		"data_panel_player_property_preattack_bonus_damage"		"攻击力"
-		"data_panel_player_property_attackspeed_bonus_constant"	"攻击速度"
-		"data_panel_player_property_stats_strength_bonus"		"力量"
-		"data_panel_player_property_stats_agility_bonus"		"敏捷"
-		"data_panel_player_property_stats_intellect_bonus"		"智力"
-		"data_panel_player_property_health_regen_percentage"	"最大生命回复 ( % )"
-		"data_panel_player_property_mana_regen_total_percentage"	"最大魔法回复 ( % )"
-		"data_panel_player_property_lifesteal"					"攻击吸血 ( % )"
-		"data_panel_player_property_spell_lifesteal"			"技能吸血 ( % )"
-		"data_panel_player_property_movespeed_bonus_constant"	"移动速度"
-		"data_panel_player_property_ignore_movespeed_limit"		"无视移速上限"
-		"data_panel_player_property_cannot_miss"				"克敌机先"
-		"data_panel_player_property_flying"						"飞行状态"
-		"data_panel_player_property_slow_immune"				"减速免疫"
-		"data_panel_player_property_skill_points_bonus"			"额外技能点"
-		"data_panel_player_property_bonus_vision"				"额外视野"
-
-		"data_panel_player_property_tooltip"					"英雄每2级即可获得相应效果，直至该属性的最高等级。"
-		"data_panel_player_property_skill_points_bonus_tooltip"	"英雄每4级即可获得相应效果，直至该属性的最高等级。"
-		"data_panel_player_property_except_tooltip"				"英雄1级即可获得全部效果"
-
-		"data_panel_player_property_value"				"数值"
-		"data_panel_player_property_level"				"等级"
-		"data_panel_player_property_level_up"			"升1级"
-		"data_panel_player_property_level_up_X"			"使用X点属性点升级"
-		"data_panel_player_property_level_up_to_X"		"升至X级"
 
 		///////////////////////////////////////////////////
 		//
@@ -309,6 +275,8 @@
 		"lottery_tooltip_ability_reset_not_picked"				"技能尚未选择"
 
 		"lottery_item_header"									"宝箱开启！选择你的奖励"
+		"lottery_item_attribute_header"				"选择一本属性书"
+		"dota_hud_error_treasure_attribute_tome_invalid_caster"				"只能由自己的英雄使用"
 		"lottery_passive_tome_header"							"选择一个被动技能"
 		"lottery_forget_passive_tome_header"					"选择要遗忘的被动技能"
 		"lottery_forget_passive_tome_cancel"					"取消"
@@ -350,6 +318,63 @@
 		"profile_point_member_tooltip"		"可用会员积分：可用于永久觉醒英雄、刷新抽奖等。<br>累计会员积分：决定会员等级与属性点，只增不减，任何花费都不会让它下降。"
 		"profile_point_useable_prefix"		"可用"
 		"profile_point_total_fmt"			"/ 累计 {n}"
+
+		// 属性 Tab
+		"profile_tab_attributes"					"属性"
+		"profile_attr_usable"					"可用属性点"
+		"profile_attr_total_fmt"					"共{n}"
+		"profile_attr_hint_left_title"				"还有点数没加"
+		"profile_attr_hint_left_desc"				"去网站加点，回来点刷新"
+		"profile_attr_hint_done_title"				"点数都用完了"
+		"profile_attr_hint_done_desc"				"勇士等级或会员等级升级后还会再给"
+		"profile_attr_updated"					"已更新"
+		"profile_attr_website_button"				"网站加点"
+		"profile_attr_group_instant_title"			"英雄1级起生效"
+		"profile_attr_group_instant_hint"			"不看英雄等级，进游戏就是全部数值"
+		"profile_attr_group_scaling_title"			"随英雄升级解锁"
+		"profile_attr_group_scaling_hint"			"英雄每2级解锁1级，英雄1级时这些属性还没有数值"
+		"profile_attr_group_skill_title"				"额外技能点"
+		"profile_attr_group_skill_hint"				"解锁比别的属性慢一倍：英雄每4级才到手1点"
+		"profile_attr_max"					"满级"
+		"profile_attr_active"					"已激活"
+		"profile_attr_inactive"					"未激活"
+		"profile_attr_skill_value_fmt"				"+{v}点"
+		"profile_attr_property_cooldown_percentage"		"冷却时间"
+		"profile_attr_property_movespeed_bonus_constant"		"移动速度"
+		"profile_attr_property_bonus_vision"			"额外视野"
+		"profile_attr_property_aoe_bonus_constant_stacking"	"作用范围"
+		"profile_attr_property_health_regen_percentage"		"最大生命回复"
+		"profile_attr_property_mana_regen_total_percentage"	"最大魔法回复"
+		"profile_attr_property_ignore_movespeed_limit"		"无视移速上限"
+		"profile_attr_property_cannot_miss"			"克敌机先"
+		"profile_attr_property_flying"				"飞行状态"
+		"profile_attr_property_slow_immune"			"减速免疫"
+		"profile_attr_property_cast_range_bonus_stacking"	"施法距离"
+		"profile_attr_property_spell_amplify_percentage"		"技能增强"
+		"profile_attr_property_status_resistance_stacking"	"状态抗性"
+		"profile_attr_property_evasion_constant"			"闪避"
+		"profile_attr_property_magical_resistance_bonus"		"魔法抗性"
+		"profile_attr_property_incoming_damage_percentage"	"伤害减免"
+		"profile_attr_property_attack_range_bonus"		"攻击距离（仅远程英雄）"
+		"profile_attr_property_physical_armor_bonus"		"物理护甲"
+		"profile_attr_property_preattack_bonus_damage"		"攻击力"
+		"profile_attr_property_attackspeed_bonus_constant"	"攻击速度"
+		"profile_attr_property_stats_strength_bonus"		"力量"
+		"profile_attr_property_stats_agility_bonus"		"敏捷"
+		"profile_attr_property_stats_intellect_bonus"		"智力"
+		"profile_attr_property_lifesteal"			"攻击吸血"
+		"profile_attr_property_spell_lifesteal"			"技能吸血"
+		"profile_attr_property_skill_points_bonus"		"额外技能点"
+
+		// 个人中心 战绩 玩家卡
+		"profile_level_battle"					"勇士等级"
+		"profile_level_member"					"会员等级"
+		"profile_level_remaining_fmt"				"距{level}级还差{n}"
+		"profile_entry_attributes"				"属性点"
+		"profile_entry_attributes_left_fmt"			"可用{n}，共{total}"
+		"profile_entry_attributes_done"				"已全部加点"
+		"profile_entry_awaken"					"英雄觉醒"
+		"profile_entry_awaken_fmt"				"已觉醒{n}，共{total}"
 
 		// 觉醒
 		"awaken_intro_title"				"觉醒石"
@@ -1290,6 +1315,7 @@
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note0"									"旋风攻击可以触发暴击和攻击特效，也会被闪避。"
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note1"									"同一目标在最近 %repeat_block_count% 次攻击内不会再次被选中，没有其他目标时除外。"
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note2"									"缴械、眩晕、妖术或持续施法期间暂停攻击。不会攻击建筑、守卫、无敌、隐身或视野外单位。"
+		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note3"									"每次旋风期间，25 级天赋的击杀减冷却只生效一次。"
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_duration"									"持续时间："
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_attacks_per_second"							"每秒攻击次数："
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_damage_reduction"								"%攻击伤害降低："
@@ -1364,9 +1390,18 @@
 		"DOTA_Tooltip_modifier_special_bonus_unique_clinkz_death_pact_awaken"		"<font color='#d000ff'>死亡契约 觉醒</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_clinkz_death_pact_awaken_Description"		"死亡契约吞噬目标时，获得等于其最大生命值 <font color='#FFFFFF'><b>100%%</b></font> 的最大生命和 <font color='#FFFFFF'><b>25%%</b></font> 的攻击力。对应的 15 级天赋额外提供 <font color='#FFFFFF'><b>300</b></font> 最大生命。<br>死亡契约达到 <font color='#FFFFFF'><b>4</b></font> 级时，每格充能的恢复时间缩短为 <font color='#FFFFFF'><b>35</b></font> 秒。"
 		"DOTA_Tooltip_modifier_clinkz_death_pact_custom"		"死亡契约"
-		"DOTA_Tooltip_modifier_clinkz_death_pact_custom_Description"		"最大生命提高 %dMODIFIER_PROPERTY_EXTRA_HEALTH_BONUS% 点，攻击力提高 %dMODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE% 点。"
+		"DOTA_Tooltip_modifier_clinkz_death_pact_custom_Description"		"最大生命和攻击力按吞噬目标的最大生命值提高。"
 		"DOTA_Tooltip_ability_special_bonus_unique_clinkz_death_pact_ancient"		"死亡契约可吞噬远古野怪"
 		"dota_hud_error_clinkz_death_pact_creep_level"		"目标等级过高"
+
+		// 英雄 裂魂人觉醒
+		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots"						"<font color='#d000ff'>裂魂人 觉醒</font>"
+		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots_Description"			"身上移速最高的一双鞋，每点固定移速提高 <font color='#FFFFFF'><b>1%%</b></font> 基础攻击力，吞噬急速之翼后仍计入。"
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken"							"<font color='#d000ff'>暗影冲刺 觉醒</font>"
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_SummaryDescription"	"鞋子百分比攻击力，暗影冲刺可以点地面自由冲刺。"
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_Description"				"裂魂人盯紧一个敌方单位，开始无视一切物体的冲刺，起始为%min_movespeed_bonus_pct%%%额外移速，%windup_time%秒后达到最大速度。<br><br>途中经过的所有敌方单位和目标单位都将受到巨力重击。如果目标单位在到达前阵亡，裂魂人将他的目标改为原路径上最近的一个敌方单位。<br><br><font color='#d000ff'>觉醒强化：</font><br>身上移速最高的一双鞋，每点固定移速提高 <font color='#FFFFFF'><b>1%%</b></font> 基础攻击力，吞噬急速之翼后仍计入。<br><font color='#FFFFFF'><b>点击地面</b></font>后，沿该方向冲到最远处。途中<font color='#FFFFFF'><b>右键点击地面或小地图</b></font>可以改变方向。<br>冲刺期间获得<font color='#FFCC66'>减益免疫</font>和%spell_reduce%%%魔法抗性。"
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_movement_speed"		"冲刺移速加成："
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_stun_duration"		"<font color='#2dd5e4'>眩晕</font>时间："
 
 		// 英雄 水人觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade"		"<font color='#d000ff'>变体精灵 觉醒</font>"
@@ -2484,7 +2519,7 @@
 		"DOTA_Tooltip_modifier_item_wings_of_haste_consumed"							"急速之翼"
 		"DOTA_Tooltip_modifier_item_wings_of_haste_consumed_Description"			"永久获得%dMODIFIER_PROPERTY_MOVESPEED_BONUS_UNIQUE%移动速度，%dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%攻击速度，%dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT%生命恢复和%dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT%魔法恢复加成。"
 		"DOTA_Tooltip_ability_item_wings_of_haste"										"急速之翼"
-		"DOTA_Tooltip_ability_item_wings_of_haste_Description"						"<h1>使用：永久升级</h1>消耗急速之翼永久获得 %bonus_movement_speed% 移动速度, %bonus_attack_speed% 攻击速度, %bonus_health_regen% 生命恢复, %bonus_mana_regen% 魔法恢复。"
+		"DOTA_Tooltip_ability_item_wings_of_haste_Description"						"<h1>使用：永久升级</h1>消耗急速之翼永久获得 %bonus_movement_speed% 移动速度, %bonus_attack_speed% 攻击速度, %bonus_health_regen% 生命恢复, %bonus_mana_regen% 魔法恢复。\n可以对友方英雄使用。每名英雄只能吞噬一次急速之翼，用过珍藏·快男的馈赠也算吞噬过。"
 		"DOTA_Tooltip_ability_item_wings_of_haste_Lore"								"Wings that grant swift retribution in battle."
 		"DOTA_Tooltip_ability_item_wings_of_haste_bonus_movement_speed"				"+$move_speed"
 		"DOTA_Tooltip_ability_item_wings_of_haste_bonus_attack_speed"			"+$attack"
@@ -2692,6 +2727,14 @@
 		"DOTA_Tooltip_ability_item_skadi_2_bonus_health"						"+$health"
 		"DOTA_Tooltip_ability_item_skadi_2_bonus_mana"							"+$mana"
 
+		// item_echo_sabre_2_copy
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy"						"<font color='#B87333'>珍藏·音速战刃</font>"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_Description"		"<h1>被动：音速连击</h1>近战攻击可以快速攻击两次。两次攻击都将减缓%movement_slow%%%移动速度，每次持续%slow_duration%秒。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_Lore"			"只要我出手够快，你就捕捉不到我的动作。"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_strength"		"+$str"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_mana_regen"		"+$mana_regen"
+
 		// item_echo_sabre_2 回音刀2
 		"DOTA_Tooltip_Ability_item_echo_sabre_2"				"音速战刃"
 		"DOTA_Tooltip_Ability_item_echo_sabre_2_Description"			        "<h1>被动：音速连击</h1>近战攻击可以快速攻击两次。两次攻击都将减缓%movement_slow%%%移动速度，每次持续%slow_duration%秒。"
@@ -2771,7 +2814,15 @@
 		"DOTA_Tooltip_ability_item_essence_distiller_2_bonus_all_stats"		"+$all"
 		"DOTA_Tooltip_ability_item_essence_distiller_2_bonus_mana"			"+$mana"
 
-		// hydras_breath_2 九头蛇神之息
+		// item_hydras_breath_copy
+		"DOTA_Tooltip_ability_item_hydras_breath_copy"						"<font color='#B87333'>珍藏·怪蛇之息</font>"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_Description"		"<h1>被动：瘴毒</h1>攻击会使目标中毒，每秒造成目标%poison_damage_per_second%%%最大生命值的魔法伤害，持续%poison_duration%秒。\n\n<h1>被动：多头一体</h1>远程攻击有%proc_chance%%%的概率向非原攻击目标的前方%secondary_target_angle%度角内、攻击距离+%secondary_target_range_bonus%距离内的最多%count%个附近敌人发射额外弹道。额外弹道造成%base_proc_dmg% + %proc_dmg_pct%%%普通攻击伤害，并且不会触发瘴毒除外的击中效果。主攻击造成%base_proc_dmg% + %proc_dmg_pct_primary_tooltip%%%普通攻击伤害。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_Note0"			"来自金箍棒、魔龙枪和升级物品的攻击距离加成不会叠加。"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_strength"		"+$str"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_agility"		"+$agi"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_base_attack_range"		"+$attack_range"
+
 		"DOTA_Tooltip_Ability_item_hydras_breath_2"				"<font color='#e03e2e'>神器·千年毒蛟之息</font>"
 		"DOTA_Tooltip_Ability_item_hydras_breath_2_strength"				"+$str"
 		"DOTA_Tooltip_Ability_item_hydras_breath_2_agility"				"+$agi"
@@ -2874,24 +2925,13 @@
 
 		// item_abyssal_blade_v2 一闪
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2"									"一闪"
-		"DOTA_Tooltip_ability_item_abyssal_blade_v2_description"						"<h1>主动：一闪</h1>瞬移到目标面前，并将其击晕%stun_m%秒，造成%active_damage_base%+%active_damage_multi%x[英雄力量]的纯粹伤害。<br><br>施法距离：%abilitycastrange%\n<h1>被动：<font color='#F19B8F'>圣嘉然之力</font></h1>攻击目标时，近战有%ch_m%%% ，远程有%ch_r%%% 概率将其击晕%stun%秒，并额外造成%damatt%点物理伤害。\n<h1>被动：<font color='#f15b47'>萧瑟</font></h1>受到物理攻击时，有%block_chance%%%概率格挡%block_damage%点伤害。"
+		"DOTA_Tooltip_ability_item_abyssal_blade_v2_description"						"<h1><font color='#FFFF00'>主动：一闪</font></h1>瞬移到目标面前，并将其<font color='#2DD5E4'>击晕</font>%stun_m%秒，造成%active_damage_base%+%active_damage_multi%x[英雄力量]的<font color='#FFE56E'>纯粹伤害</font>。<br><br>施法距离：%abilitycastrange%\n<h1><font color='#F19B8F'>被动：圣嘉然之力</font></h1>攻击目标时，近战有%bash_chance_melee%%%，远程有%bash_chance_ranged%%%概率将其<font color='#2DD5E4'>击晕</font>%bash_duration%秒，并额外造成%bonus_chance_damage%点物理伤害。\n<h1><font color='#f15b47'>被动：萧瑟</font></h1>受到物理攻击时，有%block_chance%%%概率格挡%block_damage%点伤害。"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_Lore"                  				"天空一声巨响，老子闪亮登场"
-		"DOTA_Tooltip_modifier_item_abyssal_blade_v2_debuff"							"眩晕"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_damage"						"+$damage"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_strength"						"+$str"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_health"						"+$health"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_health_regen"					"+$hp_regen"
 
-		// item_heavens_halberd_v2 天堂2
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2"                      				"无锋战戟"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_description"							"<h1><font color='#FFFF00'>主动：天堂冲击</font></h1>以自身为中心对%knockback_range%范围内单位进行缴械，并产生击退效果，击退%knockback_distance%码，缴械持续时间：%disarm_con_base%+英雄当前力量/%disarm_con_per_str%秒,最长为%disarm_con_max%秒。\n<h1><font color='#FFFF00'>被动：以战止战</font></h1>普攻有%attch%%%概率对目标缴械%disarm%秒，每5秒可以触发一次。"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_bonus_evasion"						"%+$evasion"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_status_resistance"					"%+状态抗性"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_hp_regen_amp"							"%+$restoration_amp"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_spell_resist"							"%+$spell_resist"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_spell_lifesteal"					    "%+$spell_lifesteal"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_mana_re"					    		"+$mana_regen"
 
 		// item_adi_king 阿迪王
 		"DOTA_Tooltip_ability_item_adi_king"										"阿迪王"
@@ -2919,15 +2959,15 @@
 
 		// item_blue_fantasy 苍蓝幻想
 		"DOTA_Tooltip_ability_item_blue_fantasy"									"苍蓝幻想"
-		"DOTA_Tooltip_ability_item_blue_fantasy_description"						"<h1><font color='#FFFF00'>主动：毁灭终曲</font></h1>施加持续%mute_duration%秒的<font color='#f15b47'>被动破坏，装备禁用，闪避失效</font>的负面效果。<br><br>持续驱散目标身上的增益效果，降低%slow_pct%%%移速，%attack_slow%攻速，生命回复和治疗降低%hp_regen_reduction%%%。<br><br>目标每秒受到自身最大生命值<font color='#ffcc33'>%max_hp_dmg_pct%%%</font>的纯粹伤害。\n<h1>被动：蚕食进行曲</h1>每次攻击燃烧目标 %mana_base% 点魔法并造成等量的物理伤害。(多件物品不叠加)"
-		"DOTA_Tooltip_ability_item_blue_fantasy_int"								"+$int"
-		"DOTA_Tooltip_ability_item_blue_fantasy_agi"								"+$agi"
+		"DOTA_Tooltip_ability_item_blue_fantasy_description"						"<h1><font color='#FFFF00'>主动：毁灭终曲</font></h1>施加持续%mute_duration%秒的<font color='#f15b47'>被动破坏，装备禁用，闪避失效</font>的负面效果。<br><br>持续驱散目标身上的增益效果，降低%slow_pct%%%移速，%attack_slow%攻速，生命回复和治疗降低%hp_regen_reduction%%%。<br><br>目标每秒受到自身最大生命值<font color='#ffcc33'>%max_hp_dmg_pct%%%</font>的<font color='#FFE56E'>纯粹伤害</font>。\n<h1><font color='#5CB8FF'>被动：蚕食进行曲</font></h1>每次攻击燃烧目标%feedback_mana_burn%点魔法并造成等量的物理伤害。"
+		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_intellect"								"+$int"
+		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_agility"								"+$agi"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_damage"						"+$damage"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_armor"						"+$armor"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_regen"						"+$hp_regen"
 		"DOTA_Tooltip_ability_item_blue_fantasy_Lore" 								"黄泉之音，闻者命不久矣"
-		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff"  							"残响震荡"
-		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff_Description"  				"装备被禁用，被动技能被禁用，生命恢复和受到的治疗降低%dMODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE%%%，并持续驱散增益效果。移动速度降低%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%，攻击速度降低%dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%。每秒受到自身4%%的最大生命值的魔法伤害。"
+		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff"  							"毁灭终曲"
+		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff_Description"  				"装备禁用，被动失效，闪避失效，持续驱散增益。移动速度降低%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%，攻击速度降低%dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%，生命回复和治疗降低80%%。每秒受到最大生命值4%%的纯粹伤害。"
 
 		// item_wasp_despotic 大核荣耀
 		"DOTA_Tooltip_ability_item_wasp_despotic"					"大核荣耀暴虐"
@@ -3039,10 +3079,26 @@
 		"DOTA_Tooltip_modifier_item_necronomicon_staff_debuff"				"死灵冲击"
 		"DOTA_Tooltip_modifier_item_necronomicon_staff_debuff_Description"	"变成一只羊。不能攻击，释放技能或使用物品。降低魔法抗性（固定值）。"
 
-		// 小鸡臂章
-		"DOTA_Tooltip_Ability_item_armlet_plus"				"小鸡臂章Plus"
-		"DOTA_Tooltip_ability_item_armlet_plus_Description"							"<h1>开关：邪恶之力</h1>开启后邪恶之力将提供+%unholy_bonus_damage%点攻击力，+%unholy_bonus_strength%点力量，+%unholy_bonus_slow_resistance%%%减速抗性和+%unholy_bonus_armor%点护甲，但每秒失去%unholy_health_drain_per_second%点生命值。<br><br>开启邪恶之力后生命流失并不会导致死亡，关闭邪恶之力后力量降低也不会导致死亡。"
-		"DOTA_Tooltip_ability_item_armlet_plus_Lore"									"你知道什么是小鸡臂章吗？"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_Description"						"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力、+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_bonus_movement_speed_melee"						"+移动速度"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_bonus_movement_speed_ranged"						""
+
+		// item_berserkers_sabatons_copy 珍藏·护足
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy"										"<font color='#B87333'>珍藏·护足</font>"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Description"							"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力，+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Lore"									"这些战靴汲取持有者的生命，让他踏破敌阵。"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Note0"									"力量值的变化会影响血量上限和当前生命值，但是不会致死。"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Note1"									"力量的增加将在0.6秒内完成。"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_movement_speed_melee"				"+移动速度"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_damage"							"+$damage"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_attack_speed"						"+$attack"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_armor"							"+$armor"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_health_regen"						"+$hp_regen"
+
+		// 小鸡护足
+		"DOTA_Tooltip_Ability_item_armlet_plus"				"小鸡护足 Plus"
+		"DOTA_Tooltip_ability_item_armlet_plus_Description"							"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力、+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。"
+		"DOTA_Tooltip_ability_item_armlet_plus_Lore"									"你知道什么是小鸡护足吗？"
 		"DOTA_Tooltip_ability_item_armlet_plus_Note0"								"力量值的变化会影响血量上限和当前生命值，但是不会致死。"
 		"DOTA_Tooltip_ability_item_armlet_plus_Note1"								"力量的增加将在0.6秒内完成。"
 		"DOTA_Tooltip_ability_item_armlet_plus_Note2"								"开启或关闭邪恶之力并不会打断持续施法。"
@@ -3051,10 +3107,11 @@
 		"DOTA_Tooltip_ability_item_armlet_plus_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_plus_bonus_magical_armor"					"%+$spell_resist"
 		"DOTA_Tooltip_ability_item_armlet_plus_bonus_health_regen"					"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_plus_bonus_movement_speed_melee"			"+移动速度"
 
-		"DOTA_Tooltip_Ability_item_armlet_pro_max"				"小鸡臂章Pro Max"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Description"							"<h1>开关：邪恶之力</h1>开启后邪恶之力将提供+%unholy_bonus_damage%点攻击力，+%unholy_bonus_strength%点力量，+%unholy_bonus_slow_resistance%%%减速抗性和+%unholy_bonus_armor%点护甲，但每秒失去%unholy_health_drain_per_second%点生命值。<br><br>开启邪恶之力后生命流失并不会导致死亡，关闭邪恶之力后力量降低也不会导致死亡。"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Lore"									"小鸡臂章本应该不会让你每秒损失血量，但是咱们少扣点意思意思。"
+		"DOTA_Tooltip_Ability_item_armlet_pro_max"				"小鸡护足 Pro Max"
+		"DOTA_Tooltip_ability_item_armlet_pro_max_Description"							"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力、+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。"
+		"DOTA_Tooltip_ability_item_armlet_pro_max_Lore"									"小鸡护足本应该不会让你每秒损失血量，但是咱们少扣点意思意思。"
 		"DOTA_Tooltip_ability_item_armlet_pro_max_Note0"								"力量值的变化会影响血量上限和当前生命值，但是不会致死。"
 		"DOTA_Tooltip_ability_item_armlet_pro_max_Note1"								"力量的增加将在0.6秒内完成。"
 		"DOTA_Tooltip_ability_item_armlet_pro_max_Note2"								"开启或关闭邪恶之力并不会打断持续施法。"
@@ -3063,6 +3120,7 @@
 		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_magical_armor"					"%+$spell_resist"
 		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_health_regen"					"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_movement_speed_melee"			"+移动速度"
 
 		// 觉醒石
 		"DOTA_Tooltip_ability_item_awaken_stone"						"觉醒石"
@@ -3073,6 +3131,65 @@
 		"DOTA_Tooltip_ability_item_passive_skill_tome"					"被动技能书"
 		"DOTA_Tooltip_ability_item_passive_skill_tome_Description"		"<h1>使用: 学习被动技能</h1> 有更高概率获得强力技能，从 4 个随机被动技能中任选其一学习。\n每名玩家整局最多使用 2 次，可刷新候选，可分享给队友\n可在商店购买，不可出售，藏宝箱有概率出现"
 		"DOTA_Tooltip_ability_item_passive_skill_tome_Lore"				"翻开它，便能习得前人沉淀的力量。"
+
+		// item_treasure_passive_skill_tome 被动技能书
+		"DOTA_Tooltip_ability_item_treasure_passive_skill_tome"				"被动技能书"
+		"DOTA_Tooltip_ability_item_treasure_passive_skill_tome_Description"				"<h1>使用：学习被动技能</h1>从 4 个随机被动技能中选择一个学习，更容易获得强力技能。<br><br>每名玩家整局最多使用 2 本，与其他来源的被动技能书共用上限。可刷新候选，可分享给队友。"
+
+		// item_treasure_attribute_fragment 属性书碎片
+		"DOTA_Tooltip_ability_item_treasure_attribute_fragment"				"属性书碎片"
+		"DOTA_Tooltip_ability_item_treasure_attribute_fragment_Description"				"集齐 3 枚后自动合成一本属性之书。可以分享给队友。"
+
+		// item_treasure_inventory_fragment 扩容之书碎片
+		"DOTA_Tooltip_ability_item_treasure_inventory_fragment"				"扩容之书碎片"
+		"DOTA_Tooltip_ability_item_treasure_inventory_fragment_Description"				"集齐 3 枚后自动合成一本扩容之书。可以分享给队友。"
+
+		// item_treasure_passive_fragment 被动技能书碎片
+		"DOTA_Tooltip_ability_item_treasure_passive_fragment"				"被动技能书碎片"
+		"DOTA_Tooltip_ability_item_treasure_passive_fragment_Description"				"集齐 3 枚后自动合成一本被动技能书。可以分享给队友。"
+
+		// item_treasure_attribute_tome 属性之书
+		"DOTA_Tooltip_ability_item_treasure_attribute_tome"				"属性之书"
+		"DOTA_Tooltip_ability_item_treasure_attribute_tome_Description"				"使用后从力量之书、敏捷之书和智力之书中选择一本。"
+
+		// item_treasure_slot_machine 老虎机
+		"DOTA_Tooltip_ability_item_treasure_slot_machine"				"老虎机"
+		"DOTA_Tooltip_ability_item_treasure_slot_machine_Description"				"使用后消耗，在脚下掉落一个任意英雄都能拾取的钱袋。每名玩家的老虎机共享冷却。<br><br>掉落概率和金币数<br>%chance_1%%%：%gold_1%<br>%chance_2%%%：%gold_2%<br>%chance_3%%%：%gold_3%<br>%chance_4%%%：%gold_4%<br>%chance_5%%%：%gold_5%"
+
+		// item_treasure_slot_machine_gold_bag 老虎机钱袋
+		"DOTA_Tooltip_ability_item_treasure_slot_machine_gold_bag"				"老虎机钱袋"
+		"DOTA_Tooltip_ability_item_treasure_slot_machine_gold_bag_Description"				"拾取后获得袋内金币。"
+
+		// item_treasure_salve 神·治疗药膏
+		"DOTA_Tooltip_Ability_item_treasure_salve"						"<font color='#818CFF'>神·治疗药膏</font>"
+		"DOTA_Tooltip_ability_item_treasure_salve_Description"			"<h1>使用：药膏</h1>目标每秒恢复%health_regen%点生命，持续%buff_duration%秒。<br><br>受到伤害后仍会持续，免疫驱散。"
+		"DOTA_Tooltip_modifier_item_treasure_salve"						"<font color='#818CFF'>神·治疗药膏</font>"
+		"DOTA_Tooltip_modifier_item_treasure_salve_Description"			"每秒恢复%dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT%点生命。"
+
+		// item_treasure_clarity 神·净化药水
+		"DOTA_Tooltip_Ability_item_treasure_clarity"					"<font color='#818CFF'>神·净化药水</font>"
+		"DOTA_Tooltip_ability_item_treasure_clarity_Description"		"<h1>使用：回魔</h1>目标每秒恢复%mana_regen%点魔法，持续%buff_duration%秒。<br><br>受到伤害后仍会持续。"
+		"DOTA_Tooltip_modifier_item_treasure_clarity"					"<font color='#818CFF'>神·净化药水</font>"
+		"DOTA_Tooltip_modifier_item_treasure_clarity_Description"		"每秒恢复%dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT%点魔法。"
+
+		// item_treasure_mango 神·魔法芒果
+		"DOTA_Tooltip_Ability_item_treasure_mango"						"<font color='#818CFF'>神·魔法芒果</font>"
+		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>使用：吞食芒果</h1>立即恢复%replenish_amount%点魔法。"
+		"DOTA_Tooltip_ability_item_treasure_mango_Note0"				"按住Ctrl键点击附近友方英雄可以对其使用。"
+		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+$hp_regen"
+
+		// item_treasure_raindrop 神·凝魂之露
+		"DOTA_Tooltip_Ability_item_treasure_raindrop"					"<font color='#818CFF'>神·凝魂之露</font>"
+		"DOTA_Tooltip_ability_item_treasure_raindrop_Description"		"<h1>被动：魔法伤害格挡</h1>受到超过%min_damage%点的<font color='#05CAFF'>魔法伤害</font>时消耗一层能量，最多格挡%magic_damage_block%点伤害。<br><br>初始有%initial_charges%层能量，耗尽后物品消失。"
+		"DOTA_Tooltip_ability_item_treasure_raindrop_mana_regen"		"+$mana_regen"
+
+		// item_treasure_bottle 神·魔瓶
+		"DOTA_Tooltip_Ability_item_treasure_bottle"						"<font color='#818CFF'>神·魔瓶</font>"
+		"DOTA_Tooltip_ability_item_treasure_bottle_Description"			"<h1>使用：恢复</h1>每次使用消耗一口，在%restore_time%秒内共恢复%health_restore%点生命和%mana_restore%点魔法，期间每秒额外恢复%health_regen_pct_tooltip%%%最大生命值和%mana_regen_pct_tooltip%%%最大魔法值。受到伤害不会打断恢复。<br><br>靠近友方泉水时补满至%max_charges%口。<br><br>按住Ctrl键可以对友方英雄使用。\n\n<h1>被动：储存神符</h1>右键点击神符可将其存入魔瓶，超过%rune_expire_time%秒后自动激活。"
+
+		// item_treasure_cheese 神·奶酪
+		"DOTA_Tooltip_Ability_item_treasure_cheese"						"<font color='#818CFF'>神·奶酪</font>"
+		"DOTA_Tooltip_ability_item_treasure_cheese_Description"			"<h1>使用：干酪</h1>立即恢复%health_restore%点生命和%mana_restore%点魔法。<br><br>可以使用5次，也可交给队友。"
 
 		// 圣女白莲
 		"DOTA_Tooltip_Ability_item_saint_orb"							"圣女白莲"
@@ -3093,6 +3210,12 @@
 		"DOTA_Tooltip_Ability_item_candy_candy"							"嘉心糖"
 		"DOTA_Tooltip_ability_item_candy_candy_Description"             "吃了这颗糖，就是一嘉人了。<br/>可以获得所有强化神符的加成效果，持续%duration%秒。"
 		"DOTA_Tooltip_Ability_item_candy_candy_Lore"                    "嘉然，我好喜欢你啊！为了你，我要听猫中毒！"
+
+		// item_hand_of_midas_copy
+		"DOTA_Tooltip_ability_item_hand_of_midas_copy"						"<font color='#B87333'>珍藏·迈达斯之手</font>"
+		"DOTA_Tooltip_ability_item_hand_of_midas_copy_Description"		"<h1>主动：炼金</h1>立刻炼化一个普通单位，获得击杀它的金钱和经验。<br><br>无法用于远古单位。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。"
+		"DOTA_Tooltip_ability_item_hand_of_midas_copy_Lore"			"以未知的魔法手段维持着的迈达斯之手，是件贪婪的武器，通过炼化生灵来装满持有者的腰包。"
+		"DOTA_Tooltip_ability_item_hand_of_midas_copy_bonus_attack_speed"		"+$attack"
 
 		// 团队之手
 	    "DOTA_Tooltip_ability_item_hand_of_group"										"团队之手"
@@ -3159,6 +3282,63 @@
 		"DOTA_Tooltip_ability_item_bfury_ultra_bonus_health_regen"		"+$hp_regen"
 		"DOTA_Tooltip_ability_item_bfury_ultra_bonus_mana_regen"		"+$mana_regen"
 
+		// item_bfury_copy
+		"DOTA_Tooltip_ability_item_bfury_copy"						"<font color='#B87333'>珍藏·狂战斧</font>"
+		"DOTA_Tooltip_ability_item_bfury_copy_Description"		"<h1>主动：砍伐</h1>砍伐一根指定树木。\n\n<h1>被动：压制</h1>对非英雄单位进行物理攻击会造成额外伤害，近战英雄为%quelling_bonus%点，远程英雄为%quelling_bonus_ranged%点。\n\n<h1>被动：分裂</h1>普通攻击时对目标周围最远%cleave_distance%距离的锥形区域内敌人造成%cleave_damage_percent%%%物理伤害。对非英雄单位造成%cleave_damage_percent_creep%%%物理伤害。（仅近战有效）\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。"
+		"DOTA_Tooltip_ability_item_bfury_copy_Lore"			"握着这把强大的斧头可以一次砍倒一片敌人。"
+		"DOTA_Tooltip_ability_item_bfury_copy_Note0"			"分裂伤害无视减益免疫。"
+		"DOTA_Tooltip_ability_item_bfury_copy_Note1"			"如果存在多个分裂效果，每个分裂的伤害都会单独计算。"
+		"DOTA_Tooltip_ability_item_bfury_copy_bonus_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_bfury_copy_bonus_health_regen"		"+$hp_regen"
+		"DOTA_Tooltip_ability_item_bfury_copy_bonus_mana_regen"		"+$mana_regen"
+
+		// item_haste_moon_bundle 珍藏·快男的馈赠
+		"DOTA_Tooltip_ability_item_haste_moon_bundle"						"<font color='#B87333'>珍藏·快男的馈赠</font>"
+		"DOTA_Tooltip_ability_item_haste_moon_bundle_Description"		"<h1>使用：永久升级</h1>使用后永久获得急速之翼的 %bonus_movement_speed% 移动速度，%bonus_attack_speed% 攻击速度，%bonus_health_regen% 生命恢复，%bonus_mana_regen% 魔法恢复，以及真·银月之晶的 %consumed_bonus% 攻击速度和 %consumed_bonus_night_vision% 昼夜视野。已经吞噬过急速之翼的只获得银月之晶，银月之晶可以重复叠加。可以交给队友使用。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。"
+		"DOTA_Tooltip_ability_item_haste_moon_bundle_Lore"			"快男必备，捡到就停不下来。"
+
+		// item_ultimate_scepter_copy
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy"						"<font color='#B87333'>珍藏·阿哈利姆神杖</font>"
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_Description"		"<h1>被动：技能升级</h1>提升所有英雄的终极技能或基础技能效果。\n\n<h1>被动：古董</h1>使用珍藏·阿哈利姆的馈赠获得。因为年代久远，属性和效果发生了一些奇特的变化。"
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_Lore"			"这把权杖属于拥有半神之力的法师。"
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_bonus_all_stats"		"+$all"
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_bonus_health"		"+$health"
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_bonus_mana"		"+$mana"
+
+		// item_aghanim_bundle 珍藏·阿哈利姆的馈赠
+		"DOTA_Tooltip_ability_item_aghanim_bundle"						"<font color='#B87333'>珍藏·阿哈利姆的馈赠</font>"
+		"DOTA_Tooltip_ability_item_aghanim_bundle_Description"		"使用后获得阿哈利姆神杖与阿哈利姆魔晶。已拥有其中一件时只补另一件。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。"
+		"DOTA_Tooltip_ability_item_aghanim_bundle_Lore"			"阿哈利姆把两样宝贝打了个包，省得你分两次许愿。"
+
+		// item_radiance_copy
+		"DOTA_Tooltip_ability_item_radiance_copy"						"<font color='#B87333'>珍藏·辉耀</font>"
+		"DOTA_Tooltip_ability_item_radiance_copy_Description"		"<h1>开关：辉耀灼烧</h1>开启后，辉耀灼烧每秒对敌军造成%aura_damage%点魔法伤害。幻象每秒造成%aura_damage_illusions%点魔法伤害。<br><br>作用范围：%aura_radius%\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。"
+		"DOTA_Tooltip_ability_item_radiance_copy_Lore"			"一把神圣的武器，剑身的耀眼光芒能将敌人化为灰烬。"
+		"DOTA_Tooltip_ability_item_radiance_copy_bonus_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_radiance_copy_evasion"		"%+$evasion"
+
+		// item_blade_mail_copy
+		"DOTA_Tooltip_ability_item_blade_mail_copy"						"<font color='#B87333'>珍藏·刃甲</font>"
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Description"		"<h1>主动：伤害反弹</h1>%duration%秒内会反弹所有来源的伤害，百分比提升%active_reflection_pct%%%。\n\n<h1>被动：伤害反弹</h1>每次受到攻击时，反弹%passive_reflection_constant% + 所受攻击伤害的%passive_reflection_pct%%%。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。"
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Lore"			"覆盖着尖锐剃刀的盔甲，战斗中可以用来做出不顾自身安危的烈士行为。"
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Note0"			"反弹的均为减免前的伤害。"
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Note1"			"反弹伤害的类型与受到时相同。"
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Note2"			"这个技能造成的伤害被视为反弹伤害。反弹伤害不提供任何吸血，而且无法反弹。"
+		"DOTA_Tooltip_ability_item_blade_mail_copy_bonus_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_blade_mail_copy_bonus_armor"		"+$armor"
+
+		// item_heart_copy
+		"DOTA_Tooltip_ability_item_heart_copy"						"<font color='#B87333'>珍藏·不朽之心</font>"
+		"DOTA_Tooltip_ability_item_heart_copy_Description"							"<h1><font color='#FFFF00'>主动：巨龙复苏</font></h1>立刻回复 %active_hp_regen%+%active_hp_regen_pct%%%最大生命值 的血量，对自身施加弱驱散效果。<br>获得持续 %dur% 秒的额外回血buff，每秒恢复 %buff_hp_regen%+%buff_hp_regen_pct%%%最大生命值 的血量。\n\n<h1>被动：巨兽之血</h1>生命恢复提升缺失生命值的%missing_health_regen%%%。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。"
+		"DOTA_Tooltip_ability_item_heart_copy_Lore"			"保存完好的心脏，来自早已绝种的怪兽，能提升携带者的耐久力。"
+		"DOTA_Tooltip_ability_item_heart_copy_Note0"			"多个巨兽之血的效果不会叠加。"
+		"DOTA_Tooltip_ability_item_heart_copy_bonus_strength"		"+$str"
+		"DOTA_Tooltip_ability_item_heart_copy_hp_regen"		"%+最大生命值恢复"
+		"DOTA_Tooltip_ability_item_heart_copy_bonus_health_passive"							"+$health"
+		"DOTA_Tooltip_ability_item_heart_copy_bonus_evasion"							"%+$evasion"
+		"DOTA_Tooltip_modifier_item_heart_copy_buff"									"巨龙复苏"
+		"DOTA_Tooltip_modifier_item_heart_copy_buff_Description"						"以极快的速度恢复生命值。"
+
 		// item_bloodthorn_ultra 变态辣
 		"DOTA_Tooltip_Ability_item_bloodthorn_ultra"						"<font color='#e03e2e'>变态辣</font>"
 		"DOTA_Tooltip_ability_item_bloodthorn_ultra_Description"			"<h1>主动：灵魂撕裂</h1>使目标沉默%silence_duration%秒，沉默结束后其间所受伤害的%silence_damage_percent%%%将以额外魔法伤害的形式结算。<br><br>英雄/非英雄对目标发动攻击会分别额外造成%proc_damage_heroes% / %proc_damage_creeps%点伤害。另外，自身和控制单位对目标发动的所有攻击都拥有克敌机先效果。"
@@ -3221,6 +3401,16 @@
 		"DOTA_Tooltip_ability_item_yasha_and_kaya_1_bonus_attack_speed"					"+$attack"
 		"DOTA_Tooltip_ability_item_yasha_and_kaya_1_movement_speed_percent_bonus"			"%+$move_speed"
 		"DOTA_Tooltip_ability_item_yasha_and_kaya_1_cast_speed_pct"				"%+施法速度加成"
+
+		// item_starforge_copy 珍藏·锻星炉
+		"DOTA_Tooltip_ability_item_starforge_copy"	"<font color='#B87333'>珍藏·锻星炉</font>"
+		"DOTA_Tooltip_ability_item_starforge_copy_Description"	"<h1>被动：星焰</h1>你对敌人施加的控制效果结束后，敌人每秒受到 %burn_per_second% 点伤害，移动速度降低 %slow_pct%%%，持续 %passive_debuff_duration% 秒。<br>你的技能和物品均可触发星焰。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。"
+		"DOTA_Tooltip_ability_item_starforge_copy_Note0"	"眩晕、妖术、催眠、吹风、嘲讽、恐惧、睡眠和放逐可以触发星焰。"
+		"DOTA_Tooltip_ability_item_starforge_copy_bonus_strength"	"+$str"
+		"DOTA_Tooltip_ability_item_starforge_copy_bonus_agility"	"+$agi"
+		"DOTA_Tooltip_ability_item_starforge_copy_bonus_intellect"	"+$int"
+		"DOTA_Tooltip_ability_item_starforge_copy_spell_amp"	"%+技能增强"
+		"DOTA_Tooltip_ability_item_starforge_copy_mana_regen_multiplier"	"%+魔法恢复增强"
 
 		// 神器星落
 		"DOTA_Tooltip_ability_item_meteor_hammer_2"                               "<font color='#e03e2e'>星落</font>"
@@ -3385,9 +3575,9 @@
 		"DOTA_Tooltip_Ability_item_dark_part_Lore"				"在夜间击杀肉山和中立生物时，有几率随机掉落。"
 		"DOTA_Tooltip_Ability_item_dark_part_bonus_spell_amp"	"%+$spell_amp"
 
-		// item_armlet_light 圣光·臂章
-		"DOTA_Tooltip_ability_item_armlet_light"				"<font color='#FFFF00'>圣光·臂章</font>"
-		"DOTA_Tooltip_ability_item_armlet_light_Description"							"<h1>开关：邪恶之力</h1>开启后邪恶之力将提供+%unholy_bonus_damage%点攻击力，+%unholy_bonus_strength%点力量，+%unholy_bonus_slow_resistance%%%减速抗性和+%unholy_bonus_armor%点护甲，但每秒失去%unholy_health_drain_per_second%点生命值。<br><br>开启邪恶之力后生命流失并不会导致死亡，关闭邪恶之力后力量降低也不会导致死亡。"
+		// item_armlet_light 圣光·护足
+		"DOTA_Tooltip_ability_item_armlet_light"				"<font color='#FFFF00'>圣光·护足</font>"
+		"DOTA_Tooltip_ability_item_armlet_light_Description"							"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力、+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。"
 		"DOTA_Tooltip_ability_item_armlet_light_Lore"									"暴徒们首选的武器，持有者牺牲自己的生命能量来获得巨大力量。"
 		"DOTA_Tooltip_ability_item_armlet_light_Note0"								"力量值的变化会影响血量上限和当前生命值，但是不会致死。"
 		"DOTA_Tooltip_ability_item_armlet_light_Note1"								"力量的增加将在0.6秒内完成。"
@@ -3396,10 +3586,11 @@
 		"DOTA_Tooltip_ability_item_armlet_light_bonus_attack_speed"					"+$attack"
 		"DOTA_Tooltip_ability_item_armlet_light_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_light_bonus_health_regen"					"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_light_bonus_movement_speed_melee"			"+移动速度"
 
-		// item_armlet_dark 暗影·臂章
-		"DOTA_Tooltip_ability_item_armlet_dark"				"<font color='#8A2BE2'>暗影·臂章</font>"
-		"DOTA_Tooltip_ability_item_armlet_dark_Description"							"<h1>开关：邪恶之力</h1>开启后邪恶之力将提供+%unholy_bonus_damage%点攻击力，+%unholy_bonus_strength%点力量，+%unholy_bonus_slow_resistance%%%减速抗性和+%unholy_bonus_armor%点护甲，但每秒失去%unholy_health_drain_per_second%点生命值。<br><br>开启邪恶之力后生命流失并不会导致死亡，关闭邪恶之力后力量降低也不会导致死亡。"
+		// item_armlet_dark 暗影·护足
+		"DOTA_Tooltip_ability_item_armlet_dark"				"<font color='#8A2BE2'>暗影·护足</font>"
+		"DOTA_Tooltip_ability_item_armlet_dark_Description"							"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力、+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。"
 		"DOTA_Tooltip_ability_item_armlet_dark_Lore"									"暴徒们首选的武器，持有者牺牲自己的生命能量来获得巨大力量。"
 		"DOTA_Tooltip_ability_item_armlet_dark_Note0"								"力量值的变化会影响血量上限和当前生命值，但是不会致死。"
 		"DOTA_Tooltip_ability_item_armlet_dark_Note1"								"力量的增加将在0.6秒内完成。"
@@ -3408,10 +3599,11 @@
 		"DOTA_Tooltip_ability_item_armlet_dark_bonus_attack_speed"					"+$attack"
 		"DOTA_Tooltip_ability_item_armlet_dark_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_dark_bonus_health_regen"					"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_dark_bonus_movement_speed_melee"			"+移动速度"
 
-		// item_armlet_artifact 神器·光暗臂章
-		"DOTA_Tooltip_ability_item_armlet_artifact"									"<font color='#e03e2e'>神器·光暗臂章</font>"
-		"DOTA_Tooltip_ability_item_armlet_artifact_Description"						"<h1>开关：邪恶之力</h1>开启后邪恶之力将提供+%unholy_bonus_damage%点攻击力，+%unholy_bonus_strength%点力量，+%unholy_bonus_slow_resistance%%%减速抗性和+%unholy_bonus_armor%点护甲，但每秒失去%unholy_health_drain_per_second%点生命值。<br><br>开启邪恶之力后生命流失并不会导致死亡，关闭邪恶之力后力量降低也不会导致死亡。"
+		// item_armlet_artifact 神器·光暗护足
+		"DOTA_Tooltip_ability_item_armlet_artifact"									"<font color='#e03e2e'>神器·光暗护足</font>"
+		"DOTA_Tooltip_ability_item_armlet_artifact_Description"						"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力、+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。"
 		"DOTA_Tooltip_ability_item_armlet_artifact_Lore"								"光明与黑暗，完美融合——持有者同时掌握两者之巅。"
 		"DOTA_Tooltip_ability_item_armlet_artifact_Note0"							"力量值的变化会影响血量上限和当前生命值，但是不会致死。"
 		"DOTA_Tooltip_ability_item_armlet_artifact_Note1"							"力量的增加将在0.6秒内完成。"
@@ -3420,6 +3612,7 @@
 		"DOTA_Tooltip_ability_item_armlet_artifact_bonus_attack_speed"				"+$attack"
 		"DOTA_Tooltip_ability_item_armlet_artifact_bonus_armor"						"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_artifact_bonus_health_regen"				"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_artifact_bonus_movement_speed_melee"			"+移动速度"
 
 		// Updated Armlet tooltip (now shows slow resist on active)
 		"DOTA_Tooltip_modifier_item_armlet_unholy_strength_Description"	"攻击力提升%dMODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE%点。\n力量增加%dMODIFIER_PROPERTY_STATS_STRENGTH_BONUS%点。\n护甲提升%dMODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS%点。\n减速抗性提升%dMODIFIER_PROPERTY_SLOW_RESISTANCE_STACKING%%%。\n每秒损失%dMODIFIER_PROPERTY_TOOLTIP%点生命值"
@@ -3440,6 +3633,17 @@
 		"DOTA_Tooltip_ability_item_force_field_ultra_self_armor"				"+$armor"
 		"DOTA_Tooltip_ability_item_force_field_ultra_self_mres"					"%+$spell_resist"
 
+		// item_dagon_ultra_copy
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy"						"<font color='#B87333'>珍藏·一瞬千击</font>"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_Description"		"<h1>主动：看我手速</h1> 释放爆发性的魔法伤害冲击敌方目标单位。<br><br>伤害：%damage%<br>魔法消耗：%mana_cost_tooltip%\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_Lore"			"手速越快，伤害越高，只要你有蓝"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_Note0"			"立刻消灭幻象。"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_Note1"			"以太透镜和达贡之神力提供的施法距离加成不会叠加。"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_all_stats"		"+$all"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_health"		"+$health"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_mana"		"+$mana"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_cast_range_bonus"		"+$cast_range"
+
 		// 神器 一瞬千击
 		"DOTA_Tooltip_Ability_item_dagon_ultra"										"<font color='#e03e2e'>神器·一瞬千击</font>"
 		"DOTA_Tooltip_ability_item_dagon_ultra_Description"							"<h1>主动：看我手速</h1> 释放爆发性的魔法伤害冲击敌方目标单位。<br><br>伤害：%damage%<br>魔法消耗：%mana_cost_tooltip%"
@@ -3451,13 +3655,6 @@
 		"DOTA_Tooltip_ability_item_dagon_ultra_bonus_mana"							"+$mana"
 		"DOTA_Tooltip_ability_item_dagon_ultra_cast_range_bonus"					"+$cast_range"
 
-		// item_disperser_chaos 混沌·散魂剑
-		"DOTA_Tooltip_ability_item_disperser_chaos"									"<font color='#FF4500'>混沌·散魂剑</font>"
-		"DOTA_Tooltip_ability_item_disperser_chaos_Description"						"<h1>主动：抑制</h1>同时驱散佩戴者和目标。敌方目标会被减速%enemy_effect_duration%秒，友方目标则会提升移动速度和%slow_resist%%%减速抗性，持续%ally_effect_duration%秒。施法者总是会获得友军的加成效果。<br><br>移动速度减缓和提升效果在状态持续时间内初始均为%phase_movement_speed%%%，并且逐渐减少至0。<br>驱散类型：<span class=\"GameplayValues GameplayVariable\">弱驱散</span>\n\n<h1>被动：破法</h1>每次攻击将燃烧目标%feedback_mana_burn%点魔法，而且每燃烧一点魔法都会造成%damage_per_burn%点物理伤害。"
-		"DOTA_Tooltip_ability_item_disperser_chaos_bonus_agility"					"+$agi"
-		"DOTA_Tooltip_ability_item_disperser_chaos_bonus_intellect"					"+$int"
-		"DOTA_Tooltip_ability_item_disperser_chaos_bonus_damage"					"+$damage"
-
 
 		// 融合符文系列
 		// 鹰眼符文
@@ -3466,7 +3663,7 @@
 
 		// 禁忌符文
 		"DOTA_Tooltip_ability_item_fusion_forbidden"									"禁忌符文"
-		"DOTA_Tooltip_ability_item_fusion_forbidden_Description"						"一种神秘的融合符文,蕴含着禁忌的力量。击杀中立生物有概率获得。目前限时开放购买\n\n<font color='#FFCC66'>可合成:</font> 禁忌法锤、禁忌战刃"
+		"DOTA_Tooltip_ability_item_fusion_forbidden_Description"						"一种神秘的融合符文,蕴含着禁忌的力量。击杀中立生物有概率获得。目前限时开放购买\n\n<font color='#FFCC66'>可合成:</font> 禁忌法锤"
 
 		// 暴虐符文
 		"DOTA_Tooltip_ability_item_fusion_brutal"										"暴虐符文"
@@ -3482,7 +3679,7 @@
 
 		// 暗影符文
 		"DOTA_Tooltip_ability_item_fusion_shadow"										"暗影符文"
-		"DOTA_Tooltip_ability_item_fusion_shadow_Description"							"一种神秘的融合符文,蕴含着暗影的力量。击杀中立生物有概率获得。目前限时开放购买\n\n<font color='#FFCC66'>可合成:</font> 暗影裁决、暗影法杖"
+		"DOTA_Tooltip_ability_item_fusion_shadow_Description"							"一种神秘的融合符文,蕴含着暗影的力量。击杀中立生物有概率获得。目前限时开放购买\n\n<font color='#FFCC66'>可合成:</font> 暗影法杖"
 
 		// 魔化符文
 		"DOTA_Tooltip_ability_item_fusion_magic"										"魔化符文"
@@ -3533,19 +3730,6 @@
 		"DOTA_Tooltip_modifier_item_forbidden_staff_sheep_Description"					"变成一只小动物。不能攻击，释放技能或使用物品。降低魔法抗性（固定值）。"
 
 
-		// 禁忌战刃
-		"DOTA_Tooltip_Ability_item_forbidden_blade"										"<font color='#8B008B'>禁忌战刃</font>"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Description"							"<h1><font color='#8B008B'>主动：忌炼杀狱</font></h1>在目标区域施放忌炼杀狱,对目标区域内所有敌人施放一闪，闪电风暴和毁灭终曲。<br><br>一闪眩晕时间：%stun_duration%秒<br>一闪伤害：%active_damage_base%+%active_damage_multi%x[你的主属性](纯粹伤害)<br>闪电风暴伤害：%lightning_damage%<br>毁灭终曲持续时间：%mute_duration%秒<br><br>作用范围：%radius%"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Lore"								"禁忌之刃,斩断一切。"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Note0"								"一闪效果造成纯粹伤害,无视魔法免疫。"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_agility"						"+$agi"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_damage"						"+$damage"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_health"						"+$health"
-		"DOTA_Tooltip_ability_item_forbidden_blade_spell_amp"							"%+技能增强"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_aoe"							"+$aoe_bonus"
 
 		// 归海一刀
 		"DOTA_Tooltip_Ability_item_switchable_crit_blade"								"归海一刀"
@@ -3622,28 +3806,26 @@
 		"DOTA_Tooltip_modifier_item_dracula_mask_active"								"吸血盛宴"
 		"DOTA_Tooltip_modifier_item_dracula_mask_active_Description"					"物理吸血增加至%dMODIFIER_PROPERTY_TOOLTIP%%%,法术吸血增加至%dMODIFIER_PROPERTY_TOOLTIP2%%%,攻击速度增加%dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%,移动速度增加%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%,受到伤害减少30%,免疫减速。"
 
-		// 暗影裁决
-		"DOTA_Tooltip_Ability_item_shadow_judgment"										"<font color='#8A2BE2'>暗影裁决</font>"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Description"							"<h1>主动：暗影审判</h1>对目标施加暗影审判，融合一闪，苍蓝幻想和变态辣的所有debuff效果。<br><br>一闪：瞬移到目标身后，眩晕%stun_duration%秒，造成%active_damage_base%+%active_damage_multi%x[主属性]点纯粹伤害<br>苍蓝幻想：持续驱散增益，%mute_duration%秒禁用装备和被动，减速%slow_pct%%%，攻击速度减少%attack_slow%，每秒造成%max_hp_dmg_pct%%%最大生命值的纯粹伤害，降低%hp_regen_reduction%%%生命恢复<br>变态辣：沉默%silence_duration%秒，结束时造成期间受到伤害的%silence_damage_percent%%%作为额外魔法伤害<br><br>施法距离：%abilitycastrange%"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Lore"								"暗影的裁决，无人可逃。"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_agility"						"+$agi"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_intellect"						"+$int"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_damage"						"+$damage"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_health"						"+$health"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_mana_regen"					"+$mana_regen"
-		"DOTA_Tooltip_ability_item_shadow_judgment_spell_amp"							"%+$spell_amp"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note0"								"一闪效果造成纯粹伤害，无视魔法免疫。"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note1"								"苍蓝幻想效果会持续驱散目标身上的增益效果。"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note2"								"苍蓝幻想的最大生命值伤害不受技能增强影响。"
+		// item_war_lament 止战之殇
+		"DOTA_Tooltip_Ability_item_war_lament"									"止战之殇"
+		"DOTA_Tooltip_ability_item_war_lament_Description"									"<h1><font color='#FFFF00'>主动：天堂终曲</font></h1>瞬移到目标面前，将其<font color='#2DD5E4'>眩晕</font>%stun_duration%秒，造成%active_damage_base%+%active_damage_multi%x[主属性]的<font color='#FFE56E'>纯粹伤害</font>。<br><br>目标在%mute_duration%秒内<font color='#f15b47'>装备禁用，被动失效，闪避失效</font>，持续驱散增益，每秒受到最大生命值<font color='#ffcc33'>%max_hp_dmg_pct%%%</font>的<font color='#FFE56E'>纯粹伤害</font>。<br><br>同时<font color='#FFFFFF'>驱散</font>%radius%范围内所有敌人的增益，并在%splash_duration%秒内使其<font color='#f15b47'>缴械</font>，移动速度降低%splash_slow_pct%%%，生命回复和治疗降低%hp_regen_reduction%%%。目标以外的敌人受到%splash_damage_pct%%%的伤害。<br><br>施法距离：%abilitycastrange%\n<h1><font color='#5CB8FF'>被动：蚕食进行曲</font></h1>每次攻击燃烧目标%feedback_mana_burn%点魔法并造成等量的物理伤害。\n<h1><font color='#F19B8F'>被动：圣嘉然之力</font></h1>攻击时近战有%bash_chance_melee%%%，远程有%bash_chance_ranged%%%概率将目标<font color='#2DD5E4'>击晕</font>%bash_duration%秒，并额外造成%bonus_chance_damage%点物理伤害。\n<h1><font color='#E8A33D'>被动：还击</font></h1>%close_radius%范围内有敌方英雄时，天堂终曲的冷却速度加快%buff_cooldown_acceleration_pct%%%。"
+		"DOTA_Tooltip_ability_item_war_lament_Lore"									"以战止战，终有一殇。"
+		"DOTA_Tooltip_ability_item_war_lament_Note0"									"主目标的眩晕和伤害无视魔法免疫，其余效果对魔法免疫的目标无效。"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_strength_passive"									"+$str"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_agility_passive"									"+$agi"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_intellect"									"+$int"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_damage_passive"									"+$damage"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_health_passive"									"+$health"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_armor"									"+$armor"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_health_regen"									"+$hp_regen"
+		"DOTA_Tooltip_ability_item_war_lament_hp_regen_amp"									"%+$restoration_amp"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_evasion"									"%+$evasion"
+		"DOTA_Tooltip_ability_item_war_lament_slow_resistance"									"%+<font color='#9EC8E3'>减速抗性</font>"
 
-		"DOTA_Tooltip_modifier_shadow_judgment_mute"									"暗影审判：毁灭终曲"
-		"DOTA_Tooltip_modifier_shadow_judgment_mute_Description"						"装备被锁闭，被动和闪避被禁用，所有生命恢复降低%dMODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE%%%，持续被驱散增益。移动速度降低%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%。攻击速度降低%dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%。每秒损失4%%最大生命值。"
-
-		"DOTA_Tooltip_modifier_shadow_judgment_silence"									"暗影审判：灵魂撕裂"
-		"DOTA_Tooltip_modifier_shadow_judgment_silence_Description"						"被沉默。效果结束时,期间受到伤害的%dMODIFIER_PROPERTY_TOOLTIP%%%将以额外魔法伤害的形式结算。"
+		"DOTA_Tooltip_modifier_item_war_lament_debuff"									"天堂终曲"
+		"DOTA_Tooltip_modifier_item_war_lament_debuff_Description"									"装备禁用，被动失效，闪避失效，持续驱散增益。移动速度降低%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%，攻击速度降低%dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%，生命回复和治疗降低80%%。每秒受到最大生命值4%%的纯粹伤害。"
+		"DOTA_Tooltip_modifier_item_war_lament_slow"									"天堂终曲"
+		"DOTA_Tooltip_modifier_item_war_lament_slow_Description"									"移动速度降低%dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%。"
 
 		// 暗影法杖
 		"DOTA_Tooltip_Ability_item_shadow_impact"										"暗影法杖"
@@ -3759,10 +3941,6 @@
 		"DOTA_Tooltip_ability_item_skill_reset"											"遗忘技能书"
 		"DOTA_Tooltip_ability_item_skill_reset_Description"								"<h1>使用：遗忘</h1>选择一个被动技能书得到的额外被动技能遗忘，返还已花费的技能点，并退回一次被动技能书使用次数。\n英雄自带技能和开局抽奖得到的技能不能遗忘。"
 		"DOTA_Tooltip_ability_item_skill_reset_Lore"									"后悔药。"
-
-		"DOTA_Tooltip_Ability_item_rune_transmuter_random"								"洗炼石"
-		"DOTA_Tooltip_ability_item_rune_transmuter_random_Description"					"<h1>使用：洗炼</h1>洗炼背包中所有符文的拥有者印记<br><br>只洗炼拥有者不是自己的符文，对自己的符文不会生效"
-		"DOTA_Tooltip_ability_item_rune_transmuter_random_Lore"							"尽量不是自己的还是别好奇"
 
 		"DOTA_Tooltip_Ability_item_rune_transmuter_advanced"							"转化石"
 		"DOTA_Tooltip_ability_item_rune_transmuter_advanced_Description"				"<h1>使用：转化</h1>熔炼背包中的所有符文，转化为随机的类型，无视原有者<br><br><font color='#4CAF50'>不会失败，且优先转化为背包中没有的符文类型</font>"
