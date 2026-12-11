@@ -76,6 +76,14 @@ Windy10v10AI：PVE Dota 2 自定义游戏，10v10 对战、AI 对手、技能抽
 - 从源头修：抽选不出英雄已有的技能，而不是在洗掉时补救；抽选技能本身失效时，KV 好修就修，不好修就移出抽选池
 - 判断强弱看完整机制（如觉醒能否吃技能增强），不只看表面数值
 
+## 写与审分开
+
+改代码的活（issue、小 bug 修复、帮贡献者的 PR 补修）都分执行者和审查者两个角色，循环到做好为止：
+
+- 执行者写代码、自测、开 PR。审查者按 `review-pr`「自动模式」审，不能是写这份代码的会话，主对话自己写的派审查子代理审
+- 审出有明确修法的问题（含玩法、性能）由执行者修，修完重新审，直到 PASS，不停下等用户。轮数上限与升级见 `issue-impl` 第 9 步
+- 只有修不了、要动系统架构、或平衡取舍要用户拍板（加强还是削弱、改不改手感）才停下，写进 PR「待你决定」
+
 ## 注释规约
 
 注释只写**为什么这样做**，能从代码读出来的不写（数值、字段名、行为会随代码演进，注释里的副本会过期）。写或改任何注释前读 `.claude/references/comment-style.md`：写什么、哪些整句删掉、写完自查的词表。
@@ -89,7 +97,7 @@ Windy10v10AI：PVE Dota 2 自定义游戏，10v10 对战、AI 对手、技能抽
 - PR base 固定 `develop`。PR 解决了 issue 描述的问题就写 `- Fixes #<id>`（行首带 `- `，GitHub 才会显示 issue 标题）；issue 里「方向」「建议」没全做、或另开了后续 issue 的，照样写 `Fixes`。只有 issue 本身拆成多步、本 PR 只做其中一步时才写 `#<id>`
 - 只 stage 本次请求相关的文件，commit 前看 `git status`；当前分支不符合预期（如处于 `develop`/`main`）先请用户确认
 - PR 做完（验收与验证都完成）就直接开正式，没做完的才开草稿，正文写明没做完什么；草稿一做完就转正式。审出要大改时 `gh pr ready <编号> --undo` 退回草稿，改完再转正式
-- 合并只在用户给出指令时执行。例外是自动合并：按 `issue-impl` 做的 issue、玩家几乎不在意的小 bug 修复，先过 `review-pr` 自动审查再合入 `develop`，条件见 `.claude/references/git-workflow.md`「自动合并」。release PR 始终由用户审批
+- 合并只在用户给出指令时执行。例外是自动合并：按 `issue-impl` 做的 issue、玩家几乎不在意的小 bug 修复，按「写与审分开」审到通过再合入 `develop`，条件见 `.claude/references/git-workflow.md`「自动合并」。release PR 始终由用户审批
 - **合并功能 PR（含用户在对话里说「合并」）前后，按 `issue-impl` 第 10 步清单走一遍**：先对照 issue 正文的「Release Note」节，合并后读一次 release PR 正文，一次改完「Release Note」（要写的）与「Checklist」（`GAME_VERSION` 已合入 `develop` 就勾上「更新游戏版本号」）两节。试玩、确认类事项留在功能 PR 的 Checklist 里确认，不抄进 release PR。用户当场调整了改动内容时，同步判断日志要不要增删条目，不靠「PR 描述里写了」当作已处理
 - 开 PR 走 `create-pr` skill：纯内部改动（重构、构建、CI、文档、测试）自行跳过 Release Note，其余算出目标版本后问用户写不写，要写时调用 `release-note` 生成
 

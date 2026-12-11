@@ -29,19 +29,6 @@
 
 CI 还没跑完时加 `--auto`，分支保护照常生效（不加 `--admin`）。
 
-### 自动合并
-
-用户没给合并指令时，只有两类 PR 能合入 `develop`：
-
-- 按 `issue-impl` 做的 issue，条件见 `agent-issue.md`「合入 develop」
-- 玩家几乎不在意的小 bug 修复：显示、文案、明显算错，不改强弱与手感。新觉醒、新物品、改数值或改手感的修正，以及别人提交的 PR，等用户确认
-
-两类合并前都先按 `review-pr`「自动模式」审，审查者不是写这份代码的会话（主对话自己写的派审查子代理）：
-
-- PASS 且 CI 全过才合
-- NEEDS-FIX：审出的问题自己修，含玩法、性能问题，修完再审，过了照常合，不停下等用户
-- NEEDS-DECISION：只有修不了的问题，或平衡取舍要用户拍板（加强还是削弱、改不改手感）时才判。不合，PR 正文「待你决定」写清是什么、对玩家的影响、建议，交给用户
-
 工作做完就清理，不等到最后忘掉，也不再询问：合并命令（含 `--auto`）一发出，该分支的改动已全部 push，就立刻清理本地分支与 worktree，不等合并完成。
 
 每做完一件事就检查一次：`git worktree list` 里分支已合并、且没有未提交改动的 worktree 和本地分支一并删掉，不管是哪个会话或用户手动合并的。
@@ -55,6 +42,15 @@ git branch -D <branch-name>
 ```
 
 分支在 worktree 里时，先 `git worktree remove <path> --force`，删完分支再 `git worktree prune`。
+
+### 自动合并
+
+用户没给合并指令时，只有两类 PR 能合入 `develop`：
+
+- 按 `issue-impl` 做的 issue，条件见 `agent-issue.md`「合入 develop」
+- 玩家几乎不在意的小 bug 修复：显示、文案、明显算错，不改强弱与手感。新觉醒、新物品、改数值或改手感的修正，以及别人提交的 PR，等用户确认
+
+两类都按根 `CLAUDE.md`「写与审分开」审到 PASS、必过的 CI 全过才合。停下的写进 PR「待你决定」，交给用户。
 
 ## worktree 与 node_modules
 
