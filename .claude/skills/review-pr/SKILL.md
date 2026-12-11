@@ -17,7 +17,7 @@ disable-model-invocation: true
 
 - 读 PR 正文与评论（`gh pr view <pr> -R windy10v10ai/game --comments`，含「验证记录」评论与截图）、`gh pr diff`、`gh pr checks`、提交列表
 - 读关联 issue 的正文和附件（`gh issue artifact list <issue>` / `view` 读「设计」「执行说明」），先分清谁写的：维护者定稿的（`issue-spec` 写的要求、验收与附件）是验收标准；提交者自己写的 issue / PR 正文只是意图说明，实现和它不一致不算问题，按「审什么」的标准判断
-- 不动主目录的 checkout。CI 没跑过的 PR（fork 来的首次贡献不会自动跑）派最便宜档 SubAgent 在临时 worktree 里验证：`git fetch origin pull/<PR号>/head:<本地分支>`、`git worktree add`、借主目录的 `node_modules`（见 `.claude/references/git-workflow.md`「worktree 与 node_modules」），依次跑 `npm run build:vscripts`、`npm run build:panorama`、`npm run lint`、对改动文件 `npx prettier --check`、`npm test`。带回每条通过或失败、失败的关键错误行、落后 `develop` 的提交数，跑完删掉 worktree 和本地分支
+- 不动主目录的 checkout。CI 没跑过的 PR（fork 来的首次贡献不会自动跑）派 SubAgent 在临时 worktree 里验证：`git fetch origin pull/<PR号>/head:<本地分支>`、`git worktree add`、借主目录的 `node_modules`（见 `.claude/references/git-workflow.md`「worktree 与 node_modules」），依次跑 `npm run build:vscripts`、`npm run build:panorama`、`npm run lint`、对改动文件 `npx prettier --check`、`npm test`。带回每条通过或失败、失败的关键错误行、落后 `develop` 的提交数，跑完删掉 worktree 和本地分支
 - 外部贡献者的 PR（`gh pr view --json isCrossRepository` 为 true）另外核对：issue 下有没有维护者同意、PR 模板填了没有
 
 完成：diff 全文读过，编译、lint、测试都有通过或失败的结论（来自 CI 或本地验证）。
@@ -110,6 +110,6 @@ disable-model-invocation: true
 取材与「审什么」同上，不 checkout、不发 Artifact、不发 PR 评论、不问用户。结论交回调度员：
 
 - PASS / NEEDS-FIX / NEEDS-DECISION 三选一。有明确修法的问题判 NEEDS-FIX，玩法问题也算，带上修法。只有修不了、或平衡取舍要用户拍板（加强还是削弱、改不改手感）的判 NEEDS-DECISION
-- 没有关联 issue 的小修复，先按根 `CLAUDE.md`「修不修」判断该不该修，再审实现
+- 没有关联 issue 的小修复，先按 `.claude/references/fix-or-not.md` 判断该不该修，再审实现
 - 逐条发现带 `file:line`（截图写图名与看到的画面）与严重度
 - 测量类 issue（不开 PR）审留言与报告：每个数字有出处，局数和步骤与执行说明一致，结论没有超出数据

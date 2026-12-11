@@ -22,7 +22,7 @@ description: 按 issue 正文（背景、目标、要求、验收、Release Note
 
 - 只改执行说明「改动范围」里的文件，执行说明以外的需求（评论里的新想法）不做；顺手发现的旧问题按 `agent-issue.md`「顺手发现的问题」处理
 - 不改 issue 正文，只留言、改标签
-- 不直接推 `develop` / `main`，不审批、不合并 release PR。功能 PR 只在第 10 步合并，执行者不合并。PR 草稿规则见根 `CLAUDE.md`「Git」。本流程实机验证在开 PR 之后，所以先带 `--draft`，第 9 步判定通过后立刻转正式；有没做完或没通过的部分才保持草稿
+- 不直接推 `develop` / `main`，不审批、不合并 release PR。功能 PR 只在第 10 步合并，执行者不合并。PR 草稿规则见 `create-pr` 第 4 步。本流程实机验证在开 PR 之后，所以先带 `--draft`，第 9 步判定通过后立刻转正式；有没做完或没通过的部分才保持草稿
 - 不用降低标准换通过：改测试迁就代码、删失败用例、把没达成写成完成都不行
 - 没亲眼看到的结果不写进 PR，后台跑的长命令，等取到结果末尾再写数字
 - 执行者不得自己跑 `npm install` / `npm ci`（依赖由调度员保证已装好）
@@ -145,7 +145,7 @@ PR 正文是用户判断的唯一入口，不靠对话补充：只看正文就�
 
 1. 不论 Release Note 写不写，先按 `release-note` 第 1 步「同步 `GAME_VERSION`」核对，不一致就改成目标版本，提交进该 PR 并等 CI 重跑；已一致就跳过。聚合 release PR 还没创建、且 issue 正文 Release Note 要写时，再调用 `release-note`（来源：该 PR，写回：「仅写入功能 PR」），要点以该节为准，不另拟
 2. 按「合入 develop」的命令等 CI 并合并
-3. 合并后读一次 release PR 正文，一次改完两节：「Release Note」节（要写且还没写入的，调用 `release-note`，写回：该节定的写回方式；版本号已在第 1 步处理，这里不再改代码）和「Checklist」节（按 `release-note`「同步 `GAME_VERSION`」勾上「更新游戏版本号」；「发版前」各条留在功能 PR，不追加到这里）
+3. 合并后读一次 release PR 正文，一次改完两节：「Release Note」节（要写且还没写入的，调用 `release-note`，写回：该节定的写回方式；版本号已在第 1 步处理，这里不再改代码）和「Checklist」节（按 `release-note`「同步 `GAME_VERSION`」勾上「更新游戏版本号」；「发版前」各条留在功能 PR，不追加到这里）。要写的按 `release-note` 第 2 步把整个版本块重排压缩，不只追加一行。用户当场调整了改动内容时，同步判断日志要不要增删条目，不靠「PR 描述里写了」当作已处理
 4. 按 `.claude/references/git-workflow.md`「合并与清理」删本地分支，主目录回到 `develop`；在 worktree 里做的，先 `cmd //c rmdir <path>/node_modules` 拆掉链接再删 worktree
 
 完成条件：PR 已合并、release PR 的「更新游戏版本号」已按 `develop` 上的 `GAME_VERSION` 勾选、主目录在 `develop` 且干净；或 PR 开着且「等你处理」写明了不合并的原因。

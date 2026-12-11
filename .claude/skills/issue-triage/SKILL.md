@@ -25,6 +25,7 @@ description: 整理 issue：查重复与过期、调整优先级、核对「开�
 - **前置已完成**：正文写着「等 #xxx」而 #xxx 已关闭的，标出来需要复测或解除等待
 - **过期**：在 Plan 栏长期没人定 spec 的退回 Backlog；一年以上没动、也没人提的，列为「建议关闭」，由用户决定留不留
 - **做法与现行规则冲突**（如用 Lua modifier 实现属性）：建议改写正文，不直接关闭
+- **玩家报的问题该不该修**：按 `.claude/references/fix-or-not.md` 判断，不该修的建议关闭
 - **卡顿相关**：挂成 game#2468（后期卡顿排查与优化）的子 issue
 - **测量与实现混在一条**：同时有「先测量」和「再定做法 / 实现」的，建议拆开，原 issue 当主 issue，测量拆成 Task 子 issue；分工与 Type、Status 约定见 `.claude/references/agent-issue.md`「主 issue 与子 issue 分工」
 - **Type 与父子 Status 不一致**：按上述分工检查，填错的列进「补类型」，父子 Status 对不上的标出来
