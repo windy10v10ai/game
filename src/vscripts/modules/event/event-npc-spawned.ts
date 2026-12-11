@@ -113,7 +113,7 @@ export class EventNpcSpawned {
     }
 
     // 英雄出生
-    if (npc.IsRealHero() && keys.is_respawn === 0) {
+    if (PlayerHelper.IsPlayerHero(npc) && keys.is_respawn === 0) {
       const hero = npc as CDOTA_BaseNPC_Hero;
       this.OnRealHeroSpawned(hero);
     }

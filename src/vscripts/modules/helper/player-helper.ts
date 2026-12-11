@@ -1,8 +1,18 @@
 import { normalizeControlTime } from '../event/game-end/game-end-point';
 
 export class PlayerHelper {
+  // 小熊挂着德鲁伊的玩家 ID，且部分接口会把它当成真英雄，按英雄处理会触发出生传送、bot AI 与复活时间改写
+  static IsSpiritBear(npc: CDOTA_BaseNPC | undefined): boolean {
+    return npc !== undefined && npc.GetUnitName().startsWith('npc_dota_lone_druid_bear');
+  }
+
+  /** 真英雄且不是德鲁伊小熊 */
+  static IsPlayerHero(npc: CDOTA_BaseNPC | undefined): npc is CDOTA_BaseNPC_Hero {
+    return npc !== undefined && npc.IsRealHero() && !this.IsSpiritBear(npc);
+  }
+
   static IsHumanPlayer(npc: CDOTA_BaseNPC | undefined): boolean {
-    if (npc && npc.IsRealHero()) {
+    if (this.IsPlayerHero(npc)) {
       const playerId = npc.GetPlayerOwnerID();
       if (playerId >= 0) {
         return this.IsHumanPlayerByPlayerId(playerId);
@@ -23,7 +33,7 @@ export class PlayerHelper {
   }
 
   static IsBotPlayer(npc: CDOTA_BaseNPC | undefined): boolean {
-    if (npc && npc.IsRealHero()) {
+    if (this.IsPlayerHero(npc)) {
       return this.IsBotPlayerByPlayerId(npc.GetPlayerID());
     }
     return false;
