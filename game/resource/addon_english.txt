@@ -1768,7 +1768,7 @@
 		"DOTA_Tooltip_ability_monkey_king_defy_duration"					                    "DURATION:"
 		"DOTA_Tooltip_ability_special_bonus_unique_monkey_king_defy_duration"    "+{s:bonus_duration} Defy Duration"
 		"DOTA_Tooltip_modifier_monkey_king_defy" "Defy"
-		"DOTA_Tooltip_modifier_monkey_king_defy_Description"	"Gaining %dMODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE%%% incoming Damage Reduction and %dMODIFIER_PROPERTY_STATUS_RESISTANCE_STACKING%%% Status Resistance. When awakened, the stack count is the number of attacks made toward the next Boundless Strike."
+		"DOTA_Tooltip_modifier_monkey_king_defy_Description"	"Gaining %dMODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE%%% incoming Damage Reduction and %dMODIFIER_PROPERTY_STATUS_RESISTANCE_STACKING%%% Status Resistance. When awakened, the stack count shows your attack progress, and Boundless Strike is released automatically once it fills up."
 
 		// 小小 tiny
 		"DOTA_Tooltip_ability_special_bonus_unique_tiny_toss_damage"  "+{s:bonus_toss_damage} Toss Damage"
