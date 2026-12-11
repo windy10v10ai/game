@@ -42,6 +42,7 @@ Claude Code 直接读 `.claude/skills`；Codex 与 DSH 读仓库下的 `.agents/
 | 创建分支、commit、push、开 PR | `create-pr` |
 | 生成 Steam 更新日志（Release Note） | `release-note` |
 | 把纠正与新约定沉淀进文档 | `doc-update` |
+| 汇总、分析玩家反馈（启动器、游戏内、网站），定修不修（只在主目录用） | `feedback-review` |
 | 整理 issue、调整优先级与「开发计划」项目排布 | `issue-triage` |
 | 给 issue 定 spec 交给 agent 自动做，处理 agent 留下的问题 | `issue-spec` |
 | 按 issue 正文实现一条 issue、开 PR，合并条件全过时合入 `develop` | `issue-impl` |

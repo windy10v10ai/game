@@ -34,7 +34,7 @@ description: 整理 issue：查重复与过期、调整优先级、核对「开�
   - Todo 只放 spec 已定（有「执行说明」和 `agent-todo`）的，没有 spec 的放 Plan；含义见 `issue-fields.md`
   - 已开工的放 In progress：有分支或 PR，或带 `agent-block`、`agent-done`
   - 需要更多日志才能推进的放 Backlog
-  - 没入项目的补进去；总跟踪帖（如 firebase#1404 玩家反馈跟踪）不放
+  - 没入项目的补进去；总跟踪帖不放
   - 草稿条目转成正式 issue，补类型、标签、优先级
 - **可交给 agent**：Todo / Plan 里符合 `.claude/references/agent-issue.md`「适合交给 agent 的 issue」的，列为候选；已带 `agent-done` 的查 PR 里「等你处理」还剩几项，`agent-block` 的列出 agent 留言里缺的信息（`卡住：`）或等你确认的结论（`⏸ 停点：`）
 
