@@ -103,7 +103,7 @@ gcloud storage cp -q gs://windy10v10ai-feedback/2026-10-04/<报告ID>/server.log
 
 两份日志各管一边：专用服日志看地图脚本、电脑 AI、玩家进出；客户端日志看连接、画面、界面报错。加入联机的玩家只有客户端日志。
 
-判读前先对时间：报告 `createdAt` 与日志首末时间对不上的，是上一次启动留下的日志，判读不了。客户端与服务端日志超过 40MB 时只保留开头 20MB 和末尾 20MB，中间用一行 `[launcher] log middle omitted` 标出；老版本启动器（0.7.1 及以前）只保留末尾 20MB，头部被截掉。崩溃类先找 `[Assert]`、`FATAL ERROR`、`[GameEnd] OnGameEnd`；三样都没有就是进程直接消失，按「没留下证据」处理，不要强行推根因。
+判读前先对时间：报告 `createdAt` 与日志首末时间对不上的，是上一次启动留下的日志，判读不了。长日志只有头尾两段，中间截掉处有一行 `[launcher] log middle omitted`，太长的也可能没带日志。老版本启动器（0.7.1 及以前）只保留末尾，头部被截掉。崩溃类先找 `[Assert]`、`FATAL ERROR`、`[GameEnd] OnGameEnd`；三样都没有就是进程直接消失，按「没留下证据」处理，不要强行推根因。
 
 ## 汇总怎么写
 
