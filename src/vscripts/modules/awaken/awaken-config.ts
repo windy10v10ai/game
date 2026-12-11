@@ -9,8 +9,6 @@ export interface AbilityReplacement {
   targetAbility?: string;
   /** Keep the native ability instance for wrappers that delegate the spell effect. */
   keepOriginal?: boolean;
-  /** Keep the native instance for engine-side talent and ability interactions. */
-  retainNative?: boolean;
   /** 要插入的槽位（与 targetAbility 二选一）；命中非空槽位时执行插入，原技能保留等级重新加回 */
   targetSlot?: number;
   newAbility: string;
@@ -31,7 +29,7 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
   {
     heroName: 'npc_dota_hero_tidehunter',
     targetAbility: 'tidehunter_anchor_smash',
-    retainNative: true,
+    keepOriginal: true,
     newAbility: 'tidehunter_anchor_smash_awaken',
     newLevel: 0,
   },

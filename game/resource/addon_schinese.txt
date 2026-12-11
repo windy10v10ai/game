@@ -1388,6 +1388,7 @@
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>锚击 觉醒</font>"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"潮汐猎人挥动他巨大的锚攻击附近的敌人，攻击时获得攻击力加成，同时降低敌人的攻击力。锚击的<font color='#C450E5'>作用范围</font>为潮汐猎人的攻击距离 + %additional_range%。<br><br><font color='#00CED1'>自动施法：</font>右键开启后，普通攻击和技能触发的攻击会在锚击可用时自动施放锚击。手动和自动施法消耗相同的魔法，共用冷却时间。<br><font color='#d000ff'>巨浪：</font>学会巨浪后，手动或自动施放锚击都会对命中的敌人施加当前等级巨浪的<font color='#05CAFF'>魔法伤害</font>和减甲，不附带减速，无需额外耗魔，也不会让巨浪进入冷却。<br><font color='#d000ff'>利维坦的渔获：</font>自动拾取自己的渔获。击杀小兵或普通野怪有<font color='#FFFFFF'><b>5%%</b></font>几率获得一条鱼，击杀远古野怪或肉山时几率为<font color='#FFFFFF'><b>10%%</b></font>。"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Lore"								"从舰队统帅昆卡的一艘旗舰上偷来的重锚，被利维坦用作有效的近战武器。"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_SummaryDescription"					"锚击可自动施放，附带巨浪的伤害与减甲，并自动拾取击杀所得的渔获。"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note0"								"锚击对远古生物同样有效，不过对肉山无效。"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note1"								"海妖外壳净化触发的锚击造成的伤害被视为反弹伤害。反弹伤害不提供任何吸血，而且无法反弹。"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_attack_damage"						"攻击力加成："
