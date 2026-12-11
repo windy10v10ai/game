@@ -24,6 +24,10 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
     freeTrial: true,
   },
   {
+    heroName: 'npc_dota_hero_clinkz',
+    abilityName: 'special_bonus_unique_clinkz_death_pact_awaken',
+  },
+  {
     heroName: 'npc_dota_hero_morphling',
     abilityName: 'special_bonus_unique_morphling_upgrade',
     freeTrial: true,
