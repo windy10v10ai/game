@@ -13252,7 +13252,12 @@
 		"AbilityManaCost"				"90 110 130 150 170"	// 90 110 130 150 延伸
 		"AbilityValues"
 		{
-			"impact_damage"				"100 150 200 250 300"	// 50 75 100 125 延伸 x2
+			"AbilityCooldown"
+			{
+				"value"					"24"	// 16 减少召唤物数量
+				"special_bonus_unique_bex_cosmic_horrors_cooldown"	"-2"
+			}
+			"impact_damage"				"150 225 300 375 450"	// 50 75 100 125 延伸 x3
 			"root_duration"				"1 1.5 2 2.5 3"	// 1.0 1.5 2.0 2.5 延伸
 			"horror_health"
 			{
@@ -13276,9 +13281,9 @@
 			}
 			"horror_lifetime"
 			{
-				"value"					"7"	// 14 减少召唤物数量
-				"special_bonus_unique_bex_horror_lifetime"	"+3"	// +5 减少召唤物数量
-				"special_bonus_shard"	"+3"	// +5 减少召唤物数量
+				"value"					"5"	// 14 减少召唤物数量
+				"special_bonus_unique_bex_horror_lifetime"	"+2"	// +5 减少召唤物数量
+				"special_bonus_shard"	"+2"	// +5 减少召唤物数量
 			}
 			"horror_speed"
 			{
@@ -13352,7 +13357,7 @@
 			"horror_release_threshold"
 			{
 				"value"					"0"
-				"special_bonus_shard"	"900"	// 300 减少召唤物数量
+				"special_bonus_shard"	"1500"	// 300 减少召唤物数量
 			}
 			"damage_per_second"			"200 280 360 440"	// 100 140 180 延伸 x2
 			"madness_per_second"		"18 20 22 24"	// 18 20 22 延伸
