@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" width="1400" height="520" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect width="1400" height="520" fill="#fcfcfb"/>
+<text x="40.0" y="52.0" font-size="30" font-weight="700" fill="#0b0b0b" text-anchor="start">克林克兹死亡契约增益：20 名英雄同时带着的服务器开销</text>
+<text x="40.0" y="86.0" font-size="18" font-weight="400" fill="#52514e" text-anchor="start">普攻压力场景，相对同局无增益基线，单位 ms/tick，越低越好，验收门槛 1</text>
+<text x="40.0" y="136.0" font-size="24" font-weight="700" fill="#0b0b0b" text-anchor="start">普攻压力（20 名英雄各带 1 份增益）</text>
+<text x="40.0" y="172.0" font-size="20" font-weight="700" fill="#2a78d6" text-anchor="start">改好了：与原版持平，远低于门槛</text>
+<rect x="274.0" y="186" width="432.0" height="176" fill="#b4b2a9" fill-opacity="0.25"/>
+<text x="490.0" y="408.0" font-size="14" font-weight="400" fill="#52514e" text-anchor="middle">灰带 = 测量误差范围 ±0.9，带内读作约等于 0</text>
+<line x1="370.0" y1="186" x2="370.0" y2="362" stroke="#e1e0d9"/>
+<text x="370.0" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.5</text>
+<line x1="490.0" y1="186" x2="490.0" y2="362" stroke="#e1e0d9"/>
+<text x="490.0" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">0.0</text>
+<line x1="610.0" y1="186" x2="610.0" y2="362" stroke="#e1e0d9"/>
+<text x="610.0" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.5</text>
+<line x1="730.0" y1="186" x2="730.0" y2="362" stroke="#e1e0d9"/>
+<text x="730.0" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.0</text>
+<line x1="850.0" y1="186" x2="850.0" y2="362" stroke="#e1e0d9"/>
+<text x="850.0" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.5</text>
+<line x1="970.0" y1="186" x2="970.0" y2="362" stroke="#e1e0d9"/>
+<text x="970.0" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.0</text>
+<line x1="1090.0" y1="186" x2="1090.0" y2="362" stroke="#e1e0d9"/>
+<text x="1090.0" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.5</text>
+<line x1="1210.0" y1="186" x2="1210.0" y2="362" stroke="#e1e0d9"/>
+<text x="1210.0" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+3.0</text>
+<line x1="1330.0" y1="186" x2="1330.0" y2="362" stroke="#e1e0d9"/>
+<text x="1330.0" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+3.5</text>
+<line x1="490.0" y1="186" x2="490.0" y2="362" stroke="#898781" stroke-width="2"/>
+<text x="356.0" y="217.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">修改前（脚本回调）</text>
+<rect x="490.0" y="194" width="722.4" height="34" rx="4" fill="#eb6834"/>
+<text x="1220.4" y="218.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+3.01</text>
+<text x="356.0" y="273.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">修改后（KV 位叠加）</text>
+<rect x="490.0" y="250" width="14.4" height="34" rx="4" fill="#2a78d6"/>
+<text x="512.4" y="274.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.06</text>
+<text x="356.0" y="329.0" font-size="17" font-weight="400" fill="#0b0b0b" text-anchor="end">参照：原版死亡契约</text>
+<rect x="490.0" y="306" width="16.8" height="34" rx="4" fill="#b4b2a9"/>
+<text x="514.8" y="330.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.07</text>
+<text x="40.0" y="498.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="start">修改前为同一场景旧版（增益由脚本回调结算）的单局读数，不是同批测的。修改后与原版技能自带增益同局交替测，逐轮 -0.03 / +0.17 / +0.00 / +0.08。</text>
+</svg>
