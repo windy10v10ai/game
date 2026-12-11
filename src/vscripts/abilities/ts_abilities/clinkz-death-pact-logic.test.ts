@@ -73,7 +73,6 @@ describe('getDeathPactBitModifiers', () => {
       'm_6',
       'm_7',
       'm_8',
-      'm_9',
       'm_10',
     ]);
     expect(sum(getDeathPactBitModifiers('m_', 16, 1500))).toBe(1500);
