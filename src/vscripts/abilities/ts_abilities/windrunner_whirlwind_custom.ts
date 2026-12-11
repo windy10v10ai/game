@@ -79,6 +79,7 @@ export class modifier_windrunner_whirlwind_custom extends BaseModifier {
   private recentTargets: EntityIndex[] = [];
   private registeringWhirlwindAttack = false;
   private whirlwindAttackRecords: Record<number, boolean> = {};
+  private killCooldownUsed = false;
 
   IsHidden(): boolean {
     return false;
@@ -98,6 +99,7 @@ export class modifier_windrunner_whirlwind_custom extends BaseModifier {
 
     this.recentTargets = [];
     this.whirlwindAttackRecords = {};
+    this.killCooldownUsed = false;
     this.tryFireAttack();
     this.StartIntervalThink(1 / this.attacksPerSecond);
   }
@@ -107,6 +109,7 @@ export class modifier_windrunner_whirlwind_custom extends BaseModifier {
     if (!IsServer()) return;
 
     this.recentTargets = [];
+    this.killCooldownUsed = false;
     this.tryFireAttack();
     this.StartIntervalThink(1 / this.attacksPerSecond);
   }
@@ -120,6 +123,7 @@ export class modifier_windrunner_whirlwind_custom extends BaseModifier {
       ModifierFunction.DAMAGEOUTGOING_PERCENTAGE,
       ModifierFunction.ON_ATTACK_RECORD,
       ModifierFunction.ON_ATTACK_RECORD_DESTROY,
+      ModifierFunction.ON_DEATH,
       ModifierFunction.TOOLTIP,
       ModifierFunction.TOOLTIP2,
     ];
@@ -135,6 +139,38 @@ export class modifier_windrunner_whirlwind_custom extends BaseModifier {
   OnAttackRecordDestroy(event: ModifierAttackEvent): void {
     if (!IsServer()) return;
     delete this.whirlwindAttackRecords[event.record];
+  }
+
+  // Mirrors vanilla Focus Fire's level 25 talent; any kill during Whirlwind counts, not only its arrows
+  OnDeath(event: ModifierInstanceEvent): void {
+    if (!IsServer() || this.killCooldownUsed) return;
+
+    const parent = this.GetParent();
+    const victim = event.unit;
+    if (event.attacker !== parent || !victim || victim.IsNull()) return;
+    if (victim.GetTeamNumber() === parent.GetTeamNumber()) return;
+    if (!victim.IsRealHero() || victim.IsIllusion() || victim.IsClone()) return;
+
+    const ability = this.GetAbility();
+    if (!ability || ability.IsNull()) return;
+    const reduction = ability.GetSpecialValueFor('cooldown_reduction_per_kill');
+    if (reduction <= 0) return;
+
+    this.killCooldownUsed = true;
+
+    const level = ability.GetLevel() - 1;
+    const baseCooldown = ability.GetCooldown(level);
+    const scaledReduction =
+      baseCooldown > 0
+        ? (reduction * ability.GetEffectiveCooldown(level)) / baseCooldown
+        : reduction;
+    const remaining = ability.GetCooldownTimeRemaining();
+    if (remaining <= 0) return;
+
+    ability.EndCooldown();
+    if (remaining > scaledReduction) {
+      ability.StartCooldown(remaining - scaledReduction);
+    }
   }
 
   IsRegisteringWhirlwindAttack(): boolean {
