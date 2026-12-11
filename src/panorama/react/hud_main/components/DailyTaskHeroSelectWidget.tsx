@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { IsInHeroSelectionLayer } from '@utils/utils';
 import { PrimaryButton } from '../../shared/components';
 import { useNetTable } from '../../shared/hooks/useNetTable';
+import { previewNativeHero } from './native-hero-preview';
 import { getDisplayCandidates } from '../pages/profile/tabs/dailytask/dailytask-ui';
 import { useDailyTaskRefreshButton } from '../pages/profile/tabs/dailytask/useDailyTaskRefreshButton';
 
@@ -16,6 +17,26 @@ export function DailyTaskHeroSelectWidget() {
   const refreshBtn = useDailyTaskRefreshButton(dailyTask?.refreshRemaining);
   // hud_main 同时注册在三层，这个浮窗只在选英雄层渲染一份；所在层不会变，只判定一次
   const [inHeroSelectLayer] = useState(IsInHeroSelectionLayer);
+
+  const selectedHeroName = dailyTask?.candidates.find(
+    (c) => c.taskId === dailyTask.selectedTaskId,
+  )?.heroName;
+
+  // Preview the task hero once per newly selected task; the player still locks in themselves
+  useEffect(() => {
+    if (!inHeroSelectLayer || !selectedHeroName) return undefined;
+    let scheduleId: ScheduleID | undefined;
+    const tryPreview = () => {
+      scheduleId = undefined;
+      if (previewNativeHero(selectedHeroName) === 'wait') {
+        scheduleId = $.Schedule(0.5, tryPreview);
+      }
+    };
+    tryPreview();
+    return () => {
+      if (scheduleId !== undefined) $.CancelScheduled(scheduleId);
+    };
+  }, [inHeroSelectLayer, selectedHeroName]);
 
   const handleSelect = (taskId: string) => {
     GameEvents.SendCustomGameEventToServer('dailytask_select_candidate', { taskId });

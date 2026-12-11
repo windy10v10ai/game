@@ -7,6 +7,8 @@ export interface AbilityReplacement {
   heroName: string;
   /** 要被替换/移除的旧技能名（与 targetSlot 二选一） */
   targetAbility?: string;
+  /** Keep the native ability instance for wrappers that delegate the spell effect. */
+  keepOriginal?: boolean;
   /** 要插入的槽位（与 targetAbility 二选一）；命中非空槽位时执行插入，原技能保留等级重新加回 */
   targetSlot?: number;
   newAbility: string;
@@ -18,6 +20,14 @@ export interface AbilityReplacement {
 }
 
 export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
+  // 裂魂人 觉醒
+  {
+    heroName: 'npc_dota_hero_spirit_breaker',
+    targetAbility: 'spirit_breaker_charge_of_darkness',
+    newAbility: 'spirit_breaker_charge_of_darkness_awaken',
+    keepOriginal: true,
+    newLevel: 0,
+  },
   // 水人 觉醒
   {
     heroName: 'npc_dota_hero_morphling',
@@ -316,6 +326,7 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
  * 新觉醒发布时加入，下次发版由 awaken-ability skill 流程确认移出。
  */
 export const FREE_TRIAL_HEROES: string[] = [
+  'npc_dota_hero_spirit_breaker', // 裂魂人
   'npc_dota_hero_morphling', // 水人
   'npc_dota_hero_centaur', // 半人马战行者
   'npc_dota_hero_antimage', // 敌法师

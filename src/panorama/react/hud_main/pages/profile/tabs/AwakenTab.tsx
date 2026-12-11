@@ -17,7 +17,12 @@ import { EXTERNAL_LINK_ICON } from './member/constants';
  */
 // 新加的英雄排在前面，旧的排在后面（随机卡固定第一个，不受此列表顺序影响）
 // freeTrial 与 vscripts awaken-config 的 FREE_TRIAL_HEROES 对应，同样需手动同步
-const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTrial?: boolean }[] = [
+export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTrial?: boolean }[] = [
+  {
+    heroName: 'npc_dota_hero_spirit_breaker',
+    abilityName: 'spirit_breaker_charge_of_darkness_awaken',
+    freeTrial: true,
+  },
   {
     heroName: 'npc_dota_hero_morphling',
     abilityName: 'special_bonus_unique_morphling_upgrade',
@@ -328,12 +333,9 @@ export function AwakenTab() {
                 offline ? '#website_local_host_notice_offline' : '#website_local_host_notice',
               )}
             />
-            <Button className="awaken-website-btn" onactivate={openAwakenWebsite}>
-              <Label
-                className="awaken-website-btn-label"
-                text={$.Localize('#website_open_awaken_button')}
-              />
-              <Image className="awaken-website-btn-icon" src={EXTERNAL_LINK_ICON} />
+            <Button className="btn-web" onactivate={openAwakenWebsite}>
+              <Label className="btn-web-label" text={$.Localize('#website_open_awaken_button')} />
+              <Image className="btn-web-icon" src={EXTERNAL_LINK_ICON} />
             </Button>
           </Panel>
         )}

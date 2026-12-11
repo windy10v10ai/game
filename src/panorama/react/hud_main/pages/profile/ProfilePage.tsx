@@ -6,13 +6,14 @@ import { GetLocalPlayerSteamAccountID } from '@utils/utils';
 import { useNavigation } from '../../store/NavigationContext';
 import { StatsTab } from './tabs/StatsTab';
 import { AwakenTab } from './tabs/AwakenTab';
+import { AttributesTab } from './tabs/attributes';
 import { MemberTab } from './tabs/member';
 import { MemberSubTab } from './tabs/member/constants';
 import { DailyTaskTab } from './tabs/dailytask';
 import { FeedbackTab } from './tabs/FeedbackTab';
 import { OfflineHint } from './OfflineHint';
 
-export type ProfileTabId = 'stats' | 'awaken' | 'member' | 'dailytask' | 'feedback';
+export type ProfileTabId = 'stats' | 'attributes' | 'awaken' | 'member' | 'dailytask' | 'feedback';
 
 interface ProfilePageProps {
   // 支持 'tab' 或 'tab:subTab'（如 'member:points'）定位到一级 tab 内的子页
@@ -21,6 +22,7 @@ interface ProfilePageProps {
 
 const PROFILE_TABS: { id: ProfileTabId; label: string }[] = [
   { id: 'stats', label: $.Localize('#profile_tab_stats') },
+  { id: 'attributes', label: $.Localize('#profile_tab_attributes') },
   { id: 'awaken', label: $.Localize('#profile_tab_awaken') },
   { id: 'member', label: $.Localize('#profile_tab_member') },
   { id: 'dailytask', label: $.Localize('#profile_tab_dailytask') },
@@ -30,6 +32,12 @@ const PROFILE_TABS: { id: ProfileTabId; label: string }[] = [
 export function ProfilePage({ initialTab = 'stats' }: ProfilePageProps) {
   const [tab, subTab] = initialTab.split(':');
   const [currentTab, setCurrentTab] = useState<ProfileTabId>(tab as ProfileTabId);
+  // 个人中心已经开着时再被指定页签打开，要跟着切过去
+  const [openedTab, setOpenedTab] = useState(tab);
+  if (openedTab !== tab) {
+    setOpenedTab(tab);
+    setCurrentTab(tab as ProfileTabId);
+  }
   const { closePage } = useNavigation();
   const offline = useDataOffline();
   // 每日任务的奖励要靠局末结算发放，读不到服务端时做完也拿不到，直接不展示
@@ -128,7 +136,8 @@ export function ProfilePage({ initialTab = 'stats' }: ProfilePageProps) {
         </Panel>
 
         <Panel className="content-area">
-          {activeTab === 'stats' && <StatsTab />}
+          {activeTab === 'stats' && <StatsTab onOpenTab={setCurrentTab} />}
+          {activeTab === 'attributes' && <AttributesTab />}
           {activeTab === 'awaken' && <AwakenTab />}
           {activeTab === 'member' && (
             <MemberTab initialSubTab={subTab as MemberSubTab | undefined} />

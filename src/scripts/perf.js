@@ -38,6 +38,8 @@ function parseArgs() {
     botOffset: 0,
     // 天辉人数与金钱经验倍率，0 为沿用对局选项；专用服的客户端默认只报 1 人、1.5 倍，固定为满编且与夜魇同倍率，--radiantPlayers 1 模拟 1v10
     radiantPlayers: 10,
+    // 夜魇人数同理：账号里保存的自定义预设会在选英雄阶段把它改回别的值（曾出现 1），固定为满编，0 为沿用对局选项
+    direPlayers: 10,
     radiantMultiplier: 10,
     // 只给天辉满级与金钱，配合 --radiantPlayers 2 模拟 1v10 的强势玩家
     radiantBoost: false,

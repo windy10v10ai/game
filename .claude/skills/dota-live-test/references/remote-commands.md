@@ -39,6 +39,8 @@ npm run dota:cmd -- "say -give item_blink" "say -stat"
 
 ## 陷阱
 
+- **命令静默不生效先查残留 `vconsole2.exe`**：上一次 Dota 留下的 `vconsole2.exe`（命令行里的 `-pid` 指向已不存在的进程）会一直占着 29000 端口，之后 `dota:cmd` 发出的命令没有任何日志、自己挂到超时，`dota:check` 只报 `timeout before [check] DONE`，不提示通道问题。开局前用 `Get-CimInstance Win32_Process -Filter "Name='vconsole2.exe'"` 看一眼，有残留请用户关掉（不是本次启动的进程，执行者关不了）
+- **模拟队友给予物品**：天辉没有真人队友时，把一名电脑英雄 `SetTeam` 到天辉，先 `mate:SetControllableByPlayer(0, true)`，再 `ExecuteOrderFromTable` 下 `DOTA_UNIT_ORDER_GIVE_ITEM`（`AbilityIndex` 填物品实体号），队友会自己走过去给。不授予控制权时命令静默不生效
 - **发物品用 `-give`**：原版作弊命令 `-item` 依赖客户端处理，窗口在后台时可能不生效或延迟很久
 - **不用假人**：训练假人是英雄类型单位，会被本模式的电脑 AI 接管跑走，还会被泉水和电脑英雄持续攻击、回满，伤害数据全乱，对它施法也不稳定。验伤害一律用 `-spawnunits` 的小兵和真实的塔
 - **防御符文**：电脑团队看到塔挨打会开防御符文，塔无敌约 7 秒，燃烧跳字会被吞掉。符文冷却 5 分钟，第二次再打

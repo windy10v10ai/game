@@ -1,4 +1,4 @@
-﻿"lang"
+"lang"
 {
 	"Language"		"Russian"
 	"Tokens"
@@ -105,9 +105,37 @@
 		"website_local_host_notice"		"Характеристики и пробуждение — на сайте. Нажмите «Обновить», чтобы применить."
 		"website_local_host_notice_offline"		"Характеристики и пробуждение — на сайте. Изменения вступят в силу после следующего обновления карты."
 		"website_open_button"				"Открыть сайт"
-		"website_open_property_button"		"На сайт"
 		"website_open_awaken_button"		"Пробудить на сайте"
+		"check_in_button_tooltip"			"Отметка к 6-летию<br>Отмечайтесь каждый день в декабре и получайте награды"
 		"player_info_refresh"				"Обновить"
+
+		// 游戏内签到
+		"check_in_title"							"Отметка к 6-летию"
+		"check_in_subtitle"						"Спасибо, что вы с нами"
+		"check_in_total_caption"					"Всего отметок"
+		"check_in_refresh"						"Обновляется каждый день в 00:00 UTC"
+		"check_in_today"							"Сегодня"
+		"check_in_today_reward"					"Награда за сегодня"
+		"check_in_rare"							"Редкая"
+		"check_in_unit_season"					"боевых очков"
+		"check_in_unit_member"					"очков подписки"
+		"check_in_plaque_tap"						"Нажмите на сегодняшнюю клетку, чтобы отметиться"
+		"check_in_plaque_today_prize"				"Награда за отметку сегодня — <font color='#f0c96a'>{prize}</font>"
+		"check_in_plaque_next"					"Награда — <font color='#f0c96a'>{prize}</font>, осталось дней: <b>{days}</b>"
+		"check_in_prize_member"					"подписка на {days} дн."
+		"check_in_prize_member_short"				"Подписка {days} дн."
+		"check_in_prize_voucher"					"купон на сброс атрибутов"
+		"check_in_prize_voucher_short"			"Купон"
+		"check_in_tip_season"						"Отметка №{n}: {amount} боевых очков"
+		"check_in_tip_member"						"Отметка №{n}: {amount} очков подписки"
+		"check_in_tip_prize_done"					"Отметка №{n}: получено — {prize}"
+		"check_in_tip_prize_locked"				"Отметок для получения ({prize}): {n}"
+		"check_in_checking"						"Идёт отметка…"
+		"check_in_failed"							"Не удалось отметиться, попробуйте снова"
+		"check_in_complete"						"Все отметки за месяц собраны"
+		"check_in_loading"						"Загрузка данных…"
+		"check_in_load_failed"					"Не удалось загрузить данные"
+		"check_in_go_website"						"Отметиться на сайте"
 
 		// 相关链接
 		"anime_version_button"			"Аниме-версия"
@@ -211,70 +239,8 @@
 		//			数据面板 Data Panel
 		//
 		///////////////////////////////////////////////////
-		"data_panel_button"				"Главная"
 		"data_panel_member_point"		"Очки подписки (доступно/всего)"
 		"data_panel_season_point"		"Боевые очки (доступно/всего)"
-		"data_panel_property_point"		"Очки атрибутов (доступно/всего)"
-		"data_panel_point_total_prefix"	"Всего"
-		"data_panel_season_point_tooltip"	"<font color='#9B5DE0'>Всего боевых очков: {total}</font>. Они определяют боевой уровень и число очков атрибутов. Общая сумма только растёт и не уменьшается при тратах."
-		"data_panel_member_point_tooltip"	"<font color='#FFD700'>Всего очков подписки: {total}</font>. Они определяют уровень подписки и число очков атрибутов. Общая сумма только растёт и не уменьшается при тратах."
-
-		"data_panel_data_button"		"Данные"
-		"data_panel_property_button"	"Атрибуты"
-		"data_panel_property_list"		"Добавить"
-		"data_panel_property_reset"		"Сбросить"
-
-		"data_panel_season_level"		"Боевой уровень"
-		"data_panel_season_level_tooltip"		"Повышайте уровень с помощью <font color='#9B5DE0'>общих боевых очков</font>. Каждый уровень даёт 1 очко атрибутов.<br>Используйте их для усиления героя на панели <font color='#FFD700'>АТРИБУТЫ</font>.<br>С каждым уровнем необходимое число очков увеличивается на <font color='#FFD700'>100</font>."
-		"data_panel_member_level"		"Уровень подписки"
-		"data_panel_member_level_tooltip"		"Повышайте уровень с помощью <font color='#FFD700'>общих очков подписки</font>. Каждый уровень даёт 1 очко атрибутов.<br>Используйте их для усиления героя на панели <font color='#FFD700'>АТРИБУТЫ</font>.<br>С каждым уровнем необходимое число очков увеличивается на <font color='#FFD700'>50</font>."
-		"data_panel_level_progress"		"Прогресс уровня"
-		"data_panel_link_rule"			"Правила очков и атрибутов"
-
-		"reset_property_use_season_point"		"Сбросить за 2000 доступных боевых очков<br>(уровень не изменится)"
-		"reset_property_use_member_point"		"Сбросить за 1000 доступных очков подписки<br>(уровень не изменится)"
-
-		"data_panel_player_property_label"		"Тратьте очки атрибутов на усиление героя. Улучшения постоянны и действуют в каждой игре."
-		"data_panel_player_property_label_2"		"На локальном сервере нельзя распределять очки. Для этого играйте на выделенном сервере."
-		"data_panel_player_property_label_3"		"Один уровень атрибута будет давать эффект каждые 2 уровня героя, если не указано иначе."
-		"data_panel_player_property_label_3_tooltip"		"Герой получает эффект на уровнях 2, 4, 6, 8, 10, 12, 14 и 16, вплоть до максимального уровня атрибута.<br>Например, если 2 уровня дают +50 к дальности применения, герой получит +25 на уровне 2 и +50 на уровне 4.<br>Некоторые атрибуты являются исключением."
-
-		"data_panel_player_property_cooldown_percentage"		"Перезарядка (%)"
-		"data_panel_player_property_cast_range_bonus_stacking"	"Дальность применения"
-		"data_panel_player_property_aoe_bonus_constant_stacking"	"Радиус действия"
-		"data_panel_player_property_spell_amplify_percentage"	"Усиление заклинаний (%)"
-		"data_panel_player_property_status_resistance_stacking"	"Сопротивление эффектам (%)"
-		"data_panel_player_property_evasion_constant"			"Уклонение (%)"
-		"data_panel_player_property_magical_resistance_bonus"	"Сопротивление магии (%)"
-		"data_panel_player_property_incoming_damage_percentage"	"Снижение урона (%)"
-		"data_panel_player_property_attack_range_bonus"			"Дальность атаки (только дальний бой)"
-		"data_panel_player_property_physical_armor_bonus"		"Физическая броня"
-		"data_panel_player_property_preattack_bonus_damage"		"Урон от атаки"
-		"data_panel_player_property_attackspeed_bonus_constant"	"Скорость атаки"
-		"data_panel_player_property_stats_strength_bonus"		"Сила"
-		"data_panel_player_property_stats_agility_bonus"		"Ловкость"
-		"data_panel_player_property_stats_intellect_bonus"		"Интеллект"
-		"data_panel_player_property_health_regen_percentage"	"Макс. регенерация здоровья (%)"
-		"data_panel_player_property_mana_regen_total_percentage"	"Макс. регенерация маны (%)"
-		"data_panel_player_property_lifesteal"					"Вампиризм (%)"
-		"data_panel_player_property_spell_lifesteal"			"Маг. вампиризм (%)"
-		"data_panel_player_property_movespeed_bonus_constant"	"Скорость передвижения"
-		"data_panel_player_property_ignore_movespeed_limit"		"Без ограничения скорости"
-		"data_panel_player_property_cannot_miss"				"Точный удар"
-		"data_panel_player_property_flying"						"Статус полёта"
-		"data_panel_player_property_slow_immune"				"Невосприимчивость к замедлению"
-		"data_panel_player_property_skill_points_bonus"			"Бонусные очки прокачки"
-		"data_panel_player_property_bonus_vision"				"Бонусный обзор"
-
-		"data_panel_player_property_tooltip"					"Герой будет получать этот эффект каждые 2 уровня, вплоть до максимального уровня."
-		"data_panel_player_property_skill_points_bonus_tooltip"	"Герой будет получать этот эффект каждые 4 уровня, вплоть до максимального уровня."
-		"data_panel_player_property_except_tooltip"				"Герой получает этот эффект на 1-м уровне."
-
-		"data_panel_player_property_value"				"Знач."
-		"data_panel_player_property_level"				"Ур."
-		"data_panel_player_property_level_up"			"+1 ур."
-		"data_panel_player_property_level_up_X"			"За X очков"
-		"data_panel_player_property_level_up_to_X"		"До ур. X"
 
 		///////////////////////////////////////////////////
 		//
@@ -309,6 +275,8 @@
 		"lottery_tooltip_ability_reset_not_picked"				"В этой строке ещё не выбрана способность"
 
 		"lottery_item_header"									"Сундук открыт! Выберите награду"
+		"lottery_item_attribute_header"				"Выберите том характеристик"
+		"dota_hud_error_treasure_attribute_tome_invalid_caster"				"Предмет может использовать только ваш герой"
 		"lottery_passive_tome_header"							"Выберите пассивную способность"
 		"lottery_forget_passive_tome_header"					"Выберите пассивный навык для забвения"
 		"lottery_forget_passive_tome_cancel"					"Отмена"
@@ -350,6 +318,63 @@
 		"profile_point_member_tooltip"		"Доступные очки подписки можно потратить на постоянное пробуждение героев, обновление лотереи и другое.<br>Общие очки подписки определяют уровень подписки и число очков атрибутов. Они только растут и не уменьшаются при тратах."
 		"profile_point_useable_prefix"		"Доступно"
 		"profile_point_total_fmt"			"/ Всего {n}"
+
+		// 属性 Tab
+		"profile_tab_attributes"					"Атрибуты"
+		"profile_attr_usable"					"Доступные очки атрибутов"
+		"profile_attr_total_fmt"					"из {n}"
+		"profile_attr_hint_left_title"				"Есть нераспределённые очки"
+		"profile_attr_hint_left_desc"				"Распределите их на сайте и нажмите «Обновить»"
+		"profile_attr_hint_done_title"				"Все очки вложены"
+		"profile_attr_hint_done_desc"				"С ростом боевого уровня или уровня подписки вы получите ещё очки"
+		"profile_attr_updated"					"Обновлено"
+		"profile_attr_website_button"				"Распределить на сайте"
+		"profile_attr_group_instant_title"			"Действуют с 1-го уровня героя"
+		"profile_attr_group_instant_hint"			"Уровень героя не нужен: полное значение действует с начала игры"
+		"profile_attr_group_scaling_title"			"Открываются с ростом уровня героя"
+		"profile_attr_group_scaling_hint"			"Один уровень открывается каждые 2 уровня героя, поэтому на 1-м уровне героя они не действуют"
+		"profile_attr_group_skill_title"				"Бонусные очки прокачки"
+		"profile_attr_group_skill_hint"				"Открываются вдвое медленнее остальных: 1 очко каждые 4 уровня героя"
+		"profile_attr_max"					"Макс."
+		"profile_attr_active"					"Активно"
+		"profile_attr_inactive"					"Не активно"
+		"profile_attr_skill_value_fmt"				"+{v}"
+		"profile_attr_property_cooldown_percentage"		"Перезарядка"
+		"profile_attr_property_movespeed_bonus_constant"		"Скорость передвижения"
+		"profile_attr_property_bonus_vision"			"Бонусный обзор"
+		"profile_attr_property_aoe_bonus_constant_stacking"	"Радиус действия"
+		"profile_attr_property_health_regen_percentage"		"Макс. регенерация здоровья"
+		"profile_attr_property_mana_regen_total_percentage"	"Макс. регенерация маны"
+		"profile_attr_property_ignore_movespeed_limit"		"Без ограничения скорости"
+		"profile_attr_property_cannot_miss"			"Точный удар"
+		"profile_attr_property_flying"				"Статус полёта"
+		"profile_attr_property_slow_immune"			"Невосприимчивость к замедлению"
+		"profile_attr_property_cast_range_bonus_stacking"	"Дальность применения"
+		"profile_attr_property_spell_amplify_percentage"		"Усиление заклинаний"
+		"profile_attr_property_status_resistance_stacking"	"Сопротивление эффектам"
+		"profile_attr_property_evasion_constant"			"Уклонение"
+		"profile_attr_property_magical_resistance_bonus"		"Сопротивление магии"
+		"profile_attr_property_incoming_damage_percentage"	"Снижение урона"
+		"profile_attr_property_attack_range_bonus"		"Дальность атаки (только дальний бой)"
+		"profile_attr_property_physical_armor_bonus"		"Физическая броня"
+		"profile_attr_property_preattack_bonus_damage"		"Урон от атаки"
+		"profile_attr_property_attackspeed_bonus_constant"	"Скорость атаки"
+		"profile_attr_property_stats_strength_bonus"		"Сила"
+		"profile_attr_property_stats_agility_bonus"		"Ловкость"
+		"profile_attr_property_stats_intellect_bonus"		"Интеллект"
+		"profile_attr_property_lifesteal"			"Вампиризм"
+		"profile_attr_property_spell_lifesteal"			"Маг. вампиризм"
+		"profile_attr_property_skill_points_bonus"		"Бонусные очки прокачки"
+
+		// 个人中心 战绩 玩家卡
+		"profile_level_battle"					"Боевой уровень"
+		"profile_level_member"					"Уровень подписки"
+		"profile_level_remaining_fmt"				"До {level} ур.: {n}"
+		"profile_entry_attributes"				"Очки атрибутов"
+		"profile_entry_attributes_left_fmt"			"Доступно {n} из {total}"
+		"profile_entry_attributes_done"				"Все очки вложены"
+		"profile_entry_awaken"					"Пробуждение"
+		"profile_entry_awaken_fmt"				"Пробуждено {n} из {total}"
 
 		// 觉醒
 		"awaken_intro_title"				"Камень пробуждения"
@@ -1290,6 +1315,7 @@
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note0"				"Атаки вихря могут наносить критические удары и применять модификаторы атаки, но могут и промахнуться."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note1"				"Цель нельзя выбрать снова в течение следующих %repeat_block_count% атак, если нет других целей."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note2"				"Атаки приостанавливаются при обезоруживании, оглушении, превращении или поддержании. Постройки, варды, неуязвимые, невидимые и незримые цели не атакуются."
+		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note3"				"Во время каждого применения «Вихря» эффект таланта 25 уровня, сокращающий перезарядку за убийство, срабатывает только один раз."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_duration"			"Длительность:"
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_attacks_per_second"	"Атак в секунду:"
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_damage_reduction"	"%Снижение урона от атаки:"
@@ -1357,6 +1383,15 @@
 		//
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
+
+		// 英雄 裂魂人觉醒
+		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots"						"<font color='#d000ff'>Spirit Breaker: пробуждение</font>"
+		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots_Description"			"Самая быстрая пара обуви увеличивает базовый урон атаки на <font color='#FFFFFF'><b>1%%</b></font> за каждую единицу фиксированной скорости передвижения, в том числе после поглощения Wings of Haste."
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken"							"<font color='#d000ff'>Charge of Darkness: пробуждение</font>"
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_SummaryDescription"	"Обувь даёт процентный урон атаки, а Charge of Darkness можно направить в любую точку земли."
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_Description"				"Герой мчится на врага, игнорируя все препятствия на своём пути. Вначале даётся %min_movespeed_bonus_pct%%% от дополнительной скорости, а её максимум достигается спустя %windup_time% сек.<br><br>На цель разбега и на задетых по пути врагов сработает способность Greater Bash. Если цель умрёт во время разбега, герой переключится на ближайшего к ней врага.<br><br><font color='#d000ff'>Пробуждение:</font><br>Самая быстрая пара обуви увеличивает базовый урон атаки на <font color='#FFFFFF'><b>1%%</b></font> за каждую единицу фиксированной скорости передвижения, в том числе после поглощения Wings of Haste.<br><font color='#FFFFFF'><b>Укажите точку на земле</b></font>, и герой помчится в этом направлении как можно дальше. Во время разбега <font color='#FFFFFF'><b>щелчок правой кнопкой по земле или мини-карте</b></font> меняет направление.<br>Во время разбега герой получает <font color='#FFCC66'>невосприимчивость к негативным эффектам</font> и %spell_reduce%%% сопротивления магии."
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_movement_speed"		"ДОП. СКОРОСТЬ ПРИ РАЗБЕГЕ:"
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_stun_duration"		"ДЛИТЕЛЬНОСТЬ ОГЛУШЕНИЯ:"
 
 		// 英雄 水人觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade"		"<font color='#d000ff'>Морфлинг: пробуждение</font>"
@@ -2472,7 +2507,7 @@
 		"DOTA_Tooltip_modifier_item_wings_of_haste_consumed"							"Крылья спешки"
 		"DOTA_Tooltip_modifier_item_wings_of_haste_consumed_Description"			"Навсегда даёт %dMODIFIER_PROPERTY_MOVESPEED_BONUS_UNIQUE% к скорости передвижения, %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT% к скорости атаки, %dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT% к восстановлению здоровья и %dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT% к восстановлению маны."
 		"DOTA_Tooltip_ability_item_wings_of_haste"										"Крылья спешки"
-		"DOTA_Tooltip_ability_item_wings_of_haste_Description"						"<h1>Применение: Постоянное улучшение</h1>Поглощает Крылья спешки, навсегда давая %bonus_movement_speed% к скорости передвижения, %bonus_attack_speed% к скорости атаки, %bonus_health_regen% к восстановлению здоровья и %bonus_mana_regen% к восстановлению маны."
+		"DOTA_Tooltip_ability_item_wings_of_haste_Description"						"<h1>Применение: Постоянное улучшение</h1>Поглощает Крылья спешки, навсегда давая %bonus_movement_speed% к скорости передвижения, %bonus_attack_speed% к скорости атаки, %bonus_health_regen% к восстановлению здоровья и %bonus_mana_regen% к восстановлению маны.\nМожно использовать на союзного героя. Каждый герой может поглотить Крылья спешки только один раз, использование Драгоценного Speedster's Gift тоже считается."
 		"DOTA_Tooltip_ability_item_wings_of_haste_Lore"								"Крылья, дарующие скорое возмездие в бою."
 		"DOTA_Tooltip_ability_item_wings_of_haste_bonus_movement_speed"				"+$move_speed"
 		"DOTA_Tooltip_ability_item_wings_of_haste_bonus_attack_speed"			"+$attack"
@@ -2680,6 +2715,14 @@
 		"DOTA_Tooltip_ability_item_skadi_2_bonus_health"						"+$health"
 		"DOTA_Tooltip_ability_item_skadi_2_bonus_mana"							"+$mana"
 
+		// item_echo_sabre_2_copy
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy"						"<font color='#B87333'>Драгоценный Echo Sabre</font>"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_Description"		"<h1>Пассивное: Звуковой удар</h1>Атаки ближнего боя проводятся дважды подряд. Каждая из двух атак замедляет скорость передвижения на %movement_slow%%% на %slow_duration% сек.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_Lore"			"Если бить достаточно быстро, противник просто не успеет заметить удар."
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_strength"		"+$str"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_mana_regen"		"+$mana_regen"
+
 		// item_echo_sabre_2 回音刀2
 		"DOTA_Tooltip_Ability_item_echo_sabre_2"				"Echo Sabre 2"
 		"DOTA_Tooltip_Ability_item_echo_sabre_2_Description"			        "<h1>Пассивное: Звуковой удар</h1>Атаки ближнего боя проводятся дважды подряд. Каждая из двух атак замедляет скорость передвижения на %movement_slow%%% на %slow_duration% сек."
@@ -2759,7 +2802,15 @@
 		"DOTA_Tooltip_ability_item_essence_distiller_2_bonus_all_stats"		"+$all"
 		"DOTA_Tooltip_ability_item_essence_distiller_2_bonus_mana"			"+$mana"
 
-		// hydras_breath_2 九头蛇神之息
+		// item_hydras_breath_copy
+		"DOTA_Tooltip_ability_item_hydras_breath_copy"						"<font color='#B87333'>Драгоценный Hydra's Breath</font>"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_Description"		"<h1>Пассивное: Miasma</h1>Атаки отравляют врагов, каждую секунду нанося им магический урон в размере %poison_damage_per_second%%% от их максимального здоровья на протяжении %poison_duration% сек.\n\n<h1>Пассивное: Polycephaly</h1>С вероятностью в %proc_chance%%% каждая атака дальнего боя может поразить ещё до %count% целей в радиусе атаки + %secondary_target_range_bonus%. Дополнительные цели должны находиться в %secondary_target_angle%-градусном конусе перед владельцем, получают %base_proc_dmg% базового урона + %proc_dmg_pct%%% урона от атак, и на них не срабатывают эффекты атаки, кроме Miasma. Основная цель получает %base_proc_dmg% базового урона + %proc_dmg_pct_primary_tooltip%%% урона от атак.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_Note0"			"Бонусы к дальности атаки от нескольких Monkey King Bar или предметов на основе Dragon Lance не складываются."
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_strength"		"+$str"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_agility"		"+$agi"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_base_attack_range"		"+$attack_range"
+
 		"DOTA_Tooltip_Ability_item_hydras_breath_2"				"<font color='#e03e2e'>Артефакт: Дыхание тысячелетней гидры</font>"
 		"DOTA_Tooltip_Ability_item_hydras_breath_2_strength"				"+$str"
 		"DOTA_Tooltip_Ability_item_hydras_breath_2_agility"				"+$agi"
@@ -2862,24 +2913,13 @@
 
 		// item_abyssal_blade_v2 一闪
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2"									"Вспышка"
-		"DOTA_Tooltip_ability_item_abyssal_blade_v2_description"						"<h1>Активное: Вспышка</h1>Мгновенно перемещает вас к цели, оглушает её на %stun_m% сек. и наносит %active_damage_base%+%active_damage_multi%x[сила героя] чистого урона.<br><br>Дальность применения: %abilitycastrange%\n<h1>Пассивное: <font color='#F19B8F'>Сила Святой Дианы</font></h1>При атаке у героев ближнего боя есть %ch_m%%% , а у героев дальнего боя — %ch_r%%% шанс оглушить цель на %stun% сек. и нанести %damatt% дополнительного физического урона.\n<h1>Пассивное: <font color='#f15b47'>Мрак</font></h1>При получении физической атаки с вероятностью %block_chance%%% блокируется %block_damage% урона."
+		"DOTA_Tooltip_ability_item_abyssal_blade_v2_description"						"<h1><font color='#FFFF00'>Активное: Вспышка</font></h1>Мгновенно перемещает вас к цели, <font color='#2DD5E4'>оглушает</font> её на %stun_m% сек. и наносит %active_damage_base%+%active_damage_multi%x[сила героя] <font color='#FFE56E'>чистого урона</font>.<br><br>Дальность применения: %abilitycastrange%\n<h1><font color='#F19B8F'>Пассивное: Сила Святой Дианы</font></h1>При атаке у героев ближнего боя есть %bash_chance_melee%%%, а у героев дальнего боя — %bash_chance_ranged%%% шанс <font color='#2DD5E4'>оглушить</font> цель на %bash_duration% сек. и нанести %bonus_chance_damage% дополнительного физического урона.\n<h1><font color='#f15b47'>Пассивное: Мрак</font></h1>При получении физической атаки с вероятностью %block_chance%%% блокируется %block_damage% урона."
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_Lore"                  				"Раздался гром с небес — и вот он я, во всей красе!"
-		"DOTA_Tooltip_modifier_item_abyssal_blade_v2_debuff"							"Оглушение"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_damage"						"+$damage"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_strength"						"+$str"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_health"						"+$health"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_health_regen"					"+$hp_regen"
 
-		// item_heavens_halberd_v2 天堂2
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2"                      				"Плач небес"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_description"							"<h1><font color='#FFFF00'>Активное: Небесный удар</font></h1>Обезоруживает существ в радиусе %knockback_range% вокруг себя и отбрасывает их на %knockback_distance% единиц. Длительность обезоруживания: %disarm_con_base% + текущая сила героя/%disarm_con_per_str% сек., максимум %disarm_con_max% сек.\n<h1><font color='#FFFF00'>Пассивное: Война против войны</font></h1>Обычные атаки с вероятностью %attch%%% обезоруживают цель на %disarm% сек. Эффект срабатывает не чаще раза в 5 сек."
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_bonus_evasion"						"%+$evasion"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_status_resistance"					"%+Сопротивление эффектам"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_hp_regen_amp"							"%+$restoration_amp"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_spell_resist"							"%+$spell_resist"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_spell_lifesteal"					    "%+$spell_lifesteal"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_mana_re"					    		"+$mana_regen"
 
 		// item_adi_king 阿迪王
 		"DOTA_Tooltip_ability_item_adi_king"										"Адидас Кинг"
@@ -2907,15 +2947,15 @@
 
 		// item_blue_fantasy 苍蓝幻想
 		"DOTA_Tooltip_ability_item_blue_fantasy"									"Лазурная фантазия"
-		"DOTA_Tooltip_ability_item_blue_fantasy_description"						"<h1><font color='#FFFF00'>Активное: Финал разрушения</font></h1>Накладывает на цель отрицательный эффект на %mute_duration% сек.: <font color='#f15b47'>разрушение, блокировка предметов и отключение уклонения</font>.<br><br>Непрерывно развеивает положительные эффекты цели, снижает скорость передвижения на %slow_pct%%%, скорость атаки — на %attack_slow%, а восстановление здоровья и получаемое лечение — на %hp_regen_reduction%%%.<br><br>Цель каждую секунду получает чистый урон в размере <font color='#ffcc33'>%max_hp_dmg_pct%%%</font> от своего максимального здоровья.\n<h1>Пассивное: Марш поглощения</h1>Каждая атака сжигает %mana_base% маны цели и наносит физический урон в том же размере. (Несколько предметов не складываются)"
-		"DOTA_Tooltip_ability_item_blue_fantasy_int"								"+$int"
-		"DOTA_Tooltip_ability_item_blue_fantasy_agi"								"+$agi"
+		"DOTA_Tooltip_ability_item_blue_fantasy_description"						"<h1><font color='#FFFF00'>Активное: Финал разрушения</font></h1>Накладывает на цель отрицательный эффект на %mute_duration% сек.: <font color='#f15b47'>разрушение, блокировка предметов и отключение уклонения</font>.<br><br>Непрерывно развеивает положительные эффекты цели, снижает скорость передвижения на %slow_pct%%%, скорость атаки — на %attack_slow%, а восстановление здоровья и получаемое лечение — на %hp_regen_reduction%%%.<br><br>Цель каждую секунду получает <font color='#FFE56E'>чистый урон</font> в размере <font color='#ffcc33'>%max_hp_dmg_pct%%%</font> от своего максимального здоровья.\n<h1><font color='#5CB8FF'>Пассивное: Марш поглощения</font></h1>Каждая атака сжигает %feedback_mana_burn% маны цели и наносит физический урон в том же размере."
+		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_intellect"								"+$int"
+		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_agility"								"+$agi"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_damage"						"+$damage"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_armor"						"+$armor"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_regen"						"+$hp_regen"
 		"DOTA_Tooltip_ability_item_blue_fantasy_Lore" 								"Голос из царства мёртвых: кто его услышит, тот долго не проживёт."
-		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff"  							"Отзвук разрушения"
-		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff_Description"  				"Предметы заблокированы, пассивные способности отключены, восстановление здоровья и получаемое лечение снижены на %dMODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE%%%, положительные эффекты непрерывно развеиваются. Скорость передвижения снижена на %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%, скорость атаки — на %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%. Каждую секунду вы получаете магический урон в размере 4%% от своего максимального здоровья."
+		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff"  							"Финал разрушения"
+		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff_Description"  				"Предметы заблокированы, пассивные способности и уклонение отключены, положительные эффекты постоянно снимаются. Скорость передвижения снижена на %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%, скорость атаки — на %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, регенерация здоровья и лечение снижены на 80%%. Каждую секунду вы получаете чистый урон в размере 4%% от максимального здоровья."
 
 		// item_wasp_despotic 大核荣耀
 		"DOTA_Tooltip_ability_item_wasp_despotic"					"Деспотичный Wasp"
@@ -3027,10 +3067,26 @@
 		"DOTA_Tooltip_modifier_item_necronomicon_staff_debuff"				"Удар Некрономикона"
 		"DOTA_Tooltip_modifier_item_necronomicon_staff_debuff_Description"	"Вы превращены в овцу. Нельзя атаковать, применять способности и использовать предметы. Сопротивление магии снижено (фиксированное значение)."
 
-		// 小鸡臂章
-		"DOTA_Tooltip_Ability_item_armlet_plus"				"Куриный Armlet Plus"
-		"DOTA_Tooltip_ability_item_armlet_plus_Description"							"<h1>Переключение: Unholy Strength</h1>Во включённом состоянии даёт +%unholy_bonus_damage% урона от атак, +%unholy_bonus_strength% силы, +%unholy_bonus_slow_resistance%%% к сопротивлению замедлениям и +%unholy_bonus_armor% брони, но отнимает %unholy_health_drain_per_second% здоровья в секунду.<br><br>Вы не можете умереть ни от потери здоровья при включении Unholy Strength, ни от спада силы при его выключении."
-		"DOTA_Tooltip_ability_item_armlet_plus_Lore"									"А вы знаете, что такое Куриный Armlet?"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_Description"						"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_bonus_movement_speed_melee"						"+ к скорости передвижения"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_bonus_movement_speed_ranged"						""
+
+		// item_berserkers_sabatons_copy 珍藏·护足
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy"										"<font color='#B87333'>Драгоценные сабатоны</font>"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Description"							"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Lore"									"Эти сабатоны питаются жизненной силой владельца, позволяя ему пройти сквозь ряды врагов."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Note0"									"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Note1"									"Изменение силы происходит спустя 0,6 секунды."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_movement_speed_melee"				"+ к скорости передвижения"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_damage"							"+$damage"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_attack_speed"						"+$attack"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_armor"							"+$armor"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_health_regen"						"+$hp_regen"
+
+		// 小鸡护足
+		"DOTA_Tooltip_Ability_item_armlet_plus"				"Куриные сабатоны Plus"
+		"DOTA_Tooltip_ability_item_armlet_plus_Description"							"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
+		"DOTA_Tooltip_ability_item_armlet_plus_Lore"									"А вы знаете, что такое Куриные сабатоны?"
 		"DOTA_Tooltip_ability_item_armlet_plus_Note0"								"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
 		"DOTA_Tooltip_ability_item_armlet_plus_Note1"								"Изменение силы происходит спустя 0,6 секунды."
 		"DOTA_Tooltip_ability_item_armlet_plus_Note2"								"Включение и выключение Unholy Strength не останавливает прерываемые заклинания."
@@ -3039,9 +3095,10 @@
 		"DOTA_Tooltip_ability_item_armlet_plus_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_plus_bonus_magical_armor"					"%+$spell_resist"
 		"DOTA_Tooltip_ability_item_armlet_plus_bonus_health_regen"					"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_plus_bonus_movement_speed_melee"			"+ к скорости передвижения"
 
-		"DOTA_Tooltip_Ability_item_armlet_pro_max"				"Куриный Armlet Pro Max"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Description"							"<h1>Переключение: Unholy Strength</h1>Во включённом состоянии даёт +%unholy_bonus_damage% урона от атак, +%unholy_bonus_strength% силы, +%unholy_bonus_slow_resistance%%% к сопротивлению замедлениям и +%unholy_bonus_armor% брони, но отнимает %unholy_health_drain_per_second% здоровья в секунду.<br><br>Вы не можете умереть ни от потери здоровья при включении Unholy Strength, ни от спада силы при его выключении."
+		"DOTA_Tooltip_Ability_item_armlet_pro_max"				"Куриные сабатоны Pro Max"
+		"DOTA_Tooltip_ability_item_armlet_pro_max_Description"							"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
 		"DOTA_Tooltip_ability_item_armlet_pro_max_Lore"									"Куриный Armlet вообще-то не должен отнимать здоровье каждую секунду, но мы снизили потери чисто символически."
 		"DOTA_Tooltip_ability_item_armlet_pro_max_Note0"								"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
 		"DOTA_Tooltip_ability_item_armlet_pro_max_Note1"								"Изменение силы происходит спустя 0,6 секунды."
@@ -3051,6 +3108,7 @@
 		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_magical_armor"					"%+$spell_resist"
 		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_health_regen"					"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_movement_speed_melee"			"+ к скорости передвижения"
 
 		// 觉醒石
 		"DOTA_Tooltip_ability_item_awaken_stone"						"Камень пробуждения"
@@ -3061,6 +3119,65 @@
 		"DOTA_Tooltip_ability_item_passive_skill_tome"					"Том пассивного навыка"
 		"DOTA_Tooltip_ability_item_passive_skill_tome_Description"		"<h1>Применение: Изучить пассивный навык</h1> Повышенный шанс получить сильную способность: выберите один из 4 случайных пассивных навыков.\nКаждый игрок может использовать предмет не более 2 раз за игру, варианты можно обновить, предмет можно передавать союзникам.\nМожно купить в магазине, нельзя продать. Может выпасть из сундуков с сокровищами."
 		"DOTA_Tooltip_ability_item_passive_skill_tome_Lore"				"Откройте его — и сила, накопленная предшественниками, станет вашей."
+
+		// item_treasure_passive_skill_tome 被动技能书
+		"DOTA_Tooltip_ability_item_treasure_passive_skill_tome"				"Том пассивного навыка"
+		"DOTA_Tooltip_ability_item_treasure_passive_skill_tome_Description"				"<h1>Использование: изучение пассивного навыка</h1>Позволяет изучить один из 4 случайных пассивных навыков с повышенным шансом получить сильный навык.<br><br>Каждый игрок может использовать до 2 томов за матч. Лимит общий с томами пассивного навыка из других источников. Варианты можно обновить, а том можно передать союзнику."
+
+		// item_treasure_attribute_fragment 属性书碎片
+		"DOTA_Tooltip_ability_item_treasure_attribute_fragment"				"Фрагмент тома характеристик"
+		"DOTA_Tooltip_ability_item_treasure_attribute_fragment_Description"				"3 фрагмента автоматически объединяются в том характеристик. Фрагменты можно передавать союзникам."
+
+		// item_treasure_inventory_fragment 扩容之书碎片
+		"DOTA_Tooltip_ability_item_treasure_inventory_fragment"				"Фрагмент тома расширения"
+		"DOTA_Tooltip_ability_item_treasure_inventory_fragment_Description"				"3 фрагмента автоматически объединяются в том расширения. Фрагменты можно передавать союзникам."
+
+		// item_treasure_passive_fragment 被动技能书碎片
+		"DOTA_Tooltip_ability_item_treasure_passive_fragment"				"Фрагмент тома пассивного навыка"
+		"DOTA_Tooltip_ability_item_treasure_passive_fragment_Description"				"3 фрагмента автоматически объединяются в том пассивного навыка. Фрагменты можно передавать союзникам."
+
+		// item_treasure_attribute_tome 属性之书
+		"DOTA_Tooltip_ability_item_treasure_attribute_tome"				"Том характеристик"
+		"DOTA_Tooltip_ability_item_treasure_attribute_tome_Description"				"Выберите том силы, ловкости или интеллекта."
+
+		// item_treasure_slot_machine 老虎机
+		"DOTA_Tooltip_ability_item_treasure_slot_machine"				"Игровой автомат"
+		"DOTA_Tooltip_ability_item_treasure_slot_machine_Description"				"Расходуется при использовании. На землю падает мешок золота, который может подобрать любой герой. У всех автоматов одного игрока общая перезарядка.<br><br>Шанс выпадения и количество золота<br>%chance_1%%%: %gold_1%<br>%chance_2%%%: %gold_2%<br>%chance_3%%%: %gold_3%<br>%chance_4%%%: %gold_4%<br>%chance_5%%%: %gold_5%"
+
+		// item_treasure_slot_machine_gold_bag 老虎机钱袋
+		"DOTA_Tooltip_ability_item_treasure_slot_machine_gold_bag"				"Мешок золота из игрового автомата"
+		"DOTA_Tooltip_ability_item_treasure_slot_machine_gold_bag_Description"				"Подберите мешок, чтобы получить золото."
+
+		// item_treasure_salve 神·治疗药膏
+		"DOTA_Tooltip_Ability_item_treasure_salve"						"<font color='#818CFF'>Божественная лечебная мазь</font>"
+		"DOTA_Tooltip_ability_item_treasure_salve_Description"			"<h1>Применение: Лечение</h1>Цель восстанавливает %health_regen% здоровья в секунду в течение %buff_duration% сек.<br><br>Эффект сохраняется при получении урона и защищён от развеивания."
+		"DOTA_Tooltip_modifier_item_treasure_salve"						"<font color='#818CFF'>Божественная лечебная мазь</font>"
+		"DOTA_Tooltip_modifier_item_treasure_salve_Description"			"Восстанавливает %dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT% здоровья в секунду."
+
+		// item_treasure_clarity 神·净化药水
+		"DOTA_Tooltip_Ability_item_treasure_clarity"					"<font color='#818CFF'>Божественное зелье ясности</font>"
+		"DOTA_Tooltip_ability_item_treasure_clarity_Description"		"<h1>Применение: Восстановление маны</h1>Цель восстанавливает %mana_regen% маны в секунду в течение %buff_duration% сек.<br><br>Эффект сохраняется при получении урона."
+		"DOTA_Tooltip_modifier_item_treasure_clarity"					"<font color='#818CFF'>Божественное зелье ясности</font>"
+		"DOTA_Tooltip_modifier_item_treasure_clarity_Description"		"Восстанавливает %dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT% маны в секунду."
+
+		// item_treasure_mango 神·魔法芒果
+		"DOTA_Tooltip_Ability_item_treasure_mango"						"<font color='#818CFF'>Божественное зачарованное манго</font>"
+		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>Применение: Съесть манго</h1>Мгновенно восстанавливает %replenish_amount% маны."
+		"DOTA_Tooltip_ability_item_treasure_mango_Note0"				"Удерживайте Ctrl, чтобы применить на ближайшего союзного героя."
+		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+$hp_regen"
+
+		// item_treasure_raindrop 神·凝魂之露
+		"DOTA_Tooltip_Ability_item_treasure_raindrop"					"<font color='#818CFF'>Божественные зачарованные капли</font>"
+		"DOTA_Tooltip_ability_item_treasure_raindrop_Description"		"<h1>Пассивно: Блок магического урона</h1>Когда владелец получает больше %min_damage% единиц <font color='#05CAFF'>магического урона</font> за раз, расходуется заряд и блокируется до %magic_damage_block% урона.<br><br>Изначально имеет %initial_charges% зарядов. Предмет исчезает, когда все заряды израсходованы."
+		"DOTA_Tooltip_ability_item_treasure_raindrop_mana_regen"		"+$mana_regen"
+
+		// item_treasure_bottle 神·魔瓶
+		"DOTA_Tooltip_Ability_item_treasure_bottle"						"<font color='#818CFF'>Божественная бутылка</font>"
+		"DOTA_Tooltip_ability_item_treasure_bottle_Description"			"<h1>Применение: Восстановление</h1>Расходует заряд и за %restore_time% сек. восстанавливает %health_restore% здоровья и %mana_restore% маны. Каждую секунду дополнительно восстанавливает %health_regen_pct_tooltip%%% от максимального здоровья и %mana_regen_pct_tooltip%%% от максимальной маны. Получение урона не прерывает восстановление.<br><br>У союзного фонтана пополняется до %max_charges% зарядов.<br><br>Удерживайте Ctrl, чтобы применить на союзного героя.\n\n<h1>Пассивно: Хранение руны</h1>Нажмите на руну правой кнопкой мыши, чтобы сохранить её. Хранящаяся руна активируется автоматически через %rune_expire_time% сек."
+
+		// item_treasure_cheese 神·奶酪
+		"DOTA_Tooltip_Ability_item_treasure_cheese"						"<font color='#818CFF'>Божественный сыр</font>"
+		"DOTA_Tooltip_ability_item_treasure_cheese_Description"			"<h1>Применение: Фондю</h1>Мгновенно восстанавливает %health_restore% здоровья и %mana_restore% маны.<br><br>Можно использовать 5 раз и передавать союзникам."
 
 		// 圣女白莲
 		"DOTA_Tooltip_Ability_item_saint_orb"							"Белый лотос святой"
@@ -3081,6 +3198,12 @@
 		"DOTA_Tooltip_Ability_item_candy_candy"							"Конфета Дианы"
 		"DOTA_Tooltip_ability_item_candy_candy_Description"             "Съешьте эту конфету — и вы уже фанат Дианы.<br/>Даёт эффекты всех усиливающих рун на %duration% сек."
 		"DOTA_Tooltip_Ability_item_candy_candy_Lore"                    "Диана, ты мне так нравишься! Ради тебя я готов слушать «Кошачью зависимость»!"
+
+		// item_hand_of_midas_copy
+		"DOTA_Tooltip_ability_item_hand_of_midas_copy"						"<font color='#B87333'>Драгоценная Hand of Midas</font>"
+		"DOTA_Tooltip_ability_item_hand_of_midas_copy_Description"		"<h1>Активное: Transmute</h1> Мгновенно убивает выбранную цель (но не героя) и даёт за неё обычную награду золотом и опытом.<br><br>Не действует на древних крипов.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+		"DOTA_Tooltip_ability_item_hand_of_midas_copy_Lore"			"Эта перчатка, сохранившаяся благодаря неведомой магии, служит жадности владельца, наполняя его карманы золотом в обмен на жизни животных."
+		"DOTA_Tooltip_ability_item_hand_of_midas_copy_bonus_attack_speed"		"+$attack"
 
 		// 团队之手
 	    "DOTA_Tooltip_ability_item_hand_of_group"										"Рука команды"
@@ -3147,6 +3270,63 @@
 		"DOTA_Tooltip_ability_item_bfury_ultra_bonus_health_regen"		"+$hp_regen"
 		"DOTA_Tooltip_ability_item_bfury_ultra_bonus_mana_regen"		"+$mana_regen"
 
+		// item_bfury_copy
+		"DOTA_Tooltip_ability_item_bfury_copy"						"<font color='#B87333'>Драгоценный Battle Fury</font>"
+		"DOTA_Tooltip_ability_item_bfury_copy_Description"		"<h1>Активное: Chop Tree</h1> Срубает выбранное дерево.\n\n<h1>Пассивное: Quell</h1> Увеличивает урон от атак по существам, не являющимися героями, на %quelling_bonus% для героев ближнего боя и на %quelling_bonus_ranged% — для дальнего. \n\n<h1>Пассивное: Cleave</h1> Атаки героя прорубают жертву, нанося врагам в радиусе %cleave_distance% вокруг неё физический урон (только в ближнем бою).<br><br>• Урон героям: %cleave_damage_percent%%%<br>• Урон крипам: %cleave_damage_percent_creep%%%\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+		"DOTA_Tooltip_ability_item_bfury_copy_Lore"			"Владелец этого могучего топора может выкашивать врагов целыми рядами."
+		"DOTA_Tooltip_ability_item_bfury_copy_Note0"			"Прорубающий урон проходит сквозь невосприимчивость к магии."
+		"DOTA_Tooltip_ability_item_bfury_copy_Note1"			"Каждый предмет или способность, дарующие прорубающую атаку, наносят урон отдельно друг от друга."
+		"DOTA_Tooltip_ability_item_bfury_copy_bonus_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_bfury_copy_bonus_health_regen"		"+$hp_regen"
+		"DOTA_Tooltip_ability_item_bfury_copy_bonus_mana_regen"		"+$mana_regen"
+
+		// item_haste_moon_bundle Драгоценный Speedster's Gift
+		"DOTA_Tooltip_ability_item_haste_moon_bundle"						"<font color='#B87333'>Драгоценный Speedster's Gift</font>"
+		"DOTA_Tooltip_ability_item_haste_moon_bundle_Description"		"<h1>Применение: Постоянное улучшение</h1>Навсегда даёт %bonus_movement_speed% к скорости передвижения, %bonus_attack_speed% к скорости атаки, %bonus_health_regen% к восстановлению здоровья и %bonus_mana_regen% к восстановлению маны от Wings of Haste, а также %consumed_bonus% к скорости атаки и %consumed_bonus_night_vision% к обзору днём и ночью от Истинный Moon Shard. Если герой уже поглотил Wings of Haste, даётся только Moon Shard, и он суммируется сам с собой. Можно передать союзнику.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
+		"DOTA_Tooltip_ability_item_haste_moon_bundle_Lore"			"Всё, что нужно скороходу, в одном сундуке."
+
+		// item_ultimate_scepter_copy
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy"						"<font color='#B87333'>Драгоценный Aghanim's Scepter</font>"
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_Description"		"<h1>Пассивное: Ability Upgrade</h1>Улучшает ульт и некоторые способности.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить из набора «Драгоценный Aghanim's Gift». От времени его характеристики и эффекты необычно изменились."
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_Lore"			"Скипетр колдуна, мощью сходного с полубогами."
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_bonus_all_stats"		"+$all"
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_bonus_health"		"+$health"
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_bonus_mana"		"+$mana"
+
+		// item_aghanim_bundle Драгоценный Aghanim's Gift
+		"DOTA_Tooltip_ability_item_aghanim_bundle"						"<font color='#B87333'>Драгоценный Aghanim's Gift</font>"
+		"DOTA_Tooltip_ability_item_aghanim_bundle_Description"		"При использовании даёт Aghanim's Scepter и Aghanim's Shard. Если один из них уже есть, выдаётся только второй.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
+		"DOTA_Tooltip_ability_item_aghanim_bundle_Lore"			"Аghanim упаковал оба дара вместе, чтобы не пришлось загадывать дважды."
+
+		// item_radiance_copy
+		"DOTA_Tooltip_ability_item_radiance_copy"						"<font color='#B87333'>Драгоценный Radiance</font>"
+		"DOTA_Tooltip_ability_item_radiance_copy_Description"		"<h1>Переключаемое: Burn</h1> Если включена, каждую секунду наносит наносит противникам вокруг %aura_damage% магического урона. На иллюзиях наносит %aura_damage_illusions% магического урона в секунду.<br><br>Радиус: %aura_radius%\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+		"DOTA_Tooltip_ability_item_radiance_copy_Lore"			"Божественный меч, окружающий владельца ярким сиянием, которое обращает в пепел всех врагов вокруг."
+		"DOTA_Tooltip_ability_item_radiance_copy_bonus_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_radiance_copy_evasion"		"%+$evasion"
+
+		// item_blade_mail_copy
+		"DOTA_Tooltip_ability_item_blade_mail_copy"						"<font color='#B87333'>Драгоценная Blade Mail</font>"
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Description"		"<h1>Активное: Damage Return</h1>Увеличивает долю возвращаемого урона на %active_reflection_pct%%% и делает так, что владелец отражает любой получаемый урон. Длится %duration% сек.\n\n<h1>Пассивное: Damage Return</h1>Возвращает %passive_reflection_constant% + %passive_reflection_pct%%% урона от каждой атаки атакующим вас существам.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Lore"			"Острый, как лезвие бритвы, панцирь — выбор самоотверженных мучеников."
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Note0"			"Урон возвращается в изначальном количестве, до его уменьшения."
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Note1"			"Возвращаемый урон имеет тот же тип, что и полученный."
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Note2"			"Урон от заклинаний этого предмета считается отражённым. Его нельзя отразить вновь, и от него не срабатывает вампиризм."
+		"DOTA_Tooltip_ability_item_blade_mail_copy_bonus_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_blade_mail_copy_bonus_armor"		"+$armor"
+
+		// item_heart_copy
+		"DOTA_Tooltip_ability_item_heart_copy"						"<font color='#B87333'>Драгоценное сердце бессмертия</font>"
+		"DOTA_Tooltip_ability_item_heart_copy_Description"							"<h1><font color='#FFFF00'>Активное: Драконье возрождение</font></h1>Мгновенно восстанавливает %active_hp_regen% + %active_hp_regen_pct%%% от максимального здоровья и накладывает на владельца нормальное развеивание.<br>Даёт дополнительный эффект восстановления здоровья на %dur% сек., восстанавливая %buff_hp_regen% + %buff_hp_regen_pct%%% от максимального здоровья в секунду.\n\n<h1>Пассивное: Behemoth's Blood</h1>Восстановление здоровья увеличивается на %missing_health_regen%%% от недостающего здоровья.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+		"DOTA_Tooltip_ability_item_heart_copy_Lore"			"Сохранившееся сердце вымершего монстра, которое укрепляет стойкость владельца."
+		"DOTA_Tooltip_ability_item_heart_copy_Note0"			"Эффекты от нескольких заклинаний Behemoth's Blood не складываются."
+		"DOTA_Tooltip_ability_item_heart_copy_bonus_strength"		"+$str"
+		"DOTA_Tooltip_ability_item_heart_copy_hp_regen"		"%+макс. здоровья в секунду"
+		"DOTA_Tooltip_ability_item_heart_copy_bonus_health_passive"							"+$health"
+		"DOTA_Tooltip_ability_item_heart_copy_bonus_evasion"							"%+$evasion"
+		"DOTA_Tooltip_modifier_item_heart_copy_buff"									"Драконье возрождение"
+		"DOTA_Tooltip_modifier_item_heart_copy_buff_Description"						"Очень быстро восстанавливает здоровье."
+
 		// item_bloodthorn_ultra 变态辣
 		"DOTA_Tooltip_Ability_item_bloodthorn_ultra"						"<font color='#e03e2e'>Ультра Bloodthorn</font>"
 		"DOTA_Tooltip_ability_item_bloodthorn_ultra_Description"			"<h1>Активное: Разрыв души</h1>Заставляет цель замолчать на %silence_duration% сек. По окончании немоты наносит цели магический урон в размере %silence_damage_percent%%% от урона, полученного за время действия.<br><br>Атаки героев дополнительно наносят цели %proc_damage_heroes% урона, а атаки существ, не являющихся героями, — %proc_damage_creeps%. Кроме того, владелец и подконтрольные ему существа не могут промахнуться по цели."
@@ -3209,6 +3389,16 @@
 		"DOTA_Tooltip_ability_item_yasha_and_kaya_1_bonus_attack_speed"					"+$attack"
 		"DOTA_Tooltip_ability_item_yasha_and_kaya_1_movement_speed_percent_bonus"			"%+$move_speed"
 		"DOTA_Tooltip_ability_item_yasha_and_kaya_1_cast_speed_pct"				"%+Скорость применения"
+
+		// item_starforge_copy 珍藏·锻星炉
+		"DOTA_Tooltip_ability_item_starforge_copy"	"<font color='#B87333'>Драгоценная Звёздная кузница</font>"
+		"DOTA_Tooltip_ability_item_starforge_copy_Description"	"<h1>Пассивное: Звёздная вспышка</h1>Когда наложенный вами эффект контроля заканчивается, враг получает %burn_per_second% урона в секунду и замедляется на %slow_pct%%% в течение %passive_debuff_duration% сек.<br>Звёздную вспышку могут вызвать ваши способности и предметы.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+		"DOTA_Tooltip_ability_item_starforge_copy_Note0"	"Звёздную вспышку могут вызвать оглушение, превращение, гипноз, циклон, провокация, страх, сон и изгнание."
+		"DOTA_Tooltip_ability_item_starforge_copy_bonus_strength"	"+$str"
+		"DOTA_Tooltip_ability_item_starforge_copy_bonus_agility"	"+$agi"
+		"DOTA_Tooltip_ability_item_starforge_copy_bonus_intellect"	"+$int"
+		"DOTA_Tooltip_ability_item_starforge_copy_spell_amp"	"%+к урону от заклинаний"
+		"DOTA_Tooltip_ability_item_starforge_copy_mana_regen_multiplier"	"%+к усилению восстановления маны"
 
 		// 神器星落
 		"DOTA_Tooltip_ability_item_meteor_hammer_2"                               "<font color='#e03e2e'>Падение звезды</font>"
@@ -3373,9 +3563,9 @@
 		"DOTA_Tooltip_Ability_item_dark_part_Lore"				"С некоторым шансом выпадает при убийстве Рошана и нейтральных существ ночью."
 		"DOTA_Tooltip_Ability_item_dark_part_bonus_spell_amp"	"%+$spell_amp"
 
-		// item_armlet_light 圣光·臂章
-		"DOTA_Tooltip_ability_item_armlet_light"				"<font color='#FFFF00'>Светлый Armlet of Mordiggian</font>"
-		"DOTA_Tooltip_ability_item_armlet_light_Description"							"<h1>Переключение: Unholy Strength</h1>Когда включено, Unholy Strength даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе, +%unholy_bonus_slow_resistance%%% к сопротивлению замедлениям и +%unholy_bonus_armor% к броне, но отнимает %unholy_health_drain_per_second% здоровья в секунду.<br><br>Вы не можете умереть ни от потери здоровья при включении Unholy Strength, ни от спада бонуса к силе после его выключения."
+		// item_armlet_light 圣光·护足
+		"DOTA_Tooltip_ability_item_armlet_light"				"<font color='#FFFF00'>Светлые сабатоны</font>"
+		"DOTA_Tooltip_ability_item_armlet_light_Description"							"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
 		"DOTA_Tooltip_ability_item_armlet_light_Lore"									"Это оружие, горячо любимое дикарями, забирает жизненные силы владельца, взамен наделяя его безмерной силой и мощью."
 		"DOTA_Tooltip_ability_item_armlet_light_Note0"								"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
 		"DOTA_Tooltip_ability_item_armlet_light_Note1"								"Изменение силы происходит в течение 0,6 секунды."
@@ -3384,10 +3574,11 @@
 		"DOTA_Tooltip_ability_item_armlet_light_bonus_attack_speed"					"+$attack"
 		"DOTA_Tooltip_ability_item_armlet_light_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_light_bonus_health_regen"					"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_light_bonus_movement_speed_melee"			"+ к скорости передвижения"
 
-		// item_armlet_dark 暗影·臂章
-		"DOTA_Tooltip_ability_item_armlet_dark"				"<font color='#8A2BE2'>Тёмный Armlet of Mordiggian</font>"
-		"DOTA_Tooltip_ability_item_armlet_dark_Description"							"<h1>Переключение: Unholy Strength</h1>Когда включено, Unholy Strength даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе, +%unholy_bonus_slow_resistance%%% к сопротивлению замедлениям и +%unholy_bonus_armor% к броне, но отнимает %unholy_health_drain_per_second% здоровья в секунду.<br><br>Вы не можете умереть ни от потери здоровья при включении Unholy Strength, ни от спада бонуса к силе после его выключения."
+		// item_armlet_dark 暗影·护足
+		"DOTA_Tooltip_ability_item_armlet_dark"				"<font color='#8A2BE2'>Тёмные сабатоны</font>"
+		"DOTA_Tooltip_ability_item_armlet_dark_Description"							"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
 		"DOTA_Tooltip_ability_item_armlet_dark_Lore"									"Это оружие, горячо любимое дикарями, забирает жизненные силы владельца, взамен наделяя его безмерной силой и мощью."
 		"DOTA_Tooltip_ability_item_armlet_dark_Note0"								"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
 		"DOTA_Tooltip_ability_item_armlet_dark_Note1"								"Изменение силы происходит в течение 0,6 секунды."
@@ -3396,10 +3587,11 @@
 		"DOTA_Tooltip_ability_item_armlet_dark_bonus_attack_speed"					"+$attack"
 		"DOTA_Tooltip_ability_item_armlet_dark_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_dark_bonus_health_regen"					"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_dark_bonus_movement_speed_melee"			"+ к скорости передвижения"
 
-		// item_armlet_artifact 神器·光暗臂章
-		"DOTA_Tooltip_ability_item_armlet_artifact"									"<font color='#e03e2e'>Артефакт: Armlet света и тьмы</font>"
-		"DOTA_Tooltip_ability_item_armlet_artifact_Description"						"<h1>Переключение: Unholy Strength</h1>Когда включено, Unholy Strength даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе, +%unholy_bonus_slow_resistance%%% к сопротивлению замедлениям и +%unholy_bonus_armor% к броне, но отнимает %unholy_health_drain_per_second% здоровья в секунду.<br><br>Вы не можете умереть ни от потери здоровья при включении Unholy Strength, ни от спада бонуса к силе после его выключения."
+		// item_armlet_artifact 神器·光暗护足
+		"DOTA_Tooltip_ability_item_armlet_artifact"									"<font color='#e03e2e'>Артефакт: сабатоны света и тьмы</font>"
+		"DOTA_Tooltip_ability_item_armlet_artifact_Description"						"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
 		"DOTA_Tooltip_ability_item_armlet_artifact_Lore"								"Свет и тьма, слитые в совершенстве, — владелец постигает вершины обоих."
 		"DOTA_Tooltip_ability_item_armlet_artifact_Note0"							"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
 		"DOTA_Tooltip_ability_item_armlet_artifact_Note1"							"Изменение силы происходит в течение 0,6 секунды."
@@ -3408,6 +3600,7 @@
 		"DOTA_Tooltip_ability_item_armlet_artifact_bonus_attack_speed"				"+$attack"
 		"DOTA_Tooltip_ability_item_armlet_artifact_bonus_armor"						"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_artifact_bonus_health_regen"				"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_artifact_bonus_movement_speed_melee"			"+ к скорости передвижения"
 
 		// Updated Armlet tooltip (now shows slow resist on active)
 		"DOTA_Tooltip_modifier_item_armlet_unholy_strength_Description"	"Урон увеличен на %dMODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE%.\nСила увеличена на %dMODIFIER_PROPERTY_STATS_STRENGTH_BONUS%.\nБроня увеличена на %dMODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS%.\nСопротивление замедлениям увеличено на %dMODIFIER_PROPERTY_SLOW_RESISTANCE_STACKING%%%.\nКаждую секунду теряет %dMODIFIER_PROPERTY_TOOLTIP% здоровья"
@@ -3428,6 +3621,17 @@
 		"DOTA_Tooltip_ability_item_force_field_ultra_self_armor"				"+$armor"
 		"DOTA_Tooltip_ability_item_force_field_ultra_self_mres"					"%+$spell_resist"
 
+		// item_dagon_ultra_copy
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy"						"<font color='#B87333'>Драгоценный Тысяча ударов</font>"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_Description"		"<h1>Активное: Смотри на мою скорость рук</h1> Выпускает всплеск энергии, наносящий магический урон выбранному вражескому существу.<br><br>Урон: %damage%<br>Расход маны: %mana_cost_tooltip%\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_Lore"			"Чем быстрее руки, тем выше урон, лишь бы хватило маны."
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_Note0"			"Мгновенно убивает иллюзии."
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_Note1"			"Бонусы к дальности применения заклинаний от Aether Lens и Dagon не складываются."
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_all_stats"		"+$all"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_health"		"+$health"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_mana"		"+$mana"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_cast_range_bonus"		"+$cast_range"
+
 		// 神器 一瞬千击
 		"DOTA_Tooltip_Ability_item_dagon_ultra"										"<font color='#e03e2e'>Артефакт: Тысяча ударов</font>"
 		"DOTA_Tooltip_ability_item_dagon_ultra_Description"							"<h1>Активное: Смотри на мою скорость рук</h1> Выпускает всплеск энергии, наносящий магический урон выбранному вражескому существу.<br><br>Урон: %damage%<br>Расход маны: %mana_cost_tooltip%"
@@ -3439,13 +3643,6 @@
 		"DOTA_Tooltip_ability_item_dagon_ultra_bonus_mana"							"+$mana"
 		"DOTA_Tooltip_ability_item_dagon_ultra_cast_range_bonus"					"+$cast_range"
 
-		// item_disperser_chaos 混沌·散魂剑
-		"DOTA_Tooltip_ability_item_disperser_chaos"									"<font color='#FF4500'>Хаотический Disperser</font>"
-		"DOTA_Tooltip_ability_item_disperser_chaos_Description"						"<h1>Активное: Подавление</h1> Развеивает и владельца, и цель. Если целью был враг, также замедляет его передвижение на %enemy_effect_duration% сек., а если союзник — ускоряет на %ally_effect_duration% сек. и даёт +%slow_resist%%% к сопротивлению замедлениям. Бонусы для союзника накладываются и на самого владельца.<br><br>И замедление, и ускорение составляют %phase_movement_speed%%% в момент применения, а по мере действия постепенно снижаются до нуля.<br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>\n\n<h1>Пассивное: Сжигание маны</h1> Каждая атака сжигает %feedback_mana_burn% маны врага и наносит ему %damage_per_burn% физического урона за единицу сожжённой маны."
-		"DOTA_Tooltip_ability_item_disperser_chaos_bonus_agility"					"+$agi"
-		"DOTA_Tooltip_ability_item_disperser_chaos_bonus_intellect"					"+$int"
-		"DOTA_Tooltip_ability_item_disperser_chaos_bonus_damage"					"+$damage"
-
 
 		// 融合符文系列
 		// 鹰眼符文
@@ -3454,7 +3651,7 @@
 
 		// 禁忌符文
 		"DOTA_Tooltip_ability_item_fusion_forbidden"									"Запретная руна"
-		"DOTA_Tooltip_ability_item_fusion_forbidden_Description"						"Таинственная руна слияния, в которой заключена сила запрета. Может выпасть при убийстве нейтральных существ. Сейчас доступна для покупки ограниченное время.\n\n<font color='#FFCC66'>Можно создать:</font> Запретный молот, Запретный клинок"
+		"DOTA_Tooltip_ability_item_fusion_forbidden_Description"						"Таинственная руна слияния, в которой заключена сила запрета. Может выпасть при убийстве нейтральных существ. Сейчас доступна для покупки ограниченное время.\n\n<font color='#FFCC66'>Можно создать:</font> Запретный молот"
 
 		// 暴虐符文
 		"DOTA_Tooltip_ability_item_fusion_brutal"										"Руна жестокости"
@@ -3470,7 +3667,7 @@
 
 		// 暗影符文
 		"DOTA_Tooltip_ability_item_fusion_shadow"										"Руна тени"
-		"DOTA_Tooltip_ability_item_fusion_shadow_Description"							"Таинственная руна слияния, в которой заключена сила тени. Может выпасть за убийство нейтральных существ. Сейчас доступна для покупки ограниченное время\n\n<font color='#FFCC66'>Можно создать:</font> Теневой приговор, Теневой посох"
+		"DOTA_Tooltip_ability_item_fusion_shadow_Description"							"Таинственная руна слияния, в которой заключена сила тени. Может выпасть за убийство нейтральных существ. Сейчас доступна для покупки ограниченное время\n\n<font color='#FFCC66'>Можно создать:</font> Теневой посох"
 
 		// 魔化符文
 		"DOTA_Tooltip_ability_item_fusion_magic"										"Руна магии"
@@ -3521,19 +3718,6 @@
 		"DOTA_Tooltip_modifier_item_forbidden_staff_sheep_Description"					"Превращён в безобидное существо. Не может атаковать, применять способности или использовать предметы. Сопротивление магии снижено (фиксированное значение)."
 
 
-		// 禁忌战刃
-		"DOTA_Tooltip_Ability_item_forbidden_blade"										"<font color='#8B008B'>Запретный клинок</font>"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Description"							"<h1><font color='#8B008B'>Активное: Запретная темница</font></h1>В указанной области создаётся запретная темница: все враги в ней подвергаются эффектам «Вспышки», «Грозовой бури» и «Песни разрушения».<br><br>Оглушение от «Вспышки»: %stun_duration% сек.<br>Урон «Вспышки»: %active_damage_base% + %active_damage_multi%x[ваш основной атрибут] (чистый урон)<br>Урон «Грозовой бури»: %lightning_damage%<br>Длительность «Песни разрушения»: %mute_duration% сек.<br><br>Радиус действия: %radius%"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Lore"								"Запретный клинок рассекает всё."
-		"DOTA_Tooltip_ability_item_forbidden_blade_Note0"								"Эффект «Вспышки» наносит чистый урон и игнорирует иммунитет к магии."
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_agility"						"+$agi"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_damage"						"+$damage"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_health"						"+$health"
-		"DOTA_Tooltip_ability_item_forbidden_blade_spell_amp"							"%+Усиление заклинаний"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_aoe"							"+$aoe_bonus"
 
 		// 归海一刀
 		"DOTA_Tooltip_Ability_item_switchable_crit_blade"								"Клинок Гуйхая"
@@ -3610,28 +3794,26 @@
 		"DOTA_Tooltip_modifier_item_dracula_mask_active"								"Кровавый пир"
 		"DOTA_Tooltip_modifier_item_dracula_mask_active_Description"					"Вампиризм увеличен до %dMODIFIER_PROPERTY_TOOLTIP%%%, вампиризм от способностей — до %dMODIFIER_PROPERTY_TOOLTIP2%%%, скорость атаки увеличена на %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, скорость передвижения — на %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%. Получаемый урон снижен на 30%, даётся иммунитет к замедлениям."
 
-		// 暗影裁决
-		"DOTA_Tooltip_Ability_item_shadow_judgment"										"<font color='#8A2BE2'>Теневой приговор</font>"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Description"							"<h1>Активное: Теневой суд</h1>Накладывает на цель теневой суд, объединяющий все отрицательные эффекты «Вспышки», «Лазурной фантазии» и «Ультра Bloodthorn».<br><br>Вспышка: владелец мгновенно перемещается за спину цели, оглушает её на %stun_duration% сек. и наносит %active_damage_base% + %active_damage_multi%x[основной атрибут] чистого урона<br>Лазурная фантазия: непрерывно развеивает положительные эффекты, на %mute_duration% сек. блокирует предметы и пассивные способности, замедляет на %slow_pct%%%, снижает скорость атаки на %attack_slow%, каждую секунду наносит %max_hp_dmg_pct%%% максимального здоровья в виде чистого урона и снижает восстановление здоровья на %hp_regen_reduction%%%<br>Ультра Bloodthorn: накладывает немоту на %silence_duration% сек., а по окончании наносит %silence_damage_percent%%% полученного за это время урона в виде дополнительного магического урона<br><br>Дальность применения: %abilitycastrange%"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Lore"								"Приговор тени неотвратим."
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_agility"						"+$agi"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_intellect"						"+$int"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_damage"						"+$damage"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_health"						"+$health"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_mana_regen"					"+$mana_regen"
-		"DOTA_Tooltip_ability_item_shadow_judgment_spell_amp"							"%+$spell_amp"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note0"								"Эффект «Вспышки» наносит чистый урон и игнорирует иммунитет к магии."
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note1"								"Эффект «Лазурной фантазии» непрерывно развеивает положительные эффекты на цели."
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note2"								"Урон от максимального здоровья «Лазурной фантазии» не усиливается усилением заклинаний."
+		// item_war_lament 止战之殇
+		"DOTA_Tooltip_Ability_item_war_lament"									"Плач войны"
+		"DOTA_Tooltip_ability_item_war_lament_Description"									"<h1><font color='#FFFF00'>Активное: Небесный финал</font></h1>Телепортируется перед целью и <font color='#2DD5E4'>оглушает</font> её на %stun_duration% сек., нанося %active_damage_base%+%active_damage_multi%x[основной атрибут] <font color='#FFE56E'>чистого урона</font>.<br><br>На %mute_duration% сек. <font color='#f15b47'>блокирует предметы цели, отключает её пассивные способности и уклонение</font>, постоянно снимает положительные эффекты, каждую секунду цель получает <font color='#FFE56E'>чистый урон</font> в размере <font color='#ffcc33'>%max_hp_dmg_pct%%%</font> от максимального здоровья.<br><br>Также <font color='#FFFFFF'>снимает положительные эффекты</font> со всех врагов в радиусе %radius% и на %splash_duration% сек. <font color='#f15b47'>обезоруживает</font> их, замедляет их скорость передвижения на %splash_slow_pct%%% и снижает им регенерацию здоровья и лечение на %hp_regen_reduction%%%. Враги, кроме цели, получают %splash_damage_pct%%% этого урона.<br><br>Дальность применения: %abilitycastrange%\n<h1><font color='#5CB8FF'>Пассивное: Марш поглощения</font></h1>Каждая атака сжигает %feedback_mana_burn% маны цели и наносит столько же физического урона.\n<h1><font color='#F19B8F'>Пассивное: Сила Святой Дианы</font></h1>При атаке с шансом %bash_chance_melee%%% (вблизи) или %bash_chance_ranged%%% (издали) <font color='#2DD5E4'>оглушает</font> цель на %bash_duration% сек. и наносит дополнительно %bonus_chance_damage% физического урона.\n<h1><font color='#E8A33D'>Пассивное: Riposte</font></h1>Пока в радиусе %close_radius% есть вражеский герой, «Небесный финал» перезаряжается быстрее на %buff_cooldown_acceleration_pct%%%."
+		"DOTA_Tooltip_ability_item_war_lament_Lore"									"Война против войны, и в конце плач."
+		"DOTA_Tooltip_ability_item_war_lament_Note0"									"Оглушение и урон по основной цели игнорируют иммунитет к магии. Остальные эффекты не действуют на цели с иммунитетом к магии."
+		"DOTA_Tooltip_ability_item_war_lament_bonus_strength_passive"									"+$str"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_agility_passive"									"+$agi"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_intellect"									"+$int"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_damage_passive"									"+$damage"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_health_passive"									"+$health"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_armor"									"+$armor"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_health_regen"									"+$hp_regen"
+		"DOTA_Tooltip_ability_item_war_lament_hp_regen_amp"									"%+$restoration_amp"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_evasion"									"%+$evasion"
+		"DOTA_Tooltip_ability_item_war_lament_slow_resistance"									"%+Сопротивление замедлению"
 
-		"DOTA_Tooltip_modifier_shadow_judgment_mute"									"Теневой суд: Песнь разрушения"
-		"DOTA_Tooltip_modifier_shadow_judgment_mute_Description"						"Предметы заблокированы, пассивные способности и уклонение отключены, всё восстановление здоровья снижено на %dMODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE%%%, положительные эффекты непрерывно развеиваются. Скорость передвижения снижена на %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%. Скорость атаки снижена на %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%. Каждую секунду теряется 4%% максимального здоровья."
-
-		"DOTA_Tooltip_modifier_shadow_judgment_silence"									"Теневой суд: Разрыв души"
-		"DOTA_Tooltip_modifier_shadow_judgment_silence_Description"						"Наложена немота. По окончании эффекта %dMODIFIER_PROPERTY_TOOLTIP%%% полученного за это время урона наносится в виде дополнительного магического урона."
+		"DOTA_Tooltip_modifier_item_war_lament_debuff"									"Небесный финал"
+		"DOTA_Tooltip_modifier_item_war_lament_debuff_Description"									"Предметы заблокированы, пассивные способности и уклонение отключены, положительные эффекты постоянно снимаются. Скорость передвижения снижена на %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%, скорость атаки — на %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, регенерация здоровья и лечение снижены на 80%%. Каждую секунду вы получаете чистый урон в размере 4%% от максимального здоровья."
+		"DOTA_Tooltip_modifier_item_war_lament_slow"									"Небесный финал"
+		"DOTA_Tooltip_modifier_item_war_lament_slow_Description"									"Скорость передвижения снижена на %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%."
 
 		// 暗影法杖
 		"DOTA_Tooltip_Ability_item_shadow_impact"										"Теневой посох"
@@ -3747,10 +3929,6 @@
 		"DOTA_Tooltip_ability_item_skill_reset"											"Том забвения навыков"
 		"DOTA_Tooltip_ability_item_skill_reset_Description"								"<h1>Применение: Забыть навык</h1>Выберите один дополнительный пассивный навык, полученный из Тома пассивного навыка, и забудьте его. Возвращает потраченные очки навыков и одно использование Тома пассивного навыка.\nВрождённые способности героя и способности из стартовой лотереи нельзя забыть."
 		"DOTA_Tooltip_ability_item_skill_reset_Lore"									"Таблетка от сожалений."
-
-		"DOTA_Tooltip_Ability_item_rune_transmuter_random"								"Камень перековки рун"
-		"DOTA_Tooltip_ability_item_rune_transmuter_random_Description"					"<h1>Применение: Смена владельца</h1>Сбрасывает метку владельца у всех рун в инвентаре.<br><br>Сбрасывает метку только у рун, владельцем которых вы не являетесь; на ваши собственные руны не действует."
-		"DOTA_Tooltip_ability_item_rune_transmuter_random_Lore"							"Если руна не ваша, лучше не любопытствуйте."
 
 		"DOTA_Tooltip_Ability_item_rune_transmuter_advanced"							"Продвинутый преобразователь рун"
 		"DOTA_Tooltip_ability_item_rune_transmuter_advanced_Description"				"<h1>Применение: Преобразование</h1>Переплавляет все руны в инвентаре, превращая их в случайные типы, не считаясь с прежним владельцем.<br><br><font color='#4CAF50'>Не может провалиться и в первую очередь превращает руны в типы, которых у вас в инвентаре нет.</font>"

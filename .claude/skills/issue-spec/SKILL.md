@@ -45,7 +45,7 @@ description: 和用户一起给某个 issue 定 spec，写成 issue 正文（背
 - 要补哪些 jest 用例
 - 目标能否拆成几条互不依赖的小项，让 agent 卡在一条时能跳过它继续做别的
 - 方案依赖的引擎行为或读数：还没实测过的，打 `agent-todo` 前先跑探针；用户不在跑不了或太久的，定好不成立时走哪条后备
-- 实机环境跑不通时怎么判，以及哪些项要用户试玩（发版前写进 release PR 的 Checklist）
+- 实机环境跑不通时怎么判，以及哪些项要用户试玩（记进功能 PR 的「发版前」）
 - **要不要写 Release Note**：必问，用 `AskUserQuestion` 让用户选（写入功能 PR 并合并进聚合 release PR / 仅写入功能 PR / 不写），不自行判定。选写的，草稿放进当前 release PR 的版本块里通读（规则见 `release-note`「写条目」），和用户对到定稿
 - 缺的字段值（Type、Priority、Effort）：按 issue 内容给建议值，和上面的问题一起问
 
@@ -90,11 +90,11 @@ gh issue edit <n> -R windy10v10ai/game --add-label agent-todo --add-label <L1-co
 用户要收拾 `issue-autorun` 的结果时：
 
 - **`agent-done`，PR 还开着**：读 PR 正文的「等你处理」，逐条和用户过。「待你决定」的谈定后直接在该 PR 分支上补改，或写进「要求」另起一轮
-- **release PR 的 Checklist**：逐条和用户过。不满意的在新分支上改，或写进新 issue
+- **已合并 PR 的「发版前」**：逐条和用户过，确认的在该 PR 里勾掉。不满意的在新分支上改，或写进新 issue
 - **`agent-block`**：读 issue 下 agent 的留言。第一句是 `卡住：` 的，按第 2 步补齐缺的信息，更新正文后把标签换回 `agent-todo`。第一句是 `⏸ 停点：` 的，和用户过一遍留言里的结论，需要时调整后面的步骤，确认后直接换回 `agent-todo`
 
 ```bash
 gh issue edit <n> -R windy10v10ai/game --remove-label agent-block --add-label agent-todo
 ```
 
-完成条件：「等你处理」和 Checklist 的每一条都已勾掉或转成新的正文要求。
+完成条件：「等你处理」的每一条都已勾掉或转成新的正文要求。

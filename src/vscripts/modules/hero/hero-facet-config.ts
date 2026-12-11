@@ -65,7 +65,7 @@ export class HeroFacetConfig {
    */
   static getRandomFacetId(heroName: string): number {
     const facetIds = this.getHeroFacetIds(heroName);
-    const randomIndex = Math.floor(Math.random() * facetIds.length);
+    const randomIndex = RandomInt(0, facetIds.length - 1);
     const selectedFacetId = facetIds[randomIndex];
     return selectedFacetId;
   }

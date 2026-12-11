@@ -27,7 +27,7 @@ const WEBSITE_URL_CN = 'https://cn.windy10v10ai.com';
 
 /**
  * Picks the website domain at click time from this player's own network signals.
- * game_mode.js and battlepass.js carry a copy of this logic and must stay in sync.
+ * game_mode.js carries a copy of this logic and must stay in sync.
  */
 export function GetWebsiteUrl(): string {
   const route = CustomNetTables.GetTableValue('api_route', Game.GetLocalPlayerID().toString());

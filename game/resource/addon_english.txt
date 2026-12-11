@@ -105,9 +105,37 @@
 		"website_local_host_notice"		"Manage attributes and awakening on the website, then click Refresh to apply."
 		"website_local_host_notice_offline"		"Manage attributes and awakening on the website. Changes apply after the next map update."
 		"website_open_button"				"Open Website"
-		"website_open_property_button"		"Open Website"
 		"website_open_awaken_button"		"Awaken on Website"
+		"check_in_button_tooltip"			"6th Anniversary Check-in Event<br>Check in every day in December for rewards"
 		"player_info_refresh"				"Refresh"
+
+		// 游戏内签到
+		"check_in_title"							"6th Anniversary Check-in Event"
+		"check_in_subtitle"						"Thanks for being with us"
+		"check_in_total_caption"					"Days checked in"
+		"check_in_refresh"						"Resets every day at 00:00 UTC"
+		"check_in_today"							"Today"
+		"check_in_today_reward"					"Today's reward"
+		"check_in_rare"							"Rare"
+		"check_in_unit_season"					"Battle Points"
+		"check_in_unit_member"					"Member Points"
+		"check_in_plaque_tap"						"Click today's card to check in"
+		"check_in_plaque_today_prize"				"Check in today to get <font color='#f0c96a'>{prize}</font>"
+		"check_in_plaque_next"					"Days left to claim <font color='#f0c96a'>{prize}</font>: <b>{days}</b>"
+		"check_in_prize_member"					"{days}-day membership"
+		"check_in_prize_member_short"				"{days}d Member"
+		"check_in_prize_voucher"					"Reset Voucher"
+		"check_in_prize_voucher_short"			"Voucher"
+		"check_in_tip_season"						"Check-in #{n}: got {amount} Battle Points"
+		"check_in_tip_member"						"Check-in #{n}: got {amount} Member Points"
+		"check_in_tip_prize_done"					"Check-in #{n}: claimed {prize}"
+		"check_in_tip_prize_locked"				"Check in {n} days in total to claim {prize}"
+		"check_in_checking"						"Checking in..."
+		"check_in_failed"							"Check-in didn't go through. Please try again."
+		"check_in_complete"						"All check-ins done this month"
+		"check_in_loading"						"Loading data…"
+		"check_in_load_failed"					"Couldn't load the data"
+		"check_in_go_website"						"Check in on the website"
 
 		// 相关链接
 		"anime_version_button"			"Anime Version"
@@ -211,70 +239,8 @@
 		//			数据面板 Data Panel
 		//
 		///////////////////////////////////////////////////
-		"data_panel_button"				"Home"
 		"data_panel_member_point"		"Member Points (Usable/Total)"
 		"data_panel_season_point"		"Battle Points (Usable/Total)"
-		"data_panel_property_point"		"Attribute Points (Usable/Total)"
-		"data_panel_point_total_prefix"	"Total"
-		"data_panel_season_point_tooltip"	"<font color='#9B5DE0'>Total Battle Points: {total}</font>, determines Battle Level and attribute points. Only ever goes up — spending never lowers it."
-		"data_panel_member_point_tooltip"	"<font color='#FFD700'>Total Member Points: {total}</font>, determines Member Level and attribute points. Only ever goes up — spending never lowers it."
-
-		"data_panel_data_button"		"Data"
-		"data_panel_property_button"	"Attributes"
-		"data_panel_property_list"		"Add"
-		"data_panel_property_reset"		"Reset"
-
-		"data_panel_season_level"		"Battle Level"
-		"data_panel_season_level_tooltip"		"Level up with <font color='#9B5DE0'>total Battle Points</font>. Each level grants 1 attribute point.<br>Use these points to upgrade hero attributes in the <font color='#FFD700'>ATTRIBUTE</font> panel.<br>The required points increase by <font color='#FFD700'>100</font> for each level up."
-		"data_panel_member_level"		"Member Level"
-		"data_panel_member_level_tooltip"		"Level up with <font color='#FFD700'>total Member Points</font>. Each level grants 1 attribute point.<br>Use these points to upgrade hero attributes in the <font color='#FFD700'>ATTRIBUTE</font> panel.<br>The required points increase by <font color='#FFD700'>50</font> for each level up."
-		"data_panel_level_progress"		"Level Progress"
-		"data_panel_link_rule"			"Points and Attribute Rule"
-
-		"reset_property_use_season_point"		"Reset for 2000 usable Battle Points<br>(level unaffected)"
-		"reset_property_use_member_point"		"Reset for 1000 usable Member Points<br>(level unaffected)"
-
-		"data_panel_player_property_label"		"Spend Attribute Points to upgrade your hero. Upgrades are permanent and persist between games."
-		"data_panel_player_property_label_2"		"Points cannot be spent on locally hosted games. Please play on a dedicated server to spend points."
-		"data_panel_player_property_label_3"		"One level of the attribute will take effect every 2 hero levels, unless otherwise noted."
-		"data_panel_player_property_label_3_tooltip"		"Hero will gain effects progressively at levels 2, 4, 6, 8, 10, 12, 14, and 16, up to the maximum upgrade level unlocked.<br>For example, if you added 2 levels into Cast Range at +50, all heroes you play will gain +25 cast range at level 2, then +50 cast range at level 4.<br>Some attributes are exceptions."
-
-		"data_panel_player_property_cooldown_percentage"		"Cooldown (%)"
-		"data_panel_player_property_cast_range_bonus_stacking"	"Cast Range"
-		"data_panel_player_property_aoe_bonus_constant_stacking"	"AOE Bonus"
-		"data_panel_player_property_spell_amplify_percentage"	"Spell Damage (%)"
-		"data_panel_player_property_status_resistance_stacking"	"Status Resistance (%)"
-		"data_panel_player_property_evasion_constant"			"Evasion (%)"
-		"data_panel_player_property_magical_resistance_bonus"	"Magic Resistance (%)"
-		"data_panel_player_property_incoming_damage_percentage"	"Damage Reduction (%)"
-		"data_panel_player_property_attack_range_bonus"			"Attack Range (Ranged Only)"
-		"data_panel_player_property_physical_armor_bonus"		"Physical Armor"
-		"data_panel_player_property_preattack_bonus_damage"		"Attack Damage"
-		"data_panel_player_property_attackspeed_bonus_constant"	"Attack Speed"
-		"data_panel_player_property_stats_strength_bonus"		"Strength"
-		"data_panel_player_property_stats_agility_bonus"		"Agility"
-		"data_panel_player_property_stats_intellect_bonus"		"Intelligence"
-		"data_panel_player_property_health_regen_percentage"	"Max Health Regen (%)"
-		"data_panel_player_property_mana_regen_total_percentage"	"Max Mana Regen (%)"
-		"data_panel_player_property_lifesteal"					"Lifesteal (%)"
-		"data_panel_player_property_spell_lifesteal"			"Spell Lifesteal (%)"
-		"data_panel_player_property_movespeed_bonus_constant"	"Movement Speed"
-		"data_panel_player_property_ignore_movespeed_limit"		"Unlimited Movement Speed"
-		"data_panel_player_property_cannot_miss"				"True Strike"
-		"data_panel_player_property_flying"						"Flying Status"
-		"data_panel_player_property_slow_immune"				"Slow Immunity"
-		"data_panel_player_property_skill_points_bonus"			"Bonus Skill Points"
-		"data_panel_player_property_bonus_vision"				"Bonus Vision"
-
-		"data_panel_player_property_tooltip"					"This effect progressively activates every 2 hero levels, up to the maximum upgraded level."
-		"data_panel_player_property_skill_points_bonus_tooltip"	"This effect progressively activates every 4 hero levels, up to the maximum upgraded level."
-		"data_panel_player_property_except_tooltip"				"This effect is active immediately at level 1 to its maximum upgraded level."
-
-		"data_panel_player_property_value"				"Value"
-		"data_panel_player_property_level"				"Level"
-		"data_panel_player_property_level_up"			"LV Up 1"
-		"data_panel_player_property_level_up_X"			"LV Up with X Points"
-		"data_panel_player_property_level_up_to_X"		"LV to X"
 
 		///////////////////////////////////////////////////
 		//
@@ -309,6 +275,8 @@
 		"lottery_tooltip_ability_reset_not_picked"				"No ability picked for this row"
 
 		"lottery_item_header"									"Pick Your Treasure"
+		"lottery_item_attribute_header"				"Choose an Attribute Tome"
+		"dota_hud_error_treasure_attribute_tome_invalid_caster"				"Only your own hero can use this item"
 		"lottery_passive_tome_header"							"Choose a Passive Ability"
 		"lottery_forget_passive_tome_header"					"Choose a Passive Ability to Forget"
 		"lottery_forget_passive_tome_cancel"					"Cancel"
@@ -350,6 +318,63 @@
 		"profile_point_member_tooltip"		"Usable Member Points: spend on permanent hero awakening, lottery refresh, and more.<br>Total Member Points: determines Member Level and attribute points. Only ever goes up — spending never lowers it."
 		"profile_point_useable_prefix"		"Usable"
 		"profile_point_total_fmt"			"/ Total {n}"
+
+		// 属性 Tab
+		"profile_tab_attributes"					"Attributes"
+		"profile_attr_usable"					"Usable attribute points"
+		"profile_attr_total_fmt"					"of {n}"
+		"profile_attr_hint_left_title"				"Points left to spend"
+		"profile_attr_hint_left_desc"				"Spend them on the website, then click Refresh"
+		"profile_attr_hint_done_title"				"All points spent"
+		"profile_attr_hint_done_desc"				"You get more points as your Battle Level or Member Level goes up"
+		"profile_attr_updated"					"Updated"
+		"profile_attr_website_button"				"Spend on Website"
+		"profile_attr_group_instant_title"			"Active from hero level 1"
+		"profile_attr_group_instant_hint"			"No hero level needed: the full value applies as soon as the game starts"
+		"profile_attr_group_scaling_title"			"Unlocks as your hero levels"
+		"profile_attr_group_scaling_hint"			"One level unlocks every 2 hero levels, so these do nothing at hero level 1"
+		"profile_attr_group_skill_title"				"Bonus skill points"
+		"profile_attr_group_skill_hint"				"Unlocks half as fast as everything else: 1 point every 4 hero levels"
+		"profile_attr_max"					"Max"
+		"profile_attr_active"					"Active"
+		"profile_attr_inactive"					"Inactive"
+		"profile_attr_skill_value_fmt"				"+{v}"
+		"profile_attr_property_cooldown_percentage"		"Cooldown"
+		"profile_attr_property_movespeed_bonus_constant"		"Movement speed"
+		"profile_attr_property_bonus_vision"			"Bonus vision"
+		"profile_attr_property_aoe_bonus_constant_stacking"	"AOE bonus"
+		"profile_attr_property_health_regen_percentage"		"Max health regen"
+		"profile_attr_property_mana_regen_total_percentage"	"Max mana regen"
+		"profile_attr_property_ignore_movespeed_limit"		"Unlimited movement speed"
+		"profile_attr_property_cannot_miss"			"True strike"
+		"profile_attr_property_flying"				"Flying status"
+		"profile_attr_property_slow_immune"			"Slow immunity"
+		"profile_attr_property_cast_range_bonus_stacking"	"Cast range"
+		"profile_attr_property_spell_amplify_percentage"		"Spell damage"
+		"profile_attr_property_status_resistance_stacking"	"Status resistance"
+		"profile_attr_property_evasion_constant"			"Evasion"
+		"profile_attr_property_magical_resistance_bonus"		"Magic resistance"
+		"profile_attr_property_incoming_damage_percentage"	"Damage reduction"
+		"profile_attr_property_attack_range_bonus"		"Attack range (ranged only)"
+		"profile_attr_property_physical_armor_bonus"		"Physical armor"
+		"profile_attr_property_preattack_bonus_damage"		"Attack damage"
+		"profile_attr_property_attackspeed_bonus_constant"	"Attack speed"
+		"profile_attr_property_stats_strength_bonus"		"Strength"
+		"profile_attr_property_stats_agility_bonus"		"Agility"
+		"profile_attr_property_stats_intellect_bonus"		"Intelligence"
+		"profile_attr_property_lifesteal"			"Lifesteal"
+		"profile_attr_property_spell_lifesteal"			"Spell lifesteal"
+		"profile_attr_property_skill_points_bonus"		"Bonus skill points"
+
+		// 个人中心 战绩 玩家卡
+		"profile_level_battle"					"Battle Level"
+		"profile_level_member"					"Member Level"
+		"profile_level_remaining_fmt"				"{n} to level {level}"
+		"profile_entry_attributes"				"Attribute Points"
+		"profile_entry_attributes_left_fmt"			"{n} usable, {total} total"
+		"profile_entry_attributes_done"				"All spent"
+		"profile_entry_awaken"					"Hero Awakening"
+		"profile_entry_awaken_fmt"				"{n} awakened, {total} total"
 
 		// 觉醒
 		"awaken_intro_title"				"Awakening Stone"
@@ -1290,6 +1315,7 @@
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note0"									"Whirlwind attacks can critically strike and trigger attack modifiers, but can also miss."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note1"									"A target cannot be selected again for the next %repeat_block_count% attacks unless no other target is available."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note2"									"Attacks pause while disarmed, stunned, hexed, or channeling. Buildings, wards, invulnerable, invisible, and unseen units are ignored."
+		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_Note3"									"The level 25 talent's kill cooldown reduction can only trigger once per Whirlwind."
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_duration"									"DURATION:"
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_attacks_per_second"							"ATTACKS PER SECOND:"
 		"DOTA_Tooltip_ability_windrunner_whirlwind_custom_damage_reduction"								"%ATTACK DAMAGE REDUCTION:"
@@ -1357,6 +1383,15 @@
 		//
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
+
+		// 英雄 裂魂人觉醒
+		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots"						"<font color='#d000ff'>Spirit Breaker Awakened</font>"
+		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots_Description"			"Your fastest pair of boots grants <font color='#FFFFFF'><b>1%%</b></font> base attack damage per point of flat movement speed, and still counts after Wings of Haste is consumed."
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken"							"<font color='#d000ff'>Charge of Darkness Awakened</font>"
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_SummaryDescription"	"Boots grant percentage attack damage, and Charge of Darkness can charge freely toward the ground."
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_Description"				"Spirit Breaker fixes his sight on an enemy unit and starts charging through all objects, starting at %min_movespeed_bonus_pct%%% of the bonus speed and reaching his max speed after %windup_time%s.<br><br>All enemy units passed through and the targeted unit will be hit by a Greater Bash. If the targeted unit dies, Spirit Breaker will change his target to the nearest enemy unit to that location.<br><br><font color='#d000ff'>Awakening:</font><br>Your fastest pair of boots grants <font color='#FFFFFF'><b>1%%</b></font> base attack damage per point of flat movement speed, and still counts after Wings of Haste is consumed.<br><font color='#FFFFFF'><b>Target the ground</b></font> to charge as far as possible in that direction. While charging, <font color='#FFFFFF'><b>right-click the ground or the minimap</b></font> to change direction.<br>Gains <font color='#FFCC66'>Debuff Immunity</font> and %spell_reduce%%% Magic Resistance while charging."
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_movement_speed"		"CHARGE BONUS SPEED:"
+		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_stun_duration"		"STUN DURATION:"
 
 		// 英雄 水人觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade"		"<font color='#d000ff'>Morphling Awakened</font>"
@@ -2470,7 +2505,7 @@
 		"DOTA_Tooltip_modifier_item_wings_of_haste_consumed"							"Wings of Haste"
 		"DOTA_Tooltip_modifier_item_wings_of_haste_consumed_Description"			"Permanently grants %dMODIFIER_PROPERTY_MOVESPEED_BONUS_UNIQUE% bonus movement speed, %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT% attack speed, %dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT% health regeneration, and %dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT% mana regeneration."
 		"DOTA_Tooltip_ability_item_wings_of_haste"										"Wings of Haste"
-		"DOTA_Tooltip_ability_item_wings_of_haste_Description"						"<h1>Use: Hasten</h1> Consume the Wings of Haste to permanently gain %bonus_movement_speed% movement speed, %bonus_attack_speed% attack speed, %bonus_health_regen% health regeneration, and %bonus_mana_regen% mana regeneration.\nThis item may be used on allied heroes who have not consumed this item yet."
+		"DOTA_Tooltip_ability_item_wings_of_haste_Description"						"<h1>Use: Hasten</h1> Consume the Wings of Haste to permanently gain %bonus_movement_speed% movement speed, %bonus_attack_speed% attack speed, %bonus_health_regen% health regeneration, and %bonus_mana_regen% mana regeneration.\nCan be used on an allied hero. Each hero can consume Wings of Haste only once, and using the Treasured Speedster's Gift also counts."
 		"DOTA_Tooltip_ability_item_wings_of_haste_Lore"								"Wings that grant swift retribution in battle."
 		"DOTA_Tooltip_ability_item_wings_of_haste_bonus_movement_speed"				"+$move_speed"
 		"DOTA_Tooltip_ability_item_wings_of_haste_bonus_attack_speed"			"+$attack"
@@ -2678,6 +2713,14 @@
 		"DOTA_Tooltip_ability_item_skadi_2_bonus_health"						"+$health"
 		"DOTA_Tooltip_ability_item_skadi_2_bonus_mana"							"+$mana"
 
+		// item_echo_sabre_2_copy
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy"						"<font color='#B87333'>Treasured Echo Sabre</font>"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_Description"		"<h1>Passive: Echo Strike</h1> Causes melee attacks to attack twice in quick succession. The double attacks apply a %movement_slow%%% movement slow for %slow_duration% seconds on each strike.\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways."
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_Lore"			"A deceptively swift blade imbued with resonant magic."
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_strength"		"+$str"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_mana_regen"		"+$mana_regen"
+
 		// item_echo_sabre_2 回音刀2
 		"DOTA_Tooltip_Ability_item_echo_sabre_2"				"<font color='#67188B'>Upgraded</font> Echo Sabre"
 		"DOTA_Tooltip_Ability_item_echo_sabre_2_Description"			        "<h1>Passive: Echo Strike</h1> Causes melee attacks to attack twice in quick succession. The double attacks apply a %movement_slow%%% movement slow for %slow_duration% seconds on each strike."
@@ -2757,7 +2800,15 @@
 		"DOTA_Tooltip_ability_item_essence_distiller_2_bonus_all_stats"		"+$all"
 		"DOTA_Tooltip_ability_item_essence_distiller_2_bonus_mana"			"+$mana"
 
-		// hydras_breath_2 九头蛇神之息
+		// item_hydras_breath_copy
+		"DOTA_Tooltip_ability_item_hydras_breath_copy"						"<font color='#B87333'>Treasured Hydra's Breath</font>"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_Description"		"<h1>Passive: Miasma</h1>Attacks poison enemies, dealing %poison_damage_per_second%%% of the target's Max HP as Magical Damage per second for %poison_duration% seconds.\n\n<h1>Passive: Polycephaly</h1>Ranged attacks have a %proc_chance%%% chance to fire additional projectiles at up to %count% nearby enemies with %secondary_target_range_bonus% extra range and within a %secondary_target_angle% degree angle in front of the attacker. The additional projectiles deal %base_proc_dmg% + %proc_dmg_pct%%% damage of a normal attack and do not trigger on hit effects except for Miasma. The primary attack deals %base_proc_dmg% + %proc_dmg_pct_primary_tooltip%%% damage of a normal attack.\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways."
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_Note0"			"Attack Range bonuses from Monkey King Bar and Dragon Lance and its upgrades do not stack."
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_strength"		"+$str"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_agility"		"+$agi"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_hydras_breath_copy_base_attack_range"		"+$attack_range"
+
 		"DOTA_Tooltip_Ability_item_hydras_breath_2"				"<font color='#e03e2e'>Artifact: Millennial Hydra's Breath</font>"
 		"DOTA_Tooltip_Ability_item_hydras_breath_2_strength"				"+$str"
 		"DOTA_Tooltip_Ability_item_hydras_breath_2_agility"				"+$agi"
@@ -2860,24 +2911,13 @@
 
 		// item_abyssal_blade_v2 一闪
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2"									"Flash"
-		"DOTA_Tooltip_ability_item_abyssal_blade_v2_description"						"<h1>Active: Flash</h1>Teleport to a target enemy unit and stun it for %stun_m% seconds and deals %active_damage_base% plus %active_damage_multi% * your current strength as pure damage.<br><br>Pierces Debuff Immunity.<br><br>Cast Range: %abilitycastrange%\n<h1>Passive: <font color='#F19B8F'>Power of Sacred Divination</font></h1>Grants melee heroes a %ch_m%%% chance on hit to stun the target for %stun% seconds and deal %damatt% bonus physical damage. Bash chance for ranged heroes is %ch_r%%%.\n<h1>Passive: <font color='#f15b47'>Bleak</font></h1>Grants a %block_chance%%% chance to block %block_damage% damage from incoming attacks for both melee and ranged heroes."
+		"DOTA_Tooltip_ability_item_abyssal_blade_v2_description"						"<h1><font color='#FFFF00'>Active: Flash</font></h1>Teleport to a target enemy unit and <font color='#2DD5E4'>stun</font> it for %stun_m% seconds and deals %active_damage_base% plus %active_damage_multi% * your current strength as <font color='#FFE56E'>pure damage</font>.<br><br>Pierces Debuff Immunity.<br><br>Cast Range: %abilitycastrange%\n<h1><font color='#F19B8F'>Passive: Power of Sacred Divination</font></h1>Grants melee heroes a %bash_chance_melee%%% chance on hit to <font color='#2DD5E4'>stun</font> the target for %bash_duration% seconds and deal %bonus_chance_damage% bonus physical damage. Bash chance for ranged heroes is %bash_chance_ranged%%%.\n<h1><font color='#f15b47'>Passive: Bleak</font></h1>Grants a %block_chance%%% chance to block %block_damage% damage from incoming attacks for both melee and ranged heroes."
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_Lore"                  				"Why is it called 'Flash' and not 'Blink?'"
-		"DOTA_Tooltip_modifier_item_abyssal_blade_v2_debuff"							"Stunned"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_damage"						"+$damage"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_strength"						"+$str"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_health"						"+$health"
 		"DOTA_Tooltip_ability_item_abyssal_blade_v2_bonus_health_regen"					"+$hp_regen"
 
-		// item_heavens_halberd_v2 天堂2
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2"                      				"Heaven's Lament"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_description"							"<h1>Active: Heaven's Rage</h1>Disarm all enemy units within %knockback_range% of yourself and knock them back %knockback_distance% units.<br>Disarm Duration: %disarm_con_base%s + STR/%disarm_con_per_str% seconds. Max duration is %disarm_con_max% seconds.\n<h1>Passive: Heaven's Wrath</h1>Attacks have a %attch%%% chance of disarming the target for %disarm% seconds. This effect can only be triggered once every 5 seconds."
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_bonus_evasion"						"%+$evasion"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_status_resistance"					"%+Status Resistance"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_hp_regen_amp"							"%+$restoration_amp"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_spell_resist"							"%+$spell_resist"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_spell_lifesteal"					    "%+$spell_lifesteal"
-		"DOTA_Tooltip_ability_item_heavens_halberd_v2_mana_re"					    		"+$mana_regen"
 
 		// item_adi_king 阿迪王
 		"DOTA_Tooltip_ability_item_adi_king"										"Advanced Phase Boots"
@@ -2905,15 +2945,15 @@
 
 		// item_blue_fantasy 苍蓝幻想
 		"DOTA_Tooltip_ability_item_blue_fantasy"									"Blue Fantasy"
-		"DOTA_Tooltip_ability_item_blue_fantasy_description"						"<h1>Active: <font color='#FFFF00'>Destruction</font></h1> Applies a debuff for %mute_duration% seconds on a target enemy unit. The debuff <font color='#f15b47'>Dispels, Breaks, Mutes, and negates all Evasion.</font><br><br>The debuff will also continuously dispel the target, slow their movement speed by %slow_pct%%%, attack speed by %attack_slow%, and reduces Health Restoration and Incoming Heals by %hp_regen_reduction%%%, while dealing <font color='#FFFF00'>%max_hp_dmg_pct%%%</font> of their maximum health as <font color='#FFCC66'>pure damage</font> every second.\n<h1>Passive: Feedback</h1>Each attack burns %mana_base% mana, and deals physical damage equal to the mana burned."
-		"DOTA_Tooltip_ability_item_blue_fantasy_int"								"+$int"
-		"DOTA_Tooltip_ability_item_blue_fantasy_agi"								"+$agi"
+		"DOTA_Tooltip_ability_item_blue_fantasy_description"						"<h1><font color='#FFFF00'>Active: Destruction</font></h1>Applies a debuff for %mute_duration% seconds on a target enemy unit. The debuff <font color='#f15b47'>Dispels, Breaks, Mutes, and negates all Evasion.</font><br><br>The debuff will also continuously dispel the target, slow their movement speed by %slow_pct%%%, attack speed by %attack_slow%, and reduces Health Restoration and Incoming Heals by %hp_regen_reduction%%%, while dealing <font color='#ffcc33'>%max_hp_dmg_pct%%%</font> of their maximum health as <font color='#FFE56E'>pure damage</font> every second.\n<h1><font color='#5CB8FF'>Passive: Feedback</font></h1>Each attack burns %feedback_mana_burn% mana, and deals physical damage equal to the mana burned."
+		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_intellect"								"+$int"
+		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_agility"								"+$agi"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_damage"						"+$damage"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_armor"						"+$armor"
 		"DOTA_Tooltip_ability_item_blue_fantasy_bonus_regen"						"+$hp_regen"
 		"DOTA_Tooltip_ability_item_blue_fantasy_Lore" 								"The voice of Hades, the one who hears it will soon meet their untimely demise."
-		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff"  							"Song of Destruction"
-		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff_Description"  				"Items muted, passives and evasion disabled, Health Restoration and Incoming Heals reduced by %dMODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE%%%, and being constantly dispelled of buffs. Movement speed reduced by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%. Attack speed reduced by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%. Losing 4%% of maximum health per second."
+		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff"  							"Destruction"
+		"DOTA_Tooltip_modifier_item_blue_fantasy_debuff_Description"  				"Items muted, passives and evasion disabled, and buffs are constantly dispelled. Movement speed reduced by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%, attack speed reduced by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, health regeneration and healing reduced by 80%%. Taking 4%% of maximum health as pure damage per second."
 
 		// item_wasp_despotic 大核荣耀
 		"DOTA_Tooltip_ability_item_wasp_despotic"					"Despotic Wasp"
@@ -3025,9 +3065,25 @@
 		"DOTA_Tooltip_modifier_item_necronomicon_staff_debuff"				"Necronomicon Blast"
 		"DOTA_Tooltip_modifier_item_necronomicon_staff_debuff_Description"	"Your true self is revealed. Cannot attack, cast spells, or use items. Reduce magic resistance (flat)."
 
-		// 小鸡臂章
-		"DOTA_Tooltip_Ability_item_armlet_plus"				"Armlet of Mordiggian Plus"
-		"DOTA_Tooltip_ability_item_armlet_plus_Description"							"<h1>Toggle: Unholy Strength</h1>When active, Unholy Strength grants +%unholy_bonus_damage% damage, +%unholy_bonus_strength% strength, +%unholy_bonus_slow_resistance%%% slow resistance and +%unholy_bonus_armor% armor, but drains %unholy_health_drain_per_second% health per second.<br><br> You cannot die from the health drain when Unholy Strength is activated, nor from the strength loss when Unholy Strength is deactivated."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_Description"						"<h1>Toggle: Mordiggian's Oath</h1> While active, grants +%unholy_bonus_damage% damage, +%unholy_bonus_strength% Strength, and +%unholy_bonus_armor% armor, and lets you move through units and turn more quickly with %phase_movement_speed%%% increased movement speed. Also grants up to %unholy_bonus_slow_resistance%%% slow resistance, scaling down with your current health percentage. Drains %unholy_health_drain_per_second% health per second.\n\nYou cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_bonus_movement_speed_melee"						"+Move Speed"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_bonus_movement_speed_ranged"						""
+
+		// item_berserkers_sabatons_copy 珍藏·护足
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy"										"<font color='#B87333'>Treasured Sabatons</font>"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Description"							"<h1>Toggle: Mordiggian's Oath</h1> While active, grants +%unholy_bonus_damage% damage, +%unholy_bonus_strength% Strength, and +%unholy_bonus_armor% armor, and lets you move through units and turn more quickly with %phase_movement_speed%%% increased movement speed. Also grants up to %unholy_bonus_slow_resistance%%% slow resistance, scaling down with your current health percentage. Drains %unholy_health_drain_per_second% health per second.\n\nYou cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack.\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Lore"									"These sabatons draw on the wearer’s life force to carry them through enemy ranks."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Note0"									"The strength change will affect both maximum and current HP, but you cannot die from the change."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Note1"									"The strength change occurs over 0.6 seconds."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_movement_speed_melee"				"+Move Speed"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_damage"							"+$damage"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_attack_speed"						"+$attack"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_armor"							"+$armor"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_health_regen"						"+$hp_regen"
+
+		// 小鸡护足
+		"DOTA_Tooltip_Ability_item_armlet_plus"				"Berserker's Sabatons Plus"
+		"DOTA_Tooltip_ability_item_armlet_plus_Description"							"<h1>Toggle: Mordiggian's Oath</h1> While active, grants +%unholy_bonus_damage% damage, +%unholy_bonus_strength% Strength, and +%unholy_bonus_armor% armor, and lets you move through units and turn more quickly with %phase_movement_speed%%% increased movement speed. Also grants up to %unholy_bonus_slow_resistance%%% slow resistance, scaling down with your current health percentage. Drains %unholy_health_drain_per_second% health per second.\n\nYou cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack."
 		"DOTA_Tooltip_ability_item_armlet_plus_Lore"									"Weapon of choice among brutes, the bearer sacrifices his life energy to gain immense strength and power."
 		"DOTA_Tooltip_ability_item_armlet_plus_Note0"								"The strength change will affect both maximum and current HP, but you cannot die from the change."
 		"DOTA_Tooltip_ability_item_armlet_plus_Note1"								"The strength change occurs over 0.6 seconds."
@@ -3037,9 +3093,10 @@
 		"DOTA_Tooltip_ability_item_armlet_plus_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_plus_bonus_magical_armor"					"%+$spell_resist"
 		"DOTA_Tooltip_ability_item_armlet_plus_bonus_health_regen"					"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_plus_bonus_movement_speed_melee"			"+Move Speed"
 
-		"DOTA_Tooltip_Ability_item_armlet_pro_max"				"Armlet of Mordiggian Plus Pro Max"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Description"							"<h1>Toggle: Unholy Strength</h1>When active, Unholy Strength grants +%unholy_bonus_damage% damage, +%unholy_bonus_strength% strength, +%unholy_bonus_slow_resistance%%% slow resistance and +%unholy_bonus_armor% armor, but drains %unholy_health_drain_per_second% health per second.<br><br> You cannot die from the health drain when Unholy Strength is activated, nor from the strength loss when Unholy Strength is deactivated."
+		"DOTA_Tooltip_Ability_item_armlet_pro_max"				"Berserker's Sabatons Pro Max"
+		"DOTA_Tooltip_ability_item_armlet_pro_max_Description"							"<h1>Toggle: Mordiggian's Oath</h1> While active, grants +%unholy_bonus_damage% damage, +%unholy_bonus_strength% Strength, and +%unholy_bonus_armor% armor, and lets you move through units and turn more quickly with %phase_movement_speed%%% increased movement speed. Also grants up to %unholy_bonus_slow_resistance%%% slow resistance, scaling down with your current health percentage. Drains %unholy_health_drain_per_second% health per second.\n\nYou cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack."
 		"DOTA_Tooltip_ability_item_armlet_pro_max_Lore"									"Weapon of choice among brutes, the bearer sacrifices his life energy to gain immense strength and power."
 		"DOTA_Tooltip_ability_item_armlet_pro_max_Note0"								"The strength change will affect both maximum and current HP, but you cannot die from the change."
 		"DOTA_Tooltip_ability_item_armlet_pro_max_Note1"								"The strength change occurs over 0.6 seconds."
@@ -3049,6 +3106,7 @@
 		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_magical_armor"					"%+$spell_resist"
 		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_health_regen"					"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_movement_speed_melee"			"+Move Speed"
 
 		// 觉醒石
 		"DOTA_Tooltip_ability_item_awaken_stone"						"Awakening Stone"
@@ -3059,6 +3117,65 @@
 		"DOTA_Tooltip_ability_item_passive_skill_tome"					"Passive Skill Tome"
 		"DOTA_Tooltip_ability_item_passive_skill_tome_Description"		"<h1>Active: Learn Passive Skill</h1> Higher chance of strong abilities. Choose one passive ability to learn from 4 random options.\nEach player can use this up to 2 times per game, choices can be rerolled, shareable with teammates.\nCan be bought in the shop but cannot be sold. Has a chance to appear in treasure chests."
 		"DOTA_Tooltip_ability_item_passive_skill_tome_Lore"				"Open it, and the power distilled by those before you becomes yours."
+
+		// item_treasure_passive_skill_tome 被动技能书
+		"DOTA_Tooltip_ability_item_treasure_passive_skill_tome"				"Passive Skill Tome"
+		"DOTA_Tooltip_ability_item_treasure_passive_skill_tome_Description"				"<h1>Use: Learn a Passive Skill</h1>Choose one of 4 random passive skills, with a higher chance of finding stronger skills.<br><br>Each player can use up to 2 tomes per game, shared with Passive Skill Tomes from other sources. Choices can be refreshed. Can be shared with teammates."
+
+		// item_treasure_attribute_fragment 属性书碎片
+		"DOTA_Tooltip_ability_item_treasure_attribute_fragment"				"Attribute Tome Fragment"
+		"DOTA_Tooltip_ability_item_treasure_attribute_fragment_Description"				"Collect 3 fragments to automatically combine them into an Attribute Tome. Can be shared with teammates."
+
+		// item_treasure_inventory_fragment 扩容之书碎片
+		"DOTA_Tooltip_ability_item_treasure_inventory_fragment"				"Tome of Expansion Fragment"
+		"DOTA_Tooltip_ability_item_treasure_inventory_fragment_Description"				"Collect 3 fragments to automatically combine them into a Tome of Expansion. Can be shared with teammates."
+
+		// item_treasure_passive_fragment 被动技能书碎片
+		"DOTA_Tooltip_ability_item_treasure_passive_fragment"				"Passive Skill Tome Fragment"
+		"DOTA_Tooltip_ability_item_treasure_passive_fragment_Description"				"Collect 3 fragments to automatically combine them into a Passive Skill Tome. Can be shared with teammates."
+
+		// item_treasure_attribute_tome 属性之书
+		"DOTA_Tooltip_ability_item_treasure_attribute_tome"				"Attribute Tome"
+		"DOTA_Tooltip_ability_item_treasure_attribute_tome_Description"				"Use to choose a Tome of Strength, Agility, or Intelligence."
+
+		// item_treasure_slot_machine 老虎机
+		"DOTA_Tooltip_ability_item_treasure_slot_machine"				"Slot Machine"
+		"DOTA_Tooltip_ability_item_treasure_slot_machine_Description"				"Consumed on use. Drops a gold bag any hero can pick up. All slot machines share a cooldown for each player.<br><br>Drop chance and gold<br>%chance_1%%%: %gold_1%<br>%chance_2%%%: %gold_2%<br>%chance_3%%%: %gold_3%<br>%chance_4%%%: %gold_4%<br>%chance_5%%%: %gold_5%"
+
+		// item_treasure_slot_machine_gold_bag 老虎机钱袋
+		"DOTA_Tooltip_ability_item_treasure_slot_machine_gold_bag"				"Slot Machine Gold Bag"
+		"DOTA_Tooltip_ability_item_treasure_slot_machine_gold_bag_Description"				"Collect the gold inside upon pickup."
+
+		// item_treasure_salve 神·治疗药膏
+		"DOTA_Tooltip_Ability_item_treasure_salve"						"<font color='#818CFF'>Divine Healing Salve</font>"
+		"DOTA_Tooltip_ability_item_treasure_salve_Description"			"<h1>Use: Salve</h1>The target restores %health_regen% health per second for %buff_duration% seconds.<br><br>The effect persists through damage and is immune to dispels."
+		"DOTA_Tooltip_modifier_item_treasure_salve"						"<font color='#818CFF'>Divine Healing Salve</font>"
+		"DOTA_Tooltip_modifier_item_treasure_salve_Description"			"Restoring %dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT% health per second."
+
+		// item_treasure_clarity 神·净化药水
+		"DOTA_Tooltip_Ability_item_treasure_clarity"					"<font color='#818CFF'>Divine Clarity</font>"
+		"DOTA_Tooltip_ability_item_treasure_clarity_Description"		"<h1>Use: Replenish</h1>The target restores %mana_regen% mana per second for %buff_duration% seconds.<br><br>The effect persists through damage."
+		"DOTA_Tooltip_modifier_item_treasure_clarity"					"<font color='#818CFF'>Divine Clarity</font>"
+		"DOTA_Tooltip_modifier_item_treasure_clarity_Description"		"Restoring %dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT% mana per second."
+
+		// item_treasure_mango 神·魔法芒果
+		"DOTA_Tooltip_Ability_item_treasure_mango"						"<font color='#818CFF'>Divine Enchanted Mango</font>"
+		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>Use: Eat Mango</h1>Instantly restores %replenish_amount% mana."
+		"DOTA_Tooltip_ability_item_treasure_mango_Note0"				"Hold Ctrl to use on a nearby allied hero."
+		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+$hp_regen"
+
+		// item_treasure_raindrop 神·凝魂之露
+		"DOTA_Tooltip_Ability_item_treasure_raindrop"					"<font color='#818CFF'>Divine Infused Raindrops</font>"
+		"DOTA_Tooltip_ability_item_treasure_raindrop_Description"		"<h1>Passive: Magical Damage Block</h1>Consumes a charge to block up to %magic_damage_block% damage from a hit that deals more than %min_damage% <font color='#05CAFF'>magic damage</font>.<br><br>Starts with %initial_charges% charges. The item disappears when all charges are spent."
+		"DOTA_Tooltip_ability_item_treasure_raindrop_mana_regen"		"+$mana_regen"
+
+		// item_treasure_bottle 神·魔瓶
+		"DOTA_Tooltip_Ability_item_treasure_bottle"						"<font color='#818CFF'>Divine Bottle</font>"
+		"DOTA_Tooltip_ability_item_treasure_bottle_Description"			"<h1>Use: Regenerate</h1>Consumes a charge to restore %health_restore% health and %mana_restore% mana over %restore_time% seconds. Also restores %health_regen_pct_tooltip%%% of max health and %mana_regen_pct_tooltip%%% of max mana per second. Taking damage does not interrupt regeneration.<br><br>Refills to %max_charges% charges at the allied fountain.<br><br>Hold Ctrl to use on an allied hero.\n\n<h1>Passive: Store Rune</h1>Right-click a rune to store it. Stored runes activate automatically after %rune_expire_time% seconds."
+
+		// item_treasure_cheese 神·奶酪
+		"DOTA_Tooltip_Ability_item_treasure_cheese"						"<font color='#818CFF'>Divine Cheese</font>"
+		"DOTA_Tooltip_ability_item_treasure_cheese_Description"			"<h1>Use: Fondue</h1>Instantly restores %health_restore% health and %mana_restore% mana.<br><br>Can be used 5 times and given to teammates."
 
 		// 圣女白莲
 		"DOTA_Tooltip_Ability_item_saint_orb"							"Saint White Lotus"
@@ -3079,6 +3196,12 @@
 		"DOTA_Tooltip_Ability_item_candy_candy"							"Diana Candy"
 		"DOTA_Tooltip_ability_item_candy_candy_Description"             "Eat this candy, you are a fan of Diana.<br/>Grants the effects of all Power Runes for %duration% seconds (except Shield)."
 		"DOTA_Tooltip_Ability_item_candy_candy_Lore"                    "Diana, I love you so much! For you, I'm going to listen to Cat Addiction!"
+
+		// item_hand_of_midas_copy
+		"DOTA_Tooltip_ability_item_hand_of_midas_copy"						"<font color='#B87333'>Treasured Hand of Midas</font>"
+		"DOTA_Tooltip_ability_item_hand_of_midas_copy_Description"		"<h1>Active: Transmute</h1> Instantly kills a non-hero target, granting its normal gold bounty and experience. <br><br> Cannot be used on Ancient creeps.\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining."
+		"DOTA_Tooltip_ability_item_hand_of_midas_copy_Lore"			"Preserved through unknown magical means, the Hand of Midas is a weapon of greed, sacrificing animals to line the owner's pockets."
+		"DOTA_Tooltip_ability_item_hand_of_midas_copy_bonus_attack_speed"		"+$attack"
 
 		// 团队之手
 	    "DOTA_Tooltip_ability_item_hand_of_group"										"Hand of Team"
@@ -3145,6 +3268,63 @@
 		"DOTA_Tooltip_ability_item_bfury_ultra_bonus_health_regen"		"+$hp_regen"
 		"DOTA_Tooltip_ability_item_bfury_ultra_bonus_mana_regen"		"+$mana_regen"
 
+		// item_bfury_copy
+		"DOTA_Tooltip_ability_item_bfury_copy"						"<font color='#B87333'>Treasured Battle Fury</font>"
+		"DOTA_Tooltip_ability_item_bfury_copy_Description"		"<h1>Active: Chop Tree</h1> Destroy a target tree. \n\n<h1>Passive: Quell</h1> Increases attack damage against non-hero units by %quelling_bonus% for melee heroes, and %quelling_bonus_ranged% for ranged. \n\n<h1>Passive: Cleave</h1> Deals %cleave_damage_percent%%% of attack damage as physical damage in a cone up to %cleave_distance% around the target. Deals %cleave_damage_percent_creep%%% against creeps. (Melee Only)\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining."
+		"DOTA_Tooltip_ability_item_bfury_copy_Lore"			"The bearer of this mighty axe gains the ability to cut down swaths of enemies at once."
+		"DOTA_Tooltip_ability_item_bfury_copy_Note0"			"Cleave damage goes through spell immunity."
+		"DOTA_Tooltip_ability_item_bfury_copy_Note1"			"If multiple sources of Cleave are present, each Cleave's damage is applied separately."
+		"DOTA_Tooltip_ability_item_bfury_copy_bonus_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_bfury_copy_bonus_health_regen"		"+$hp_regen"
+		"DOTA_Tooltip_ability_item_bfury_copy_bonus_mana_regen"		"+$mana_regen"
+
+		// item_haste_moon_bundle Treasured Speedster's Gift
+		"DOTA_Tooltip_ability_item_haste_moon_bundle"						"<font color='#B87333'>Treasured Speedster's Gift</font>"
+		"DOTA_Tooltip_ability_item_haste_moon_bundle_Description"		"<h1>Use: Permanent Upgrade</h1>Permanently gain Wings of Haste's %bonus_movement_speed% movement speed, %bonus_attack_speed% attack speed, %bonus_health_regen% health regeneration, and %bonus_mana_regen% mana regeneration, plus Moon Shard's %consumed_bonus% attack speed and %consumed_bonus_night_vision% day and night vision. If the hero has already consumed Wings of Haste, only the Moon Shard is gained, and it stacks with itself. Can be given to teammates.\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways."
+		"DOTA_Tooltip_ability_item_haste_moon_bundle_Lore"			"Everything a speedster needs, wrapped in one chest."
+
+		// item_ultimate_scepter_copy
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy"						"<font color='#B87333'>Treasured Aghanim's Scepter</font>"
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_Description"		"<h1>Passive: Ability Upgrade</h1>Upgrades the ultimate, and some abilities, of all heroes.\n\n<h1>Passive: Antique</h1>Obtained by opening Treasured Aghanim's Gift. Over time, its stats and effects have changed in unusual ways."
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_Lore"			"The scepter of a wizard with demigod-like powers."
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_bonus_all_stats"		"+$all"
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_bonus_health"		"+$health"
+		"DOTA_Tooltip_ability_item_ultimate_scepter_copy_bonus_mana"		"+$mana"
+
+		// item_aghanim_bundle Treasured Aghanim's Gift
+		"DOTA_Tooltip_ability_item_aghanim_bundle"						"<font color='#B87333'>Treasured Aghanim's Gift</font>"
+		"DOTA_Tooltip_ability_item_aghanim_bundle_Description"		"Grants Aghanim's Scepter and Aghanim's Shard when used. If you already own one of them, only the other is granted.\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways."
+		"DOTA_Tooltip_ability_item_aghanim_bundle_Lore"			"Aghanim bundled both of his gifts so you would not have to wish twice."
+
+		// item_radiance_copy
+		"DOTA_Tooltip_ability_item_radiance_copy"						"<font color='#B87333'>Treasured Radiance</font>"
+		"DOTA_Tooltip_ability_item_radiance_copy_Description"		"<h1>Toggle: Burn</h1> When active, scorches enemies for %aura_damage% magical damage per second. Illusions deal %aura_damage_illusions% magical damage per second.<br><br>Radius: %aura_radius%\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining."
+		"DOTA_Tooltip_ability_item_radiance_copy_Lore"			"A divine weapon that causes damage and a bright burning effect that lays waste to nearby enemies."
+		"DOTA_Tooltip_ability_item_radiance_copy_bonus_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_radiance_copy_evasion"		"%+$evasion"
+
+		// item_blade_mail_copy
+		"DOTA_Tooltip_ability_item_blade_mail_copy"						"<font color='#B87333'>Treasured Blade Mail</font>"
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Description"		"<h1>Active: Damage Return</h1>For %duration% seconds, return all incoming damage, increasing the percentage by %active_reflection_pct%%%.\n\n<h1>Passive: Damage Return</h1>Everytime you are attacked, you return %passive_reflection_constant% damage plus %passive_reflection_pct%%% of the attack damage dealt to you.\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining."
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Lore"			"A razor-sharp coat of mail, it is the choice of selfless martyrs in combat."
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Note0"			"Damage Return is calculated before any kind of reduction."
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Note1"			"Returned damage type is the same as it was received."
+		"DOTA_Tooltip_ability_item_blade_mail_copy_Note2"			"Damage done by this item is considered reflected damage. Reflected damage does not provide any lifesteal and cannot be reflected."
+		"DOTA_Tooltip_ability_item_blade_mail_copy_bonus_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_blade_mail_copy_bonus_armor"		"+$armor"
+
+		// item_heart_copy
+		"DOTA_Tooltip_ability_item_heart_copy"						"<font color='#B87333'>Treasured Undying Heart</font>"
+		"DOTA_Tooltip_ability_item_heart_copy_Description"							"<h1><font color='#FFFF00'>Active: Draconic Recovery</font></h1>Heal %active_hp_regen% + %active_hp_regen_pct%%% of max health and applies a dispel, then receive %buff_hp_regen% + %buff_hp_regen_pct%%% max health as health regeneration for %dur% seconds afterward.<br><br>Dispel Type: <span class=\"GameplayValues GameplayVariable\">Basic Dispel</span>\n\n<h1>Passive: Behemoth's Blood</h1>Your health regeneration is increased by %missing_health_regen%%% of your missing health.\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining."
+		"DOTA_Tooltip_ability_item_heart_copy_Lore"			"Preserved heart of an extinct monster, it bolsters the bearer's fortitude."
+		"DOTA_Tooltip_ability_item_heart_copy_Note0"			"Multiple instances of Behemoth's Blood do not stack."
+		"DOTA_Tooltip_ability_item_heart_copy_bonus_strength"		"+$str"
+		"DOTA_Tooltip_ability_item_heart_copy_hp_regen"		"%+Max Health Regen"
+		"DOTA_Tooltip_ability_item_heart_copy_bonus_health_passive"							"+$health"
+		"DOTA_Tooltip_ability_item_heart_copy_bonus_evasion"							"%+$evasion"
+		"DOTA_Tooltip_modifier_item_heart_copy_buff"									"Draconic Recovery"
+		"DOTA_Tooltip_modifier_item_heart_copy_buff_Description"						"Regenerating health at a rapid rate based on your max HP."
+
 		// item_bloodthorn_ultra 变态辣
 		"DOTA_Tooltip_Ability_item_bloodthorn_ultra"						"<font color='#F74042'>Ultra</font> Bloodthorn"
 		"DOTA_Tooltip_ability_item_bloodthorn_ultra_Description"			"<h1>Active: Soul Tear</h1> Silences a target for %silence_duration% seconds. At the end of the silence, an additional %silence_damage_percent%%% of all damage taken during the silence will be dealt to the target as magical damage.<br><br>All attacks on the silenced target will deal additional damage equal to %proc_damage_heroes% if the attacker is a hero, and %proc_damage_creeps%, if the attacker is a creep. Provides True Strike for your attacks and attacks from your controlled units against the silenced target."
@@ -3207,6 +3387,16 @@
 		"DOTA_Tooltip_ability_item_yasha_and_kaya_1_bonus_attack_speed"					"+$attack"
 		"DOTA_Tooltip_ability_item_yasha_and_kaya_1_movement_speed_percent_bonus"			"%+$move_speed"
 		"DOTA_Tooltip_ability_item_yasha_and_kaya_1_cast_speed_pct"				"%+Cast Speed Bonus"
+
+		// item_starforge_copy 珍藏·锻星炉
+		"DOTA_Tooltip_ability_item_starforge_copy"	"<font color='#B87333'>Treasured Starforge</font>"
+		"DOTA_Tooltip_ability_item_starforge_copy_Description"	"<h1>Passive: Celestial Flare</h1>After one of your disables ends on an enemy, they burn for %burn_per_second% damage per second and are slowed by %slow_pct%%% for %passive_debuff_duration%s.<br>Your abilities and items can both trigger Celestial Flare.\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining."
+		"DOTA_Tooltip_ability_item_starforge_copy_Note0"	"Stuns, hexes, hypnosis, cyclones, taunts, fear, sleep, and banishment can trigger Celestial Flare."
+		"DOTA_Tooltip_ability_item_starforge_copy_bonus_strength"	"+$str"
+		"DOTA_Tooltip_ability_item_starforge_copy_bonus_agility"	"+$agi"
+		"DOTA_Tooltip_ability_item_starforge_copy_bonus_intellect"	"+$int"
+		"DOTA_Tooltip_ability_item_starforge_copy_spell_amp"	"%+Spell Amplification"
+		"DOTA_Tooltip_ability_item_starforge_copy_mana_regen_multiplier"	"%+Mana Regen Amplification"
 
 		// 神器星落
 		"DOTA_Tooltip_ability_item_meteor_hammer_2"                               "<font color='#e03e2e'>Asteroid Hammer</font>"
@@ -3371,9 +3561,9 @@
 		"DOTA_Tooltip_Ability_item_dark_part_Lore"				"Drops randomly when killing Roshan and neutral creeps during the night."
 		"DOTA_Tooltip_Ability_item_dark_part_bonus_spell_amp"	"%+$spell_amp"
 
-		// item_armlet_light 圣光·臂章
-		"DOTA_Tooltip_ability_item_armlet_light"				"<font color='#FFFF00'>Light</font> Armlet of Mordiggian"
-		"DOTA_Tooltip_ability_item_armlet_light_Description"							"<h1>Toggle: Unholy Strength</h1>When active, Unholy Strength grants +%unholy_bonus_damage% damage, +%unholy_bonus_strength% strength, +%unholy_bonus_slow_resistance%%% slow resistance and +%unholy_bonus_armor% armor, but drains %unholy_health_drain_per_second% health per second.<br><br> You cannot die from the health drain when Unholy Strength is activated, nor from the strength loss when Unholy Strength is deactivated."
+		// item_armlet_light 圣光·护足
+		"DOTA_Tooltip_ability_item_armlet_light"				"<font color='#FFFF00'>Light</font> Berserker's Sabatons"
+		"DOTA_Tooltip_ability_item_armlet_light_Description"							"<h1>Toggle: Mordiggian's Oath</h1> While active, grants +%unholy_bonus_damage% damage, +%unholy_bonus_strength% Strength, and +%unholy_bonus_armor% armor, and lets you move through units and turn more quickly with %phase_movement_speed%%% increased movement speed. Also grants up to %unholy_bonus_slow_resistance%%% slow resistance, scaling down with your current health percentage. Drains %unholy_health_drain_per_second% health per second.\n\nYou cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack."
 		"DOTA_Tooltip_ability_item_armlet_light_Lore"									"Weapon of choice among brutes, the bearer sacrifices his life energy to gain immense strength and power."
 		"DOTA_Tooltip_ability_item_armlet_light_Note0"								"The strength change will affect both maximum and current HP, but you cannot die from the change."
 		"DOTA_Tooltip_ability_item_armlet_light_Note1"								"The strength change occurs over 0.6 seconds."
@@ -3382,10 +3572,11 @@
 		"DOTA_Tooltip_ability_item_armlet_light_bonus_attack_speed"					"+$attack"
 		"DOTA_Tooltip_ability_item_armlet_light_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_light_bonus_health_regen"					"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_light_bonus_movement_speed_melee"			"+Move Speed"
 
-		// item_armlet_dark 暗影·臂章
-		"DOTA_Tooltip_ability_item_armlet_dark"				"<font color='#8A2BE2'>Dark</font> Armlet of Mordiggian"
-		"DOTA_Tooltip_ability_item_armlet_dark_Description"							"<h1>Toggle: Unholy Strength</h1>When active, Unholy Strength grants +%unholy_bonus_damage% damage, +%unholy_bonus_strength% strength, +%unholy_bonus_slow_resistance%%% slow resistance and +%unholy_bonus_armor% armor, but drains %unholy_health_drain_per_second% health per second.<br><br> You cannot die from the health drain when Unholy Strength is activated, nor from the strength loss when Unholy Strength is deactivated."
+		// item_armlet_dark 暗影·护足
+		"DOTA_Tooltip_ability_item_armlet_dark"				"<font color='#8A2BE2'>Dark</font> Berserker's Sabatons"
+		"DOTA_Tooltip_ability_item_armlet_dark_Description"							"<h1>Toggle: Mordiggian's Oath</h1> While active, grants +%unholy_bonus_damage% damage, +%unholy_bonus_strength% Strength, and +%unholy_bonus_armor% armor, and lets you move through units and turn more quickly with %phase_movement_speed%%% increased movement speed. Also grants up to %unholy_bonus_slow_resistance%%% slow resistance, scaling down with your current health percentage. Drains %unholy_health_drain_per_second% health per second.\n\nYou cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack."
 		"DOTA_Tooltip_ability_item_armlet_dark_Lore"									"Weapon of choice among brutes, the bearer sacrifices his life energy to gain immense strength and power."
 		"DOTA_Tooltip_ability_item_armlet_dark_Note0"								"The strength change will affect both maximum and current HP, but you cannot die from the change."
 		"DOTA_Tooltip_ability_item_armlet_dark_Note1"								"The strength change occurs over 0.6 seconds."
@@ -3394,10 +3585,11 @@
 		"DOTA_Tooltip_ability_item_armlet_dark_bonus_attack_speed"					"+$attack"
 		"DOTA_Tooltip_ability_item_armlet_dark_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_dark_bonus_health_regen"					"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_dark_bonus_movement_speed_melee"			"+Move Speed"
 
-		// item_armlet_artifact 神器·光暗臂章
-		"DOTA_Tooltip_ability_item_armlet_artifact"									"<font color='#e03e2e'>Artifact</font> Armlet of Mordiggian"
-		"DOTA_Tooltip_ability_item_armlet_artifact_Description"						"<h1>Toggle: Unholy Strength</h1>When active, Unholy Strength grants +%unholy_bonus_damage% damage, +%unholy_bonus_strength% strength, +%unholy_bonus_slow_resistance%%% slow resistance and +%unholy_bonus_armor% armor, but drains %unholy_health_drain_per_second% health per second.<br><br> You cannot die from the health drain when Unholy Strength is activated, nor from the strength loss when Unholy Strength is deactivated."
+		// item_armlet_artifact 神器·光暗护足
+		"DOTA_Tooltip_ability_item_armlet_artifact"									"<font color='#e03e2e'>Artifact</font> Sabatons of Light and Dark"
+		"DOTA_Tooltip_ability_item_armlet_artifact_Description"						"<h1>Toggle: Mordiggian's Oath</h1> While active, grants +%unholy_bonus_damage% damage, +%unholy_bonus_strength% Strength, and +%unholy_bonus_armor% armor, and lets you move through units and turn more quickly with %phase_movement_speed%%% increased movement speed. Also grants up to %unholy_bonus_slow_resistance%%% slow resistance, scaling down with your current health percentage. Drains %unholy_health_drain_per_second% health per second.\n\nYou cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack."
 		"DOTA_Tooltip_ability_item_armlet_artifact_Lore"								"Light and darkness, perfectly fused — the bearer gains the best of both worlds."
 		"DOTA_Tooltip_ability_item_armlet_artifact_Note0"							"The strength change will affect both maximum and current HP, but you cannot die from the change."
 		"DOTA_Tooltip_ability_item_armlet_artifact_Note1"							"The strength change occurs over 0.6 seconds."
@@ -3406,6 +3598,7 @@
 		"DOTA_Tooltip_ability_item_armlet_artifact_bonus_attack_speed"				"+$attack"
 		"DOTA_Tooltip_ability_item_armlet_artifact_bonus_armor"						"+$armor"
 		"DOTA_Tooltip_ability_item_armlet_artifact_bonus_health_regen"				"+$hp_regen"
+		"DOTA_Tooltip_ability_item_armlet_artifact_bonus_movement_speed_melee"			"+Move Speed"
 
 		// Updated Armlet tooltip (now shows slow resist on active)
 		"DOTA_Tooltip_modifier_item_armlet_unholy_strength_Description"	"Damage increased by %dMODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE%.\nStrength increased by %dMODIFIER_PROPERTY_STATS_STRENGTH_BONUS%.\nArmor increased by %dMODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS%.\nSlow resistance increased by %dMODIFIER_PROPERTY_SLOW_RESISTANCE_STACKING%%%.\nLosing %dMODIFIER_PROPERTY_TOOLTIP% health per second."
@@ -3426,6 +3619,17 @@
 		"DOTA_Tooltip_ability_item_force_field_ultra_self_armor"				"+$armor"
 		"DOTA_Tooltip_ability_item_force_field_ultra_self_mres"					"%+$spell_resist"
 
+		// item_dagon_ultra_copy
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy"						"<font color='#B87333'>Treasured Thousand Strikes</font>"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_Description"		"<h1>Active: Watch My Speed</h1> Unleashes a burst of magical damage at an enemy target unit.<br><br>Damage: %damage%<br>Mana Cost: %mana_cost_tooltip%\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways."
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_Lore"			"The faster your hands, the higher the damage, as long as you have mana."
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_Note0"			"Instantly destroys illusions."
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_Note1"			"Cast Range bonuses from Aether Lens and Dagon do not stack."
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_all_stats"		"+$all"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_health"		"+$health"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_mana"		"+$mana"
+		"DOTA_Tooltip_ability_item_dagon_ultra_copy_cast_range_bonus"		"+$cast_range"
+
 		// 神器 一瞬千击
 		"DOTA_Tooltip_Ability_item_dagon_ultra"										"<font color='#e03e2e'>Artifact: Thousand Strikes</font>"
 		"DOTA_Tooltip_ability_item_dagon_ultra_Description"							"<h1>Active: Watch My Speed</h1> Unleashes a burst of magical damage at an enemy target unit.<br><br>Damage: %damage%<br>Mana Cost: %mana_cost_tooltip%"
@@ -3437,13 +3641,6 @@
 		"DOTA_Tooltip_ability_item_dagon_ultra_bonus_mana"							"+$mana"
 		"DOTA_Tooltip_ability_item_dagon_ultra_cast_range_bonus"					"+$cast_range"
 
-		// item_disperser_chaos 混沌·散魂剑
-		"DOTA_Tooltip_ability_item_disperser_chaos"									"<font color='#FF4500'>Chaotic Disperser</font>"
-		"DOTA_Tooltip_ability_item_disperser_chaos_Description"						"<h1>Active: Suppress</h1> Dispels both the wearer and the target. Enemy targets are slowed for %enemy_effect_duration% seconds. Allied targets gain bonus movespeed and %slow_resist%%% slow resistance for %ally_effect_duration% seconds. Caster is always granted the ally benefit on cast.<br><br>Both movement speed reduction and increase start at %phase_movement_speed%%% and gradually decrease to 0 over the course of the buff duration.<br>Dispel Type: <span class=\"GameplayValues GameplayVariable\">Basic Dispel</span>\n\n<h1>Passive: Manabreak</h1>Each attack burns %feedback_mana_burn% mana from the target, and deals %damage_per_burn% physical damage per burned mana."
-		"DOTA_Tooltip_ability_item_disperser_chaos_bonus_agility"					"+$agi"
-		"DOTA_Tooltip_ability_item_disperser_chaos_bonus_intellect"					"+$int"
-		"DOTA_Tooltip_ability_item_disperser_chaos_bonus_damage"					"+$damage"
-
 
 		// 融合符文系列
 		// 鹰眼符文
@@ -3452,7 +3649,7 @@
 
 		// 禁忌符文
 		"DOTA_Tooltip_ability_item_fusion_forbidden"									"Forbidden Rune"
-		"DOTA_Tooltip_ability_item_fusion_forbidden_Description"						"A mysterious fusion rune containing forbidden power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.\n\n<font color='#FFCC66'>Can craft:</font> Forbidden Staff, Forbidden Blade"
+		"DOTA_Tooltip_ability_item_fusion_forbidden_Description"						"A mysterious fusion rune containing forbidden power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.\n\n<font color='#FFCC66'>Can craft:</font> Forbidden Staff"
 
 		// 暴虐符文
 		"DOTA_Tooltip_ability_item_fusion_brutal"										"Brutal Rune"
@@ -3468,7 +3665,7 @@
 
 		// 暗影符文
 		"DOTA_Tooltip_ability_item_fusion_shadow"										"Shadow Rune"
-		"DOTA_Tooltip_ability_item_fusion_shadow_Description"							"A mysterious fusion rune containing shadow power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.\n\n<font color='#FFCC66'>Can craft:</font> Shadow Judgment, Shadow Staff"
+		"DOTA_Tooltip_ability_item_fusion_shadow_Description"							"A mysterious fusion rune containing shadow power. Can be obtained by killing neutral creeps. Currently available for limited-time purchase.\n\n<font color='#FFCC66'>Can craft:</font> Shadow Staff"
 
 		// 魔化符文
 		"DOTA_Tooltip_ability_item_fusion_magic"										"Magic Rune"
@@ -3519,19 +3716,6 @@
 		"DOTA_Tooltip_modifier_item_forbidden_staff_sheep_Description"					"You are weak. Cannot perform any actions except to try to run away. Reduce magic resistance (flat)."
 
 
-		// 禁忌战刃
-		"DOTA_Tooltip_Ability_item_forbidden_blade"										"<font color='#8B008B'>Forbidden Blade</font>"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Description"							"<h1><font color='#8B008B'>Active: Forbidden Prison</font></h1>Enemy units in the target area are subject to the effects of Flash, Lightning Storm, and Song of Destruction.<br><br>Flash Stun Duration: %stun_duration% seconds.<br>Flash Damage: %active_damage_base% base damage plus %active_damage_multi%%% of your primary attribute as pure damage<br>Lightning Storm Damage: %lightning_damage%<br>Song of Destruction: Lasts %mute_duration% seconds and disables passives, evasion, and items while crippling healing, and movement/attack speed.<br><br>Radius: %radius%"
-		"DOTA_Tooltip_ability_item_forbidden_blade_Lore"								"The forbidden blade, severing all."
-		"DOTA_Tooltip_ability_item_forbidden_blade_Note0"								"Flash's stun pierces debuff immunity."
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_agility"						"+$agi"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_damage"						"+$damage"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_health"						"+$health"
-		"DOTA_Tooltip_ability_item_forbidden_blade_spell_amp"							"%+Spell Amplification"
-		"DOTA_Tooltip_ability_item_forbidden_blade_bonus_aoe"							"+$aoe_bonus"
 
 		// 归海一刀
 		"DOTA_Tooltip_Ability_item_switchable_crit_blade"								"Guihai Blade"
@@ -3608,28 +3792,26 @@
 		"DOTA_Tooltip_modifier_item_dracula_mask_active"								"Vampiric Feast"
 		"DOTA_Tooltip_modifier_item_dracula_mask_active_Description"					"Increases lifesteal to %dMODIFIER_PROPERTY_TOOLTIP%%%, spell lifesteal to %dMODIFIER_PROPERTY_TOOLTIP2%%%, attack speed by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, and movement speed by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%. Reduces damage taken by 30% and grants slow immunity."
 
-		// 暗影裁决
-		"DOTA_Tooltip_Ability_item_shadow_judgment"										"Shadow Judgment"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Description"							"<h1>Active: Shadow Trial</h1>Afflicts the target with Shadow Trial, fusing all debuff effects from Flash, Blue Fantasy, and Ultra Bloodthorn.<br><br>Flash: Blinks behind the target and stuns for %stun_duration% seconds, dealing %active_damage_base%+%active_damage_multi%x[Primary Attribute] pure damage<br>Blue Fantasy: Continuously dispels buffs, disables items and passives for %mute_duration% seconds, slows by %slow_pct%%%, reduces attack speed by %attack_slow%, deals %max_hp_dmg_pct%%% max health as pure damage per second, and reduces healing by %hp_regen_reduction%%%<br>Ultra Bloodthorn: Silences for %silence_duration% seconds, dealing %silence_damage_percent%%% of damage taken during that time as bonus magic damage on expiry<br><br>Cast Range: %abilitycastrange%"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Lore"								"The shadow's judgment is absolute."
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_strength"						"+$str"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_agility"						"+$agi"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_intellect"						"+$int"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_damage"						"+$damage"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_health"						"+$health"
-		"DOTA_Tooltip_ability_item_shadow_judgment_bonus_mana_regen"					"+$mana_regen"
-		"DOTA_Tooltip_ability_item_shadow_judgment_spell_amp"							"%+$spell_amp"
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note0"								"The Flash effect deals pure damage, ignoring spell immunity."
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note1"								"The Blue Fantasy effect continuously dispels buffs on the target."
-		"DOTA_Tooltip_ability_item_shadow_judgment_Note2"								"The Blue Fantasy max health damage is not affected by Spell Amplification."
+		// item_war_lament 止战之殇
+		"DOTA_Tooltip_Ability_item_war_lament"									"Lament of War"
+		"DOTA_Tooltip_ability_item_war_lament_Description"									"<h1><font color='#FFFF00'>Active: Heaven's Finale</font></h1>Blinks in front of the target and <font color='#2DD5E4'>stuns</font> it for %stun_duration% seconds, dealing %active_damage_base%+%active_damage_multi%x[Primary Attribute] <font color='#FFE56E'>pure damage</font>.<br><br>For %mute_duration% seconds the target's <font color='#f15b47'>items, passives and evasion are disabled</font>, its buffs are continuously dispelled, and it takes <font color='#ffcc33'>%max_hp_dmg_pct%%%</font> of max health as <font color='#FFE56E'>pure damage</font> per second.<br><br>Also <font color='#FFFFFF'>dispels</font> buffs from all enemies within %radius% range, and for %splash_duration% seconds <font color='#f15b47'>disarms</font> them, slows their movement speed by %splash_slow_pct%%%, and reduces their health regeneration and healing by %hp_regen_reduction%%%. Enemies other than the target take %splash_damage_pct%%% of the damage.<br><br>Cast Range: %abilitycastrange%\n<h1><font color='#5CB8FF'>Passive: Feedback</font></h1>Each attack burns %feedback_mana_burn% mana from the target and deals the same amount as physical damage.\n<h1><font color='#F19B8F'>Passive: Power of Sacred Divination</font></h1>Attacks have a %bash_chance_melee%%% chance for melee and %bash_chance_ranged%%% for ranged to <font color='#2DD5E4'>stun</font> the target for %bash_duration% seconds and deal %bonus_chance_damage% bonus physical damage.\n<h1><font color='#E8A33D'>Passive: Riposte</font></h1>While an enemy hero is within %close_radius% range, Heaven's Finale gains %buff_cooldown_acceleration_pct%%% cooldown acceleration."
+		"DOTA_Tooltip_ability_item_war_lament_Lore"									"War to end war, and a lament at the end."
+		"DOTA_Tooltip_ability_item_war_lament_Note0"									"The primary target's stun and damage ignore spell immunity. The other effects do not affect spell-immune targets."
+		"DOTA_Tooltip_ability_item_war_lament_bonus_strength_passive"									"+$str"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_agility_passive"									"+$agi"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_intellect"									"+$int"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_damage_passive"									"+$damage"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_health_passive"									"+$health"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_armor"									"+$armor"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_health_regen"									"+$hp_regen"
+		"DOTA_Tooltip_ability_item_war_lament_hp_regen_amp"									"%+$restoration_amp"
+		"DOTA_Tooltip_ability_item_war_lament_bonus_evasion"									"%+$evasion"
+		"DOTA_Tooltip_ability_item_war_lament_slow_resistance"									"%+Slow Resistance"
 
-		"DOTA_Tooltip_modifier_shadow_judgment_mute"									"Shadow Judgment: Finale of Destruction"
-		"DOTA_Tooltip_modifier_shadow_judgment_mute_Description"						"Items are muted, passives and evasion are disabled, all health restoration is reduced by %dMODIFIER_PROPERTY_HP_REGEN_AMPLIFY_PERCENTAGE%%%, and buffs are continuously dispelled. Movement speed reduced by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%. Attack speed reduced by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%. Loses 4%% of max health per second."
-
-		"DOTA_Tooltip_modifier_shadow_judgment_silence"									"Shadow Judgment: Soul Tear"
-		"DOTA_Tooltip_modifier_shadow_judgment_silence_Description"						"Silenced. When the effect ends, %dMODIFIER_PROPERTY_TOOLTIP%%% of the damage taken while it lasts is dealt as additional magical damage."
+		"DOTA_Tooltip_modifier_item_war_lament_debuff"									"Heaven's Finale"
+		"DOTA_Tooltip_modifier_item_war_lament_debuff_Description"									"Items muted, passives and evasion disabled, and buffs are constantly dispelled. Movement speed reduced by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%, attack speed reduced by %dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT%, health regeneration and healing reduced by 80%%. Taking 4%% of maximum health as pure damage per second."
+		"DOTA_Tooltip_modifier_item_war_lament_slow"									"Heaven's Finale"
+		"DOTA_Tooltip_modifier_item_war_lament_slow_Description"									"Movement speed reduced by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%."
 
 		// 暗影法杖
 		"DOTA_Tooltip_Ability_item_shadow_impact"										"Shadow Staff"
@@ -3745,10 +3927,6 @@
 		"DOTA_Tooltip_ability_item_skill_reset"											"Skill Forget Tome"
 		"DOTA_Tooltip_ability_item_skill_reset_Description"								"<h1>Use: Forget</h1>Choose one extra passive ability gained from the Passive Skill Tome to forget. Refunds its spent skill points and one Passive Skill Tome use.\nHero innate abilities and abilities from the starting lottery cannot be forgotten."
 		"DOTA_Tooltip_ability_item_skill_reset_Lore"									"A pill for regrets."
-
-		"DOTA_Tooltip_Ability_item_rune_transmuter_random"								"Rune Signer"
-		"DOTA_Tooltip_ability_item_rune_transmuter_random_Description"					"<h1>Use: Re-sign</h1>Re-signs the owner mark on all runes in your inventory.<br><br>Only affects runes not owned by you; has no effect on your own runes."
-		"DOTA_Tooltip_ability_item_rune_transmuter_random_Lore"							"Curiosity is best saved for runes that are not yours."
 
 		"DOTA_Tooltip_Ability_item_rune_transmuter_advanced"							"Advanced Rune Transmuter"
 		"DOTA_Tooltip_ability_item_rune_transmuter_advanced_Description"				"<h1>Use: Transmute</h1>Smelts all runes in your inventory and transforms them into random types, ignoring original owner.<br><br><font color='#4CAF50'>Cannot fail, and prioritizes transforming into rune types not currently in your inventory.</font>"

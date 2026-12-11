@@ -261,6 +261,7 @@
 		"ItemRequirements"
 		{
 			"01"                        "item_armlet_pro_max;item_light_part"
+			"02"                        "item_berserkers_sabatons_copy;item_light_part"
 		}
 	}
 	"item_armlet_light"
@@ -274,15 +275,15 @@
 		"AbilityTextureName"			"item_armlet_light"
 		"AbilityValues"
 		{
+			"bonus_movement_speed_ranged"	"50"
+			"bonus_movement_speed_melee"	"50"
+			"phase_movement_speed"	"20"
+			"phase_movement_speed_range"	"20"
 			// x2
 			"bonus_damage"			"90"
 			"bonus_attack_speed"	"90"
 			"bonus_armor"			"36"
 			"bonus_health_regen"	"30"
-			"bonus_movement_speed_ranged"	"0"	// 本体不是鞋子，不提供常驻移速
-			"bonus_movement_speed_melee"	"0"
-			"phase_movement_speed"	"30"		// 开启时相位移速
-			"phase_movement_speed_range"	"15"
 			// x1
 			"unholy_bonus_damage"	"55"
 			"unholy_bonus_strength"	"75"
@@ -303,6 +304,7 @@
 		"ItemRequirements"
 		{
 			"01"                        "item_armlet_pro_max;item_dark_part"
+			"02"                        "item_berserkers_sabatons_copy;item_dark_part"
 		}
 	}
 	"item_armlet_dark"
@@ -316,15 +318,15 @@
 		"AbilityTextureName"			"item_armlet_dark"
 		"AbilityValues"
 		{
+			"bonus_movement_speed_ranged"	"50"
+			"bonus_movement_speed_melee"	"50"
+			"phase_movement_speed"	"20"
+			"phase_movement_speed_range"	"20"
 			// x1
 			"bonus_damage"			"45"
 			"bonus_attack_speed"	"45"
 			"bonus_armor"			"18"
 			"bonus_health_regen"	"15"
-			"bonus_movement_speed_ranged"	"0"	// 本体不是鞋子，不提供常驻移速
-			"bonus_movement_speed_melee"	"0"
-			"phase_movement_speed"	"35"		// 开启时相位移速
-			"phase_movement_speed_range"	"18"
 			// x4
 			"unholy_bonus_damage"	"220"
 			"unholy_bonus_strength"	"300"
@@ -347,6 +349,7 @@
 		{
 			"01"						"item_armlet_light;item_dark_part"
 			"02"						"item_armlet_dark;item_light_part"
+			"03"						"item_berserkers_sabatons_copy;item_light_part;item_dark_part"
 		}
 	}
 	"item_armlet_artifact"
@@ -360,15 +363,15 @@
 		"AbilityTextureName"			"item_armlet_artifact"
 		"AbilityValues"
 		{
+			"bonus_movement_speed_ranged"	"50"
+			"bonus_movement_speed_melee"	"50"
+			"phase_movement_speed"	"20"
+			"phase_movement_speed_range"	"20"
 			// x3
 			"bonus_damage"						"135"
 			"bonus_attack_speed"				"135"
 			"bonus_armor"						"54"
 			"bonus_health_regen"				"45"
-			"bonus_movement_speed_ranged"		"0"	// 本体不是鞋子，不提供常驻移速
-			"bonus_movement_speed_melee"		"0"
-			"phase_movement_speed"				"40"	// 开启时相位移速
-			"phase_movement_speed_range"		"20"
 			// x4
 			"unholy_bonus_damage"				"220"
 			"unholy_bonus_strength"				"300"
@@ -664,6 +667,7 @@
 		"ItemRequirements"
 		{
 			"01"						"item_hydras_breath;item_hurricane_pike_2"
+			"02"						"item_hydras_breath_copy;item_hurricane_pike_2"
 		}
 	}
 
@@ -710,67 +714,6 @@
 			"poison_duration"				"3"
 			"poison_base_damage"			"0"
 			"poison_damage_per_second"		"6"		// 5
-		}
-	}
-
-	//=================================================================================================================
-	// Disperser Chaos 混沌·散魂剑
-	//=================================================================================================================
-	"item_recipe_disperser_chaos"
-	{
-		"BaseClass"						"item_datadriven"
-		"Model"							"models/props_gameplay/recipe.vmdl"
-		"AbilityTextureName"			"item_recipe_disperser_chaos"
-		"ItemCost"						"0"
-		"ItemRecipe"					"1"
-		"ItemResult"					"item_disperser_chaos"
-		"ItemRequirements"
-		{
-			"01"						"item_disperser;item_diffusal_blade"
-		}
-	}
-
-	"item_disperser_chaos"
-	{
-		"BaseClass"						"item_disperser"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AOE"
-		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_BOTH"
-		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
-		"FightRecapLevel"				"1"
-		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
-		"AbilityCastRange"				"800"	// 600
-		"AbilityCastPoint"				"0.0"
-		"AbilityCooldown"				"10.0"	// 15.0
-		"AbilityManaCost"				"75"
-		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
-		"ItemCost"						"8600"
-		"ItemShopTags"					"agi;int;unique;hard_to_tag"
-		"ItemQuality"					"artifact"
-		"ItemAliases"					"diffusal blade 1"
-		"ItemPermanent"					"1"
-		"UpgradesItems"					"item_diffusal_blade"
-		"UpgradeRecipe"					"item_recipe_diffusal_blade"
-		"ShouldBeSuggested"				"1"
-		"SuggestLategame"				"1"
-		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_ALWAYS"
-		"AbilityTextureName"			"item_disperser_chaos"
-		"AbilityValues"
-		{
-			"bonus_agility"			"80"	// 40
-			"bonus_intellect"		"25"	// 10
-			"feedback_mana_burn"
-			{
-				"value"		"150"	// 40
-				"apply_effectiveness"	"1"
-			}
-			"purge_rate"			"5"
-			"purge_root_duration"	"6.0"	// 3.0
-			"damage_per_burn"		"1.0"
-			"enemy_effect_duration"	"8.0"	// 4.0
-			"ally_effect_duration"	"5.0"	// 4.0
-			"movement_speed_buff_rate"	"6"	// 4
-			"phase_movement_speed"		"100"
-			"slow_resist"			"40"
 		}
 	}
 

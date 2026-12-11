@@ -82,6 +82,14 @@ end)
 - 检查脚本运行时报错（定时器回调里出错）不会立即结束，命令会打印 `Script Runtime Error` 行并等到超时判失败
 - 命令输出只有 `check.expect` 与 `DONE` 行，脚本自己 `print` 的诊断行要读 `console.log`，下一次启动会清空，连跑多个英雄时每跑完拷一份
 - 施法用 `ExecuteOrderFromTable`（如 `DOTA_UNIT_ORDER_CAST_POSITION`）即可。验护盾、减伤时 `ApplyDamage` 的来源用敌方单位，英雄打自己不代表外部伤害；原版 modifier 的 `GetModifierIncomingDamageConstant` 等在 Lua 里是 nil，护盾剩余值只能靠打伤害看血量
+- 测伤害与闪避的目标用 `CreateUnitByName` 造在 `DOTA_TEAM_NEUTRALS` 的野怪（如 `npc_dota_neutral_kobold`）：造在天辉或夜魇的单位全图带泉水光环，护甲被加到约 102；造在中立队的英雄会被传到夜魇泉水并杀死，所以别用英雄做目标
+- 英雄自带随机暴击等效果，伤害读数至少打 10 次取中位数
+- `Purge(true, ...)` 会清掉 `IsPurgable 0` 的 DataDriven 增益
+- 检查脚本有语法错误时 `-run` 报的是 module not found，不是语法错误
+- 电脑会主动攻击野怪目标，脚本里先 `GameRules.AI.BotTeam:SetNativeThinking(false)` 并置 `require("modules.debug.perf-sampler").PerfSampler.aiThinkDisabled = true`
+- 对看不见的野怪施法要先 `AddFOWViewer`，测燃魔要给野怪 `SetMaxMana`
+- 装备带属性时，「攻击力 +N」的增量会多出属性换算的部分（一闪 +20 力量在 Axe 上多 20），预期值按改动前的实测定
+- 测属性增量用 Juggernaut，不用 Axe：Axe 的力量读数会随装备给的护甲、敏捷一起涨（止战之殇 +100 力量读成 +156.25，苍蓝幻想不加力量也多出 24 攻击力），Juggernaut 读数与 KV 一致
 - 跑完 Dota Tools 可能重新编译 `game/` 下的资源（如 `.vsndevts_c`），`git status` 出现无关改动时用 `git checkout -- <文件>` 还原
 
 ## 派子代理跑
@@ -90,17 +98,20 @@ end)
 
 **实机测试一律派子代理**，只验一两个点、改完顺手回归一下也一样：等加载、发命令、读日志、截图在主会话里来回几轮，消耗远高于写一份交接。用 Agent 工具派最便宜档：发命令、读日志、悬停截图并逐字抄 tooltip 都够用；主会话再对着截图抽查核对，不要只信转述。要读懂日志判断现象、或最便宜档反复卡住时改主力档。用户设了 `CLAUDE_CODE_SUBAGENT_MODEL` 时会盖过指定的模型，要比较型号先让子代理在回报开头自报型号。**一轮验证派一个**，跑完即结束；要再验一轮就再派一个。子代理是冷启动，交接里写全：改了什么、要不要本地后端、要发的命令、期待哪几行日志和要带回的数字。
 
-- **验客户端代发链路用强制代发开关**：`src/vscripts/api/api-client.local.ts` 的 `GetForceProxy()` 改成返回 `true`（只在 Tools 生效），`npm run build:vscripts` 后重开一局，服务端的请求全部改由客户端网页控件代发；测完改回 `false`。该文件带 skip-worktree，改动不出现在 `git status`，收尾时按文件内容确认已还原
-- **客户端代发链路在 Tools 里连不上本地 API**：网页控件请求 `http://localhost`、`http://127.0.0.1` 与本机局域网 IP 一律超时，后端预热过、curl 能秒回也一样，开局请求也会因此转成离线模式。验代发链路用真实域名：`api-client.local.ts` 的 `GetApiTarget()` 改返回 `'direct'`，同时 `GetForceProxy()` 返回 `true`，网页控件就能请求到 `api.windy10v10ai.com`。用户已授权往开发者自己的账户写数据，结算类写入也可以验，账户冷却内回包是 `{"recorded":false}`，仍算代发成功。测完两处都还原（文件带 skip-worktree，按内容确认）。结算流程用 `npm run dota:check -- <空检查脚本> --keep-open` 开局后，`npm run dota:cmd -- "say -end"` 触发。验界面就关掉强制代发，让服务端直连
+- **Tools 里服务端发不出 HTTP**：`CreateHTTPRequestScriptVM` 在 Tools 里返回 `nil`（实测，`IsInToolsMode()` 为真也一样），所有 `ApiClient` 请求都走客户端网页控件代发，开局日志里是 `routing /game/start through client proxy`。`api-client.local.ts` 的 `GetForceProxy()` 因此不用改，保持 `false`
+- **客户端代发链路在 Tools 里连不上本地 API**：网页控件请求 `http://localhost`、`http://127.0.0.1`、本机局域网 IP 与主机名，http 与 https 都一样，请求根本到不了本机（本机监听端口收不到任何连接），开局请求因此转成离线模式。验代发链路用真实域名：`api-client.local.ts` 的 `GetApiTarget()` 改返回 `'direct'`，网页控件就能请求到 `api.windy10v10ai.com`。用户已授权往开发者自己的账户写数据，结算类写入也可以验，账户冷却内回包是 `{"recorded":false}`，仍算代发成功。测完还原（文件带 skip-worktree，按内容确认）。结算流程用 `npm run dota:check -- <空检查脚本> --keep-open` 开局后，`npm run dota:cmd -- "say -end"` 触发。要验的接口只在本地后端有、或不能往线上写时，按 `references/local-backend.md`「游戏连本地后端」用临时 Lua 与 Node 桥换掉传输层，业务代码照常跑
+- **验结算后上报的统计（出装、抽奖轮次）**：按上一条连真实域名开局，用临时 Lua 脚本（`game/scripts/vscripts/checks/` 下，`say -run checks.<名字>` 执行，测完删掉）造出要统计的行为，再 `say -end`，统计约 1 秒内发完，直接到 BigQuery 对应表查。`recorded_at` 是 UTC。物品抽奖可在脚本里调 `GameRules.Lottery.Item:onTriggered(hero)`、`:pickItem(0, {roundId=, name=, level=})`、`:refreshItem(0, roundId)`：每次展示、刷新、关窗都让 `roundId` 加 1，选和刷新前先从 `CustomNetTables.GetTableValue('lottery_item', '0')` 取当前 `roundId`
 - **computer-use 授权一次要齐**：`request_access` 同时申请「Dota 2」「Steam」和 `dota2.exe`。只写开始菜单里的「Dota 2」只授权到 Steam 启动链接，实际窗口仍被遮成色块。`dota2.exe` 必须进程已在运行才能申请，否则请求不会弹给用户，所以先把 Dota 起起来再申请。授权弹窗只有用户本人能点，用户说要离开时，在离开前一次问齐，不要事后补问。被拒或没得到答复时，主会话按用户的派活约定改交能无人值守操作界面的执行者，不等用户
+- **后台操作与全屏操作分开授权**：桌面应用的 computer-use 默认后台操作，`app_*` 工具（`app_list_windows`、`app_screenshot` 等）不抢前台。`dota2.exe` 有「Asset Browser」和「Dota 2」两个窗口，`app_screenshot` 要传「Dota 2」那个的 `window_id`，被别的窗口挡住也截得到。整屏工具（`screenshot`、`left_click`、`key`）另要 `request_full_control` 批准，同样只有用户本人能点。用户要离开、之后要点游戏画面或按键时，`request_access` 之后接着把 `request_full_control` 也问掉，全屏步骤全做完再 `release_full_control`，中途释放会让用户重新批准
 - **窗口焦点**：系统常驻的「Windows 输入体验」（`TextInputHost.exe`，承载表情面板、剪贴板历史、输入法候选框）偶尔挂着不可见窗口抢走前台，computer-use 因前台不是已授权应用而拒绝操作。不是用户开了什么，也关不掉（系统常驻，结束后自动重启）。被挡时 computer-use 在点击前就拒绝，点 Dota 窗口、`WScript.Shell.AppActivate` 都抢不回来。`textinputhost.exe` 被策略永久拒绝，无法授权，不要申请。被挡时点击走不通，改走 `references/screenshots.md`「不点击出界面」，或请用户本人点一下 Dota 窗口
+- **computer-use 一条消息只发一个动作**：同一条消息里的连续点击、按键或整批 `computer_batch` 常被以「user interrupt」拒绝，单个动作能过。快捷键（如 F4）按不出来时改用点界面或控制台命令
 - **同一时间只能有一个 Dota 客户端**：客户端运行中再触发任何启动（`Start-Process`、`open_application "Dota 2"`、Steam 链接）都会弹 `Source2 - Warning: Only one instance of the game can be running at one time`，弹框抢走前台、后续操作全被拒。`-dedicated` 专用服可以和一个客户端同时跑。切语言或重启时按自己起的进程号关（`Stop-Process -Id <PID>`），不按进程名关，别的会话可能开着专用服；拉回窗口只用点击，不调用 `open_application`。交接里照抄这一条
 - **游廊建房要从 Steam 或启动器启动 Dota**：直接运行 `dota2.exe`（带 `-netconport` 等参数）后在游廊创建自定义房间，会弹「VAC 无法验证机器是否处于安全状态」，无法线上开局。Tools 与本地开局不受影响
 - **只回报观察**：哪几行出现了、时间戳是多少、断在哪一步。诊断和改代码留给主会话
 - **开工先查端口**，没起的自己起——上一轮的后台进程不一定还活着
-- **不收尾**：关不关由主会话决定，见第 6 步
+- **不收尾**：测完关不关由主会话决定，见第 6 步（测试中卡死重启不算收尾，直接做）
 - **PR 截图派主力档**：要审排版，最便宜档判断不了，规则见 `create-pr` 的 `references/screenshots.md`
-- **串行派多个子代理时写明授权**：上一个子代理留着的 Dota，下一个子代理的交接里写「用户已授权关闭遗留的 dota2」，否则它按「已开着就拒绝」停下回报，白费一轮
+- **测试用的 Dota 归测试方完全控制**（用户 2026-11-27 定）：为测试启动的 Dota（主会话或任一子代理起的，含上一轮验证留下的）在测试中可以随时关掉、重启、重载，卡死直接按进程号关掉重开，不用问用户。交接里写明这个 Dota 的进程号，并写「这是测试启动的 Dota，可直接关掉重启」，否则下一个子代理按「已开着就拒绝」停下回报，白费一轮。用户自己开的 Dota（不是测试启动的）仍然不碰
 
 拿到这份 skill 的子代理从第 1 步开始，不再往下派。
 
@@ -130,7 +141,7 @@ $dota = "C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game\bin\win6
 
 要以指定英雄测试时改用 `npm run launch -- --hero <英雄名>`（不带 `npc_dota_hero_` 前缀），开局直接为玩家选定该英雄；不带 `--hero` 启动会清掉上次的指定。没有中途换英雄的命令：替换英雄不预载资源，也不会重建各模块记录的英雄状态。
 
-完成判据：`console.log` 出现且体积在涨。
+完成判据：`console.log` 出现且体积在涨。`-conclearlog` 要等引擎启动到一定阶段才清空，刚启动时文件里还是上一局的内容（含旧的 `GAME_IN_PROGRESS`），判断开局要核对行首时间戳晚于这次启动时间。
 
 ### 4. 触发要验的流程
 
@@ -139,7 +150,7 @@ $dota = "C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game\bin\win6
 需要再跑一遍时有两种重开方式：
 
 - **重启进程**，参数同上。慢一两分钟，任何环境都能用。
-- **VConsole 命令框**输入 `dota_launch_custom_game windy10v10ai dota`，几秒钟重新加载。需要能操作窗口，即桌面应用的 computer-use MCP；Claude Code CLI 里没有这套工具。
+- **VConsole 命令框**输入 `dota_launch_custom_game windy10v10ai dota`，几秒钟重新加载。需要能操作窗口，即桌面应用的 computer-use MCP；Claude Code CLI 里没有这套工具。经远程控制台（`dota:cmd`）发这条命令曾让开了一个多小时的 Tools 进程挂死：日志停在 `[VConComm] Connection in progress...`，`Get-Process dota2` 的 `Responding` 持续为 False，`dota:cmd` 只是超时、不报错。发之前先确认进程有响应，发完 30 秒仍无新日志且不响应就按挂死处理，按进程号关掉重启（见「测试用的 Dota 归测试方完全控制」）
 
 重开前记下当前行数（`wc -l < console.log`），之后用 `awk 'NR>N'` 只看新增部分。
 
@@ -166,7 +177,7 @@ grep -n "ApiHtmlProxy\|GameStartProxy" "C:/Program Files (x86)/Steam/steamapps/c
 
 ### 6. 收尾
 
-**关不关由主会话决定，子代理一律不关**——中途关掉，下一轮还要重起一遍。三种情况：
+**测完关不关由主会话决定，子代理测完不关**——中途关掉，下一轮还要重起一遍。三种情况：
 
 - 全部验证结束 → 关
 - 还要再验一轮 → 留着

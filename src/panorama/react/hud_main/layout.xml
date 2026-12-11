@@ -8,6 +8,7 @@
         <include src="../shared/styles/index.less" />
         <include src="./styles.less" />
         <include src="./pages/profile/styles.less" />
+        <include src="./pages/checkin/styles.less" />
     </styles>
     <Panel class="root" hittest="false" />
 </root>
