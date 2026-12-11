@@ -1,6 +1,6 @@
 # 文档写法
 
-写模块 `README.md`、设计 spec、issue 时读这份。各类文档放哪见根 `.claude/CLAUDE.md`「文档分工」。
+写模块 `README.md`、设计 spec、issue 时读这份。各类文档放哪见 `doc-update` skill 第 2 步。
 
 ## 设计 spec
 

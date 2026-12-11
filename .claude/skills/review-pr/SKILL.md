@@ -110,6 +110,6 @@ disable-model-invocation: true
 取材与「审什么」同上，不 checkout、不发 Artifact、不发 PR 评论、不问用户。结论交回调度员：
 
 - PASS / NEEDS-FIX / NEEDS-DECISION 三选一。有明确修法的问题判 NEEDS-FIX，玩法问题也算，带上修法。只有修不了、或平衡取舍要用户拍板（加强还是削弱、改不改手感）的判 NEEDS-DECISION
-- 没有关联 issue 的小修复，先按根 `CLAUDE.md`「修不修」判断该不该修，再审实现
+- 没有关联 issue 的小修复，先按 `.claude/references/fix-or-not.md` 判断该不该修，再审实现
 - 逐条发现带 `file:line`（截图写图名与看到的画面）与严重度
 - 测量类 issue（不开 PR）审留言与报告：每个数字有出处，局数和步骤与执行说明一致，结论没有超出数据

@@ -25,7 +25,7 @@ description: 和用户一起给某个 issue 定 spec，写成 issue 正文（背
 
 读 issue 正文、评论、关联的 issue / PR，再读相关代码，读到能说清「现在是什么样、要改成什么样」为止。
 
-判断是否适合交给 agent（标准见 `agent-issue.md`「适合交给 agent 的 issue」）。原因不明但再现步骤写得出来的算适合，第 3 步写「步骤」并在定位后设停点。要做设计取舍或评估、写不出固定步骤的不适合，告诉用户原因，打 `L4-investigate`，留给用户在场时在主对话做。其中能写成固定步骤的测量或验证，和用户商量拆成子 issue（见 `agent-issue.md`「从 L4 拆出测量子 issue」），子 issue 按本 skill 从第 2 步定 spec，父 issue 到此结束。
+玩家报的问题先按 `.claude/references/fix-or-not.md` 判断该不该修。判断是否适合交给 agent（标准见 `agent-issue.md`「适合交给 agent 的 issue」）。原因不明但再现步骤写得出来的算适合，第 3 步写「步骤」并在定位后设停点。要做设计取舍或评估、写不出固定步骤的不适合，告诉用户原因，打 `L4-investigate`，留给用户在场时在主对话做。其中能写成固定步骤的测量或验证，和用户商量拆成子 issue（见 `agent-issue.md`「从 L4 拆出测量子 issue」），子 issue 按本 skill 从第 2 步定 spec，父 issue 到此结束。
 
 完成条件：能用一两句话复述目标，并已判断适合交给 agent。
 

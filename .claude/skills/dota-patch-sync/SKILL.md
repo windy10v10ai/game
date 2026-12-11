@@ -19,7 +19,7 @@ Dota 2 官方发新版后，本图要核对并同步的改动很多，按类别�
 2. **判断冲击面**：对比上一版与新版快照，先找「会让本图直接坏掉」的改动，细则读 `references/impact-triage.md`。官方更新后玩家反馈的「买不了、合不出、选不了」多半出在这里
 3. **建主 issue 与子 issue**：结构、顺序、勾选规则读 `references/issue-structure.md`
 4. **紧急修复先做**：直接会坏的单独一个 PR，先于其余同步合并发版，不等全部同步完
-5. **各块分批同步**：见下面各章节，每块独立分支、独立 PR。合并功能 PR 前后按根 `CLAUDE.md`「Git」走一遍 release PR 的更新日志与 Checklist
+5. **各块分批同步**：见下面各章节，每块独立分支、独立 PR。合并功能 PR 前后按 `issue-impl` 第 10 步走一遍 release PR 的更新日志与 Checklist
 6. **确认类 issue 逐条核对**：每个更新日志章节一个确认 issue，核对完才关
 7. **发版**：release PR 始终由维护者审批，发版步骤见 `deploy`
 
