@@ -38,6 +38,7 @@ import { CollectiblePurchaser } from './item-purchaser/collectible-purchaser';
 import { Option } from './option';
 import { PropertyController } from './property/property_controller';
 import { Treasure } from './treasure/treasure';
+import { LunarOrbitCooldown } from './lunar-orbit/lunar-orbit-cooldown';
 import { WardSlot } from './ward-slot/ward-slot';
 
 declare global {
@@ -131,4 +132,6 @@ export function ActivateModules() {
   if (GameRules.DailyTask == null) GameRules.DailyTask = new DailyTask();
 
   GameRules.WardSlot = new WardSlot();
+
+  new LunarOrbitCooldown();
 }
