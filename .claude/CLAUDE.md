@@ -78,7 +78,7 @@ Windy10v10AI：PVE Dota 2 自定义游戏，10v10 对战、AI 对手、技能抽
 - 只 stage 本次请求相关的文件，commit 前看 `git status`；当前分支不符合预期（如处于 `develop`/`main`）先请用户确认
 - PR 做完（验收与验证都完成）就直接开正式，没做完的才开草稿，正文写明没做完什么；草稿一做完就转正式。审出要大改时 `gh pr ready <编号> --undo` 退回草稿，改完再转正式
 - 合并只在用户给出指令时执行。例外：按 `issue-impl` 做的 issue 合并条件全过时直接合入 `develop`，见 `.claude/references/agent-issue.md`「合入 develop」。release PR 始终由用户审批
-- **合并功能 PR（含用户在对话里说「合并」）前后，按 `issue-impl` 第 10 步清单走一遍**：先对照 issue 正文的「Release Note」节，合并后读一次 release PR 正文，一次改完「Release Note」（要写的）与「Checklist」（「发版前」各条）两节。用户当场调整了改动内容时，同步判断日志要不要增删条目，不靠「PR 描述里写了」当作已处理
+- **合并功能 PR（含用户在对话里说「合并」）前后，按 `issue-impl` 第 10 步清单走一遍**：先对照 issue 正文的「Release Note」节，合并后读一次 release PR 正文，一次改完「Release Note」（要写的）与「Checklist」（`GAME_VERSION` 已合入 `develop` 就勾上「更新游戏版本号」）两节。试玩、确认类事项留在功能 PR 的 Checklist 里确认，不抄进 release PR。用户当场调整了改动内容时，同步判断日志要不要增删条目，不靠「PR 描述里写了」当作已处理
 - 开 PR 走 `create-pr` skill：纯内部改动（重构、构建、CI、文档、测试）自行跳过 Release Note，其余算出目标版本后问用户写不写，要写时调用 `release-note` 生成
 
 ## 文档分工
@@ -121,7 +121,7 @@ brainstorming 的设计稿在 artifact 里和用户讨论，不写 `docs/superpo
 
 - 工作位置：当前 checkout 有没有其他未提交改动或进行中的分支，在 worktree 改还是在主目录改（Dota 只加载主目录的 `game/`，要实机验证就在主目录）
 - PR 拆分与上线顺序：跨仓库（`../firebase`）时各开什么 PR、谁先合并部署，后上线的一方先上时会不会出错
-- 实机验证：要不要在 Dota Tools 实机验证、PR 要不要截图。要截图或操作 Dota 窗口时，在这一步就把 Dota 起起来，`request_access` 一次授权「Dota 2」「Steam」与 `dota2.exe`（`dota2.exe` 进程要在运行才能申请；`textinputhost.exe` 被策略永久拒绝，无需申请，被挡时见 `dota-live-test`；授权弹窗只有用户本人能点，用户说要离开时在离开前问齐）
+- 实机验证：要不要在 Dota Tools 实机验证、PR 要不要截图。要截图或操作 Dota 窗口时，在这一步就把 Dota 起起来，`request_access` 一次授权「Dota 2」「Steam」与 `dota2.exe`（`dota2.exe` 进程要在运行才能申请；`textinputhost.exe` 被策略永久拒绝，无需申请，被挡时见 `dota-live-test`；授权弹窗只有用户本人能点，用户说要离开时在离开前问齐，要点击或按键的还要一并问 `request_full_control`，见 `dota-live-test`「后台操作与全屏操作分开授权」）
 - 分工：哪些部分派 SubAgent、各用什么 `model`（按「节约用量」表），哪些留在主对话
 - 留给用户确认的事项：列出来，写进 PR 的 Checklist
 

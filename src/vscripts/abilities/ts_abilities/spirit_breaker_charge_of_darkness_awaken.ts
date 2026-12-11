@@ -6,6 +6,7 @@ import {
   registerModifier,
 } from '../../utils/dota_ts_adapter';
 import { applyAwakenMagicImmunity } from './shared/awaken-magic-immunity';
+import { getChargeBoundaryPoint } from './shared/charge-boundary';
 
 const NATIVE = 'spirit_breaker_charge_of_darkness';
 const NATIVE_CHARGE = 'modifier_spirit_breaker_charge_of_darkness';
@@ -127,8 +128,11 @@ export class modifier_spirit_breaker_awaken_charge extends BaseModifier {
   // Returns false for a targeted charge, whose destination is the enemy itself.
   redirect(point: Vector): boolean {
     if (!this.guide || this.guide.IsNull()) return false;
+    // Stopping at the clicked spot forced players to keep clicking ahead at high speed.
+    const parent = this.GetParent();
+    const edge = getChargeBoundaryPoint(parent.GetAbsOrigin(), point, parent.GetForwardVector());
     // Native charge circles in place when its target stands on unwalkable ground.
-    FindClearSpaceForUnit(this.guide, point, false);
+    FindClearSpaceForUnit(this.guide, edge, false);
     return true;
   }
 

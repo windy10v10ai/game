@@ -724,12 +724,6 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     cost: 6000,
     baseItems: ['item_radiance'],
   },
-  item_disperser_chaos: {
-    name: 'item_disperser_chaos',
-    nameCN: '混沌·散魂剑',
-    tier: ItemTier.T3,
-    cost: 6100,
-  },
   item_veil_of_discord_2: {
     name: 'item_veil_of_discord_2',
     nameCN: '赫拉的神秘面纱',
@@ -854,11 +848,11 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     cost: 9000,
     baseItems: ['item_bloodstone_v2'],
   },
-  item_heavens_halberd_v2: {
-    name: 'item_heavens_halberd_v2',
-    nameCN: '无锋战戟',
+  item_skypiercer: {
+    name: 'item_skypiercer',
+    nameCN: '破天之矛',
     tier: ItemTier.T3,
-    cost: 9500,
+    cost: 6000,
     baseItems: ['item_heavens_halberd'],
   },
   item_adi_king_plus: {
@@ -1232,12 +1226,12 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     tier: ItemTier.T5,
     cost: 36300,
   },
-  item_shadow_judgment: {
-    name: 'item_shadow_judgment',
-    nameCN: '暗影裁决',
+  item_war_lament: {
+    name: 'item_war_lament',
+    nameCN: '止战之殇',
     tier: ItemTier.T5,
-    cost: 47175,
-    baseItems: ['item_abyssal_blade_v2'],
+    cost: 36000,
+    baseItems: ['item_abyssal_blade_v2', 'item_blue_fantasy', 'item_skypiercer'],
   },
   item_dracula_mask: {
     name: 'item_dracula_mask',
@@ -1269,12 +1263,6 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     nameCN: '无限手套',
     tier: ItemTier.T5,
     cost: 47300,
-  },
-  item_forbidden_blade: {
-    name: 'item_forbidden_blade',
-    nameCN: '禁忌战刃',
-    tier: ItemTier.T5,
-    cost: 62544,
   },
   item_shadow_impact: {
     name: 'item_shadow_impact',
