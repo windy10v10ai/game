@@ -13357,7 +13357,7 @@
 			"horror_release_threshold"
 			{
 				"value"					"0"
-				"special_bonus_shard"	"1500"	// 300 减少召唤物数量
+				"special_bonus_shard"	"1600"	// 300 减少召唤物数量
 			}
 			"damage_per_second"			"200 280 360 440"	// 100 140 180 延伸 x2
 			"madness_per_second"		"18 20 22 24"	// 18 20 22 延伸
