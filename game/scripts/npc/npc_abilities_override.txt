@@ -13370,6 +13370,14 @@
 			}
 		}
 	}
+	// 彼端触须 神杖
+	"bex_tendril"
+	{
+		"AbilityValues"
+		{
+			"damage"					"700"	// 350 x2
+		}
+	}
 	// 凤凰 消逝之光 先天
 	"phoenix_dying_light"
 	{
