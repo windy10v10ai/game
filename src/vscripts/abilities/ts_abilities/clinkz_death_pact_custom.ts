@@ -1,12 +1,15 @@
+import { BaseAbility, registerAbility } from '../../utils/dota_ts_adapter';
 import {
-  BaseAbility,
-  BaseModifier,
-  registerAbility,
-  registerModifier,
-} from '../../utils/dota_ts_adapter';
-import { calculateDeathPactBonus, canConsumeDeathPactCreep } from './clinkz-death-pact-logic';
+  calculateDeathPactBonus,
+  canConsumeDeathPactCreep,
+  DEATH_PACT_DAMAGE_BITS,
+  DEATH_PACT_HEALTH_BITS,
+  getDeathPactBitModifiers,
+} from './clinkz-death-pact-logic';
 
-const DEATH_PACT_TEXTURE = 'clinkz_death_pact';
+const BUFF_MODIFIER = 'modifier_clinkz_death_pact_custom';
+const HEALTH_BIT_PREFIX = 'modifier_clinkz_death_pact_health_';
+const DAMAGE_BIT_PREFIX = 'modifier_clinkz_death_pact_damage_';
 const AWAKENING = 'special_bonus_unique_clinkz_death_pact_awaken';
 const SKELETON_ARCHER = 'npc_dota_clinkz_skeleton_archer';
 const RECHARGE_BONUS = 'special_bonus_unique_clinkz_death_pact_recharge';
@@ -28,6 +31,41 @@ scriptEnv.UpdateClinkzAwakenedRecharge = ({ caster }) => {
   const pact = caster.FindAbilityByName('clinkz_death_pact');
   if (pact !== undefined) updateAwakenedRecharge(pact);
 };
+
+// The bonus is a sum of binary-bit DataDriven modifiers (KV, resolved natively) instead of a Lua
+// modifier: a Lua modifier declaring health / attack damage callbacks costs a Lua call per query,
+// which adds up on every attack when many heroes carry it.
+let modifierItem: CDOTA_Item_DataDriven | undefined;
+
+function clearBonus(caster: CDOTA_BaseNPC): void {
+  caster.RemoveModifierByName(BUFF_MODIFIER);
+  for (let bit = 0; bit < DEATH_PACT_HEALTH_BITS; bit++) {
+    caster.RemoveModifierByName(`${HEALTH_BIT_PREFIX}${bit}`);
+  }
+  for (let bit = 0; bit < DEATH_PACT_DAMAGE_BITS; bit++) {
+    caster.RemoveModifierByName(`${DAMAGE_BIT_PREFIX}${bit}`);
+  }
+}
+
+function applyBonus(
+  caster: CDOTA_BaseNPC,
+  bonus: { health: number; damage: number },
+  duration: number,
+): void {
+  if (modifierItem === undefined || modifierItem.IsNull()) {
+    modifierItem = CreateItem(
+      'item_player_modifiers',
+      undefined,
+      undefined,
+    ) as CDOTA_Item_DataDriven;
+  }
+  const names = [BUFF_MODIFIER];
+  names.push(...getDeathPactBitModifiers(HEALTH_BIT_PREFIX, DEATH_PACT_HEALTH_BITS, bonus.health));
+  names.push(...getDeathPactBitModifiers(DAMAGE_BIT_PREFIX, DEATH_PACT_DAMAGE_BITS, bonus.damage));
+  for (const name of names) {
+    modifierItem.ApplyDataDrivenModifier(caster, caster, name, { duration });
+  }
+}
 
 @registerAbility('clinkz_death_pact')
 export class ClinkzDeathPactCustom extends BaseAbility {
@@ -113,73 +151,11 @@ export class ClinkzDeathPactCustom extends BaseAbility {
     if (!target.IsNull() && target.IsAlive()) return;
 
     const currentHealth = caster.GetHealth();
-    caster.AddNewModifier(caster, this, modifier_clinkz_death_pact_custom.name, {
-      duration: this.GetSpecialValueFor('duration'),
-      health: bonus.health,
-      damage: bonus.damage,
-    });
+    clearBonus(caster);
+    applyBonus(caster, bonus, this.GetSpecialValueFor('duration'));
     if (caster.IsRealHero()) caster.CalculateStatBonus(true);
     // Stat recalculation can rescale current health before the heal is applied.
     caster.SetHealth(math.min(caster.GetMaxHealth(), currentHealth));
     caster.Heal(bonus.health, this);
-  }
-}
-
-type DeathPactBonus = { health: number; damage: number };
-
-@registerModifier('abilities/ts_abilities/clinkz_death_pact_custom')
-// eslint-disable-next-line @typescript-eslint/naming-convention
-export class modifier_clinkz_death_pact_custom extends BaseModifier {
-  // Stats go straight into the unit's base values and are reverted on removal: a modifier that
-  // declares EXTRA_HEALTH_BONUS / PREATTACK_BONUS_DAMAGE costs a Lua callback per query, which adds
-  // up on every attack when many heroes carry it.
-  private health = 0;
-  private damage = 0;
-
-  GetTexture(): string {
-    return DEATH_PACT_TEXTURE;
-  }
-
-  IsPurgable(): boolean {
-    return false;
-  }
-
-  AllowIllusionDuplicate(): boolean {
-    return false;
-  }
-
-  OnCreated(data: Partial<DeathPactBonus>): void {
-    if (!IsServer()) return;
-    this.applyBonus(data);
-  }
-
-  OnRefresh(data: Partial<DeathPactBonus>): void {
-    if (!IsServer()) return;
-    this.revertBonus();
-    this.applyBonus(data);
-  }
-
-  OnDestroy(): void {
-    if (!IsServer()) return;
-    this.revertBonus();
-  }
-
-  private applyBonus(data: Partial<DeathPactBonus>): void {
-    const parent = this.GetParent();
-    this.health = math.floor(data.health ?? 0);
-    this.damage = math.floor(data.damage ?? 0);
-    parent.SetBaseMaxHealth(parent.GetBaseMaxHealth() + this.health);
-    parent.SetBaseDamageMin(parent.GetBaseDamageMin() + this.damage);
-    parent.SetBaseDamageMax(parent.GetBaseDamageMax() + this.damage);
-  }
-
-  private revertBonus(): void {
-    const parent = this.GetParent();
-    if (parent === undefined || parent.IsNull()) return;
-    parent.SetBaseMaxHealth(parent.GetBaseMaxHealth() - this.health);
-    parent.SetBaseDamageMin(parent.GetBaseDamageMin() - this.damage);
-    parent.SetBaseDamageMax(parent.GetBaseDamageMax() - this.damage);
-    this.health = 0;
-    this.damage = 0;
   }
 }

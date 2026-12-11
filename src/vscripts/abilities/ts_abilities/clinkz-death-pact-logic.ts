@@ -21,3 +21,21 @@ export function canConsumeDeathPactCreep(
   }
   return target.GetLevel() <= levelLimit;
 }
+
+export const DEATH_PACT_HEALTH_BITS = 16;
+export const DEATH_PACT_DAMAGE_BITS = 14;
+
+/** Names of the binary-bit modifiers whose properties sum to `value`, clamped to what the bits can hold. */
+export function getDeathPactBitModifiers(
+  prefix: string,
+  bitCount: number,
+  value: number,
+): string[] {
+  let rest = Math.min(Math.floor(value), 2 ** bitCount - 1);
+  const names: string[] = [];
+  for (let bit = 0; bit < bitCount; bit++) {
+    if (rest % 2 >= 1) names.push(`${prefix}${bit}`);
+    rest = Math.floor(rest / 2);
+  }
+  return names;
+}

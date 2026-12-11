@@ -1,4 +1,8 @@
-import { calculateDeathPactBonus, canConsumeDeathPactCreep } from './clinkz-death-pact-logic';
+import {
+  calculateDeathPactBonus,
+  canConsumeDeathPactCreep,
+  getDeathPactBitModifiers,
+} from './clinkz-death-pact-logic';
 
 describe('calculateDeathPactBonus', () => {
   const injuredCreep = { GetHealth: () => 400, GetMaxHealth: () => 1200 };
@@ -54,5 +58,34 @@ describe('canConsumeDeathPactCreep', () => {
     expect(canConsumeDeathPactCreep({ ...ancient, IsNeutralUnitType: () => false }, 6, true)).toBe(
       false,
     );
+  });
+});
+
+describe('getDeathPactBitModifiers', () => {
+  const sum = (names: string[]) =>
+    names.reduce((total, name) => total + 2 ** Number(name.split('_').pop()), 0);
+
+  it('splits a value into binary bit modifiers that add up to it', () => {
+    expect(getDeathPactBitModifiers('m_', 16, 1500)).toEqual([
+      'm_2',
+      'm_3',
+      'm_4',
+      'm_6',
+      'm_7',
+      'm_8',
+      'm_9',
+      'm_10',
+    ]);
+    expect(sum(getDeathPactBitModifiers('m_', 16, 1500))).toBe(1500);
+    expect(sum(getDeathPactBitModifiers('m_', 14, 300))).toBe(300);
+  });
+
+  it('drops fractions and gives nothing for zero', () => {
+    expect(getDeathPactBitModifiers('m_', 14, 0)).toEqual([]);
+    expect(sum(getDeathPactBitModifiers('m_', 14, 70.9))).toBe(70);
+  });
+
+  it('clamps to what the bits can hold', () => {
+    expect(sum(getDeathPactBitModifiers('m_', 14, 999999))).toBe(2 ** 14 - 1);
   });
 });
