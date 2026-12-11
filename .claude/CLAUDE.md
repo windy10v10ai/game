@@ -89,7 +89,7 @@ Windy10v10AI：PVE Dota 2 自定义游戏，10v10 对战、AI 对手、技能抽
 - PR base 固定 `develop`。PR 解决了 issue 描述的问题就写 `- Fixes #<id>`（行首带 `- `，GitHub 才会显示 issue 标题）；issue 里「方向」「建议」没全做、或另开了后续 issue 的，照样写 `Fixes`。只有 issue 本身拆成多步、本 PR 只做其中一步时才写 `#<id>`
 - 只 stage 本次请求相关的文件，commit 前看 `git status`；当前分支不符合预期（如处于 `develop`/`main`）先请用户确认
 - PR 做完（验收与验证都完成）就直接开正式，没做完的才开草稿，正文写明没做完什么；草稿一做完就转正式。审出要大改时 `gh pr ready <编号> --undo` 退回草稿，改完再转正式
-- 合并只在用户给出指令时执行。例外：按 `issue-impl` 做的 issue 合并条件全过时直接合入 `develop`，见 `.claude/references/agent-issue.md`「合入 develop」。release PR 始终由用户审批
+- 合并只在用户给出指令时执行。例外是自动合并：按 `issue-impl` 做的 issue、玩家几乎不在意的小 bug 修复，先过 `review-pr` 自动审查再合入 `develop`，条件见 `.claude/references/git-workflow.md`「自动合并」。release PR 始终由用户审批
 - **合并功能 PR（含用户在对话里说「合并」）前后，按 `issue-impl` 第 10 步清单走一遍**：先对照 issue 正文的「Release Note」节，合并后读一次 release PR 正文，一次改完「Release Note」（要写的）与「Checklist」（`GAME_VERSION` 已合入 `develop` 就勾上「更新游戏版本号」）两节。试玩、确认类事项留在功能 PR 的 Checklist 里确认，不抄进 release PR。用户当场调整了改动内容时，同步判断日志要不要增删条目，不靠「PR 描述里写了」当作已处理
 - 开 PR 走 `create-pr` skill：纯内部改动（重构、构建、CI、文档、测试）自行跳过 Release Note，其余算出目标版本后问用户写不写，要写时调用 `release-note` 生成
 
