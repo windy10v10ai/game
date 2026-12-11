@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-label="齐天大圣 · 斗战胜佛">
+<rect width="800" height="300" rx="16" fill="#f7f8fa"/>
+<text x="34" y="49" fill="#233043" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="25" font-weight="700">齐天大圣 · 斗战胜佛</text>
+<rect x="35" y="75" width="351" height="195" rx="12" fill="#fff2e6" stroke="#d69355"/>
+<rect x="414" y="75" width="351" height="195" rx="12" fill="#e8f2fb" stroke="#81a8cf"/>
+<g font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" fill="#293745">
+<text x="55" y="104" fill="#8c471c" font-weight="700">改动前</text>
+<text x="434" y="104" fill="#1e587e" font-weight="700">改动后</text>
+<text x="55" y="133">开启斗战胜佛</text>
+<text x="55" y="156">保留受控施放与减益免疫</text>
+<text x="55" y="179">普攻只结算这一击</text>
+<text x="434" y="133">开启斗战胜佛，保留现有觉醒效果</text>
+<text x="434" y="156">每攻击 4 次，朝目标额外打一棒</text>
+<text x="434" y="179">buff 层数记录攻击进度，打完一棒归零</text>
+<g text-anchor="middle" font-weight="700">
+<rect x="434" y="198" width="52" height="32" rx="6" fill="#ffffff" stroke="#81a8cf"/><text x="460" y="220">1</text>
+<rect x="498" y="198" width="52" height="32" rx="6" fill="#ffffff" stroke="#81a8cf"/><text x="524" y="220">2</text>
+<rect x="562" y="198" width="52" height="32" rx="6" fill="#ffffff" stroke="#81a8cf"/><text x="588" y="220">3</text>
+<rect x="626" y="198" width="120" height="32" rx="6" fill="#1e587e" stroke="#1e587e"/><text x="686" y="220" fill="#ffffff">棒击，归零</text>
+</g>
+<text x="434" y="256" font-size="14" fill="#566676">主动棒击仍按原方式施放</text>
+</g></svg>
