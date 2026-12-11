@@ -21,7 +21,7 @@
 caster:AddNewModifier(caster, ability, "modifier_item_devastator", {})
 ```
 
-传进去的 `ability` 决定这个 modifier 读谁的 `AbilityValues`——**这就是「连属性一起复用」的来源**，也是同名字段双倍的来源。字段规则见 SKILL.md 第一步。
+传进去的 `ability` 决定这个 modifier 读谁的 `AbilityValues`——**这就是「连属性一起复用」的来源**，也是同名字段双倍的来源。字段规则见 `custom-item` 第 1 步「先查复用」。
 
 **来源直接传自己的技能或物品，不要 `CreateItem` 造隐藏的原版物品**：数值由传入 `ability` 的 `AbilityValues` 提供，在自己的 KV 里按原版字段名写好即可（如觉醒魔免 `awaken-magic-immunity.ts` 传觉醒技能本身）。用隐藏原版物品当来源时，部分原版 modifier 不生效，容易误判成「原版 modifier 只能在物品栏用」。
 
@@ -124,4 +124,4 @@ grep "缴械" docs/reference/<version>/abilities_schinese.txt
 
 **4. 实机验证**——名字猜错**不会报错**，只是静默没效果。拿到候选后必须在 Dota Tools 里挂上去确认真的生效，不要凭名字看着像就写进代码。
 
-四步都没找到，才按 SKILL.md 第二步选模式自己实现。
+四步都没找到，才自己实现：物品按 `custom-item` 第 2 步「选模式」，技能按 `custom-ability` 第二步「实现方式选型」。
