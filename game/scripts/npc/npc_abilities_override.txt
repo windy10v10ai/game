@@ -5984,7 +5984,7 @@
 			}
 			"AbilityCooldown"
 			{
-				"value"			"40 35 30 25 20"
+				"value"			"40 35 30 25 25"	// 40 35 30 25 末档不延伸，冷却缩减后仍不短于持续时间
 			}
 			"AbilityManaCost"
 			{
