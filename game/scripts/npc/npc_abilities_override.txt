@@ -13252,23 +13252,33 @@
 		"AbilityManaCost"				"90 110 130 150 170"	// 90 110 130 150 延伸
 		"AbilityValues"
 		{
-			"impact_damage"				"50 75 100 125 150"	// 50 75 100 125 延伸
+			"impact_damage"				"100 150 200 250 300"	// 50 75 100 125 延伸 x2
 			"root_duration"				"1 1.5 2 2.5 3"	// 1.0 1.5 2.0 2.5 延伸
 			"horror_health"
 			{
-				"value"					"110 160 210 260 310"	// 110 160 210 260 延伸
+				"value"					"220 320 420 520 620"	// 110 160 210 260 延伸 x2
+				"special_bonus_unique_bex_cosmic_horrors_health"	"+350"	// +175 x2
 			}
 			"horror_damage_tooltip"
 			{
-				"value"					"18 24 30 36 42"	// 18 24 30 36 延伸
+				"value"					"36 48 60 72 84"	// 18 24 30 36 延伸 x2
+				"special_bonus_unique_bex_horror_damage"	"+40"	// +20 x2
 			}
 			"horror_damage_min"
 			{
-				"value"					"16 22 28 34 40"	// 16 22 28 34 延伸
+				"value"					"32 44 56 68 80"	// 16 22 28 34 延伸 x2
+				"special_bonus_unique_bex_horror_damage"	"+40"	// +20 x2
 			}
 			"horror_damage_max"
 			{
-				"value"					"20 26 32 38 44"	// 20 26 32 38 延伸
+				"value"					"40 52 64 76 88"	// 20 26 32 38 延伸 x2
+				"special_bonus_unique_bex_horror_damage"	"+40"	// +20 x2
+			}
+			"horror_lifetime"
+			{
+				"value"					"7"	// 14 减少召唤物数量
+				"special_bonus_unique_bex_horror_lifetime"	"+3"	// +5 减少召唤物数量
+				"special_bonus_shard"	"+3"	// +5 减少召唤物数量
 			}
 			"horror_speed"
 			{
@@ -13295,8 +13305,8 @@
 			{
 				"value"					"650 700 750 800 850"	// 650 700 750 800 延伸
 			}
-			"damage_per_second"			"10 15 20 25 30"	// 10 15 20 25 延伸
-			"pull_damage"				"60 90 120 150 180"	// 60 90 120 150 延伸
+			"damage_per_second"			"20 30 40 50 60"	// 10 15 20 25 延伸 x2
+			"pull_damage"				"120 180 240 300 360"	// 60 90 120 150 延伸 x2
 			"slow_pct"					"25 30 35 40 45"	// 25 30 35 40 延伸
 		}
 	}
@@ -13313,9 +13323,10 @@
 			}
 			"damage"
 			{
-				"value"					"10 20 30 40 50"	// 10 20 30 40 延伸
+				"value"					"20 40 60 80 100"	// 10 20 30 40 延伸 x2
+				"special_bonus_unique_bex_shriek_damage"	"+16"	// +8 x2
 			}
-			"damage_per_second_tooltip"	"50 100 150 200 250"	// 50 100 150 200 延伸
+			"damage_per_second_tooltip"	"100 200 300 400 500"	// 50 100 150 200 延伸 x2
 		}
 	}
 	// 神嚎之沌
@@ -13335,9 +13346,15 @@
 			}
 			"shield_base"
 			{
-				"value"					"600 1200 1800 2400"	// 600 1200 1800 延伸
+				"value"					"1200 2400 3600 4800"	// 600 1200 1800 延伸 x2
+				"special_bonus_unique_bex_howling_mass_shield_base"	"+1100"	// +550 x2
 			}
-			"damage_per_second"			"100 140 180 220"	// 100 140 180 延伸
+			"horror_release_threshold"
+			{
+				"value"					"0"
+				"special_bonus_shard"	"900"	// 300 减少召唤物数量
+			}
+			"damage_per_second"			"200 280 360 440"	// 100 140 180 延伸 x2
 			"madness_per_second"		"18 20 22 24"	// 18 20 22 延伸
 		}
 	}
@@ -13349,7 +13366,7 @@
 		{
 			"engorge_damage"
 			{
-				"value"					"150 225 300 375"	// 150 225 300 延伸
+				"value"					"300 450 600 750"	// 150 225 300 延伸 x2
 			}
 		}
 	}
