@@ -1768,7 +1768,7 @@
 		"DOTA_Tooltip_ability_monkey_king_defy_duration"					                    "持续时间："
 		"DOTA_Tooltip_ability_special_bonus_unique_monkey_king_defy_duration"    "+{s:bonus_duration} 斗战胜佛持续时间"
 		"DOTA_Tooltip_modifier_monkey_king_defy" "斗战胜佛"
-		"DOTA_Tooltip_modifier_monkey_king_defy_Description"	"获得%dMODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE%%%承受伤害降低和%dMODIFIER_PROPERTY_STATUS_RESISTANCE_STACKING%%%状态抗性"
+		"DOTA_Tooltip_modifier_monkey_king_defy_Description"	"获得%dMODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE%%%承受伤害降低和%dMODIFIER_PROPERTY_STATUS_RESISTANCE_STACKING%%%状态抗性。觉醒后，层数是距离下一次棒击大地已攻击的次数。"
 
 		// 小小 tiny
 		"DOTA_Tooltip_ability_special_bonus_unique_tiny_toss_damage"  "+{s:bonus_toss_damage} 投掷伤害"
