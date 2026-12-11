@@ -19,6 +19,11 @@ import { EXTERNAL_LINK_ICON } from './member/constants';
 // freeTrial 与 vscripts awaken-config 的 FREE_TRIAL_HEROES 对应，同样需手动同步
 export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTrial?: boolean }[] = [
   {
+    heroName: 'npc_dota_hero_tidehunter',
+    abilityName: 'tidehunter_anchor_smash_awaken',
+    freeTrial: true,
+  },
+  {
     heroName: 'npc_dota_hero_spirit_breaker',
     abilityName: 'spirit_breaker_charge_of_darkness_awaken',
     freeTrial: true,

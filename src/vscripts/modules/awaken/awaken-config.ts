@@ -20,6 +20,19 @@ export interface AbilityReplacement {
 }
 
 export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
+  // 潮汐猎人 觉醒
+  {
+    heroName: 'npc_dota_hero_tidehunter',
+    newAbility: 'special_bonus_unique_tidehunter_upgrade',
+    newLevel: 1,
+  },
+  {
+    heroName: 'npc_dota_hero_tidehunter',
+    targetAbility: 'tidehunter_anchor_smash',
+    keepOriginal: true,
+    newAbility: 'tidehunter_anchor_smash_awaken',
+    newLevel: 0,
+  },
   // 裂魂人 觉醒
   {
     heroName: 'npc_dota_hero_spirit_breaker',
@@ -326,6 +339,7 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
  * 新觉醒发布时加入，下次发版由 awaken-ability skill 流程确认移出。
  */
 export const FREE_TRIAL_HEROES: string[] = [
+  'npc_dota_hero_tidehunter', // 潮汐猎人
   'npc_dota_hero_spirit_breaker', // 裂魂人
   'npc_dota_hero_morphling', // 水人
   'npc_dota_hero_centaur', // 半人马战行者
