@@ -20,7 +20,7 @@
 
 ## 合并与清理
 
-用户给出合并指令时执行，按 `issue-impl` 做的 issue 见 `agent-issue.md`「合入 develop」：
+用户给出合并指令时执行，没有指令时只按下面「自动合并」合：
 
 | PR | 命令 |
 |---|---|
@@ -42,6 +42,15 @@ git branch -D <branch-name>
 ```
 
 分支在 worktree 里时，先 `git worktree remove <path> --force`，删完分支再 `git worktree prune`。
+
+### 自动合并
+
+用户没给合并指令时，只有两类 PR 能合入 `develop`：
+
+- 按 `issue-impl` 做的 issue，条件见 `agent-issue.md`「合入 develop」
+- 玩家几乎不在意的小 bug 修复：显示、文案、明显算错，不改强弱与手感。新觉醒、新物品、改数值或改手感的修正，以及别人提交的 PR，等用户确认
+
+两类都按根 `CLAUDE.md`「写与审分开」审到 PASS、必过的 CI 全过才合。停下的写进 PR「待你决定」，交给用户。
 
 ## worktree 与 node_modules
 
