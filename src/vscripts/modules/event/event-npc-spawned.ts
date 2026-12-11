@@ -3,6 +3,7 @@ import { Game } from '../../api/game';
 import { Player } from '../../api/player';
 import { modifier_debug_manual_control } from '../../modifiers/debug/modifier_debug_manual_control';
 import { modifier_intelect_magic_resist } from '../../modifiers/global/intelect_magic_resist';
+import { modifier_wisp_ignore_movespeed_limit } from '../../modifiers/global/modifier_wisp_ignore_movespeed_limit';
 import { BotAbility } from '../helper/bot-ability';
 import { HeroPlayerData } from '../helper/hero-player-data';
 import { ModifierHelper } from '../helper/modifier-helper';
@@ -201,6 +202,9 @@ export class EventNpcSpawned {
     }
     // 魔抗修正
     hero.AddNewModifier(hero, undefined, modifier_intelect_magic_resist.name, {});
+    if (hero.GetUnitName() === 'npc_dota_hero_wisp') {
+      hero.AddNewModifier(hero, undefined, modifier_wisp_ignore_movespeed_limit.name, {});
+    }
 
     if (PlayerHelper.IsHumanPlayer(hero)) {
       // 中路乱斗模式：玩家出门 3 级，节奏更快
