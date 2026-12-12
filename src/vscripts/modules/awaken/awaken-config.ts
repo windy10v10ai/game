@@ -1,6 +1,6 @@
 /**
  * 觉醒替换配置：物品觉醒（路线 A）与未来数据觉醒（路线 B）共用同一张表。
- * 增删觉醒英雄后，记得同步更新觉醒预览页 AwakenTab.tsx 的 AWAKEN_ABILITIES（含顺序，新增的排最前）。
+ * 增删觉醒英雄后，记得同步更新觉醒预览页 AwakenTab.tsx 的 AWAKEN_ABILITIES，顺序规则见 awaken-ability skill 步骤 4。
  */
 
 export interface AbilityReplacement {
