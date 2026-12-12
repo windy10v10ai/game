@@ -34,7 +34,7 @@ git checkout -b <prefix>/<issue-id>-<summary>
 用模板 `.github/pull_request_template.md`，`gh pr create --base develop --title "<英文标题>" --body-file <文件>`：
 
 - **标题**英文，≤70 字符
-- **Issue 段**：分支名匹配 `^(feature|fix|chore|docs)/(\d+)` 时填 `- Fixes #<id>` 或 `- #<id>`（行首带 `- `，GitHub 才会在列表里显示 issue 标题）：PR 解决了 issue 描述的问题就写 `Fixes`，issue 里「方向」「建议」没全做、或另开了后续 issue 的，照样写 `Fixes`；只有 issue 本身拆成多步、本 PR 只做其中一步时才写 `#<id>`。无匹配就删掉该行。issue 挂有「设计」artifact 时下面加一行 `设计：<artifact 链接>`，实现与设计不一致的地方在正文写明
+- **Issue 段**：分支名匹配 `^(feature|fix|chore|docs)/(\d+)` 时填 `- Fixes #<id>` 或 `- #<id>`（行首带 `- `，GitHub 才会在列表里显示 issue 标题）：PR 解决了 issue 描述的问题就写 `Fixes`，issue 里「方向」「建议」没全做、或另开了后续 issue 的，照样写 `Fixes`；只有 issue 本身拆成多步、本 PR 只做其中一步时才写 `#<id>`。分支名不带 issue 号时，先用改动涉及的技能、物品、系统名搜一次 open issue（`gh issue list --state open --search "<关键词>"`，中英文各试），命中同一问题就按上面规则填，用户不一定记得有这条 issue；没命中再删掉该行。issue 挂有「设计」artifact 时下面加一行 `设计：<artifact 链接>`，实现与设计不一致的地方在正文写明
 - **Checklist 段**：待确认、待验证事项各一个 checkbox（如 `- [ ] 在 Dota Tools 中验证 bot 是否正确开启臂章`），和模板原有的那条放在一起，方便 review 逐项勾选
 - **草稿还是正式**：PR 做完（验收与验证都完成）就直接开正式，没做完的才开草稿，正文写明没做完什么；草稿一做完就转正式。审出要大改时 `gh pr ready <编号> --undo` 退回草稿，改完再转正式
 - **Release Note 段**：按下节判定
