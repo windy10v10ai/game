@@ -170,7 +170,7 @@ description: 新增或修改英雄觉醒技能（觉醒石替换技能槽）。
 
 加完后**必须**用 `AskUserQuestion` 把清单里已有的旧英雄列出来，问用户哪些移出——清单没有到期机制，不问就会一直免费下去。
 
-重做已有觉醒（玩法有明显变化）同样加入限免。问移出时给推荐：清单保持原有人数一进一出，优先移出进入限免最久的（`git log -S "'npc_dota_hero_<name>'" -- src/vscripts/modules/awaken/awaken-config.ts` 查进入时间），玩家反馈觉醒失效的也建议先移出。
+重做已有觉醒（玩法有明显变化）同样加入限免。问移出时给推荐：清单保持原有人数一进一出，优先移出进入限免最久的（`git log -S "'npc_dota_hero_<name>'" -- src/vscripts/modules/awaken/awaken-config.ts` 查进入时间）。
 
 ### 6) 验证
 
