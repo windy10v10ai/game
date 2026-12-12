@@ -161,7 +161,7 @@ export const abilityTiersActive: Tier[] = [
       'treant_living_armor', // 活体护甲
       'witch_doctor_maledict', // 诅咒
       'rattletrap_rocket_flare', // 照明火箭
-      // 'tinker_heat_seeking_missile', // 热导飞弹：官方已改成不可学习的隐藏技能，直接施放无伤害，暂移出抽选池
+      // 'tinker_heat_seeking_missile', // 热导飞弹：玩家反馈施放后无伤害，原版已改为隐藏技能，暂移出抽选池
       'ancient_apparition_ice_vortex', // 冰霜漩涡
       'shadow_shaman_voodoo', // 妖术
       'lich_frost_armor', // 霜冻护甲
