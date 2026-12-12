@@ -9,10 +9,12 @@ global.RandomInt = (min: number) => (min === 0 ? (nameIndexes.shift() ?? 0) : mi
 import { AbilityLotteryHelper } from './ability-lottery-helper';
 import { abilityTiersPassive, heroAbilityConflicts } from './lottery-abilities';
 
-const makeHero = (owned: string[]) =>
+const makeHero = (owned: string[], hidden: string[] = []) =>
   ({
     GetAbilityCount: () => owned.length,
     GetAbilityByIndex: (i: number) => ({ GetAbilityName: () => owned[i] }),
+    FindAbilityByName: (name: string) =>
+      owned.includes(name) || hidden.includes(name) ? ({} as any) : undefined,
   }) as unknown as CDOTA_BaseNPC_Hero;
 
 describe('AbilityLotteryHelper hero ability conflicts', () => {
@@ -25,9 +27,8 @@ describe('AbilityLotteryHelper hero ability conflicts', () => {
     }
   });
 
-  it('rerolls a conflicting ability for a hero with Moon Glaive', () => {
-    // 首次落在天生一对，第二次落在 filler
-    nameIndexes = [0, 1];
+  it('filters a conflicting ability for a hero with Moon Glaive', () => {
+    nameIndexes = [0];
     const results = AbilityLotteryHelper.getRandomAbilities(
       tiers,
       1,
@@ -40,5 +41,47 @@ describe('AbilityLotteryHelper hero ability conflicts', () => {
     nameIndexes = [0];
     const results = AbilityLotteryHelper.getRandomAbilities(tiers, 1, makeHero(['other_ability']));
     expect(results).toEqual([{ name: 'jakiro_double_trouble2', level: 1 }]);
+  });
+});
+
+describe('AbilityLotteryHelper owned abilities', () => {
+  it('filters an exact hidden innate that ability enumeration does not expose', () => {
+    nameIndexes = [0];
+    const results = AbilityLotteryHelper.getRandomAbilities(
+      [{ level: 1, names: ['riki_innate_backstab', 'filler'] }],
+      1,
+      makeHero([], ['riki_innate_backstab']),
+    );
+    expect(results).toEqual([{ name: 'filler', level: 1 }]);
+  });
+
+  it('filters a custom clone of an ability the hero already owns', () => {
+    nameIndexes = [0];
+    const results = AbilityLotteryHelper.getRandomAbilities(
+      [{ level: 1, names: ['morphling_ebb_and_flow2', 'filler'] }],
+      1,
+      makeHero([], ['morphling_ebb_and_flow']),
+    );
+    expect(results).toEqual([{ name: 'filler', level: 1 }]);
+  });
+
+  it('keeps a custom clone for a hero that does not own the original ability', () => {
+    nameIndexes = [0];
+    const results = AbilityLotteryHelper.getRandomAbilities(
+      [{ level: 1, names: ['morphling_ebb_and_flow2'] }],
+      1,
+      makeHero([]),
+    );
+    expect(results).toEqual([{ name: 'morphling_ebb_and_flow2', level: 1 }]);
+  });
+
+  it('does not repeat abilities within one draw', () => {
+    nameIndexes = [];
+    const results = AbilityLotteryHelper.getRandomAbilities(
+      [{ level: 1, names: ['first', 'second', 'third'] }],
+      3,
+      makeHero([]),
+    );
+    expect(results.map((result) => result.name)).toEqual(['first', 'second', 'third']);
   });
 });

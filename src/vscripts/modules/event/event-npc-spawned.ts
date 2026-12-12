@@ -134,6 +134,11 @@ export class EventNpcSpawned {
       return;
     }
 
+    // 小熊由德鲁伊技能召唤在身边，不能当电脑英雄传回基地
+    if (PlayerHelper.IsSpiritBear(hero)) {
+      return;
+    }
+
     if (PlayerHelper.IsHumanPlayer(hero)) {
       //print(`[EventNpcSpawned] SetHeroSpawnPoint human player ${hero.GetName()}`);
       return;

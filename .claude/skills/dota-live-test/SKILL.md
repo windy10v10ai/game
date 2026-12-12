@@ -79,7 +79,9 @@ end)
 - 参数：`--hero <英雄名>` 开局选定英雄（同 `npm run launch -- --hero`）；`--timeout <秒>` 默认 300，本机从启动到开局约 70 秒；`--keep-open` 结束后不关 Dota，便于接着用 `dota:cmd` 排查
 - **只在主目录跑**：Dota 只加载主目录的 `game/`，命令发现自己不在那份 checkout 里就拒绝运行。worktree 里的改动先合到主目录当前分支，或把主目录切过去，跑前 `npm run build:vscripts`
 - **Dota 已开着就拒绝运行**，不会关掉用户正在用的 Dota；收尾时只按进程号关自己起的那个，别人开着的专用服不受影响
-- 检查脚本运行时报错（定时器回调里出错）不会立即结束，命令会打印 `Script Runtime Error` 行并等到超时判失败
+- 检查脚本运行时报错（定时器回调里出错）时，命令可能等到超时判失败，也可能提前结束且不关 Dota。重跑前用 `tasklist` 核对，按进程号关掉自己起的 Dota，否则会按「Dota 已开着」拒绝运行
+- `npm run dota:check` 在前台跑超过约 2 分钟会被转到后台，输出可能为空。用 `timeout 118 npm run dota:check ...` 在前台跑，或开局后用 `--keep-open` 分步查
+- 别用 `Script_GetMagicalArmorValue` 读魔抗：Lua 里参数个数与类型都对不上。测魔法伤害时用 `npc_dota_neutral_kobold`，直接按扣血读数
 - 命令输出只有 `check.expect` 与 `DONE` 行，脚本自己 `print` 的诊断行要读 `console.log`，下一次启动会清空，连跑多个英雄时每跑完拷一份
 - 施法用 `ExecuteOrderFromTable`（如 `DOTA_UNIT_ORDER_CAST_POSITION`）即可。验护盾、减伤时 `ApplyDamage` 的来源用敌方单位，英雄打自己不代表外部伤害；原版 modifier 的 `GetModifierIncomingDamageConstant` 等在 Lua 里是 nil，护盾剩余值只能靠打伤害看血量
 - 测伤害与闪避的目标用 `CreateUnitByName` 造在 `DOTA_TEAM_NEUTRALS` 的野怪（如 `npc_dota_neutral_kobold`）：造在天辉或夜魇的单位全图带泉水光环，护甲被加到约 102；造在中立队的英雄会被传到夜魇泉水并杀死，所以别用英雄做目标
@@ -90,13 +92,17 @@ end)
 - 对看不见的野怪施法要先 `AddFOWViewer`，测燃魔要给野怪 `SetMaxMana`
 - 装备带属性时，「攻击力 +N」的增量会多出属性换算的部分（一闪 +20 力量在 Axe 上多 20），预期值按改动前的实测定
 - 测属性增量用 Juggernaut，不用 Axe：Axe 的力量读数会随装备给的护甲、敏捷一起涨（止战之殇 +100 力量读成 +156.25，苍蓝幻想不加力量也多出 24 攻击力），Juggernaut 读数与 KV 一致
+- 主目录要测某个 PR 分支，而该分支被 worktree 占用时，`git checkout <分支>` 会失败但后续命令照跑，会误测成 develop。改用 `gh pr checkout <号> --detach`，或 `git fetch` 后 `git checkout --detach FETCH_HEAD`，测前 `git log -1` 核对
+- Lua 脚本里调编译产物模块的方法用冒号，如 `require("modules.awaken.awaken-replacer"):applyAwakenByHero(h)`
+- 对英雄 `SetBaseMaxHealth` 会被后续的 `CalculateStatBonus` 冲掉，改最大生命后要重新读数核对
+- `npm run dota:check` 被转到后台时 Dota 可能成为孤儿进程，结束后用 `tasklist` 核对，按进程号关掉自己起的那个
 - 跑完 Dota Tools 可能重新编译 `game/` 下的资源（如 `.vsndevts_c`），`git status` 出现无关改动时用 `git checkout -- <文件>` 还原
 
 ## 派子代理跑
 
 下面的步骤是照本宣科的固定流程，判断日志算不算通过则要改动的上下文。分工：子代理跑流程并回报观察，主会话做判断。
 
-**实机测试一律派子代理**，只验一两个点、改完顺手回归一下也一样：等加载、发命令、读日志、截图在主会话里来回几轮，消耗远高于写一份交接。用 Agent 工具派最便宜档：发命令、读日志、悬停截图并逐字抄 tooltip 都够用；主会话再对着截图抽查核对，不要只信转述。要读懂日志判断现象、或最便宜档反复卡住时改主力档。用户设了 `CLAUDE_CODE_SUBAGENT_MODEL` 时会盖过指定的模型，要比较型号先让子代理在回报开头自报型号。**一轮验证派一个**，跑完即结束；要再验一轮就再派一个。子代理是冷启动，交接里写全：改了什么、要不要本地后端、要发的命令、期待哪几行日志和要带回的数字。
+**实机测试默认派子代理**：等加载、发命令、读日志、截图在主会话里来回几轮，消耗远高于写一份交接。例外是测试启动的 Dota 已开着、几条 `npm run dota:cmd` 就能读出结果的回归，主会话直接做。用 Agent 工具派，主会话再对着截图抽查核对，不要只信转述。用户设了 `CLAUDE_CODE_SUBAGENT_MODEL` 时会盖过指定的模型，要比较型号先让子代理在回报开头自报型号。**一轮验证派一个**，跑完即结束；要再验一轮就再派一个。子代理是冷启动，交接里写全：改了什么、要不要本地后端、要发的命令、期待哪几行日志和要带回的数字。
 
 - **Tools 里服务端发不出 HTTP**：`CreateHTTPRequestScriptVM` 在 Tools 里返回 `nil`（实测，`IsInToolsMode()` 为真也一样），所有 `ApiClient` 请求都走客户端网页控件代发，开局日志里是 `routing /game/start through client proxy`。`api-client.local.ts` 的 `GetForceProxy()` 因此不用改，保持 `false`
 - **客户端代发链路在 Tools 里连不上本地 API**：网页控件请求 `http://localhost`、`http://127.0.0.1`、本机局域网 IP 与主机名，http 与 https 都一样，请求根本到不了本机（本机监听端口收不到任何连接），开局请求因此转成离线模式。验代发链路用真实域名：`api-client.local.ts` 的 `GetApiTarget()` 改返回 `'direct'`，网页控件就能请求到 `api.windy10v10ai.com`。用户已授权往开发者自己的账户写数据，结算类写入也可以验，账户冷却内回包是 `{"recorded":false}`，仍算代发成功。测完还原（文件带 skip-worktree，按内容确认）。结算流程用 `npm run dota:check -- <空检查脚本> --keep-open` 开局后，`npm run dota:cmd -- "say -end"` 触发。要验的接口只在本地后端有、或不能往线上写时，按 `references/local-backend.md`「游戏连本地后端」用临时 Lua 与 Node 桥换掉传输层，业务代码照常跑
@@ -110,8 +116,8 @@ end)
 - **只回报观察**：哪几行出现了、时间戳是多少、断在哪一步。诊断和改代码留给主会话
 - **开工先查端口**，没起的自己起——上一轮的后台进程不一定还活着
 - **不收尾**：测完关不关由主会话决定，见第 6 步（测试中卡死重启不算收尾，直接做）
-- **PR 截图派主力档**：要审排版，最便宜档判断不了，规则见 `create-pr` 的 `references/screenshots.md`
-- **测试用的 Dota 归测试方完全控制**（用户 2026-11-27 定）：为测试启动的 Dota（主会话或任一子代理起的，含上一轮验证留下的）在测试中可以随时关掉、重启、重载，卡死直接按进程号关掉重开，不用问用户。交接里写明这个 Dota 的进程号，并写「这是测试启动的 Dota，可直接关掉重启」，否则下一个子代理按「已开着就拒绝」停下回报，白费一轮。用户自己开的 Dota（不是测试启动的）仍然不碰
+- **PR 截图派子代理**，交接写明要审排版，规则见 `create-pr` 的 `references/screenshots.md`
+- **测试用的 Dota 归测试方完全控制**：为测试启动的 Dota（主会话或任一子代理起的，含上一轮验证留下的）在测试中可以随时关掉、重启、重载，卡死直接按进程号关掉重开，不用问用户。交接里写明这个 Dota 的进程号，并写「这是测试启动的 Dota，可直接关掉重启」，否则下一个子代理按「已开着就拒绝」停下回报，白费一轮。用户自己开的 Dota（不是测试启动的）仍然不碰
 
 拿到这份 skill 的子代理从第 1 步开始，不再往下派。
 
@@ -131,7 +137,7 @@ end)
 
 ### 3. 启动 Dota
 
-Dota 已在运行时直接 `Start-Process` 会开出第二个实例，只弹一个 `Source2 - Warning` 窗口，要先 `Stop-Process -Name dota2 -Force`。
+Dota 已在运行时直接 `Start-Process` 会开出第二个实例，只弹一个 `Source2 - Warning` 窗口。先确认它是不是测试启动的：是就按交接里的进程号 `Stop-Process -Id <PID>` 关掉再启动；用户自己开的不碰，停下回报。
 
 ```powershell
 $dota = "C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game\bin\win64"; Start-Process -FilePath "$dota\dota2.exe" -WorkingDirectory $dota -ArgumentList '-novid','-tools','-addon','windy10v10ai','-condebug','-conclearlog','-netconport','29000','+dota_launch_custom_game','windy10v10ai','dota'

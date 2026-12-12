@@ -30,7 +30,7 @@ issue 的 Type、Priority、Effort、标签和「开发计划」项目（`gh pro
 gh api graphql -f query='mutation{updateProjectV2ItemPosition(input:{projectId:"PVT_kwDOBviRE84Arg93",itemId:"<条目id>"}){items(first:1){nodes{id}}}}'
 ```
 
-**每条未关闭 issue 都要有**：Type、Priority、Effort、至少一个仓库标签、项目 Status。总跟踪帖（如 firebase#1404 玩家反馈跟踪）不入项目。
+**每条未关闭 issue 都要有**：Type、Priority、Effort、至少一个仓库标签、项目 Status。总跟踪帖不入项目。
 
 ## ID
 
