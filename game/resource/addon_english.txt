@@ -517,6 +517,7 @@
 		"dailytask_hud_unclaimed_tip"			"You haven't claimed today's task, click to pick one"
 		"dailytask_hud_hero_mismatch"			"Hero Mismatch"
 		"dailytask_hud_hero_mismatch_tip"		"Your current hero doesn't match this task, click to pick another one"
+		"neutral_tier_countdown"			"Tier {tier} neutral items in {time}"
 		"dailytask_subtab_candidates"			"Today"
 		"dailytask_subtab_history"			"History"
 		"dailytask_history_today"			"Today"

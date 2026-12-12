@@ -58,6 +58,26 @@
   text-shadow: @text-shadow-soft;
 }
 
+/* 中立物品解锁倒计时：排在每日任务浮窗下方，同样避开顶部计分板 */
+.neutral-tier-hud {
+  vertical-align: top;
+  horizontal-align: right;
+  margin-top: 80px;
+  margin-right: 10px;
+  flow-children: right;
+  height: 26px;
+  padding: 0px 10px;
+  border-radius: @radius-md;
+  background-color: @color-bg-tint-strong;
+}
+
+.neutral-tier-hud-text {
+  vertical-align: center;
+  font-size: @font-size-md;
+  color: @color-text-muted;
+  text-shadow: @text-shadow-soft;
+}
+
 /* 未领取：压暗文字，靠文案本身提示还有任务没选 */
 .dailytask-hud-unclaimed .dailytask-hud-text {
   color: @color-text-muted;

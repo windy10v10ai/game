@@ -517,6 +517,7 @@
 		"dailytask_hud_unclaimed_tip"			"今日任务尚未领取，点击选择一个任务"
 		"dailytask_hud_hero_mismatch"			"英雄不符"
 		"dailytask_hud_hero_mismatch_tip"		"当前英雄与任务要求不符，点击改选其他任务"
+		"neutral_tier_countdown"			"中立物品 {tier} 级 {time} 后解锁"
 		"dailytask_subtab_candidates"			"今日挑战"
 		"dailytask_subtab_history"			"历史记录"
 		"dailytask_history_today"			"今日"

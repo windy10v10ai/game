@@ -517,6 +517,7 @@
 		"dailytask_hud_unclaimed_tip"			"Сегодняшнее задание ещё не принято, нажмите, чтобы выбрать"
 		"dailytask_hud_hero_mismatch"			"Герой не подходит"
 		"dailytask_hud_hero_mismatch_tip"		"Текущий герой не подходит для этого задания, нажмите, чтобы выбрать другое"
+		"neutral_tier_countdown"			"Нейтральные предметы {tier} уровня через {time}"
 		"dailytask_subtab_candidates"			"Сегодня"
 		"dailytask_subtab_history"			"История"
 		"dailytask_history_today"			"Сегодня"

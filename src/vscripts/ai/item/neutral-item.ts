@@ -1,3 +1,5 @@
+import { getNeutralTierStartTimes } from '../../modules/neutral-tier';
+
 // 中立物品配置接口（与 game/scripts/npc/neutral_items.txt 同步）
 export interface NeutralItemConfig {
   name: string; // 物品名称
@@ -22,35 +24,8 @@ export interface NeutralTierConfig {
 
 // 中立物品管理类
 export class NeutralItemManager {
-  // 获取各tier开始时间
   private static GetTierStartTimes(): number[] {
-    const baseTimeMin = [0, 5, 10, 15];
-    const multiplier = GameRules.Option.direGoldXpMultiplier;
-
-    let addTimeMin = [0, 0, 0, 0];
-    // 根据multiplier计算tier开始时间
-    if (multiplier >= 15) {
-      // 立刻获取中立物品
-      addTimeMin = [0, 0, 0, 0];
-    } else if (multiplier >= 10) {
-      //延后1分钟
-      addTimeMin = [1, 1, 1, 1];
-    } else if (multiplier >= 8) {
-      //延后2分钟
-      addTimeMin = [2, 2, 2, 3];
-    } else if (multiplier >= 6) {
-      //延后3分钟
-      addTimeMin = [3, 3, 4, 5];
-    } else if (multiplier >= 4) {
-      //延后4分钟
-      addTimeMin = [4, 5, 6, 7];
-    } else {
-      // 延后5分钟
-      addTimeMin = [5, 6, 7, 8];
-    }
-
-    const baseTime = baseTimeMin.map((time, index) => time * 60 + addTimeMin[index] * 60);
-    return baseTime;
+    return getNeutralTierStartTimes(GameRules.Option.direGoldXpMultiplier);
   }
 
   // 获取默认配置（与 neutral_items.txt neutral_tiers 一致）
@@ -302,7 +277,7 @@ export class NeutralItemManager {
     const startTimes = this.GetTierStartTimes();
 
     for (let i = startTimes.length - 1; i >= 0; i--) {
-      if (gameTime > startTimes[i]) {
+      if (gameTime >= startTimes[i]) {
         return i + 1;
       }
     }

@@ -7,6 +7,68 @@ global.GameRules = {
   GetDOTATime: jest.fn().mockReturnValue(0),
 };
 
+describe('NeutralItemManager.GetTargetTier', () => {
+  const getDotaTime = global.GameRules.GetDOTATime as jest.Mock;
+
+  beforeEach(() => {
+    global.GameRules.Option.direGoldXpMultiplier = 1;
+    getDotaTime.mockReturnValue(0);
+  });
+
+  it('returns 0 before the first tier unlocks', () => {
+    getDotaTime.mockReturnValue(299);
+    expect(NeutralItemManager.GetTargetTier()).toBe(0);
+  });
+
+  it('opens each tier on the shared difficulty schedule', () => {
+    getDotaTime.mockReturnValue(300);
+    expect(NeutralItemManager.GetTargetTier()).toBe(1);
+    getDotaTime.mockReturnValue(659);
+    expect(NeutralItemManager.GetTargetTier()).toBe(1);
+    getDotaTime.mockReturnValue(660);
+    expect(NeutralItemManager.GetTargetTier()).toBe(2);
+  });
+
+  it('matches the delayed schedule of the difficulty multiplier', () => {
+    global.GameRules.Option.direGoldXpMultiplier = 7;
+    getDotaTime.mockReturnValue(180);
+    expect(NeutralItemManager.GetTargetTier()).toBe(1);
+    getDotaTime.mockReturnValue(479);
+    expect(NeutralItemManager.GetTargetTier()).toBe(1);
+    getDotaTime.mockReturnValue(480);
+    expect(NeutralItemManager.GetTargetTier()).toBe(2);
+    getDotaTime.mockReturnValue(840);
+    expect(NeutralItemManager.GetTargetTier()).toBe(3);
+    getDotaTime.mockReturnValue(1200);
+    expect(NeutralItemManager.GetTargetTier()).toBe(4);
+  });
+
+  it('keeps every tier open at the highest multiplier', () => {
+    global.GameRules.Option.direGoldXpMultiplier = 15;
+    getDotaTime.mockReturnValue(0);
+    expect(NeutralItemManager.GetTargetTier()).toBe(1);
+    getDotaTime.mockReturnValue(900);
+    expect(NeutralItemManager.GetTargetTier()).toBe(4);
+  });
+
+  it('flips exactly at every tier start time', () => {
+    const boundaries: [number, number][] = [
+      [299, 0],
+      [300, 1],
+      [659, 1],
+      [660, 2],
+      [1019, 2],
+      [1020, 3],
+      [1379, 3],
+      [1380, 4],
+    ];
+    for (const [gameTime, tier] of boundaries) {
+      getDotaTime.mockReturnValue(gameTime);
+      expect(NeutralItemManager.GetTargetTier()).toBe(tier);
+    }
+  });
+});
+
 describe('NeutralItemManager.GetNeutralItemTier', () => {
   it('returns correct tier for a tier-1 active item', () => {
     expect(NeutralItemManager.GetNeutralItemTier('item_arcane_ring', 1)).toBe(1);
