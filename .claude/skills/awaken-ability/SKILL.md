@@ -90,7 +90,7 @@ description: 新增或修改英雄觉醒技能（觉醒石替换技能槽）。
 
 ### 1) 配置
 
-在 `awaken-config.ts` 的 `ABILITY_REPLACEMENTS` 加一条。最小形态（纯新增被动）：
+在 `awaken-config.ts` 的 `ABILITY_REPLACEMENTS` 表头加一条（按加入时间新到旧，重做已有觉醒不挪位置。表的顺序不影响游戏和随机抽选，玩家看到的顺序只由觉醒预览页决定）。最小形态（纯新增被动）：
 
 ```ts
 {
