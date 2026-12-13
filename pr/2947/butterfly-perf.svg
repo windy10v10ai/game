@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1240" width="1400" height="1240" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect width="1400" height="1240" fill="#fcfcfb"/>
+<text x="40.0" y="52.0" font-size="30" font-weight="700" fill="#0b0b0b" text-anchor="start">蝴蝶被动 20 个英雄每 tick 开销变化（ms）</text>
+<text x="40.0" y="86.0" font-size="18" font-weight="400" fill="#52514e" text-anchor="start">纯 Lua 版（develop）对比 TS 重写版，各场景前后基线差，单局单轮</text>
+<text x="40.0" y="136.0" font-size="24" font-weight="700" fill="#0b0b0b" text-anchor="start">普攻场景 atkbench</text>
+<text x="40.0" y="172.0" font-size="20" font-weight="700" fill="#2a78d6" text-anchor="start"></text>
+<rect x="457.3" y="186" width="174.5" height="568" fill="#b4b2a9" fill-opacity="0.25"/>
+<text x="544.5" y="800.0" font-size="14" font-weight="400" fill="#52514e" text-anchor="middle">灰带 = 测量误差范围 ±0.5，带内读作约等于 0</text>
+<line x1="370.0" y1="186" x2="370.0" y2="754" stroke="#e1e0d9"/>
+<text x="370.0" y="778.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−1.0</text>
+<line x1="457.3" y1="186" x2="457.3" y2="754" stroke="#e1e0d9"/>
+<text x="457.3" y="778.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.5</text>
+<line x1="544.5" y1="186" x2="544.5" y2="754" stroke="#e1e0d9"/>
+<text x="544.5" y="778.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">0.0</text>
+<line x1="631.8" y1="186" x2="631.8" y2="754" stroke="#e1e0d9"/>
+<text x="631.8" y="778.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.5</text>
+<line x1="719.1" y1="186" x2="719.1" y2="754" stroke="#e1e0d9"/>
+<text x="719.1" y="778.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.0</text>
+<line x1="806.4" y1="186" x2="806.4" y2="754" stroke="#e1e0d9"/>
+<text x="806.4" y="778.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.5</text>
+<line x1="893.6" y1="186" x2="893.6" y2="754" stroke="#e1e0d9"/>
+<text x="893.6" y="778.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.0</text>
+<line x1="980.9" y1="186" x2="980.9" y2="754" stroke="#e1e0d9"/>
+<text x="980.9" y="778.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.5</text>
+<line x1="1068.2" y1="186" x2="1068.2" y2="754" stroke="#e1e0d9"/>
+<text x="1068.2" y="778.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+3.0</text>
+<line x1="1155.5" y1="186" x2="1155.5" y2="754" stroke="#e1e0d9"/>
+<text x="1155.5" y="778.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+3.5</text>
+<line x1="1242.7" y1="186" x2="1242.7" y2="754" stroke="#e1e0d9"/>
+<text x="1242.7" y="778.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+4.0</text>
+<line x1="1330.0" y1="186" x2="1330.0" y2="754" stroke="#e1e0d9"/>
+<text x="1330.0" y="778.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+4.5</text>
+<line x1="544.5" y1="186" x2="544.5" y2="754" stroke="#898781" stroke-width="2"/>
+<text x="356.0" y="217.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">蓝蝴蝶(学技能) 修改前</text>
+<rect x="544.5" y="194" width="413.7" height="34" rx="4" fill="#eb6834"/>
+<text x="966.2" y="218.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+2.37</text>
+<text x="356.0" y="273.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">蓝蝴蝶(学技能) 修改后</text>
+<rect x="544.5" y="250" width="162.3" height="34" rx="4" fill="#2a78d6"/>
+<text x="714.9" y="274.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.93</text>
+<text x="356.0" y="329.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">红蝴蝶(施法) 修改前</text>
+<rect x="544.5" y="306" width="90.8" height="34" rx="4" fill="#eb6834"/>
+<text x="643.3" y="330.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.52</text>
+<text x="356.0" y="385.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">红蝴蝶(施法) 修改后</text>
+<rect x="544.5" y="362" width="71.6" height="34" rx="4" fill="#2a78d6"/>
+<text x="624.1" y="386.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.41</text>
+<text x="356.0" y="441.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">金蝴蝶(被攻击) 修改前</text>
+<rect x="544.5" y="418" width="487.0" height="34" rx="4" fill="#eb6834"/>
+<text x="1039.5" y="442.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+2.79</text>
+<text x="356.0" y="497.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">金蝴蝶(被攻击) 修改后</text>
+<rect x="544.5" y="474" width="150.1" height="34" rx="4" fill="#2a78d6"/>
+<text x="702.7" y="498.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.86</text>
+<text x="356.0" y="553.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">橙蝴蝶(移动) 修改前</text>
+<rect x="544.5" y="530" width="148.4" height="34" rx="4" fill="#eb6834"/>
+<text x="700.9" y="554.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.85</text>
+<text x="356.0" y="609.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">橙蝴蝶(移动) 修改后</text>
+<rect x="544.5" y="586" width="249.6" height="34" rx="4" fill="#2a78d6"/>
+<text x="802.1" y="610.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+1.43</text>
+<text x="356.0" y="665.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">绿蝴蝶(法术反射) 修改前</text>
+<rect x="544.5" y="642" width="579.5" height="34" rx="4" fill="#eb6834"/>
+<text x="1132.0" y="666.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+3.32</text>
+<text x="356.0" y="721.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">绿蝴蝶(法术反射) 修改后</text>
+<rect x="544.5" y="698" width="71.6" height="34" rx="4" fill="#2a78d6"/>
+<text x="624.1" y="722.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.41</text>
+<text x="40.0" y="496.0" font-size="24" font-weight="700" fill="#0b0b0b" text-anchor="start">技能伤害场景 spellbench</text>
+<text x="40.0" y="532.0" font-size="20" font-weight="700" fill="#2a78d6" text-anchor="start"></text>
+<rect x="457.3" y="546" width="174.5" height="568" fill="#b4b2a9" fill-opacity="0.25"/>
+<text x="544.5" y="1160.0" font-size="14" font-weight="400" fill="#52514e" text-anchor="middle">灰带 = 测量误差范围 ±0.5，带内读作约等于 0</text>
+<line x1="370.0" y1="546" x2="370.0" y2="1114" stroke="#e1e0d9"/>
+<text x="370.0" y="1138.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−1.0</text>
+<line x1="457.3" y1="546" x2="457.3" y2="1114" stroke="#e1e0d9"/>
+<text x="457.3" y="1138.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.5</text>
+<line x1="544.5" y1="546" x2="544.5" y2="1114" stroke="#e1e0d9"/>
+<text x="544.5" y="1138.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">0.0</text>
+<line x1="631.8" y1="546" x2="631.8" y2="1114" stroke="#e1e0d9"/>
+<text x="631.8" y="1138.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.5</text>
+<line x1="719.1" y1="546" x2="719.1" y2="1114" stroke="#e1e0d9"/>
+<text x="719.1" y="1138.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.0</text>
+<line x1="806.4" y1="546" x2="806.4" y2="1114" stroke="#e1e0d9"/>
+<text x="806.4" y="1138.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.5</text>
+<line x1="893.6" y1="546" x2="893.6" y2="1114" stroke="#e1e0d9"/>
+<text x="893.6" y="1138.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.0</text>
+<line x1="980.9" y1="546" x2="980.9" y2="1114" stroke="#e1e0d9"/>
+<text x="980.9" y="1138.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.5</text>
+<line x1="1068.2" y1="546" x2="1068.2" y2="1114" stroke="#e1e0d9"/>
+<text x="1068.2" y="1138.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+3.0</text>
+<line x1="1155.5" y1="546" x2="1155.5" y2="1114" stroke="#e1e0d9"/>
+<text x="1155.5" y="1138.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+3.5</text>
+<line x1="1242.7" y1="546" x2="1242.7" y2="1114" stroke="#e1e0d9"/>
+<text x="1242.7" y="1138.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+4.0</text>
+<line x1="1330.0" y1="546" x2="1330.0" y2="1114" stroke="#e1e0d9"/>
+<text x="1330.0" y="1138.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+4.5</text>
+<line x1="544.5" y1="546" x2="544.5" y2="1114" stroke="#898781" stroke-width="2"/>
+<text x="356.0" y="577.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">蓝蝴蝶(学技能) 修改前</text>
+<rect x="544.5" y="554" width="83.8" height="34" rx="4" fill="#eb6834"/>
+<text x="636.3" y="578.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.48</text>
+<text x="356.0" y="633.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">蓝蝴蝶(学技能) 修改后</text>
+<rect x="544.5" y="610" width="57.6" height="34" rx="4" fill="#2a78d6"/>
+<text x="610.1" y="634.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.33</text>
+<text x="356.0" y="689.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">红蝴蝶(施法) 修改前</text>
+<rect x="544.5" y="666" width="89.0" height="34" rx="4" fill="#eb6834"/>
+<text x="641.6" y="690.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.51</text>
+<text x="356.0" y="745.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">红蝴蝶(施法) 修改后</text>
+<rect x="544.5" y="722" width="43.6" height="34" rx="4" fill="#2a78d6"/>
+<text x="596.2" y="746.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.25</text>
+<text x="356.0" y="801.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">金蝴蝶(被攻击) 修改前</text>
+<rect x="544.5" y="778" width="85.5" height="34" rx="4" fill="#eb6834"/>
+<text x="638.1" y="802.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.49</text>
+<text x="356.0" y="857.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">金蝴蝶(被攻击) 修改后</text>
+<rect x="544.5" y="834" width="64.6" height="34" rx="4" fill="#2a78d6"/>
+<text x="617.1" y="858.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.37</text>
+<text x="356.0" y="913.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">橙蝴蝶(移动) 修改前</text>
+<rect x="544.5" y="890" width="80.3" height="34" rx="4" fill="#eb6834"/>
+<text x="632.8" y="914.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.46</text>
+<text x="356.0" y="969.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">橙蝴蝶(移动) 修改后</text>
+<rect x="544.5" y="946" width="83.8" height="34" rx="4" fill="#2a78d6"/>
+<text x="636.3" y="970.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.48</text>
+<text x="356.0" y="1025.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">绿蝴蝶(法术反射) 修改前</text>
+<rect x="544.5" y="1002" width="654.5" height="34" rx="4" fill="#eb6834"/>
+<text x="1207.1" y="1026.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+3.75</text>
+<text x="356.0" y="1081.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">绿蝴蝶(法术反射) 修改后</text>
+<rect x="544.5" y="1058" width="29.7" height="34" rx="4" fill="#2a78d6"/>
+<text x="582.2" y="1082.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.17</text>
+<text x="40.0" y="856.0" font-size="24" font-weight="700" fill="#0b0b0b" text-anchor="start">受伤场景 dmgbench</text>
+<text x="40.0" y="892.0" font-size="20" font-weight="700" fill="#2a78d6" text-anchor="start"></text>
+<rect x="457.3" y="906" width="174.5" height="568" fill="#b4b2a9" fill-opacity="0.25"/>
+<text x="544.5" y="1520.0" font-size="14" font-weight="400" fill="#52514e" text-anchor="middle">灰带 = 测量误差范围 ±0.5，带内读作约等于 0</text>
+<line x1="370.0" y1="906" x2="370.0" y2="1474" stroke="#e1e0d9"/>
+<text x="370.0" y="1498.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−1.0</text>
+<line x1="457.3" y1="906" x2="457.3" y2="1474" stroke="#e1e0d9"/>
+<text x="457.3" y="1498.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.5</text>
+<line x1="544.5" y1="906" x2="544.5" y2="1474" stroke="#e1e0d9"/>
+<text x="544.5" y="1498.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">0.0</text>
+<line x1="631.8" y1="906" x2="631.8" y2="1474" stroke="#e1e0d9"/>
+<text x="631.8" y="1498.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.5</text>
+<line x1="719.1" y1="906" x2="719.1" y2="1474" stroke="#e1e0d9"/>
+<text x="719.1" y="1498.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.0</text>
+<line x1="806.4" y1="906" x2="806.4" y2="1474" stroke="#e1e0d9"/>
+<text x="806.4" y="1498.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.5</text>
+<line x1="893.6" y1="906" x2="893.6" y2="1474" stroke="#e1e0d9"/>
+<text x="893.6" y="1498.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.0</text>
+<line x1="980.9" y1="906" x2="980.9" y2="1474" stroke="#e1e0d9"/>
+<text x="980.9" y="1498.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.5</text>
+<line x1="1068.2" y1="906" x2="1068.2" y2="1474" stroke="#e1e0d9"/>
+<text x="1068.2" y="1498.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+3.0</text>
+<line x1="1155.5" y1="906" x2="1155.5" y2="1474" stroke="#e1e0d9"/>
+<text x="1155.5" y="1498.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+3.5</text>
+<line x1="1242.7" y1="906" x2="1242.7" y2="1474" stroke="#e1e0d9"/>
+<text x="1242.7" y="1498.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+4.0</text>
+<line x1="1330.0" y1="906" x2="1330.0" y2="1474" stroke="#e1e0d9"/>
+<text x="1330.0" y="1498.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+4.5</text>
+<line x1="544.5" y1="906" x2="544.5" y2="1474" stroke="#898781" stroke-width="2"/>
+<text x="356.0" y="937.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">蓝蝴蝶(学技能) 修改前</text>
+<rect x="544.5" y="914" width="33.2" height="34" rx="4" fill="#eb6834"/>
+<text x="585.7" y="938.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.19</text>
+<text x="356.0" y="993.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">蓝蝴蝶(学技能) 修改后</text>
+<rect x="544.5" y="970" width="61.1" height="34" rx="4" fill="#2a78d6"/>
+<text x="613.6" y="994.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.35</text>
+<text x="356.0" y="1049.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">红蝴蝶(施法) 修改前</text>
+<rect x="544.5" y="1026" width="43.6" height="34" rx="4" fill="#eb6834"/>
+<text x="596.2" y="1050.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.25</text>
+<text x="356.0" y="1105.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">红蝴蝶(施法) 修改后</text>
+<rect x="544.5" y="1082" width="90.8" height="34" rx="4" fill="#2a78d6"/>
+<text x="643.3" y="1106.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.52</text>
+<text x="356.0" y="1161.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">金蝴蝶(被攻击) 修改前</text>
+<rect x="544.5" y="1138" width="47.1" height="34" rx="4" fill="#eb6834"/>
+<text x="599.7" y="1162.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.27</text>
+<text x="356.0" y="1217.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">金蝴蝶(被攻击) 修改后</text>
+<rect x="476.5" y="1194" width="68.1" height="34" rx="4" fill="#2a78d6"/>
+<text x="468.5" y="1218.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="end">−0.39</text>
+<text x="356.0" y="1273.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">橙蝴蝶(移动) 修改前</text>
+<rect x="544.5" y="1250" width="55.9" height="34" rx="4" fill="#eb6834"/>
+<text x="608.4" y="1274.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.32</text>
+<text x="356.0" y="1329.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">橙蝴蝶(移动) 修改后</text>
+<rect x="544.5" y="1306" width="66.3" height="34" rx="4" fill="#2a78d6"/>
+<text x="618.9" y="1330.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.38</text>
+<text x="356.0" y="1385.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">绿蝴蝶(法术反射) 修改前</text>
+<rect x="544.5" y="1362" width="553.3" height="34" rx="4" fill="#eb6834"/>
+<text x="1105.9" y="1386.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+3.17</text>
+<text x="356.0" y="1441.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">绿蝴蝶(法术反射) 修改后</text>
+<rect x="544.5" y="1418" width="55.9" height="34" rx="4" fill="#2a78d6"/>
+<text x="608.4" y="1442.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.32</text>
+<text x="40.0" y="1218.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="start">修改前后分两局测，不是同批；灰带为约 0.5 ms 噪声范围</text>
+</svg>
