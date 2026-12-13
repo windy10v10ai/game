@@ -3142,7 +3142,7 @@
 	"ability_trigger_learned_skills"
 	{
 		"BaseClass"             "ability_lua"
-		"ScriptFile"            "abilities/ability_trigger_learned_skills"
+		"ScriptFile"            "abilities/ts_abilities/butterfly/ability_trigger_learned_skills"
 		"AbilityTextureName"    "ability_trigger_learned_skills"
 
 		"AbilityBehavior"       "DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -3186,7 +3186,7 @@
 	"ability_trigger_on_attacked"
 	{
 		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_attacked"
+		"ScriptFile"                    "abilities/ts_abilities/butterfly/ability_trigger_on_attacked"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"            "jinshen"
 		"MaxLevel"              "5"
@@ -3234,7 +3234,7 @@
 	"ability_trigger_on_spell_reflect"
 	{
 		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_spell_reflect"
+		"ScriptFile"                    "abilities/ts_abilities/butterfly/ability_trigger_on_spell_reflect"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"            "lvlian"
 		"MaxLevel"                      "5"

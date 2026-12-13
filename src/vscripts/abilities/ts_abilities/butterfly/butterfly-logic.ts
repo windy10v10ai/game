@@ -96,6 +96,48 @@ export class ChainGuard {
   }
 }
 
+// 放出后还会持续一段时间自动攻击或生效的技能：期间英雄仍受防连锁保护，这些攻击不再触发蝴蝶，冷却等效果结束再还原
+const LINGERING_ABILITY_SECONDS: Record<string, number> = {
+  juggernaut_omni_slash: 4,
+  ember_spirit_sleight_of_fist: 3,
+  windrunner_whirlwind_custom: 11,
+};
+const DEFAULT_LINGER_SECONDS = 0.1;
+
+/** 免费施放后防连锁标记与冷却还原要等的秒数。 */
+export function lingerSeconds(abilityName: string): number {
+  return LINGERING_ABILITY_SECONDS[abilityName] ?? DEFAULT_LINGER_SECONDS;
+}
+
+/** 绿莲掷中后按技能开一段反弹窗口，只反弹那次施法的技能在窗口内打来的伤害。 */
+export class ReflectWindows<T> {
+  private readonly windows = new Map<number, { source: T; until: number }>();
+  private lastRoll: { abilityId: number; time: number } | undefined;
+
+  /** 同一技能在同一时刻重复通知时只算一次施法，只掷一次。 */
+  beginRoll(abilityId: number, now: number): boolean {
+    const last = this.lastRoll;
+    if (last !== undefined && last.abilityId === abilityId && last.time === now) return false;
+    this.lastRoll = { abilityId, time: now };
+    return true;
+  }
+
+  open(abilityId: number, source: T, now: number, seconds: number): void {
+    this.windows.set(abilityId, { source, until: now + seconds });
+  }
+
+  /** 伤害来自窗口内的技能时返回该向谁反弹，过期的窗口顺手清掉。 */
+  sourceFor(abilityId: number, now: number): T | undefined {
+    const window = this.windows.get(abilityId);
+    if (window === undefined) return undefined;
+    if (now > window.until) {
+      this.windows.delete(abilityId);
+      return undefined;
+    }
+    return window.source;
+  }
+}
+
 export interface CooldownSnapshot {
   /** 施放前冷却的到期时刻（游戏时间），没在冷却时等于施放时刻。 */
   cooldownExpiry: number;

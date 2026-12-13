@@ -17,6 +17,22 @@ export class AbilityLotteryHelper {
     return this.isOwned(name, hero, this.getOwnedNames(hero));
   }
 
+  /**
+   * 移除抽奖得到的技能并退还技能点。引擎移除技能不会带走它另外挂在英雄身上的 modifier（层数显示、法球、光环等），先一并销毁。
+   */
+  static removeAbility(hero: CDOTA_BaseNPC_Hero, ability: CDOTABaseAbility): void {
+    const level = ability.GetLevel();
+    for (const modifier of hero.FindAllModifiers()) {
+      if (!modifier.IsNull() && modifier.GetAbility() === ability) {
+        modifier.Destroy();
+      }
+    }
+    hero.RemoveAbilityByHandle(ability);
+    if (level > 0) {
+      hero.SetAbilityPoints(hero.GetAbilityPoints() + level);
+    }
+  }
+
   private static getOwnedNames(hero: CDOTA_BaseNPC_Hero): Set<string> {
     const ownedNames = new Set<string>();
     for (let i = 0; i < hero.GetAbilityCount(); i++) {

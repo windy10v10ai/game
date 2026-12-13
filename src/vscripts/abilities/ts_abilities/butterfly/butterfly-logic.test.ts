@@ -6,12 +6,14 @@ import {
   InternalCooldown,
   isCastableByButterfly,
   isValidEnemyTarget,
+  lingerSeconds,
   moveMultiplier,
   MoveTracker,
   orderEnemyCandidates,
   PendingRestoreStore,
   pickTier,
   planTarget,
+  ReflectWindows,
   remainingCooldown,
   scaleChance,
   TargetRules,
@@ -121,6 +123,51 @@ describe('Butterfly chain guard', () => {
       }),
     ).toThrow();
     expect(guard.depth(1)).toBe(0);
+  });
+});
+
+describe('Butterfly guard over attacks from a free-cast ability', () => {
+  it('keeps blocking triggers while Sleight of Fist is still landing attacks', () => {
+    const guard = new ChainGuard();
+    guard.run(1, 10, lingerSeconds('ember_spirit_sleight_of_fist'), () => undefined);
+    expect(guard.isGuarded(1, 12.5)).toBe(true);
+  });
+
+  it('frees the hero shortly after an ordinary free cast', () => {
+    const guard = new ChainGuard();
+    guard.run(1, 10, lingerSeconds('lina_dragon_slave'), () => undefined);
+    expect(guard.isGuarded(1, 10.5)).toBe(false);
+  });
+});
+
+describe('Green reflect windows', () => {
+  it('rolls once when the same cast is reported twice in one moment', () => {
+    const windows = new ReflectWindows<string>();
+    expect(windows.beginRoll(7, 10)).toBe(true);
+    expect(windows.beginRoll(7, 10)).toBe(false);
+    expect(windows.beginRoll(8, 10)).toBe(true);
+    expect(windows.beginRoll(7, 12)).toBe(true);
+  });
+
+  it('reflects damage from the rolled spell back to its caster within the window', () => {
+    const windows = new ReflectWindows<string>();
+    windows.open(7, 'lion', 10, 1);
+    expect(windows.sourceFor(7, 10.25)).toBe('lion');
+    expect(windows.sourceFor(7, 11)).toBe('lion');
+  });
+
+  it('ignores damage from other abilities and after the window closes', () => {
+    const windows = new ReflectWindows<string>();
+    windows.open(7, 'lion', 10, 1);
+    expect(windows.sourceFor(8, 10.25)).toBeUndefined();
+    expect(windows.sourceFor(7, 11.5)).toBeUndefined();
+  });
+
+  it('starts a fresh window when the same spell is reflected again', () => {
+    const windows = new ReflectWindows<string>();
+    windows.open(7, 'lion', 10, 1);
+    windows.open(7, 'lion_illusion', 20, 1);
+    expect(windows.sourceFor(7, 20.5)).toBe('lion_illusion');
   });
 });
 

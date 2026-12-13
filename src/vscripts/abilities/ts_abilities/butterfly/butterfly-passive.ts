@@ -57,18 +57,28 @@ export abstract class ButterflyPassiveModifier extends BaseModifier {
     return false;
   }
 
-  /** 英雄此刻能否触发蝴蝶，不含内置冷却。 */
-  protected canTrigger(): boolean {
+  /** 被动此刻是否生效：已学、存活、未被破坏、不是幻象。 */
+  protected isActive(): boolean {
     const ability = this.GetAbility();
     if (ability === undefined || ability.IsNull() || ability.GetLevel() <= 0) return false;
     const parent = this.GetParent();
     if (!parent.IsAlive() || parent.PassivesDisabled()) return false;
-    if (parent.IsIllusion() || !parent.IsRealHero()) return false;
-    return !butterflyChainGuard.isGuarded(parent.GetEntityIndex(), GameRules.GetGameTime());
+    return !parent.IsIllusion() && parent.IsRealHero();
+  }
+
+  /** 英雄此刻能否触发蝴蝶，不含内置冷却。 */
+  protected canTrigger(): boolean {
+    if (!this.isActive()) return false;
+    const heroId = this.GetParent().GetEntityIndex();
+    return !butterflyChainGuard.isGuarded(heroId, GameRules.GetGameTime());
+  }
+
+  protected isInternalCooldownReady(): boolean {
+    return this.internalCooldown.isReady(GameRules.GetGameTime());
   }
 
   protected tryTrigger(trigger: ButterflyTrigger, options: ButterflyRollOptions = {}): void {
-    if (!this.canTrigger() || !this.internalCooldown.isReady(GameRules.GetGameTime())) return;
+    if (!this.canTrigger() || !this.isInternalCooldownReady()) return;
 
     const ability = this.butterflyAbility();
     const parent = this.GetParent();
@@ -92,8 +102,7 @@ export abstract class ButterflyPassiveModifier extends BaseModifier {
       return;
     }
     Timers.CreateTimer(castDelay, () => {
-      if (this.IsNull() || !this.canTrigger()) return;
-      if (!this.internalCooldown.isReady(GameRules.GetGameTime())) return;
+      if (this.IsNull() || !this.canTrigger() || !this.isInternalCooldownReady()) return;
       this.castRandomAbility(trigger, rolledUltimate, rolledBasic);
     });
   }

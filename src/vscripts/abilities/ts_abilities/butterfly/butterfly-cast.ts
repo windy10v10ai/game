@@ -9,6 +9,7 @@ import {
   executeFreeCast,
   isCastableByButterfly,
   isValidEnemyTarget,
+  lingerSeconds,
   orderEnemyCandidates,
   PendingRestoreStore,
   planTarget,
@@ -22,12 +23,6 @@ export const butterflyChainGuard = new ChainGuard();
 const pendingRestores = new PendingRestoreStore();
 const castPoints = new CastPointStore();
 
-// 放出后效果还要持续一段时间的技能：期间英雄仍受防连锁保护，冷却等效果结束再还原
-const LINGERING_ABILITY_SECONDS: Record<string, number> = {
-  juggernaut_omni_slash: 4,
-  ember_spirit_sleight_of_fist: 3,
-};
-const DEFAULT_LINGER_SECONDS = 0.1;
 // 施法距离为 0 的点目标技能找敌人与朝前方施放的距离
 const FALLBACK_SEARCH_RADIUS = 1200;
 const FALLBACK_FORWARD_DISTANCE = 600;
@@ -205,7 +200,7 @@ export function freeCast(
   const abilityId = ability.GetEntityIndex();
   const heroId = hero.GetEntityIndex();
   const now = GameRules.GetGameTime();
-  const linger = LINGERING_ABILITY_SECONDS[ability.GetAbilityName()] ?? DEFAULT_LINGER_SECONDS;
+  const linger = lingerSeconds(ability.GetAbilityName());
   let mana = 0;
   let restoreToken = 0;
   let chainDepth = 0;
