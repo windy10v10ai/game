@@ -67,6 +67,7 @@ background: false
 - **bot 行为改动只写行为方向**：「电脑现在会主动使用 XX」「电脑不再误用 XX」/ `Bot now actively uses XX`、`Bot no longer misuses XX`。为配合物品改动顺带调整几个英雄的出装不写
 - 觉醒限时免费清单（`FREE_TRIAL_HEROES`）的增减、注释同步、KV 对照、纯文档变更不写
 - 蝴蝶效应、多重施法这类排除名单里增减单个英雄的技能不写，并进所属系统的那条修正或省略
+- 修正里对玩家是削弱的不写（原 bug 带来的好处被修掉、新增的触发限制，如「技能不再保持瞬发」「被晕住时不再触发」），只写玩家会当成问题的那几个。一个系统的重做加修正写成一行：「重做蝴蝶效应触发规则，修复与无影拳等技能无限触发等若干问题，隐身、位移、变身等有副作用的技能不再被自动释放」
 - 说明框显示时机、排版这类细节优化不写
 - **名词以本地化文件为准**：英雄、物品、技能及其效果名 grep `game/resource/addon_schinese.txt` / `addon_english.txt` 核实（英雄键 `npc_dota_hero_<id>`）；项目里没有时查 `docs/reference/<version>/abilities_*.txt` 的 `npc_dota_hero_<id>:n`
 - **多英雄并列**：同一条 bullet 列出全部英雄，中文用全角逗号分隔，英文用 `, `。PR 先用 `gh pr diff <N> --name-only` 看改了哪些文件，要技能前缀时把 `gh pr diff <N>` 管道给 grep 只取改动行的键名，不整份读入，只列本 PR 涉及的英雄
