@@ -48,6 +48,7 @@ npm run dota:cmd -- "say -give item_blink" "say -stat"
 - **看画面前折叠技能抽选面板**：开局的选技能面板盖在屏幕中间，英雄和落点都被挡住，确认动画、特效前先把它折叠
 - **模块加载失败后要重启 Dota**：`script_reload` 清不掉 `require` 失败留下的状态，修好后仍报 `loop or previous error`
 - **夜魇测试英雄当施法者**：会被拉回泉水并带 `modifier_fountain_invulnerability`，每回合移回原位、移除这个 modifier，先 `SetControllableByPlayer(0, true)` 再下令。用 `CreateUnitByName` 新建夜魇英雄可能崩溃，优先用开局已有的英雄
+- **测控制状态前先排除魔免**：施法者带着剑刃风暴这类减益免疫时，沉默、眩晕、变羊都加不上。禁用物品用 `modifier_muted`，`modifier_item_nullifier_mute` 离开自己的物品加不上
 - **技能等级不超过上限**：脚本统一升级技能时按 `GetMaxLevel()` 封顶，超过上限的等级冷却、耗蓝读出乱值
 - **Lua 里调 TS 导出函数要传 self**：没标 `this: void` 的导出函数第一个参数是模块自身，写 `mod.fn(mod, ...)`
 - `script_reload` 会清空假人列表，但停不掉重载前开着的监视计时器，旧单位会继续刷日志、同一行打印多次。要干净数据就重启 Dota
