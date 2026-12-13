@@ -59,7 +59,7 @@ export class TidehunterAnchorSmashAwaken extends BaseAbility {
 
   onAttackLanded(event: ModifierAttackEvent): void {
     if (!event.attacker.HasModifier('modifier_tidehunter_anchor_smash_caster')) {
-      this.tryAutoCast();
+      this.tryAutoCast(event.target);
       return;
     }
 
@@ -68,7 +68,7 @@ export class TidehunterAnchorSmashAwaken extends BaseAbility {
     }
   }
 
-  private tryAutoCast(): void {
+  private tryAutoCast(target: CDOTA_BaseNPC): void {
     const hero = this.GetCaster();
     if (
       this.castFrame === GetFrameCount() ||
@@ -87,22 +87,22 @@ export class TidehunterAnchorSmashAwaken extends BaseAbility {
 
     const native = hero.FindAbilityByName(NATIVE);
     if (!native) return;
-    const radius = hero.Script_GetAttackRange() + native.GetSpecialValueFor('additional_range');
+    // The smash radius always covers attack range, so the attacked unit alone decides
+    // whether the cast can hit anything.
     const targetTypes = UnitTargetType.HERO + UnitTargetType.CREEP;
-    const targets = FindUnitsInRadius(
-      hero.GetTeamNumber(),
-      hero.GetAbsOrigin(),
-      undefined,
-      radius,
-      UnitTargetTeam.ENEMY,
-      native.GetSpecialValueFor('targets_buildings') > 0
-        ? targetTypes + UnitTargetType.BUILDING
-        : targetTypes,
-      UnitTargetFlags.NONE,
-      FindOrder.ANY,
-      false,
-    );
-    if (!targets.some((target) => target.GetUnitName() !== ROSHAN && !target.IsAttackImmune()))
+    if (
+      target.GetUnitName() === ROSHAN ||
+      target.IsAttackImmune() ||
+      UnitFilter(
+        target,
+        UnitTargetTeam.ENEMY,
+        native.GetSpecialValueFor('targets_buildings') > 0
+          ? targetTypes + UnitTargetType.BUILDING
+          : targetTypes,
+        UnitTargetFlags.NONE,
+        hero.GetTeamNumber(),
+      ) !== UnitFilterResult.SUCCESS
+    )
       return;
 
     this.UseResources(true, false, false, true);
