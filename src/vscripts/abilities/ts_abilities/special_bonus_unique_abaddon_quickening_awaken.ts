@@ -36,10 +36,24 @@ export class modifier_special_bonus_unique_abaddon_quickening_awaken extends Bas
 
   OnCreated(): void {
     if (!IsServer()) return;
+    this.applyQuickening();
+  }
 
+  DeclareFunctions(): ModifierFunction[] {
+    return [ModifierFunction.ON_RESPAWN];
+  }
+
+  // The native modifier is dropped on death while this one persists, so OnCreated never re-runs.
+  OnRespawn(event: ModifierUnitEvent): void {
+    if (event.unit !== this.GetParent()) return;
+    this.applyQuickening();
+  }
+
+  private applyQuickening(): void {
     const parent = this.GetParent();
     const ability = this.GetAbility();
     if (!ability || ability.IsNull()) return;
+    if (parent.HasModifier('modifier_abaddon_the_quickening')) return;
 
     parent.AddNewModifier(parent, ability, 'modifier_abaddon_the_quickening', {});
   }
