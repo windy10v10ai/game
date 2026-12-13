@@ -96,6 +96,13 @@ end)
 - Lua 脚本里调编译产物模块的方法用冒号，如 `require("modules.awaken.awaken-replacer"):applyAwakenByHero(h)`
 - 对英雄 `SetBaseMaxHealth` 会被后续的 `CalculateStatBonus` 冲掉，改最大生命后要重新读数核对
 - `npm run dota:check` 被转到后台时 Dota 可能成为孤儿进程，结束后用 `tasklist` 核对，按进程号关掉自己起的那个
+- timer 回调里不要 `return Timers:CreateTimer(...)`：返回值被当成下次间隔，报 `timers.lua` 的 `nextCall` 错误，之后整条 Timers 链停掉
+- 检查脚本里 `LinkLuaModifier` 不要指向检查脚本自己，引擎创建 modifier 时会重新执行这个文件。临时 modifier 放单独文件
+- `AddAbility` 英雄 KV 里不存在的天赋再 `SetLevel`，Dota 客户端直接崩溃
+- `RespawnHero` 后先 `RemoveModifierByName("modifier_fountain_invulnerability")` 才会受伤。不要移除被动技能自带的 modifier（如 `modifier_tidehunter_kraken_shell`），被动会整个失效
+- 要状态抗性来源时给目标 `AddItemByName("item_sange_and_yasha")`（`GetStatusResistance()` 为 0.16）。自写 Lua modifier 声明的状态抗性不计入 `GetStatusResistance()`
+- `ExecuteOrderFromTable` 紧接在另一次施法后下令会被吞，中间先 `Stop`、等 0.5 秒以上
+- `npm run dota:cmd` 加 `--all --settle <毫秒>` 才能看到脚本自己的 `print`
 - 跑完 Dota Tools 可能重新编译 `game/` 下的资源（如 `.vsndevts_c`），`git status` 出现无关改动时用 `git checkout -- <文件>` 还原
 
 ## 派子代理跑
