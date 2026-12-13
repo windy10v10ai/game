@@ -54,10 +54,6 @@ export class modifier_trigger_on_cast extends ButterflyPassiveModifier {
     });
   }
 
-  protected isBlockedAtCast(hero: CDOTA_BaseNPC): boolean {
-    return hero.IsStunned() || hero.IsSilenced();
-  }
-
   protected getPseudoRandomChannels(): [PseudoRandom, PseudoRandom] {
     return [PseudoRandom.CUSTOM_GAME_3, PseudoRandom.CUSTOM_GAME_4];
   }

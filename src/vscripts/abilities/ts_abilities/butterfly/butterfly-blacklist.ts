@@ -58,6 +58,10 @@ export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
   'brewmaster_drunken_brawler',
   'muerta_gunslinger',
   'mars_bulwark',
+  'lone_druid_true_form',
+  'dragon_knight_elder_dragon_form',
+  'chibi_monster',
+  'yukari_morph',
 
   // 改变英雄状态或打断攻击
   'brewmaster_primal_split',
@@ -83,6 +87,10 @@ export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
   'phoenix_supernova',
   'phoenix_icarus_dive',
   'phoenix_fire_spirits',
+  'troll_warlord_battle_trance',
+  'bex_howling_mass',
+  'meepo_petrify',
+  'pangolier_rollup',
 
   // 位移与冲刺：自动位移会把英雄带离玩家选好的位置
   'faceless_void_time_walk',
@@ -293,6 +301,9 @@ export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
   'chen_holy_persuasion',
   'kez_raptor_dance',
   'tidehunter_anchor_smash_awaken',
+  // 全图生效：夜幕与时间结界会让不在场的人类队友也被黑暗、冻结
+  'night_stalker_darkness',
+  'faceless_void_chronosphere',
 
   // 刷新与刷资源：免费放出等于白拿刷新、符、冷却缩减或魔法
   'arc_warden_scepter2',
