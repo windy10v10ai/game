@@ -1,0 +1,245 @@
+import { GetAbilityBehaviorBits, HasAbilityBehavior } from '../../../ai/action/cast-condition';
+import { getFullCastRange } from '../shared/auto-cast-ability';
+import {
+  AbilityDescriptor,
+  ButterflyTier,
+  CastKind,
+  CastPointStore,
+  ChainGuard,
+  executeFreeCast,
+  isCastableByButterfly,
+  isValidEnemyTarget,
+  orderEnemyCandidates,
+  PendingRestoreStore,
+  planTarget,
+  remainingCooldown,
+  TargetPlan,
+} from './butterfly-logic';
+
+/** 蝴蝶效应共用施放：挑技能、选目标、免费施放并还原，以及所有蝴蝶共用的防连锁标记。 */
+
+export const butterflyChainGuard = new ChainGuard();
+const pendingRestores = new PendingRestoreStore();
+const castPoints = new CastPointStore();
+
+// 放出后效果还要持续一段时间的技能：期间英雄仍受防连锁保护，冷却等效果结束再还原
+const LINGERING_ABILITY_SECONDS: Record<string, number> = {
+  juggernaut_omni_slash: 4,
+  ember_spirit_sleight_of_fist: 3,
+};
+const DEFAULT_LINGER_SECONDS = 0.1;
+// 施法距离为 0 的点目标技能找敌人与朝前方施放的距离
+const FALLBACK_SEARCH_RADIUS = 1200;
+const FALLBACK_FORWARD_DISTANCE = 600;
+
+export interface ButterflyTrigger {
+  /** 日志里的触发来源。 */
+  label: string;
+  /** 敌方技能优先瞄准的单位（攻击者、被攻击者、施法目标）。 */
+  unit?: CDOTA_BaseNPC;
+  /** 找不到敌人时点目标技能的落点。 */
+  point?: Vector;
+}
+
+export interface FreeCastResult {
+  ability: CDOTABaseAbility;
+  targetName: string;
+  /** 施放时英雄身上叠了几层蝴蝶施放，防连锁生效时恒为 1。 */
+  chainDepth: number;
+}
+
+function getCastKind(behavior: number): CastKind | undefined {
+  if (HasAbilityBehavior(behavior, AbilityBehavior.UNIT_TARGET)) return 'unit';
+  if (
+    HasAbilityBehavior(behavior, AbilityBehavior.POINT) ||
+    HasAbilityBehavior(behavior, AbilityBehavior.AOE)
+  ) {
+    return 'point';
+  }
+  if (HasAbilityBehavior(behavior, AbilityBehavior.NO_TARGET)) return 'no_target';
+  return undefined;
+}
+
+function describe(ability: CDOTABaseAbility, self: CDOTABaseAbility): AbilityDescriptor {
+  const behavior = GetAbilityBehaviorBits(ability);
+  return {
+    name: ability.GetAbilityName(),
+    level: ability.GetLevel(),
+    isSelf: ability === self,
+    isItem: ability.IsItem(),
+    isHidden: ability.IsHidden(),
+    isPassive: ability.IsPassive(),
+    isToggle: ability.IsToggle(),
+    isChannelled: HasAbilityBehavior(behavior, AbilityBehavior.CHANNELLED),
+    castKind: getCastKind(behavior),
+  };
+}
+
+export function collectCastableAbilities(
+  hero: CDOTA_BaseNPC,
+  butterfly: CDOTABaseAbility,
+): Record<ButterflyTier, CDOTABaseAbility[]> {
+  const result: Record<ButterflyTier, CDOTABaseAbility[]> = { ultimate: [], basic: [] };
+  for (let i = 0; i < hero.GetAbilityCount(); i++) {
+    const ability = hero.GetAbilityByIndex(i);
+    if (ability === undefined || !isCastableByButterfly(describe(ability, butterfly))) continue;
+    const tier = ability.GetAbilityType() === AbilityTypes.ULTIMATE ? 'ultimate' : 'basic';
+    result[tier].push(ability);
+  }
+  return result;
+}
+
+function piercesImmunity(ability: CDOTABaseAbility): boolean {
+  return (ability.GetAbilityTargetFlags() & UnitTargetFlags.MAGIC_IMMUNE_ENEMIES) !== 0;
+}
+
+function searchRange(hero: CDOTA_BaseNPC, ability: CDOTABaseAbility): number {
+  const range = getFullCastRange(hero, ability);
+  return range > 0 ? range : FALLBACK_SEARCH_RADIUS;
+}
+
+function resolveTarget(
+  hero: CDOTA_BaseNPC,
+  ability: CDOTABaseAbility,
+  trigger: ButterflyTrigger,
+): TargetPlan<CDOTA_BaseNPC> | undefined {
+  const behavior = GetAbilityBehaviorBits(ability);
+  const castKind = getCastKind(behavior);
+  if (castKind === undefined) return undefined;
+  const team = ability.GetAbilityTargetTeam();
+  const rules = {
+    castKind,
+    targetsEnemy: (team & UnitTargetTeam.ENEMY) !== 0,
+    targetsFriendly: (team & UnitTargetTeam.FRIENDLY) !== 0,
+    allowsPoint:
+      HasAbilityBehavior(behavior, AbilityBehavior.POINT) ||
+      HasAbilityBehavior(behavior, AbilityBehavior.AOE),
+  };
+  if (castKind === 'no_target' || (rules.targetsFriendly && !rules.targetsEnemy)) {
+    return planTarget(rules, hero, []);
+  }
+
+  const pierces = piercesImmunity(ability);
+  const heroTeam = hero.GetTeamNumber();
+  const isValid = (unit: CDOTA_BaseNPC) =>
+    !unit.IsNull() &&
+    isValidEnemyTarget(
+      {
+        isAlive: unit.IsAlive(),
+        isEnemy: unit.GetTeamNumber() !== heroTeam,
+        isInvulnerable: unit.IsInvulnerable(),
+        isDebuffImmune: unit.IsDebuffImmune(),
+      },
+      pierces,
+    );
+  const extraFlags = pierces ? UnitTargetFlags.MAGIC_IMMUNE_ENEMIES : UnitTargetFlags.NONE;
+  const nearby = FindUnitsInRadius(
+    heroTeam,
+    hero.GetAbsOrigin(),
+    undefined,
+    searchRange(hero, ability),
+    UnitTargetTeam.ENEMY,
+    UnitTargetType.HERO + UnitTargetType.BASIC,
+    UnitTargetFlags.FOW_VISIBLE + UnitTargetFlags.NO_INVIS + extraFlags,
+    FindOrder.CLOSEST,
+    false,
+  );
+  return planTarget(rules, hero, orderEnemyCandidates(trigger.unit, nearby, isValid));
+}
+
+function fallbackPoint(
+  hero: CDOTA_BaseNPC,
+  ability: CDOTABaseAbility,
+  trigger: ButterflyTrigger,
+): Vector {
+  if (trigger.point !== undefined) return trigger.point;
+  const range = getFullCastRange(hero, ability);
+  const distance = range > 0 ? range : FALLBACK_FORWARD_DISTANCE;
+  return hero.GetAbsOrigin().__add(hero.GetForwardVector().__mul(distance));
+}
+
+function castWithPlan(
+  hero: CDOTA_BaseNPC,
+  ability: CDOTABaseAbility,
+  plan: TargetPlan<CDOTA_BaseNPC>,
+  trigger: ButterflyTrigger,
+): void {
+  if (plan.type === 'unit') {
+    hero.SetCursorCastTarget(plan.unit);
+  } else if (plan.type === 'point') {
+    hero.SetCursorPosition(plan.unit.GetAbsOrigin());
+  } else if (plan.type === 'fallback_point') {
+    hero.SetCursorPosition(fallbackPoint(hero, ability, trigger));
+  }
+  hero.CastAbilityImmediately(ability, hero.GetPlayerOwnerID());
+  if (plan.type === 'unit') hero.SetCursorCastTarget(undefined);
+}
+
+function restoreCooldownAndCharges(
+  ability: CDOTABaseAbility,
+  abilityId: number,
+  token: number,
+): void {
+  const snapshot = pendingRestores.finish(abilityId, token);
+  if (snapshot === undefined || ability.IsNull()) return;
+  if (snapshot.charges !== undefined) {
+    ability.SetCurrentAbilityCharges(snapshot.charges);
+    return;
+  }
+  const remaining = remainingCooldown(snapshot.cooldownExpiry, GameRules.GetGameTime());
+  ability.EndCooldown();
+  if (remaining > 0) ability.StartCooldown(remaining);
+}
+
+function targetName(plan: TargetPlan<CDOTA_BaseNPC>): string {
+  if (plan.type === 'unit' || plan.type === 'point') return plan.unit.GetUnitName();
+  return plan.type === 'fallback_point' ? 'ground' : 'none';
+}
+
+/** 免费施放：不耗魔法、冷却与充能，前摇归零；找不到目标就不放，什么都不改。 */
+export function freeCast(
+  hero: CDOTA_BaseNPC,
+  ability: CDOTABaseAbility,
+  trigger: ButterflyTrigger,
+): FreeCastResult | undefined {
+  const abilityId = ability.GetEntityIndex();
+  const heroId = hero.GetEntityIndex();
+  const now = GameRules.GetGameTime();
+  const linger = LINGERING_ABILITY_SECONDS[ability.GetAbilityName()] ?? DEFAULT_LINGER_SECONDS;
+  let mana = 0;
+  let restoreToken = 0;
+  let chainDepth = 0;
+
+  const plan = executeFreeCast<TargetPlan<CDOTA_BaseNPC>>({
+    plan: () => resolveTarget(hero, ability, trigger),
+    override: () => {
+      mana = hero.GetMana();
+      const hasCharges = ability.GetMaxAbilityCharges(ability.GetLevel()) > 0;
+      restoreToken = pendingRestores.begin(abilityId, {
+        cooldownExpiry: now + ability.GetCooldownTimeRemaining(),
+        charges: hasCharges ? ability.GetCurrentAbilityCharges() : undefined,
+      }).token;
+      castPoints.capture(abilityId, ability.GetCastPoint());
+      ability.SetOverrideCastPoint(0);
+      ability.EndCooldown();
+      const manaCost = ability.GetManaCost(-1);
+      if (mana < manaCost) hero.GiveMana(manaCost - mana);
+    },
+    cast: (target) => {
+      butterflyChainGuard.run(heroId, now, linger, () => {
+        chainDepth = butterflyChainGuard.depth(heroId);
+        castWithPlan(hero, ability, target, trigger);
+      });
+    },
+    restoreNow: () => {
+      ability.SetOverrideCastPoint(castPoints.release(abilityId));
+      hero.SetMana(mana);
+    },
+    scheduleRestore: () => {
+      const token = restoreToken;
+      Timers.CreateTimer(linger, () => restoreCooldownAndCharges(ability, abilityId, token));
+    },
+  });
+  if (plan === undefined) return undefined;
+  return { ability, targetName: targetName(plan), chainDepth };
+}

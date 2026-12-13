@@ -3166,7 +3166,7 @@
 	"ability_trigger_on_cast"
 	{
 		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_cast"
+		"ScriptFile"                    "abilities/ts_abilities/butterfly/ability_trigger_on_cast"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"            "ability_trigger_on_cast"
 			"MaxLevel"              "5"
@@ -3207,7 +3207,7 @@
 	"ability_trigger_on_move"
 	{
 		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_move"
+		"ScriptFile"                    "abilities/ts_abilities/butterfly/ability_trigger_on_move"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"            "chengying"
 		"MaxLevel"                      "5"
@@ -3225,6 +3225,9 @@
 
 			// 基准距离
 			"base_distance"             "100"
+
+			// 触发后的内置冷却(秒)
+			"cooldown_duration"			"0.4"
 		}
 	}
 	//蝴蝶效应·绿莲
