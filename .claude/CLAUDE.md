@@ -108,7 +108,7 @@ Windy10v10AI：PVE Dota 2 自定义游戏，10v10 对战、AI 对手、技能抽
 
 - 工作位置：当前 checkout 有没有其他未提交改动或进行中的分支，在 worktree 改还是在主目录改（Dota 只加载主目录的 `game/`，要实机验证就在主目录）
 - PR 拆分与上线顺序：跨仓库（`../firebase`）时各开什么 PR、谁先合并部署，后上线的一方先上时会不会出错
-- 实机验证：要不要在 Dota Tools 实机验证、PR 要不要截图。要操作 Dota 窗口时在这一步起好 Dota 并申请授权，见 `dota-live-test`「后台操作与全屏操作分开授权」
+- 实机验证：要不要在 Dota Tools 实机验证、PR 要不要截图。要操作 Dota 窗口时，发这条确认消息的同一轮就起好 Dota 并调 `request_access`，不推到实测那一步，用户在场时一次点完，见 `dota-live-test`「后台操作与全屏操作分开授权」
 - 分工：哪些部分派 SubAgent（按「节约用量」），哪些留在主对话
 - 留给用户确认的事项：列出来，写进 PR 的 Checklist
 
