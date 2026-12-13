@@ -135,6 +135,11 @@ function piercesImmunity(ability: CDOTABaseAbility): boolean {
   return (ability.GetAbilityTargetFlags() & UnitTargetFlags.MAGIC_IMMUNE_ENEMIES) !== 0;
 }
 
+// 单位目标技能的目标类型不含小兵时，引擎只接受英雄，选了小兵会被拒绝
+function allowsCreeps(ability: CDOTABaseAbility): boolean {
+  return (ability.GetAbilityTargetType() & (UnitTargetType.BASIC + UnitTargetType.CREEP)) !== 0;
+}
+
 function searchRange(hero: CDOTA_BaseNPC, ability: CDOTABaseAbility): number {
   const range = getFullCastRange(hero, ability);
   return range > 0 ? range : FALLBACK_SEARCH_RADIUS;
@@ -163,8 +168,11 @@ function resolveTarget(
 
   const pierces = piercesImmunity(ability);
   const heroTeam = hero.GetTeamNumber();
+  const heroOnly = castKind === 'unit' && (ability.IsItem() || !allowsCreeps(ability));
+  const isHero = (unit: CDOTA_BaseNPC) => unit.IsHero();
   const isValid = (unit: CDOTA_BaseNPC) =>
     !unit.IsNull() &&
+    (!heroOnly || isHero(unit)) &&
     isValidEnemyTarget(
       {
         isAlive: unit.IsAlive(),
@@ -186,7 +194,7 @@ function resolveTarget(
     FindOrder.CLOSEST,
     false,
   );
-  return planTarget(rules, hero, orderEnemyCandidates(trigger.unit, nearby, isValid));
+  return planTarget(rules, hero, orderEnemyCandidates(trigger.unit, nearby, isValid, isHero));
 }
 
 function fallbackPoint(
@@ -247,8 +255,9 @@ export function freeCast(
   ability: CDOTABaseAbility,
   trigger: ButterflyTrigger,
 ): FreeCastResult | undefined {
-  // 被控或沉默时引擎也会拒绝手动施法，免费施放不该绕过
-  if (hero.IsStunned() || hero.IsSilenced() || hero.IsHexed()) return undefined;
+  // 被控时什么都放不了，沉默只禁技能，禁用物品（缴械类 mute）只禁物品，引擎手动施法同理
+  if (hero.IsStunned() || hero.IsHexed()) return undefined;
+  if (ability.IsItem() ? hero.IsMuted() : hero.IsSilenced()) return undefined;
   const abilityId = ability.GetEntityIndex();
   const heroId = hero.GetEntityIndex();
   const now = GameRules.GetGameTime();

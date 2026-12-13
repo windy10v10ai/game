@@ -104,6 +104,7 @@ const EXCLUDED_ABILITY_NAMES: string[] = [
   'void_spirit_astral_step',
   'void_spirit_dissimilate',
   'puck_illusory_orb',
+  'puck_waning_rift',
   'spirit_breaker_charge_of_darkness',
   'spirit_breaker_charge_of_darkness_awaken',
   'rattletrap_hookshot',

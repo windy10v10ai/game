@@ -272,6 +272,19 @@ describe('Butterfly target priority', () => {
     expect(planTarget(enemyRules, self, candidates)).toEqual({ type: 'unit', unit: source });
   });
 
+  it('puts heroes before other units while keeping distance order within each group', () => {
+    const creepNear = unit('creep_near');
+    const heroFar = unit('hero_far');
+    const heroFarther = unit('hero_farther');
+    const candidates = orderEnemyCandidates(
+      undefined,
+      [creepNear, heroFar, heroFarther],
+      (u) => isValidEnemyTarget(u, false),
+      (u) => u.name.startsWith('hero'),
+    );
+    expect(candidates.map((u) => u.name)).toEqual(['hero_far', 'hero_farther', 'creep_near']);
+  });
+
   it('falls back to the nearest valid enemy when the source is an ally or immune', () => {
     const ally = unit('ally', { isEnemy: false });
     const immune = unit('bkb', { isDebuffImmune: true });

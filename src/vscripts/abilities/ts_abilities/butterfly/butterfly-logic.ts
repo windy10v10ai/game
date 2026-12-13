@@ -283,17 +283,22 @@ export function isValidEnemyTarget(unit: TargetCandidateState, piercesImmunity: 
   return piercesImmunity || !unit.isDebuffImmune;
 }
 
-/** 触发来源排最前，其后是按距离排好的附近敌人，只留有效目标。 */
+/** 触发来源排最前，其后是按距离排好的附近敌人（英雄先于其他单位），只留有效目标。 */
 export function orderEnemyCandidates<T>(
   source: T | undefined,
   nearby: T[],
   isValid: (unit: T) => boolean,
+  isHero: (unit: T) => boolean = () => false,
 ): T[] {
   const ordered: T[] = [];
   if (source !== undefined && isValid(source)) ordered.push(source);
+  const others: T[] = [];
   for (const unit of nearby) {
-    if (unit !== source && isValid(unit)) ordered.push(unit);
+    if (unit === source || !isValid(unit)) continue;
+    if (isHero(unit)) ordered.push(unit);
+    else others.push(unit);
   }
+  for (const unit of others) ordered.push(unit);
   return ordered;
 }
 
