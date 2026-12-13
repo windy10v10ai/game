@@ -2,6 +2,8 @@
 
 /** 施放后英雄状态会被打乱、或必须由玩家掌握时机的技能，按类别分组。 */
 export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
+  // 紫啸是主动蝴蝶，被动蝴蝶免费放出它会凭空多开一段狂放窗口
+  'ability_trigger_on_active',
   // 地图交互：占点、神灯、双子门、采果、传送等不是英雄技能
   'ability_capture',
   'ability_lamp_use',
