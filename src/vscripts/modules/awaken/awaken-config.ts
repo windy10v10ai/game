@@ -23,11 +23,6 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
   // 潮汐猎人 觉醒
   {
     heroName: 'npc_dota_hero_tidehunter',
-    newAbility: 'special_bonus_unique_tidehunter_upgrade',
-    newLevel: 1,
-  },
-  {
-    heroName: 'npc_dota_hero_tidehunter',
     targetAbility: 'tidehunter_anchor_smash',
     keepOriginal: true,
     newAbility: 'tidehunter_anchor_smash_awaken',

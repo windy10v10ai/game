@@ -11,10 +11,28 @@ import {
 const NATIVE = 'tidehunter_anchor_smash';
 const WRAPPER = 'tidehunter_anchor_smash_awaken';
 const FISH = 'item_tidehunter_fish';
+const ROSHAN = 'npc_dota_roshan';
 
 @registerAbility(WRAPPER)
 export class TidehunterAnchorSmashAwaken extends BaseAbility {
   private castFrame?: number;
+  private smashHits?: Map<EntityIndex, CDOTA_BaseNPC>;
+
+  Spawn(): void {
+    if (!IsServer()) return;
+    // The intrinsic modifier would wait for the first skill point.
+    this.SetContextThink(
+      'attach_awaken_modifier',
+      () => {
+        const hero = this.GetCaster();
+        if (hero && !hero.HasModifier(modifier_tidehunter_awaken.name)) {
+          modifier_tidehunter_awaken.apply(hero, hero, this);
+        }
+        return undefined;
+      },
+      0,
+    );
+  }
 
   OnUpgrade(): void {
     if (!IsServer()) return;
@@ -23,11 +41,34 @@ export class TidehunterAnchorSmashAwaken extends BaseAbility {
   }
 
   OnSpellStart(): void {
+    const hero = this.GetCaster();
+    const native = hero.FindAbilityByName(NATIVE);
+    if (!native) return;
+
     this.castFrame = GetFrameCount();
-    this.GetCaster().FindAbilityByName(NATIVE)?.OnSpellStart();
+    const hits = new Map<EntityIndex, CDOTA_BaseNPC>();
+    this.smashHits = hits;
+    try {
+      native.OnSpellStart();
+    } finally {
+      this.smashHits = undefined;
+    }
+    // Gush damage can trigger reactive effects, so resolve it outside the smash.
+    for (const target of hits.values()) applyGush(hero, target);
   }
 
-  tryAutoCast(): void {
+  onAttackLanded(event: ModifierAttackEvent): void {
+    if (!event.attacker.HasModifier('modifier_tidehunter_anchor_smash_caster')) {
+      this.tryAutoCast();
+      return;
+    }
+
+    if (this.smashHits && ((event.damage_flags ?? 0) & DamageFlag.REFLECTION) === 0) {
+      this.smashHits.set(event.target.entindex(), event.target);
+    }
+  }
+
+  private tryAutoCast(): void {
     const hero = this.GetCaster();
     if (
       this.castFrame === GetFrameCount() ||
@@ -44,16 +85,28 @@ export class TidehunterAnchorSmashAwaken extends BaseAbility {
     )
       return;
 
-    this.castFrame = GetFrameCount();
+    const native = hero.FindAbilityByName(NATIVE);
+    if (!native) return;
+    const radius = hero.Script_GetAttackRange() + native.GetSpecialValueFor('additional_range');
+    const targetTypes = UnitTargetType.HERO + UnitTargetType.BASIC;
+    const targets = FindUnitsInRadius(
+      hero.GetTeamNumber(),
+      hero.GetAbsOrigin(),
+      undefined,
+      radius,
+      UnitTargetTeam.ENEMY,
+      native.GetSpecialValueFor('targets_buildings') > 0
+        ? targetTypes + UnitTargetType.BUILDING
+        : targetTypes,
+      UnitTargetFlags.MAGIC_IMMUNE_ENEMIES,
+      FindOrder.ANY,
+      false,
+    );
+    if (!targets.some((target) => target.GetUnitName() !== ROSHAN && !target.IsAttackImmune()))
+      return;
+
     this.UseResources(true, false, false, true);
     this.OnSpellStart();
-  }
-}
-
-@registerAbility('special_bonus_unique_tidehunter_upgrade')
-export class TidehunterUpgrade extends BaseAbility {
-  GetIntrinsicModifierName(): string {
-    return modifier_tidehunter_awaken.name;
   }
 }
 
@@ -62,6 +115,7 @@ function applyGush(hero: CDOTA_BaseNPC, target: CDOTA_BaseNPC): void {
   if (
     !gush ||
     gush.GetLevel() === 0 ||
+    target.IsNull() ||
     !target.IsAlive() ||
     target.IsBuilding() ||
     target.IsOther()
@@ -84,7 +138,7 @@ function applyGush(hero: CDOTA_BaseNPC, target: CDOTA_BaseNPC): void {
 }
 
 function catchChanceKey(target: CDOTA_BaseNPC): string | undefined {
-  if (target.GetUnitName() === 'npc_dota_roshan') return 'epic_chance';
+  if (target.GetUnitName() === ROSHAN) return 'epic_chance';
   if (!target.IsCreep() || target.IsSummoned() || target.IsDominated() || target.IsCreepHero())
     return undefined;
   if (target.IsNeutralUnitType()) return target.IsAncient() ? 'epic_chance' : 'neutral_chance';
@@ -122,26 +176,16 @@ export class modifier_tidehunter_awaken extends BaseModifier {
     const hero = this.GetParent();
     if (hero.IsClone() || hero.IsTempestDouble() || !hero.IsRealHero()) return;
 
+    const smash = this.GetAbility() as TidehunterAnchorSmashAwaken | undefined;
+    if (!smash) return;
     ModifierEventHub.RegisterAttackLandedByAttacker(hero, this, (event) => {
-      // Both Smash and Stifling Dagger bypass the attack cooldown. Only Smash has this marker.
-      const swing = hero.FindModifierByName('modifier_tidehunter_anchor_smash_caster') as
-        | (CDOTA_Buff & { gushHits?: Record<number, boolean> })
-        | undefined;
-      if (swing) {
-        const hits = (swing.gushHits ??= {});
-        const index = event.target.entindex();
-        if (hits[index]) return;
-        hits[index] = true;
-        applyGush(hero, event.target);
-      } else {
-        const smash = hero.FindAbilityByName(WRAPPER) as TidehunterAnchorSmashAwaken | undefined;
-        smash?.tryAutoCast();
-      }
+      smash.onAttackLanded(event);
     });
 
     // Drops made before awakening have already sent their spawn event.
-    for (const fish of Entities.FindAllByClassname(FISH) as CDOTA_Item[]) {
-      if (fish.GetPurchaser() === hero && fish.GetContainer()) consumeFish(hero, fish);
+    for (const drop of Entities.FindAllByClassname('dota_item_drop') as CDOTA_Item_Physical[]) {
+      const item = drop.GetContainedItem();
+      if (item && item.GetName() === FISH && item.GetPurchaser() === hero) consumeFish(hero, item);
     }
 
     this.spawned = ListenToGameEvent(
@@ -172,8 +216,7 @@ export class modifier_tidehunter_awaken extends BaseModifier {
         const victim = EntIndexToHScript(event.entindex_killed) as CDOTA_BaseNPC | undefined;
         if (!victim || victim.GetTeamNumber() === hero.GetTeamNumber()) return;
         const key = catchChanceKey(victim);
-        const ability = this.GetAbility();
-        if (!key || !ability || !RollPercentage(ability.GetSpecialValueFor(key))) return;
+        if (!key || !RollPercentage(smash.GetLevelSpecialValueFor(key, 0))) return;
         // Fish binds to the hero at creation. A controller or nil silently prevents consumption.
         const fish = CreateItem(FISH, hero as unknown as CDOTAPlayerController, hero);
         if (fish) consumeFish(hero, fish);

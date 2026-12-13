@@ -47,30 +47,14 @@
 				"value"									"0"
 				"special_bonus_unique_tidehunter_10"	"+50"
 			}
-			"smash_on_attack"
-			{
-				"special_bonus_unique_tidehunter_8"		"1"
-			}
+			"creep_chance"						"5"
+			"neutral_chance"						"5"
+			"epic_chance"						"10"
 			"additional_range"
 			{
 				"value"									"225"
 				"affected_by_aoe_increase"				"1"
 			}
-		}
-	}
-
-	"special_bonus_unique_tidehunter_upgrade"
-	{
-		"BaseClass"						"ability_lua"
-		"ScriptFile"					"abilities/ts_abilities/tidehunter_anchor_smash_awaken"
-		"AbilityTextureName"			"tidehunter_leviathans_catch"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
-		"MaxLevel"						"1"
-		"AbilityValues"
-		{
-			"creep_chance"				"5"
-			"neutral_chance"			"5"
-			"epic_chance"				"10"
 		}
 	}
 
