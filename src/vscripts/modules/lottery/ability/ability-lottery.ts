@@ -446,10 +446,7 @@ export class AbilityLottery {
     }
     if (oldAbility) {
       const abilityPoints = oldAbility.GetLevel();
-      hero.RemoveAbilityByHandle(oldAbility);
-      if (abilityPoints > 0) {
-        hero.SetAbilityPoints(hero.GetAbilityPoints() + abilityPoints);
-      }
+      AbilityLotteryHelper.removeAbility(hero, oldAbility);
       print(
         '[Lottery] Removed ability: ' +
           pickedAbilityName +

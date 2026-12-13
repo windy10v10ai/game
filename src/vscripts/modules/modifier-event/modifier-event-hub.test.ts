@@ -96,3 +96,38 @@ describe('ModifierEventHub damage by victim', () => {
     expect(removedListeners).toBe(1);
   });
 });
+
+describe('ModifierEventHub attack landed', () => {
+  const golden = fakeUnit(11);
+  const enemy = fakeUnit(12);
+
+  function attackEvent(attacker: CDOTA_BaseNPC, target: CDOTA_BaseNPC) {
+    return { attacker, target } as unknown as ModifierAttackEvent;
+  }
+
+  it('dispatches by target only to the unit that was hit', () => {
+    const owner = {};
+    const received: ModifierAttackEvent[] = [];
+    hub.RegisterAttackLandedByTarget(golden, owner, (event) => received.push(event));
+
+    hub.DispatchAttackLanded(attackEvent(enemy, golden));
+    hub.DispatchAttackLanded(attackEvent(golden, enemy));
+
+    expect(received).toHaveLength(1);
+    hub.UnregisterAttackLandedByTarget(golden, owner);
+  });
+
+  it('shares one listener with the attacker channel until both are empty', () => {
+    const targetOwner = {};
+    const attackerOwner = {};
+    hub.RegisterAttackLandedByAttacker(enemy, attackerOwner, () => undefined);
+    hub.RegisterAttackLandedByTarget(golden, targetOwner, () => undefined);
+    expect(spawnedListeners).toBe(1);
+
+    hub.UnregisterAttackLandedByAttacker(enemy, attackerOwner);
+    expect(removedListeners).toBe(0);
+
+    hub.UnregisterAttackLandedByTarget(golden, targetOwner);
+    expect(removedListeners).toBe(1);
+  });
+});

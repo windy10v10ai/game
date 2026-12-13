@@ -219,17 +219,7 @@ export class PassiveTomeLottery {
 
     const ability = hero.FindAbilityByName(name);
     if (ability) {
-      const level = ability.GetLevel();
-      // 先销毁该技能产生的全部 modifier，避免 RemoveAbility 后法球、光环等效果残留
-      for (const modifier of hero.FindAllModifiers()) {
-        if (modifier.GetAbility()?.GetAbilityName() === name) {
-          modifier.Destroy();
-        }
-      }
-      hero.RemoveAbility(name);
-      if (level > 0) {
-        hero.SetAbilityPoints(hero.GetAbilityPoints() + level);
-      }
+      AbilityLotteryHelper.removeAbility(hero, ability);
     }
     owned.splice(index, 1);
     this.usageCount.set(playerId, Math.max(0, (this.usageCount.get(playerId) ?? 0) - 1));
