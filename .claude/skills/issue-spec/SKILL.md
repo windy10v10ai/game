@@ -25,7 +25,7 @@ description: 和用户一起给某个 issue 定 spec，写成 issue 正文（背
 
 读 issue 正文、评论、关联的 issue / PR，再读相关代码，读到能说清「现在是什么样、要改成什么样」为止。
 
-判断是否适合交给 agent（标准见 `agent-issue.md`「适合交给 agent 的 issue」）。原因不明但再现步骤写得出来的算适合，第 3 步写「步骤」并在定位后设停点。要做设计取舍或评估、写不出固定步骤的不适合，告诉用户原因，打 `L4-investigate`，留给用户在场时用最强档模型做。其中能写成固定步骤的测量或验证，和用户商量拆成子 issue（见 `agent-issue.md`「从 L4 拆出测量子 issue」），子 issue 按本 skill 从第 2 步定 spec，父 issue 到此结束。
+玩家报的问题先按 `.claude/references/fix-or-not.md` 判断该不该修。判断是否适合交给 agent（标准见 `agent-issue.md`「适合交给 agent 的 issue」）。原因不明但再现步骤写得出来的算适合，第 3 步写「步骤」并在定位后设停点。要做设计取舍或评估、写不出固定步骤的不适合，告诉用户原因，打 `L4-investigate`，留给用户在场时在主对话做。其中能写成固定步骤的测量或验证，和用户商量拆成子 issue（见 `agent-issue.md`「从 L4 拆出测量子 issue」），子 issue 按本 skill 从第 2 步定 spec，父 issue 到此结束。
 
 完成条件：能用一两句话复述目标，并已判断适合交给 agent。
 
@@ -34,7 +34,7 @@ description: 和用户一起给某个 issue 定 spec，写成 issue 正文（背
 一次只谈一个问题。按问题的复杂度选载体：
 
 - **简单的选择题**（2–3 个选法、一句话能说清）：用 `AskUserQuestion`，标出推荐
-- **复杂的问题**（要看数据流、多层改动、几个方案要对比、数值表、界面布局、流程分支）：不用文字来回问，用 `Artifact` 工具发布一页 HTML 和用户谈，页面里画流程图、方案对比表、改动前后对比，边谈边改。页面排版先读 `artifact-design` skill
+- **复杂的问题**（要看数据流、多层改动、几个方案要对比、数值表、界面布局、流程分支）：不用文字来回问，用 `Artifact` 工具发布一页 HTML 和用户谈，页面里画流程图、方案对比表、改动前后对比，边谈边改。页面排版先读 artifact 服务 `guide` 的 design 主题
 
 谈的内容重点：
 
@@ -45,7 +45,7 @@ description: 和用户一起给某个 issue 定 spec，写成 issue 正文（背
 - 要补哪些 jest 用例
 - 目标能否拆成几条互不依赖的小项，让 agent 卡在一条时能跳过它继续做别的
 - 方案依赖的引擎行为或读数：还没实测过的，打 `agent-todo` 前先跑探针；用户不在跑不了或太久的，定好不成立时走哪条后备
-- 实机环境跑不通时怎么判，以及哪些项要用户试玩（发版前写进 release PR 的 Checklist）
+- 实机环境跑不通时怎么判，以及哪些项要用户试玩（记进功能 PR 的「发版前」）
 - **要不要写 Release Note**：必问，用 `AskUserQuestion` 让用户选（写入功能 PR 并合并进聚合 release PR / 仅写入功能 PR / 不写），不自行判定。选写的，草稿放进当前 release PR 的版本块里通读（规则见 `release-note`「写条目」），和用户对到定稿
 - 缺的字段值（Type、Priority、Effort）：按 issue 内容给建议值，和上面的问题一起问
 
@@ -90,11 +90,11 @@ gh issue edit <n> -R windy10v10ai/game --add-label agent-todo --add-label <L1-co
 用户要收拾 `issue-autorun` 的结果时：
 
 - **`agent-done`，PR 还开着**：读 PR 正文的「等你处理」，逐条和用户过。「待你决定」的谈定后直接在该 PR 分支上补改，或写进「要求」另起一轮
-- **release PR 的 Checklist**：逐条和用户过。不满意的在新分支上改，或写进新 issue
+- **已合并 PR 的「发版前」**：逐条和用户过，确认的在该 PR 里勾掉。不满意的在新分支上改，或写进新 issue
 - **`agent-block`**：读 issue 下 agent 的留言。第一句是 `卡住：` 的，按第 2 步补齐缺的信息，更新正文后把标签换回 `agent-todo`。第一句是 `⏸ 停点：` 的，和用户过一遍留言里的结论，需要时调整后面的步骤，确认后直接换回 `agent-todo`
 
 ```bash
 gh issue edit <n> -R windy10v10ai/game --remove-label agent-block --add-label agent-todo
 ```
 
-完成条件：「等你处理」和 Checklist 的每一条都已勾掉或转成新的正文要求。
+完成条件：「等你处理」的每一条都已勾掉或转成新的正文要求。

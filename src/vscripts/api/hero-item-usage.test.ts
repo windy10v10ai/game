@@ -26,7 +26,7 @@ describe('splitHeroItemUsage', () => {
   };
 
   beforeAll(() => {
-    Object.assign(globalThis, { json: { encode: JSON.stringify } });
+    Object.assign(globalThis, { json: { encode: JSON.stringify }, RandomInt: () => 0 });
   });
 
   it('preserves all items and bot identity across requests within the full URL budget', () => {

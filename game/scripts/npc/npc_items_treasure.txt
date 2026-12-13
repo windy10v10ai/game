@@ -18,6 +18,7 @@
 		"ItemSellable"					"0"
 		"ItemStackable"					"1"
 		"ItemPermanent"					"0"
+		"ItemCanBeUsedWithoutInventory"	"1"
 		"ItemInitialCharges"			"5"
 		"IsTempestDoubleClonable"		"0"
 		"SpeciallyBannedFromNeutralSlot"	"1"
@@ -80,6 +81,7 @@
 		"ItemSellable"					"0"
 		"ItemStackable"					"1"
 		"ItemPermanent"					"0"
+		"ItemCanBeUsedWithoutInventory"	"1"
 		"ItemInitialCharges"			"5"
 		"IsTempestDoubleClonable"		"0"
 		"SpeciallyBannedFromNeutralSlot"	"1"
@@ -148,7 +150,7 @@
 
 		"AbilityValues"
 		{
-			"hp_regen"					"76"
+			"hp_regen"					"37.6"
 			"replenish_amount"			"80000"
 		}
 	}
@@ -175,8 +177,8 @@
 		"AbilityValues"
 		{
 			"mana_regen"				"37.6"
-			"magic_damage_block"		"80000"
-			"min_damage"				"800"
+			"magic_damage_block"		"8000"
+			"min_damage"				"80"
 			"initial_charges"			"50"
 		}
 	}
@@ -238,6 +240,7 @@
 		"ItemStackable"					"0"
 		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
 		"ItemPermanent"					"0"
+		"ItemCanBeUsedWithoutInventory"	"1"
 		"ItemInitialCharges"			"5"
 		"ItemDisplayCharges"			"1"
 		"ItemRequiresCharges"			"1"
@@ -428,6 +431,7 @@
 		"ItemDroppable"					"1"
 		"ItemKillable"					"0"
 		"ItemPermanent"					"0"
+		"ItemCanBeUsedWithoutInventory"	"1"
 		"ItemStackable"					"0"
 		"ItemInitialCharges"			"1"
 		"ItemQuality"					"consumable"

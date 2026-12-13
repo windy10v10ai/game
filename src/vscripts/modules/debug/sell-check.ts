@@ -434,16 +434,9 @@ if (!player) {
                 checkAttackItem(
                   player,
                   enemy,
-                  'item_heavens_halberd_v2',
-                  'modifier_heavens_halberd_debuff',
-                  () =>
-                    checkAttackItem(
-                      player,
-                      enemy,
-                      'item_six_paths_reincarnation_gun',
-                      'modifier_item_six_paths_reincarnation_gun_debuff',
-                      () => out('done'),
-                    ),
+                  'item_six_paths_reincarnation_gun',
+                  'modifier_item_six_paths_reincarnation_gun_debuff',
+                  () => out('done'),
                 ),
               ),
             ),

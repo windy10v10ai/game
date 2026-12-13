@@ -1,4 +1,5 @@
 import { GamePresetCustomOptions, PlayerInfoDto, PointInfoDto } from '../vscripts/api/player';
+import { CheckInBoardNetTableEntry } from './dto/check-in-board';
 import { DailyTaskNetTableEntry, TaskCandidateDto } from './dto/daily-task';
 import { LotteryDto } from './dto/lottery';
 import { LotteryStatusDto } from './dto/lottery-status';
@@ -138,6 +139,10 @@ declare global {
     // 这里只推每秒会变的当前值；taskId 不用于展示，只用于对齐数值归属，防止改选任务瞬间数字串号
     daily_task_progress: {
       [playerId: string]: { taskId: string; value: number };
+    };
+    // 游戏内签到板：读取状态、本次签到状态与签到板内容，key = playerId，只在玩家打开签到界面后才有
+    check_in_board: {
+      [playerId: string]: CheckInBoardNetTableEntry;
     };
   }
 }

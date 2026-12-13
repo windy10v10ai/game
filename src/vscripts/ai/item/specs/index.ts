@@ -14,7 +14,6 @@ import { SPECS as crimsonGuard } from './item_crimson_guard';
 import { SPECS as dagon } from './item_dagon';
 import { SPECS as draculaMask } from './item_dracula_mask';
 import { SPECS as etherealBlade } from './item_ethereal_blade';
-import { SPECS as forbiddenBlade } from './item_forbidden_blade';
 import { SPECS as forbiddenStaff } from './item_forbidden_staff';
 import { SPECS as forceFieldUltra } from './item_force_field_ultra';
 import { SPECS as forceStaff } from './item_force_staff';
@@ -23,7 +22,7 @@ import { SPECS as gungir2 } from './item_gungir_2';
 import { SPECS as handOfGroup } from './item_hand_of_group';
 import { SPECS as hawkeyeFighter } from './item_hawkeye_fighter';
 import { SPECS as hawkeyeTurret } from './item_hawkeye_turret';
-import { SPECS as heavensHalberdV2 } from './item_heavens_halberd_v2';
+import { SPECS as heavensHalberd } from './item_heavens_halberd';
 import { SPECS as holyLocket } from './item_holy_locket';
 import { SPECS as hurricanePike2 } from './item_hurricane_pike_2';
 import { SPECS as insightArmor } from './item_insight_armor';
@@ -40,7 +39,6 @@ import { SPECS as rodOfAtos } from './item_rod_of_atos';
 import { SPECS as saintOrb } from './item_saint_orb';
 import { SPECS as satanic2 } from './item_satanic_2';
 import { SPECS as shadowImpact } from './item_shadow_impact';
-import { SPECS as shadowJudgment } from './item_shadow_judgment';
 import { SPECS as sheepstick } from './item_sheepstick';
 import { SPECS as shivasGuard2 } from './item_shivas_guard_2';
 import { SPECS as sixPathsReincarnationGun } from './item_six_paths_reincarnation_gun';
@@ -49,6 +47,7 @@ import { SPECS as solarCrest } from './item_solar_crest';
 import { SPECS as soulRing } from './item_soul_ring';
 import { SPECS as undyingHeart } from './item_undying_heart';
 import { SPECS as veilOfDiscord } from './item_veil_of_discord';
+import { SPECS as warLament } from './item_war_lament';
 import { SPECS as waspCallous } from './item_wasp_callous';
 
 /**
@@ -101,21 +100,18 @@ export function registerItemSpecs(): void {
   ItemRegistry.registerAll(mekansm);
   ItemRegistry.registerAll(arcaneBoots);
 
-  // B4：特殊条件
-  ItemRegistry.registerAll(heavensHalberdV2);
-
   // C：对敌英雄控制类（跳过已被控目标）
   ItemRegistry.registerAll(sheepstick);
   ItemRegistry.registerAll(abyssalBladeV2);
+  ItemRegistry.registerAll(warLament);
+  ItemRegistry.registerAll(heavensHalberd);
   ItemRegistry.registerAll(rodOfAtos);
 
   // D：对敌英雄伤害类（不检控制）
   ItemRegistry.registerAll(blueFantasy);
   ItemRegistry.registerAll(dagon);
   ItemRegistry.registerAll(etherealBlade);
-  ItemRegistry.registerAll(shadowJudgment);
   ItemRegistry.registerAll(shadowImpact);
-  ItemRegistry.registerAll(forbiddenBlade);
   ItemRegistry.registerAll(hurricanePike2);
 
   // E：对友方治疗

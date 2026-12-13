@@ -1,3 +1,5 @@
+import { CheckInBoardDto } from '../../common/dto/check-in-board';
+
 export enum MemberLevel {
   NORMAL = 1,
   PREMIUM = 2,
@@ -103,6 +105,8 @@ export class PlayerInfoDto {
   statsLifetime?: PlayerStatsLifetimeDto;
   // 仅请求带 include=heroAwakening 时才会出现
   awakenedHeroes?: string[];
+  // 仅请求带 include=checkInBoard 或签到响应才有，写进 player_table 前要先清掉
+  checkInBoard?: CheckInBoardDto;
 }
 
 // Backward-compatible alias for existing imports.

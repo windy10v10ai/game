@@ -1,6 +1,6 @@
 # 取资料：更新日志与参考快照
 
-两件事都派最便宜档，可并行。`docs/reference/` 被 gitignore，快照只在本机，不入库。
+两件事都派子代理，可并行。`docs/reference/` 被 gitignore，快照只在本机，不入库。
 
 ## 1. 更新日志
 

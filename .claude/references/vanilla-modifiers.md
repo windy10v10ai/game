@@ -21,7 +21,7 @@
 caster:AddNewModifier(caster, ability, "modifier_item_devastator", {})
 ```
 
-传进去的 `ability` 决定这个 modifier 读谁的 `AbilityValues`——**这就是「连属性一起复用」的来源**，也是同名字段双倍的来源。字段规则见 SKILL.md 第一步。
+传进去的 `ability` 决定这个 modifier 读谁的 `AbilityValues`——**这就是「连属性一起复用」的来源**，也是同名字段双倍的来源。字段规则见 `custom-item` 第 1 步「先查复用」。
 
 **来源直接传自己的技能或物品，不要 `CreateItem` 造隐藏的原版物品**：数值由传入 `ability` 的 `AbilityValues` 提供，在自己的 KV 里按原版字段名写好即可（如觉醒魔免 `awaken-magic-immunity.ts` 传觉醒技能本身）。用隐藏原版物品当来源时，部分原版 modifier 不生效，容易误判成「原版 modifier 只能在物品栏用」。
 
@@ -41,7 +41,7 @@ caster:AddNewModifier(caster, ability, "modifier_item_devastator", {})
 | `modifier_rooted` | 禁锢 | `duration` | `event-npc-spawned.ts` |
 | `modifier_silence` | 沉默 | `duration` | `Debug.ts` |
 | `modifier_invulnerable` | 无敌 | `duration` | `primal_split.lua` |
-| `modifier_knockback` | 击退位移 | 需传位移参数表（距离/高度/时长） | `item_heavens_halberd_v2.ts`、`liu_kick.lua` |
+| `modifier_knockback` | 击退位移 | 需传位移参数表（距离/高度/时长） | `liu_kick.lua` |
 | `modifier_kill` | 到期杀死宿主 | `duration` | 给眼位/召唤物设寿命，`ability_ward_observer_slot.ts` |
 | `modifier_black_king_bar_immune` | 魔免（BKB） | `duration` | `item_beast_shield` KV、`awaken-magic-immunity.ts` |
 | `modifier_fountain_glyph` | 防御符文 | `duration` | `event-npc-spawned.ts` |
@@ -60,11 +60,14 @@ caster:AddNewModifier(caster, ability, "modifier_item_devastator", {})
 | `modifier_item_desolator` | 黯灭 | 攻击减甲 + 属性 | `item_hawkeye_turret`、`item_magic_sword` |
 | `modifier_item_devastator` | 圣斧 | 智力转伤害 / 减魔抗 + 属性 | `item_magic_crit_blade` |
 | `modifier_item_eternal_shroud` | 永世法衣 | 法伤转魔法 + 属性 | `item_beast_shield` |
+| `modifier_item_disperser` | 散魂剑 | 攻击燃魔并造成等量伤害 + 属性，读 `feedback_mana_burn` / `damage_per_burn` / `bonus_agility` / `bonus_intellect` / `bonus_damage`，多份不叠加燃魔 | `item_blue_fantasy` |
+| `modifier_item_abyssal_blade` | 深渊之刃 | 概率眩晕 + 属性，读 `bash_chance_melee` / `bash_chance_ranged` / `bash_duration` / `bash_cooldown` / `bonus_chance_damage` / `bonus_strength` / `bonus_agility` / `bonus_damage`，对斯拉达、裂魂人、虚空假面这类自带击晕的英雄不触发 | `item_abyssal_blade_v2` |
+| `modifier_item_skypiercer` | 破天之矛 | 属性 + 减速抗性 + 附近有敌方英雄时来源物品冷却加快，读 `bonus_strength` / `bonus_armor` / `bonus_health_regen` / `bonus_evasion` / `slow_resistance` / `hp_regen_amp` / `close_radius` / `buff_cooldown_acceleration_pct`，只认带玩家 ID 的真实英雄，多份不叠加 | 暂无 |
 | `modifier_item_gungir` | 缚灵索 | 攻击触发群体禁锢 + 属性 | `item_forbidden_staff` |
 | `modifier_item_angels_demise` | 绝刃 | 被动本体 | `item_shadow_impact` |
-| `modifier_item_angels_demise_slow` / `_break` | 绝刃 | 减速 / 破坏（带 `duration`） | `item_shadow_impact` |
+| `modifier_item_angels_demise_slow` / `_break` | 绝刃 | 减速 / 破坏（带 `duration`）。`_break` 的来源必须是 `item_angels_demise` 或 `item_shadow_impact`，传其他物品返回 nil | `item_shadow_impact` |
 | `modifier_item_lotus_orb_active` | 清莲宝珠 | 反弹指向性法术（带 `duration`） | `item_saint_orb.ts`、`item_beast_armor` |
-| `modifier_heavens_halberd_debuff` | 天堂之戟 | 缴械（带 `duration`） | `item_heavens_halberd_v2.ts` |
+| `modifier_heavens_halberd_debuff` | 天堂之戟 | 缴械（带 `duration`） | `item_war_lament.lua` |
 | `modifier_item_force_staff_motion` | 原力法杖 | 直线位移（带 `duration`） | `item_force_staff` |
 | `modifier_item_swift_blink_buff` | 迅疾闪光 | 攻速/移速增益 | `item_jump_jump_jump` |
 | `modifier_item_overwhelming_blink_debuff` | 盛势闪光 | 减速（带 `duration`） | `item_jump_jump_jump` |
@@ -81,6 +84,10 @@ caster:AddNewModifier(caster, ability, "modifier_item_devastator", {})
 | `modifier_item_ward_true_sight` | 岗哨守卫 | 真视 | `ability_ward_sentry_slot.ts` |
 
 **当永久属性用之前先确认能和其他来源并存**：`modifier_item_arcane_blink_buff`（秘奥闪光的施法与蓝耗增益）每个单位只有一份，再次 `AddNewModifier` 会接管已有实例的来源与时长，永久挂上后被跳跳跳主动顶成限时、过期即消失（已实测），不能当永久属性用。中立强化 modifier（`_mystical`、`_brawny` 等）不受此限，但不是零开销：20 个实例在伤害密集场景各约 +1 ms/tick（实测），只为一项小属性挂时先权衡。减速抗性只能借 `modifier_item_enhancement_brawny`（读 `slow_resist`），开销同量级
+
+## 原版物品 modifier 与吞噬类效果
+
+原版**物品** modifier（`modifier_item_*`，常见于把原版物品当合成材料、在 `OnCreated` 里 `AddNewModifier`）不在此列：它带上该物品的全部被动逻辑，有的在每次伤害结算里很贵（`modifier_item_eternal_shroud`、`modifier_item_devastator` 单个实例比空 Lua modifier 贵十倍以上，实测见 issue #2468）。只想要属性时用 KV `Properties`，要挂整件原版物品 modifier 先按 `.claude/skills/dota-live-test/references/perf-bench.md` 测。挂原版 modifier 的物品本身用 `item_datadriven`：`item_lua` 物品挂上后持有者挨打明显变贵（见 `custom-item` skill「选模式」）。原版吞噬类 modifier 不能直接 `AddNewModifier`：`modifier_item_moon_shard_consumed` 以自制物品或临时创建的原版银月为 ability 都能挂上但属性全为 0（已实测）。要借原版吞噬效果时把原版物品 `AddItem` 进背包，用 `hero:CastAbilityOnTarget(target, item, playerId)`（参数顺序以 TS 声明为准）让它走自己的施放，Lua 里原版物品没有 `SetCursorCastTarget` / `OnSpellStart`，施放是异步的，物品下一帧才吃完，清理要放定时器里，参考 `items/item_loot_bundle.lua` 的 `ConsumeItem`。代码生成物品后要等约 0.1 秒再施放：同一帧生成又吃掉的物品还没同步到客户端，吃出的 buff 加成生效但状态栏不显示图标（已实测，急速之翼复现，扣层数的真·银月不受影响）。原版银月放在背包里也给被动攻速，验证吞噬看 modifier 在不在，不只看攻速
 
 ## 原版技能 modifier
 
@@ -121,4 +128,4 @@ grep "缴械" docs/reference/<version>/abilities_schinese.txt
 
 **4. 实机验证**——名字猜错**不会报错**，只是静默没效果。拿到候选后必须在 Dota Tools 里挂上去确认真的生效，不要凭名字看着像就写进代码。
 
-四步都没找到，才按 SKILL.md 第二步选模式自己实现。
+四步都没找到，才自己实现：物品按 `custom-item` 第 2 步「选模式」，技能按 `custom-ability` 第二步「实现方式选型」。

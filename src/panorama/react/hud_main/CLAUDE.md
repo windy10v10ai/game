@@ -1,6 +1,6 @@
 # hud_main 中心化界面
 
-单一 entry，`router/` 的 `PageRouter` 切换 home / shop / achievements 等页面。新的模态或中心化界面做成这里的一个页面，不开新 entry。
+单一 entry，`router/` 的 `PageRouter` 切换 profile / shop / checkin 页面，同一时间只显示一个。新的模态或中心化界面做成这里的一个页面，不开新 entry。
 
 ## 页面拆分
 
@@ -14,5 +14,6 @@
 ## 约定
 
 - 左上角按钮栏入口在 `components/ButtonBarEntries.tsx` 的列表里加一项，列表先后即按钮栏先后
+- 周年庆签到页 `pages/checkin/`：蛋糕按钮打开，数据走 net table `check_in_board`，打开时发 `check_in_board_load`。判定逻辑在不引用 `$` 的 `checkin-ui.ts`（带 jest），文案拼接在 `checkin-text.ts`
 - 个人主页弹窗底色半透明，tab 内容放在 `.stats-card` 深色卡片上，避免游戏画面透出来干扰阅读
 - **页面动画用 JS 驱动**（如 `$.Schedule` 定时改 prop）：webpack `additionalData` 给 keyframe 名加 Valve 要求的引号，只作用于 layout.xml 直接引用的那个 `styles.less`。`@import` 进来的页面 less 里写 `@keyframes` 会让整张 styles.css 解析失败、该页样式全丢（图标变紫块等）。`transform` / `scale3d` Panorama 本就不支持

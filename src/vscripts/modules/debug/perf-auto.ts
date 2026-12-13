@@ -50,6 +50,7 @@ export interface PerfAutoConfig {
   botOffset: number;
   // 天辉人数与金钱经验倍率，模拟少量玩家对满编 bot 的真实对局；0 为沿用对局选项
   radiantPlayers: number;
+  direPlayers?: number;
   radiantMultiplier: number;
   // 只把天辉拉到满级并给足金钱，模拟压制电脑的强势玩家
   radiantBoost?: boolean;
@@ -128,6 +129,7 @@ if (bootConfig && bootConfig.botHeroes !== '') {
 if (
   bootConfig &&
   (bootConfig.radiantPlayers > 0 ||
+    (bootConfig.direPlayers ?? 0) > 0 ||
     bootConfig.radiantMultiplier > 0 ||
     (bootConfig.direMultiplier ?? 0) > 0 ||
     (bootConfig.towerPower ?? 0) > 0)
@@ -136,6 +138,9 @@ if (
   const originalPickBotHeroes = BotPick.PickBotHeroes;
   BotPick.PickBotHeroes = function (this: typeof BotPick) {
     if (config.radiantPlayers > 0) GameRules.Option.radiantPlayerNumber = config.radiantPlayers;
+    if ((config.direPlayers ?? 0) > 0) {
+      GameRules.Option.direPlayerNumber = config.direPlayers as number;
+    }
     if (config.radiantMultiplier > 0) {
       GameRules.Option.radiantGoldXpMultiplier = config.radiantMultiplier;
     }
@@ -144,7 +149,7 @@ if (
     }
     if ((config.towerPower ?? 0) > 0) GameRules.Option.towerPower = config.towerPower as number;
     print(
-      `[perf-auto] radiantPlayers=${GameRules.Option.radiantPlayerNumber} radiantMultiplier=${GameRules.Option.radiantGoldXpMultiplier}` +
+      `[perf-auto] radiantPlayers=${GameRules.Option.radiantPlayerNumber} direPlayers=${GameRules.Option.direPlayerNumber} radiantMultiplier=${GameRules.Option.radiantGoldXpMultiplier}` +
         ` direMultiplier=${GameRules.Option.direGoldXpMultiplier} towerPower=${GameRules.Option.towerPower}`,
     );
     originalPickBotHeroes.call(this);

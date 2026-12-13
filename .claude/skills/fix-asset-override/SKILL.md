@@ -13,7 +13,7 @@ description: 原版特效或模型在 Tools 里不显示、控制台报 is maski
 
 | 工具 | 位置 |
 |---|---|
-| Source 2 Viewer CLI | 环境变量 `S2V_CLI`，未设置时 `C:\App\Source2Viewer-CLI.exe` |
+| Source 2 Viewer CLI | 环境变量 `S2V_CLI`，未设置时 `C:\App\Source2Viewer\Source2Viewer-CLI.exe` |
 | `resourcecompiler.exe` | `<Dota 2 beta>/game/bin/win64/` |
 | 原版资源包 | `<Dota 2 beta>/game/dota/pak01_dir.vpk` |
 

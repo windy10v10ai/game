@@ -32,7 +32,7 @@ export class EventEntityKilled {
     if (!killedUnit) {
       return;
     }
-    if (killedUnit.IsRealHero()) {
+    if (PlayerHelper.IsPlayerHero(killedUnit)) {
       this.onHeroKilled(killedUnit as CDOTA_BaseNPC_Hero, keys.entindex_attacker);
       return;
     }

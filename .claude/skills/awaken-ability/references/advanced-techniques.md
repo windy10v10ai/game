@@ -66,11 +66,14 @@
 
 > **关键坑：key 必须是 `special_bonus_` 前缀的技能名**。引擎靠前缀识别哪些子 key 是「bonus 覆盖」，非此前缀的子 key 被当无关元数据**静默忽略**（数值不变，无报错）。觉醒技能即使是普通可学习主动技（如 PA `special_bonus_unique_phantom_assassin_upgrade` 是占短匕槽位的 `UNIT_TARGET` 壳技能），只要名字带前缀就能当 key；反之，不带前缀的觉醒技能名（如曾用的 `sniper_assassinate_upgrade`）写进去不生效，须把觉醒技能**重命名**为 `special_bonus_unique_*`（连带改抽奖池引用、Lua 类名、本地化 key；ScriptFile 路径/Lua 文件名可不动，仅同步文件内 ability 类名）。该 key 技能还须被英雄拥有且等级 ≥ 1 才应用。
 
-> **同一 value 块可以挂多个 `special_bonus_` key，但引擎只应用块内第一个命中的**，所以觉醒键须排在 `value` 之后、其它键之前。动手前先按 `update-abilities-override` skill 的方法读该技能整段（override 差分 + `docs/reference/<version>/heroes/` 原版全集，**原版键会被合并进来，只看 override 会漏**），确认块内已有哪些 `special_bonus_*`（常见来源：原版天赋、魔晶、神杖、其它觉醒）。排首位意味着觉醒后该字段上的其它 bonus 全部失效，若不可接受则换一个干净字段，或改用其它实现方式（DataDriven Modifiers / TS）。
+> **同一 value 块里天赋类键最多一个**：天赋类键指原版天赋键（`special_bonus_unique_*` 等天赋技能）和觉醒键。块里有多个时只有排第一的生效，引擎不管英雄有没有这个技能，后面的对所有玩家都静默失效（无报错、数值不变）。`special_bonus_scepter` / `special_bonus_shard` / `special_bonus_facet_*` 不占这个名额，可以和一个天赋键或觉醒键同挂（原版 7.42 就有十几个块是「一个天赋键 + 神杖/魔晶/命石键」，如凤凰超新星、屠夫钩子）。实测白牛巨力重击 `damage`（原版天赋 `special_bonus_unique_spirit_breaker_3` +20）：
 
-> **块内原有的原版键必须在 override 里逐条显式重写，并排在觉醒键之后**。只把觉醒键写进 override 是不够的——override 未显式声明的原版键在合并时会排到觉醒键**前面**，觉醒同样静默失效。这些重写行的唯一作用是固定键序，须加注释说明，避免被后续「删同值差分」当冗余清理掉（写与原版不同的值可再加一层保险）。
+> | 键序 | 觉醒、未学天赋 | 觉醒、已学天赋 | 未觉醒、已学天赋 |
+> |---|---|---|---|
+> | 觉醒键在前 | 觉醒生效 | 天赋丢失 | **天赋丢失** |
+> | 天赋键在前 | 觉醒不生效 | 天赋生效 | 天赋生效 |
 
-> 实测：`tiny_tree_grab` 的 `attack_count` 原本挂着原版天赋 `special_bonus_unique_tiny_6` 与魔晶键，觉醒键排第三时**静默失效**（无报错、数值不变）；把觉醒键提到 `value` 之后、并将原版天赋键显式重写在其后，才生效。
+> 所以动手前先按 `update-abilities-override` skill 的方法读该技能整段（override 差分 + `docs/reference/<version>/heroes/` 原版全集，**原版键会被合并进来，只看 override 会漏**）。块内已有原版天赋键或其它觉醒键时，不往这个块加觉醒键：换一个没有天赋键的字段，或改用其它实现方式，或去掉这项加强。只有神杖、魔晶、命石键时可以加。天赋键要按本图的天赋树判断：英雄 KV（`npc_heroes_custom.txt`）里换掉、玩家学不到的原版天赋不算。override 未显式声明的原版天赋键在合并时排在觉醒键**前面**，所以只写觉醒键也会静默失效。分级写法 `"+16 +36"` 配合觉醒技能升到 2 级也不生效（已实测）。
 
 > 参考：PA 觉醒后潜匿之刺 `dagger_speed` 1200→2100；狙击手 `special_bonus_unique_sniper_assassinate_upgrade` 觉醒后爆头 `proc_chance` `=100`。
 
@@ -161,3 +164,12 @@ Timers.CreateTimer(duration, () => {
 **替换类觉醒仍需完整还原原版技能的 KV 数值和本地化文案**：这层"自动化外壳"不改变原版效果，因此觉醒技能自己的 KV（`AbilityValues`、`AbilityCooldown`、`AbilityManaCost`、`HasScepterUpgrade` 等）和本地化描述都应该与原版技能 + `npc_abilities_override.txt` 差分之后的最终值保持完全一致（玩家在未开自动施法时，看到的技能面板本质就是原版技能本身）。新增的自动施法说明追加在原版描述之后，不要替换掉原版的效果描述。
 
 > 参考：上古巨神觉醒 `elder_titan_ancestral_spirit_awaken`——自动施法开启后，冷却转好且附近有敌方英雄时自动朝最远的英雄施放先祖之魂（直接调用原版 `elder_titan_ancestral_spirit` 的 `OnSpellStart`），游魂可召回时自动调用原版 `elder_titan_return_spirit`，不新增任何数值/效果，原版命中加成、护甲魔抗削弱、KV 数值、本地化描述全部原样保留。
+
+### 进阶 12：让原版位移技能跟着鼠标走（引导点）
+
+要让原版冲刺、突进类技能改成「点地面、跟着鼠标转向」时，不重写位移：用 `CreateModifierThinker` 建一个不可见的 `DotaTeam.NEUTRALS` 单位当原版技能的目标，每帧把它挪到英雄前方，原版技能的地形处理、打断、命中效果都原样保留（参考白牛 `spirit_breaker_charge_of_darkness_awaken`）。
+
+- 引导点只放在英雄正前方**可走的直线段**内（沿朝向按格 `GridNav.IsTraversable` 往前探，碰到第一个不可走的格就停）。放在不可达的位置时，原版冲刺会冲出地图边缘卡在地图外，或在悬崖下原地绕圈。前方可走距离太短就结束技能，结束时 `FindClearSpaceForUnit` 把英雄放回可站的位置
+- 引导点到英雄的距离要大于一帧能走的距离（按当前移速 × `FrameTime()` 留余量），否则高移速时英雄越过引导点会掉头
+- 原版冲刺按自身规则加速，不受 550 移速上限限制，不需要另加「无视移速上限」
+- 鼠标位置由 Panorama 定时发给服务端，只在本地英雄正在冲刺时发

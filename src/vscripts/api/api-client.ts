@@ -270,7 +270,7 @@ export class ApiClient {
 
     const baseUrl = ApiRoute.GetBaseUrl(target);
     print(`[ApiClient] ${method} ${baseUrl}${fullPath} body ${json.encode(body)}`);
-    // Dota Tools 里服务端能直连，调试白名单代理时用开关强制跳过直连
+    // 开关只在 CreateHTTPRequestScriptVM 能返回请求对象时有意义，Tools 里它实测恒为 nil
     const forceProxy = IsInToolsMode() && GetForceProxy();
     const request = forceProxy ? undefined : CreateHTTPRequestScriptVM(method, baseUrl + fullPath);
     if (!request) {

@@ -1,4 +1,5 @@
 import { interceptAutoCastShellClick } from './autocast-shell-click';
+import { redirectFreeCharge } from './charge-redirect';
 import { TREASURED_RECIPE_COMPONENTS } from './treasured-shop';
 
 export const AEON_DISK_BUFF = 'modifier_item_aeon_disk_buff';
@@ -17,6 +18,7 @@ export class DragonWishFilter {
       return !TREASURED_RECIPE_COMPONENTS.has(args.shop_item_name);
     }
     if (interceptAutoCastShellClick(args)) return false;
+    if (redirectFreeCharge(args)) return false;
 
     if (
       args.order_type !== UnitOrder.CAST_TARGET ||

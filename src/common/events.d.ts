@@ -54,6 +54,9 @@ interface CustomGameEventDeclarations {
   dailytask_refresh_candidates: Record<string, never>;
   dailytask_load_history: Record<string, never>;
 
+  check_in_board_load: Record<string, never>;
+  check_in_board_check_in: Record<string, never>;
+
   api_html_proxy_ready: ApiHtmlProxyReadyEventData;
   api_html_proxy_ack: ApiHtmlProxyReadyEventData;
   api_html_proxy_request: ApiHtmlProxyRequestEventData;

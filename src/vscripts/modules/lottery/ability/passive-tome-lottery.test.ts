@@ -40,7 +40,7 @@ const mockHero = {
   GetAbilityCount: jest.fn(() => 0),
   GetAbilityByIndex: jest.fn(() => undefined),
   GetPlayerOwnerID: jest.fn(() => 3),
-  FindAbilityByName: jest.fn((_name: string) => ({ GetLevel: () => 3 })),
+  FindAbilityByName: jest.fn((): any => undefined),
   FindAllModifiers: jest.fn(() => [mockModifier, mockOtherModifier]),
   RemoveAbility: jest.fn(),
   GetAbilityPoints: jest.fn(() => heroAbilityPoints),
@@ -141,8 +141,11 @@ describe('PassiveTomeLottery', () => {
     });
 
     it('候选无重复', () => {
-      // 落到含多个技能的档，去重逻辑才有验证意义
-      global.RandomInt = jest.fn(() => 50);
+      // 落到含多个技能的档，去重逻辑才有验证意义，档内依次挑第 0、1、2… 个
+      let pick = 0;
+      global.RandomInt = jest.fn((min: number, max: number) =>
+        min === 0 ? pick++ % (max + 1) : 50,
+      );
       lottery.onTriggered(mockHero as any);
       const entry = netTable['lottery_passive_tome']['3'] as { candidates: { name: string }[] };
       const names = entry.candidates.map((c) => c.name);
