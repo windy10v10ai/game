@@ -1,6 +1,6 @@
 import { isButterflyExcludedName } from './butterfly-blacklist';
 
-/** 蝴蝶效应不依赖引擎的判定：掷骰档位、橙影倍率、内置冷却、防连锁、选目标与施放前后的快照还原。 */
+/** 蝴蝶效应不依赖引擎的判定：掷骰档位、橙影倍率、内置冷却、防连锁、选技能与物品、选目标与施放前后的快照还原。 */
 
 export type ButterflyTier = 'ultimate' | 'basic';
 
@@ -233,6 +233,34 @@ export function isCastableByButterfly(ability: AbilityDescriptor): boolean {
   }
   if (ability.castKind === undefined) return false;
   return !isButterflyExcludedName(ability.name, ability.isItem);
+}
+
+export interface ItemDescriptor {
+  name: string;
+  isPassive: boolean;
+  isToggle: boolean;
+  isChannelled: boolean;
+  castKind: CastKind | undefined;
+  targetsEnemy: boolean;
+  targetsHero: boolean;
+  requiresCharges: boolean;
+}
+
+/**
+ * 紫啸只代用能指向敌方英雄的单体物品。只能指向小兵的物品会替玩家刷钱、抢单位，
+ * 耗物品充能的免费施放还原不了充能，都不用。
+ */
+export function isOffensiveItemForButterfly(item: ItemDescriptor): boolean {
+  if (item.isPassive || item.isToggle || item.isChannelled || item.requiresCharges) return false;
+  if (item.castKind !== 'unit' || !item.targetsEnemy || !item.targetsHero) return false;
+  return !isButterflyExcludedName(item.name, true);
+}
+
+/** 紫啸轮流施放：从上次放出的那个之后接着排，上次的已不在候选里时从头开始。 */
+export function rotateAfter<T, K>(candidates: T[], keyOf: (candidate: T) => K, lastKey?: K): T[] {
+  const lastIndex = lastKey === undefined ? -1 : candidates.findIndex((c) => keyOf(c) === lastKey);
+  const start = lastIndex + 1;
+  return [...candidates.slice(start), ...candidates.slice(0, start)];
 }
 
 export interface TargetCandidateState {

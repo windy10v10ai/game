@@ -290,6 +290,7 @@ export const BUTTERFLY_EXCLUDED_ITEMS = new Set<string>([
   'item_manta_2',
   'item_force_staff',
   'item_hurricane_pike',
+  'item_harpoon',
   'item_demonicon',
   'item_power_treads',
   'item_seer_stone',
