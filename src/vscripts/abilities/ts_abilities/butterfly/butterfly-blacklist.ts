@@ -3,9 +3,9 @@ import { butterflyPassiveAbilities } from '../../../modules/lottery/ability/lott
 /** 蝴蝶效应共用排除名单：名单内的技能与物品不会被任何蝴蝶免费释放。 */
 
 /** 施放后英雄状态会被打乱、或必须由玩家掌握时机的技能，按类别分组。 */
-export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
-  // 蝴蝶免费放出蝴蝶会凭空多开一段触发窗口或连锁
-  ...butterflyPassiveAbilities,
+// 名单里不能用展开：TSTL 会把带展开的整个字面量编成一次带全部元素的函数调用，
+// 几百个参数超出 Lua 寄存器上限，模块在游戏里 require 失败，而编译和 jest 都不报错
+const EXCLUDED_ABILITY_NAMES: string[] = [
   // 地图交互：占点、神灯、双子门、采果、传送等不是英雄技能
   'ability_capture',
   'ability_lamp_use',
@@ -317,7 +317,11 @@ export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
   'special_bonus_unique_zuus_upgrade',
   'special_bonus_unique_skywrath_upgrade',
   'special_bonus_unique_bristleback_upgrade',
-]);
+];
+
+export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>(EXCLUDED_ABILITY_NAMES);
+// 蝴蝶免费放出蝴蝶会凭空多开一段触发窗口或连锁
+for (const name of butterflyPassiveAbilities) BUTTERFLY_EXCLUDED_ABILITIES.add(name);
 
 /** 消耗品、位移、隐身与需要玩家掌握时机的物品。 */
 export const BUTTERFLY_EXCLUDED_ITEMS = new Set<string>([
