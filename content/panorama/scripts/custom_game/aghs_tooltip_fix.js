@@ -153,12 +153,18 @@
     buildDescription(desc, kind, text, owned);
   }
 
+  // 自带技能原生就有神杖、魔晶说明，不碰；没有记录的单位同样保持原生
+  function isAddedAbility(unit, abilityName) {
+    var native = CustomNetTables.GetTableValue('hero_native_abilities', String(unit));
+    return !!native && !native[abilityName];
+  }
+
   function patch(tooltip) {
     var unit = Players.GetLocalPlayerPortraitUnit();
     var titleLabel = tooltip.FindChildTraverse('AbilityName');
     if (unit === -1 || !titleLabel) return;
     var hovered = findHoveredAbility(unit, titleLabel.text);
-    if (!hovered) return;
+    if (!hovered || !isAddedAbility(unit, hovered.name)) return;
     patchKind(tooltip, hovered, 'scepter', Entities.HasScepter(unit));
     patchKind(tooltip, hovered, 'shard', hasShard(unit));
   }
