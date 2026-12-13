@@ -1229,7 +1229,7 @@
 
 		// 蝴蝶效应·蓝武（攻击触发）
 		"DOTA_Tooltip_ability_ability_trigger_learned_skills"							"<font color='#0096FF'>Butterfly Effect: Blue</font>"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Description"				"<h1><font color='#0096FF'>Passive: Chain Reaction</font></h1>When your attack lands, there is a chance to cast one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Description"				"When your attack lands, there is a chance to cast one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
 		"DOTA_Tooltip_ability_ability_trigger_learned_skills_basic_trigger_chance"		"%Basic Ability Trigger Chance:"
 		"DOTA_Tooltip_ability_ability_trigger_learned_skills_ultimate_trigger_chance"	"%Ultimate Ability Trigger Chance:"
 		"DOTA_Tooltip_ability_ability_trigger_learned_skills_cooldown_duration"			"Internal Cooldown:"
@@ -1244,7 +1244,7 @@
 
 		// 蝴蝶效应·红魔 (施法触发)
 		"DOTA_Tooltip_ability_ability_trigger_on_cast"							"<font color='#FF0000'>Butterfly Effect: Red</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"<h1><font color='#FF0000'>Passive: Spell Echo</font></h1>After you cast an ability, there is a chance to cast another one of your learned abilities for free. Cannot be owned together with Multicast.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"After you cast an ability, there is a chance to cast another one of your learned abilities for free. Cannot be owned together with Multicast.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_Lore"						"Chewing gum, right? Little colorful flag, right? Can't stop, right?"
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_basic_trigger_chance"		"%Basic Ability Trigger Chance:"
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_ultimate_trigger_chance"	"%Ultimate Ability Trigger Chance:"
@@ -1258,7 +1258,7 @@
 
 		// 蝴蝶效应·金身 (被攻击触发)
 		"DOTA_Tooltip_ability_ability_trigger_on_attacked"							"<font color='#FFFF00'>Butterfly Effect: Gold</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Description"				"<h1><font color='#FFFF00'>Passive: Golden Body</font></h1>When attacked, there is a chance to cast one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Description"				"When attacked, there is a chance to cast one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
 		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Lore"						"You're definitely itching for a beating, the harder they hit, the more fired up you get."
 		"DOTA_Tooltip_ability_ability_trigger_on_attacked_basic_trigger_chance"		"%Basic Ability Trigger Chance:"
 		"DOTA_Tooltip_ability_ability_trigger_on_attacked_ultimate_trigger_chance"	"%Ultimate Ability Trigger Chance:"
@@ -1269,7 +1269,7 @@
 
 		// 蝴蝶效应·橙影（移动触发）
 		"DOTA_Tooltip_ability_ability_trigger_on_move"							"<font color='#FFCC66'>Butterfly Effect: Orange</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_move_Description"				"<h1><font color='#FFCC66'>Passive: Shadow Step</font></h1>While moving, there is a chance to cast one of your learned abilities for free. The faster you move, the higher the chance. Blinks and dashes count as moving at top speed.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Description"				"While moving, there is a chance to cast one of your learned abilities for free. The faster you move, the higher the chance. Blinks and dashes count as moving at top speed.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
 		"DOTA_Tooltip_ability_ability_trigger_on_move_Lore"						"I was just out for a run, why did you all start fighting?"
 		"DOTA_Tooltip_ability_ability_trigger_on_move_basic_trigger_chance"		"%Base Basic Ability Trigger Chance (at speed 500):"
 		"DOTA_Tooltip_ability_ability_trigger_on_move_ultimate_trigger_chance"	"%Base Ultimate Ability Trigger Chance (at speed 500):"
@@ -1280,7 +1280,7 @@
 
 		// 蝴蝶效应·绿莲（指向技能反弹触发）
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect"							"<font color='#90EE90'>Butterfly Effect: Green</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Description"				"<h1><font color='#90EE90'>Passive: Lotus</font></h1>When an enemy targets you with an ability, there is a chance to reflect its damage back in full. After a successful reflect, there is also a chance to cast one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
+		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Description"				"When an enemy targets you with an ability, there is a chance to reflect its damage back in full. After a successful reflect, there is also a chance to cast one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Lore"					"Can't even look at you without wanting to fight?"
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_reflect_chance"			"%Reflection Chance:"
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_reflect_damage_pct"		"%Reflected Damage Percentage:"
@@ -1293,7 +1293,7 @@
 
 		// 蝴蝶效应·紫啸（主动释放）
 		"DOTA_Tooltip_ability_ability_trigger_on_active"				"<font color='#A74ABD'>Butterfly Effect: Purple</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"	"<h1><font color='#A74ABD'>Active: Frenzy</font></h1>For a few seconds after activation, automatically casts your abilities and offensive items in turn on nearby enemies, and your ability cooldowns are greatly reduced.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"	"For a few seconds after activation, automatically casts your abilities and offensive items in turn on nearby enemies, and your ability cooldowns are greatly reduced.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Lore"			"Hey, I'm telling you, this patient should take it easy next time. Mashed the buttons till they smoked, not a drop of mana left."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_duration"		"Duration:"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cast_interval"	"Cast Interval:"
@@ -1307,7 +1307,7 @@
 
 		// 蝴蝶效应·青凝（积蓄能量）
 		"DOTA_Tooltip_ability_ability_charge_damage"									"<font color='#87CEEB'>Butterfly Effect: Cyan</font>"
-		"DOTA_Tooltip_ability_ability_charge_damage_Description"						"<h1><font color='#87CEEB'>Passive: Focus</font></h1>Focus and calm, accumulating energy when abilities are off cooldown but not cast, amplifying the first damage dealt by the next cast.<br><br>Ultimate abilities start counting after %ultimate_ready_delay% seconds of charging, normal abilities after %normal_ready_delay% seconds of charging.<br>Upon reaching the threshold, gain an additional %base_amplify%x base amplification.<br>Damage amplification effect lasts %amplify_duration% seconds.<br>Maximum amplification multiplier: %max_times%x."
+		"DOTA_Tooltip_ability_ability_charge_damage_Description"						"Focus and calm, accumulating energy when abilities are off cooldown but not cast, amplifying the first damage dealt by the next cast.<br><br>Ultimate abilities start counting after %ultimate_ready_delay% seconds of charging, normal abilities after %normal_ready_delay% seconds of charging.<br>Upon reaching the threshold, gain an additional %base_amplify%x base amplification.<br>Damage amplification effect lasts %amplify_duration% seconds.<br>Maximum amplification multiplier: %max_times%x."
 		"DOTA_Tooltip_ability_ability_charge_damage_Lore"								"You, holding back this... one ability for how long?"
 		"DOTA_Tooltip_modifier_ability_charge_damage_display"							"Focus"
 		"DOTA_Tooltip_modifier_ability_charge_damage_display_Description"				"Next cast will deal %dMODIFIER_PROPERTY_TOOLTIP2%%% damage."

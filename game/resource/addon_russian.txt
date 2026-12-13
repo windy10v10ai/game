@@ -1229,7 +1229,7 @@
 
 		// 蝴蝶效应·蓝武（攻击触发）
 		"DOTA_Tooltip_ability_ability_trigger_learned_skills"							"<font color='#0096FF'>Эффект бабочки: Лазурь</font>"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Description"				"<h1><font color='#0096FF'>Пассивно: Цепная реакция</font></h1>При попадании атакой есть шанс бесплатно применить одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Description"				"При попадании атакой есть шанс бесплатно применить одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
 		"DOTA_Tooltip_ability_ability_trigger_learned_skills_basic_trigger_chance"		"%Шанс срабатывания обычной способности:"
 		"DOTA_Tooltip_ability_ability_trigger_learned_skills_ultimate_trigger_chance"	"%Шанс срабатывания ультимативной способности:"
 		"DOTA_Tooltip_ability_ability_trigger_learned_skills_cooldown_duration"			"Внутренний откат:"
@@ -1244,7 +1244,7 @@
 
 		// 蝴蝶效应·红魔 (施法触发)
 		"DOTA_Tooltip_ability_ability_trigger_on_cast"							"<font color='#FF0000'>Эффект бабочки: Багрянец</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"<h1><font color='#FF0000'>Пассивно: Одержимость</font></h1>После применения способности есть шанс бесплатно применить ещё одну из изученных способностей. Нельзя иметь одновременно с Multicast.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"После применения способности есть шанс бесплатно применить ещё одну из изученных способностей. Нельзя иметь одновременно с Multicast.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_Lore"						"Жвачка, да? Флажок, да? Не остановиться, да?"
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_basic_trigger_chance"		"%Шанс срабатывания обычной способности:"
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_ultimate_trigger_chance"	"%Шанс срабатывания ультимативной способности:"
@@ -1258,7 +1258,7 @@
 
 		// 蝴蝶效应·金身 (被攻击触发)
 		"DOTA_Tooltip_ability_ability_trigger_on_attacked"							"<font color='#FFFF00'>Эффект бабочки: Золото</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Description"				"<h1><font color='#FFFF00'>Пассивно: Золотое тело</font></h1>При получении атаки есть шанс бесплатно применить одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Description"				"При получении атаки есть шанс бесплатно применить одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
 		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Lore"						"Ты явно чешешься от желания получить тумаков — чем сильнее бьют, тем больше заводишься."
 		"DOTA_Tooltip_ability_ability_trigger_on_attacked_basic_trigger_chance"		"%Шанс срабатывания обычной способности:"
 		"DOTA_Tooltip_ability_ability_trigger_on_attacked_ultimate_trigger_chance"	"%Шанс срабатывания ультимативной способности:"
@@ -1269,7 +1269,7 @@
 
 		// 蝴蝶效应·橙影（移动触发）
 		"DOTA_Tooltip_ability_ability_trigger_on_move"							"<font color='#FFCC66'>Эффект бабочки: Янтарь</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_move_Description"				"<h1><font color='#FFCC66'>Пассивно: Тень</font></h1>Во время движения есть шанс бесплатно применить одну из изученных способностей. Чем быстрее бежишь, тем выше шанс. Мгновенные перемещения и рывки считаются движением с максимальной скоростью.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Description"				"Во время движения есть шанс бесплатно применить одну из изученных способностей. Чем быстрее бежишь, тем выше шанс. Мгновенные перемещения и рывки считаются движением с максимальной скоростью.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
 		"DOTA_Tooltip_ability_ability_trigger_on_move_Lore"						"Я просто вышел пробежаться, а вы уже подрались."
 		"DOTA_Tooltip_ability_ability_trigger_on_move_basic_trigger_chance"		"%Базовый шанс срабатывания обычной способности (при скорости 500):"
 		"DOTA_Tooltip_ability_ability_trigger_on_move_ultimate_trigger_chance"	"%Базовый шанс срабатывания ультимативной способности (при скорости 500):"
@@ -1280,7 +1280,7 @@
 
 		// 蝴蝶效应·绿莲（指向技能反弹触发）
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect"							"<font color='#90EE90'>Эффект бабочки: Лотос</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Description"				"<h1><font color='#90EE90'>Пассивно: Лотос</font></h1>Когда враг применяет на тебя направленную способность, есть шанс полностью отразить её урон обратно. После успешного отражения есть ещё шанс бесплатно применить одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
+		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Description"				"Когда враг применяет на тебя направленную способность, есть шанс полностью отразить её урон обратно. После успешного отражения есть ещё шанс бесплатно применить одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Lore"					"Даже взглянуть нельзя, сразу в драку."
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_reflect_chance"			"%Шанс отражения:"
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_reflect_damage_pct"		"%Доля отражённого урона:"
@@ -1293,7 +1293,7 @@
 
 		// 蝴蝶效应·紫啸（主动释放）
 		"DOTA_Tooltip_ability_ability_trigger_on_active"				"<font color='#A74ABD'>Эффект бабочки: Пурпур</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"	"<h1><font color='#A74ABD'>Активно: Безумие</font></h1>В течение нескольких секунд после активации по очереди автоматически применяет твои способности и атакующие предметы на ближайших врагов, а откаты способностей сильно сокращаются.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"	"В течение нескольких секунд после активации по очереди автоматически применяет твои способности и атакующие предметы на ближайших врагов, а откаты способностей сильно сокращаются.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Lore"			"Эй, говорю же, этому пациенту в следующий раз стоит полегче: кнопки дымятся, а маны ни капли не осталось."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_duration"		"Длительность:"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cast_interval"	"Интервал применения:"
@@ -1307,7 +1307,7 @@
 
 		// 蝴蝶效应·青凝（积蓄能量）
 		"DOTA_Tooltip_ability_ability_charge_damage"						"<font color='#87CEEB'>Эффект бабочки: Бирюза</font>"
-		"DOTA_Tooltip_ability_ability_charge_damage_Description"			"<h1><font color='#87CEEB'>Пассивно: Сосредоточенность</font></h1>Сосредоточившись, герой копит энергию, пока способности готовы, но не применены, усиливая первый урон от следующего применения.<br><br>Ультимативные способности начинают копить через %ultimate_ready_delay% сек., обычные — через %normal_ready_delay% сек.<br>Достигнув порога, герой получает дополнительно %base_amplify%x базового усиления.<br>Усиление урона длится %amplify_duration% сек.<br>Максимальный множитель усиления: %max_times%x."
+		"DOTA_Tooltip_ability_ability_charge_damage_Description"			"Сосредоточившись, герой копит энергию, пока способности готовы, но не применены, усиливая первый урон от следующего применения.<br><br>Ультимативные способности начинают копить через %ultimate_ready_delay% сек., обычные — через %normal_ready_delay% сек.<br>Достигнув порога, герой получает дополнительно %base_amplify%x базового усиления.<br>Усиление урона длится %amplify_duration% сек.<br>Максимальный множитель усиления: %max_times%x."
 		"DOTA_Tooltip_ability_ability_charge_damage_Lore"					"Ты сдерживал одну... способность, и как долго?"
 		"DOTA_Tooltip_modifier_ability_charge_damage_display"				"Сосредоточенность"
 		"DOTA_Tooltip_modifier_ability_charge_damage_display_Description"	"Следующее применение нанесёт %dMODIFIER_PROPERTY_TOOLTIP2%%% урона."
