@@ -1384,6 +1384,17 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 潮汐猎人觉醒
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>锚击 觉醒</font>"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"潮汐猎人挥动他巨大的锚攻击附近的敌人，攻击时获得攻击力加成，同时降低敌人的攻击力。锚击的作用范围为潮汐猎人的攻击距离 + %additional_range%。<br><br><font color='#00CED1'>自动施法：</font>附近有敌人时自动施放锚击。<br><font color='#d000ff'>巨浪：</font>学会巨浪后，锚击对命中的敌人造成巨浪的伤害和效果。<br><font color='#d000ff'>利维坦的渔获：</font>自动吃掉自己的渔获。击杀小兵或普通野怪有<font color='#FFFFFF'><b>5%%</b></font>几率获得一条鱼，远古野怪和肉山为<font color='#FFFFFF'><b>10%%</b></font>。"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Lore"								"从舰队统帅昆卡的一艘旗舰上偷来的重锚，被利维坦用作有效的近战武器。"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_SummaryDescription"					"附近有敌人时自动施放锚击，锚击附带巨浪的伤害和效果。自动吃掉自己的渔获，击杀小兵、野怪和肉山有几率额外出鱼。"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note0"								"锚击对远古生物同样有效，不过对肉山无效。"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note1"								"海妖外壳净化触发的锚击造成的伤害被视为反弹伤害。反弹伤害不提供任何吸血，而且无法反弹。"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_attack_damage"						"攻击力加成："
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_damage_reduction"					"%攻击力降低："
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_reduction_duration"				"持续时间："
+
 		// 英雄 裂魂人觉醒
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots"						"<font color='#d000ff'>裂魂人 觉醒</font>"
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots_Description"			"身上移速最高的一双鞋，每点固定移速提高 <font color='#FFFFFF'><b>1%%</b></font> 基础攻击力，吞噬急速之翼后仍计入。"

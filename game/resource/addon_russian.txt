@@ -1384,6 +1384,17 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 潮汐猎人觉醒
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash: пробуждение</font>"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"Взмах могучего якоря наносит противникам вокруг урон, равный увеличенной атаке героя, и уменьшает урон от их атак. Радиус действия равен дальности атаки владельца + %additional_range%.<br><br><font color='#00CED1'>Автоприменение: </font>Anchor Smash применяется автоматически, если рядом есть враги.<br><font color='#d000ff'>Gush: </font>Если изучена Gush, Anchor Smash наносит поражённым врагам урон и эффекты Gush.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter автоматически съедает своих рыбок. Шанс получить рыбку за убийство крипа на линии или обычного нейтрального крипа — <font color='#FFFFFF'><b>5%%</b></font>, за древнего нейтрального крипа или Рошана — <font color='#FFFFFF'><b>10%%</b></font>."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Lore"								"Увесистый якорь, украденный c адмиральского флагмана, служит Левиафану великолепным оружием."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_SummaryDescription"					"Anchor Smash применяется автоматически, если рядом есть враги, и наносит урон и эффекты Gush. Tidehunter автоматически съедает своих рыбок и может получить дополнительных рыбок за убийство крипов или Рошана."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note0"								"Действует на всех древних крипов, кроме Рошана."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note1"								"Урон, который эта способность наносит при развеивании от Kraken Shell, считается отражённым. Его нельзя отразить вновь, и от него не срабатывает вампиризм."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_attack_damage"						"ДОП. УРОН:"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_damage_reduction"					"%СНИЖЕНИЕ УРОНА:"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_reduction_duration"				"ДЛИТЕЛЬНОСТЬ:"
+
 		// 英雄 裂魂人觉醒
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots"						"<font color='#d000ff'>Spirit Breaker: пробуждение</font>"
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots_Description"			"Самая быстрая пара обуви увеличивает базовый урон атаки на <font color='#FFFFFF'><b>1%%</b></font> за каждую единицу фиксированной скорости передвижения, в том числе после поглощения Wings of Haste."

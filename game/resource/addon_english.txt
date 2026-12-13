@@ -1384,6 +1384,17 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 潮汐猎人觉醒
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash Awakened</font>"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"Tidehunter swings his mighty anchor to attack and deal bonus damage to nearby enemies and reduce their attack damage. The radius of Anchor Smash is Tidehunter's attack range plus %additional_range% units.<br><br><font color='#00CED1'>Autocast: </font>Anchor Smash casts automatically when enemies are nearby.<br><font color='#d000ff'>Gush: </font>Once Gush is learned, Anchor Smash applies Gush's damage and effects to enemies hit.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter automatically eats his own fish. Killing a lane creep or a regular neutral has a <font color='#FFFFFF'><b>5%%</b></font> chance to grant a fish, and an Ancient neutral or Roshan has a <font color='#FFFFFF'><b>10%%</b></font> chance."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Lore"								"Stolen from one of Admiral Kunkka's flagships, Leviathan's heavy anchor proves useful as a melee weapon."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_SummaryDescription"					"Anchor Smash casts automatically when enemies are nearby and applies Gush's damage and effects. Tidehunter automatically eats his own fish and can earn extra fish by killing creeps or Roshan."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note0"								"Anchor Smash works on all Ancient creeps except for Roshan."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note1"								"Damage done by Anchor Smashes triggered by Kraken Shell Cleanse is considered reflected damage. Reflected damage does not provide any lifesteal and cannot be reflected."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_attack_damage"						"ATTACK BONUS DAMAGE:"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_damage_reduction"					"%DAMAGE REDUCTION:"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_reduction_duration"				"DURATION:"
+
 		// 英雄 裂魂人觉醒
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots"						"<font color='#d000ff'>Spirit Breaker Awakened</font>"
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots_Description"			"Your fastest pair of boots grants <font color='#FFFFFF'><b>1%%</b></font> base attack damage per point of flat movement speed, and still counts after Wings of Haste is consumed."

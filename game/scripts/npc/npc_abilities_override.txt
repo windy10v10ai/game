@@ -4169,7 +4169,6 @@
 	{
 		"AbilityValues"
 		{
-			"fish_attack_range"				"4"		// 2 x2
 			"fish_damage_block"				"4"		// 1 x4
 			"fish_health_bonus"				"100"	// 5 x20
 		}
@@ -6313,7 +6312,7 @@
 				}
 				"bonus_damage"
 				{
-					"value"						"60 160 260 360 460"	// 30 80 130 180 x2
+					"value"						"60 120 180 240 300"	// 30 80 130 180
 				}
 				"lifesteal"					"20 40 60 80 100"
 		}
