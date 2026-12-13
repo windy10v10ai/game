@@ -59,7 +59,7 @@ grep 原版两份说明文本里的 `DOTA_Tooltip_ability_<原版名>`，把键�
 
 ## 6. 抽奖与 bot
 
-进抽奖池时在 `src/vscripts/modules/lottery/lottery-abilities.ts`（需要时 `lottery-abilities-bot.ts`）加技能名，档位与注释风格和现有条目一致。bot 施法规则走 `bot-ability-usage`。
+进抽奖池时在 `src/vscripts/modules/lottery/ability/lottery-abilities.ts` 加技能名，档位与注释风格和现有条目一致。bot 施法规则走 `bot-ability-usage`。
 
 参考范例：`npc_abilities_custom_lottery.txt` 的 `dragon_knight_dragon_blood2`（先天 → 普通，流程 A）。
 

@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # 抽奖池 Tier 复盘与调整
 
-基于 CSV 统计数据调整 `src/vscripts/modules/lottery/lottery-abilities.ts` 的 Tier 分布。
+基于 CSV 统计数据调整 `src/vscripts/modules/lottery/ability/lottery-abilities.ts` 的 Tier 分布。
 
 > 参考文件路径见 `game/scripts/npc/CLAUDE.md`「原版 KV 参考」。
 
@@ -16,14 +16,14 @@ disable-model-invocation: true
 
 ### 理论权重 vs 实际行为
 
-`BASE_TIER_RATES = [1, 5, 20, 60, 100]`（T5→T1）对应单次抽取权重 1:4:15:40:40。但**玩家"抽 6 选 1"会挑优**，实际选取分布严重偏向高档：
+单次抽取权重按 `src/vscripts/modules/lottery/ability/ability-lottery-helper.ts` 的 `BASE_TIER_RATES`（T5→T1 的累计值，相邻相减即单档权重）现算，不抄进本文。但**玩家"抽 6 选 1"会挑优**，实际选取分布严重偏向高档：
 
 | Tier | 理论权重% | 实际选取%（历史加权） | 目标池占比 |
 |---|---|---|---|
-| T5 | 1  | ~6   | **4–5%** |
-| T4 | 4  | ~18  | **13–15%** |
-| T3 | 15 | ~26  | **21–23%** |
-| T2 | 40 | ~33  | **33–36%** |
+| T5 | 2  | ~6   | **4–5%** |
+| T4 | 3  | ~18  | **13–15%** |
+| T3 | 20 | ~26  | **21–23%** |
+| T2 | 35 | ~33  | **33–36%** |
 | T1 | 40 | ~17  | **24–27%** |
 
 目标池占比 = 0.35 × 理论 + 0.65 × 实际。主动/被动两池使用**同一套目标占比**。
@@ -55,6 +55,8 @@ CSV 格式：`技能,等级维度,胜率,事件数`（表头行跳过）。
 
 ## 第二步：解析与聚合
 
+第二步到 5.1.4 的统计、分位数切档与终态模拟，写一个临时 Python 脚本算（放 scratchpad，不进仓库），把脚本输出贴进 plan；判断与打标签留给自己。
+
 对每份 CSV：
 1. 解析每行 → `(name, tier, winrate, events)`。
 2. 按 tier 聚合：
@@ -80,7 +82,7 @@ CSV 格式：`技能,等级维度,胜率,事件数`（表头行跳过）。
 
 ## 第四步：读取当前池状态
 
-`Read src/vscripts/modules/lottery/lottery-abilities.ts`。
+`Read src/vscripts/modules/lottery/ability/lottery-abilities.ts`。
 
 解析两个数组 `abilityTiersActive` / `abilityTiersPassive`，统计每档条数与技能列表。注意 lottery 文件中技能带中文注释，保留注释用于 plan 展示。
 
@@ -150,7 +152,7 @@ CSV 格式：`技能,等级维度,胜率,事件数`（表头行跳过）。
 
 ## 第六步：逐技能打标签
 
-**核心方法：为每条 n ≥ 200 的技能计算"最匹配档位"（见 5.1.1），根据 `shift = best_tier − current_tier` 决定调整方向。** 同档均值与 σ 用于 T1 特判与极端判定。
+**核心方法：每条 n ≥ 200 的技能用 5.1.2 算出的 `ideal_tier`，根据 `shift = ideal_tier − current_tier` 决定调整方向。** 同档均值与 σ 只用于 T1 特判与极端判定。
 
 | 条件 | 标签 |
 |---|---|
@@ -165,7 +167,7 @@ CSV 格式：`技能,等级维度,胜率,事件数`（表头行跳过）。
 | **T1 档** 且 n ≥ 200 且 胜率 < T1 均值 − 8pp | `询问用户（T1 胜率异常）` |
 | 其他（shift = 0 或无效信号） | `无调整` |
 
-> `best_tier` 取 `argmin(|wr − μ_t|)`。若两档距离接近（差 < 1pp），优先保留在较低档（保守）。
+> 技能胜率离相邻档分位线 ≤ 1pp 时，优先保留在较低档（保守）。
 
 **T1 末档询问规则**：仅当某 T1 技能胜率低于 T1 加权均值 > 8pp 才询问。不是"末尾 10% 必淘汰"——正常偏低的 T1 技能保留。
 

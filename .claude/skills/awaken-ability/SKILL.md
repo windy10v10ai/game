@@ -90,7 +90,7 @@ description: 新增或修改英雄觉醒技能（觉醒石替换技能槽）。
 
 ### 1) 配置
 
-在 `awaken-config.ts` 的 `ABILITY_REPLACEMENTS` 加一条。最小形态（纯新增被动）：
+在 `awaken-config.ts` 的 `ABILITY_REPLACEMENTS` 表头加一条（按加入时间新到旧，重做已有觉醒不挪位置。表的顺序不影响游戏和随机抽选，玩家看到的顺序只由觉醒预览页决定）。最小形态（纯新增被动）：
 
 ```ts
 {
@@ -155,14 +155,22 @@ description: 新增或修改英雄觉醒技能（觉醒石替换技能槽）。
 
 在 `src/panorama/react/hud_main/pages/profile/tabs/AwakenTab.tsx` 的 `AWAKEN_ABILITIES` 加一条 `{ heroName, abilityName }`。`abilityName` 写玩家在技能栏里看到的觉醒技能（有壳技能时写壳技能，不写隐藏触发器）。该列表是配置表的展示副本，需手动同步，否则新觉醒不会出现在个人中心「觉醒」页。觉醒石 `_Description` 不再列英雄名（指向此页面），无需改动物品描述。
 
+`AWAKEN_ABILITIES` 的顺序就是页面卡片顺序，新增、重做觉醒或调整限免清单时按此重排：
+
+- 限免卡（`freeTrial: true`）全部排最前，按进入限免的时间新到旧
+- 其余卡按觉醒新增或重做的时间新到旧
+- 移出限免的卡放到非限免段最前
+
 ### 5) 限时免费体验清单
 
 新觉醒默认加入限免清单，让玩家不花积分也能试。清单是手工维护的，两处都要改：
 
 - `src/vscripts/modules/awaken/awaken-config.ts` 的 `FREE_TRIAL_HEROES` 加英雄名（决定实际生效）
-- `AwakenTab.tsx` 对应条目加 `freeTrial: true`（决定卡片是否显示限免角标）
+- `AwakenTab.tsx` 对应条目加 `freeTrial: true`（决定卡片是否显示限免角标），并按步骤 4 的排序规则挪位置
 
 加完后**必须**用 `AskUserQuestion` 把清单里已有的旧英雄列出来，问用户哪些移出——清单没有到期机制，不问就会一直免费下去。
+
+重做已有觉醒（玩法有明显变化）同样加入限免。问移出时给推荐：清单保持原有人数一进一出，优先移出进入限免最久的（`git log -S "'npc_dota_hero_<name>'" -- src/vscripts/modules/awaken/awaken-config.ts` 查进入时间）。
 
 ### 6) 验证
 

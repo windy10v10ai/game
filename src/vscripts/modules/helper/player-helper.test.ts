@@ -21,3 +21,17 @@ describe('PlayerHelper.GetStuns', () => {
     expect(PlayerHelper.GetStuns(2 as PlayerID)).toBe(3);
   });
 });
+
+describe('PlayerHelper.IsPlayerHero', () => {
+  const unit = (name: string, real: boolean) =>
+    ({ GetUnitName: () => name, IsRealHero: () => real }) as unknown as CDOTA_BaseNPC;
+
+  it('excludes the Lone Druid spirit bear even when it reports as a real hero', () => {
+    expect(PlayerHelper.IsPlayerHero(unit('npc_dota_lone_druid_bear3', true))).toBe(false);
+  });
+
+  it('accepts normal real heroes only', () => {
+    expect(PlayerHelper.IsPlayerHero(unit('npc_dota_hero_lone_druid', true))).toBe(true);
+    expect(PlayerHelper.IsPlayerHero(unit('npc_dota_hero_axe', false))).toBe(false);
+  });
+});

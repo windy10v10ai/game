@@ -7,11 +7,36 @@ export class AbilityLotteryHelper {
   private static readonly BASE_TIER_RATES = [2, 5, 25, 60, 100];
   private static readonly PREMIUM_TIER_RATES = [5, 25, 60, 100, 100];
 
-  private static getRandomLotteryDto(tiers: Tier[], isHighTier: boolean = false): LotteryDto {
-    const rates = isHighTier ? this.PREMIUM_TIER_RATES : this.BASE_TIER_RATES;
-    const tier = pickRandomTierByRate(tiers, rates);
-    const name = tier.names[RandomInt(0, tier.names.length - 1)];
-    return { name, level: tier.level };
+  /**
+   * 英雄是否已经拥有该技能。抽奖池里的自定义克隆在原版技能名后加 2，与原版视为同一个技能。
+   */
+  static isOwnedByHero(name: string, hero: CDOTA_BaseNPC_Hero | undefined): boolean {
+    if (!hero) {
+      return false;
+    }
+    return this.isOwned(name, hero, this.getOwnedNames(hero));
+  }
+
+  private static getOwnedNames(hero: CDOTA_BaseNPC_Hero): Set<string> {
+    const ownedNames = new Set<string>();
+    for (let i = 0; i < hero.GetAbilityCount(); i++) {
+      const ability = hero.GetAbilityByIndex(i);
+      if (ability) {
+        ownedNames.add(ability.GetAbilityName());
+      }
+    }
+    return ownedNames;
+  }
+
+  private static isOwned(
+    name: string,
+    hero: CDOTA_BaseNPC_Hero | undefined,
+    ownedNames: Set<string>,
+  ): boolean {
+    if (ownedNames.has(name) || hero?.FindAbilityByName(name) !== undefined) {
+      return true;
+    }
+    return name.endsWith('2') && this.isOwned(name.slice(0, -1), hero, ownedNames);
   }
 
   static getRandomAbilities(
@@ -21,28 +46,44 @@ export class AbilityLotteryHelper {
     executedNames: string[] = [],
     isHighTier: boolean = false,
   ): LotteryDto[] {
-    // 排除英雄的重复技能
+    const rates = [...(isHighTier ? this.PREMIUM_TIER_RATES : this.BASE_TIER_RATES)];
+    const ownedNames = currentHero ? this.getOwnedNames(currentHero) : new Set<string>();
+    const isOwned = (name: string): boolean => this.isOwned(name, currentHero, ownedNames);
+
+    const excludedNames = new Set(executedNames);
     if (currentHero) {
-      for (let i = 0; i < currentHero.GetAbilityCount(); i++) {
-        const ability = currentHero.GetAbilityByIndex(i);
-        if (ability) {
-          const abilityName = ability.GetAbilityName();
-          executedNames.push(abilityName, ...(heroAbilityConflicts[abilityName] ?? []));
+      for (const [ownedName, conflicts] of Object.entries(heroAbilityConflicts)) {
+        if (isOwned(ownedName)) {
+          for (const conflict of conflicts) {
+            excludedNames.add(conflict);
+          }
         }
       }
     }
 
+    const availableTiers: Tier[] = tiers.map((tier) => ({
+      level: tier.level,
+      names: tier.names.filter((name) => !excludedNames.has(name) && !isOwned(name)),
+    }));
+
     const lotteryResults: LotteryDto[] = [];
-    const maxAttempts = 10;
-    for (let i = 0; i < count; i++) {
-      let lotteryDto = { name: 'earthshaker_aftershock', level: 1 };
-      let attempts = 0;
-      do {
-        lotteryDto = this.getRandomLotteryDto(tiers, isHighTier);
-        attempts++;
-      } while (executedNames.includes(lotteryDto.name) && attempts < maxAttempts);
-      lotteryResults.push(lotteryDto);
-      executedNames.push(lotteryDto.name);
+    while (lotteryResults.length < count && availableTiers.length > 0) {
+      const tier = pickRandomTierByRate(availableTiers, rates);
+      const tierIndex = availableTiers.indexOf(tier);
+      if (tier.names.length === 0) {
+        availableTiers.splice(tierIndex, 1);
+        rates.splice(tierIndex, 1);
+        continue;
+      }
+      const name = tier.names[RandomInt(0, tier.names.length - 1)];
+      lotteryResults.push({ name, level: tier.level });
+      executedNames.push(name);
+      for (const candidateTier of availableTiers) {
+        const nameIndex = candidateTier.names.indexOf(name);
+        if (nameIndex >= 0) {
+          candidateTier.names.splice(nameIndex, 1);
+        }
+      }
     }
     return lotteryResults;
   }

@@ -40,7 +40,7 @@ const mockHero = {
   GetAbilityCount: jest.fn(() => 0),
   GetAbilityByIndex: jest.fn(() => undefined),
   GetPlayerOwnerID: jest.fn(() => 3),
-  FindAbilityByName: jest.fn((_name: string) => ({ GetLevel: () => 3 })),
+  FindAbilityByName: jest.fn((): any => undefined),
   FindAllModifiers: jest.fn(() => [mockModifier, mockOtherModifier]),
   RemoveAbility: jest.fn(),
   GetAbilityPoints: jest.fn(() => heroAbilityPoints),

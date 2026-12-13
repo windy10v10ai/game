@@ -21,7 +21,7 @@
 caster:AddNewModifier(caster, ability, "modifier_item_devastator", {})
 ```
 
-传进去的 `ability` 决定这个 modifier 读谁的 `AbilityValues`——**这就是「连属性一起复用」的来源**，也是同名字段双倍的来源。字段规则见 SKILL.md 第一步。
+传进去的 `ability` 决定这个 modifier 读谁的 `AbilityValues`——**这就是「连属性一起复用」的来源**，也是同名字段双倍的来源。字段规则见 `custom-item` 第 1 步「先查复用」。
 
 **来源直接传自己的技能或物品，不要 `CreateItem` 造隐藏的原版物品**：数值由传入 `ability` 的 `AbilityValues` 提供，在自己的 KV 里按原版字段名写好即可（如觉醒魔免 `awaken-magic-immunity.ts` 传觉醒技能本身）。用隐藏原版物品当来源时，部分原版 modifier 不生效，容易误判成「原版 modifier 只能在物品栏用」。
 
@@ -85,6 +85,10 @@ caster:AddNewModifier(caster, ability, "modifier_item_devastator", {})
 
 **当永久属性用之前先确认能和其他来源并存**：`modifier_item_arcane_blink_buff`（秘奥闪光的施法与蓝耗增益）每个单位只有一份，再次 `AddNewModifier` 会接管已有实例的来源与时长，永久挂上后被跳跳跳主动顶成限时、过期即消失（已实测），不能当永久属性用。中立强化 modifier（`_mystical`、`_brawny` 等）不受此限，但不是零开销：20 个实例在伤害密集场景各约 +1 ms/tick（实测），只为一项小属性挂时先权衡。减速抗性只能借 `modifier_item_enhancement_brawny`（读 `slow_resist`），开销同量级
 
+## 原版物品 modifier 与吞噬类效果
+
+原版**物品** modifier（`modifier_item_*`，常见于把原版物品当合成材料、在 `OnCreated` 里 `AddNewModifier`）不在此列：它带上该物品的全部被动逻辑，有的在每次伤害结算里很贵（`modifier_item_eternal_shroud`、`modifier_item_devastator` 单个实例比空 Lua modifier 贵十倍以上，实测见 issue #2468）。只想要属性时用 KV `Properties`，要挂整件原版物品 modifier 先按 `.claude/skills/dota-live-test/references/perf-bench.md` 测。挂原版 modifier 的物品本身用 `item_datadriven`：`item_lua` 物品挂上后持有者挨打明显变贵（见 `custom-item` skill「选模式」）。原版吞噬类 modifier 不能直接 `AddNewModifier`：`modifier_item_moon_shard_consumed` 以自制物品或临时创建的原版银月为 ability 都能挂上但属性全为 0（已实测）。要借原版吞噬效果时把原版物品 `AddItem` 进背包，用 `hero:CastAbilityOnTarget(target, item, playerId)`（参数顺序以 TS 声明为准）让它走自己的施放，Lua 里原版物品没有 `SetCursorCastTarget` / `OnSpellStart`，施放是异步的，物品下一帧才吃完，清理要放定时器里，参考 `items/item_loot_bundle.lua` 的 `ConsumeItem`。代码生成物品后要等约 0.1 秒再施放：同一帧生成又吃掉的物品还没同步到客户端，吃出的 buff 加成生效但状态栏不显示图标（已实测，急速之翼复现，扣层数的真·银月不受影响）。原版银月放在背包里也给被动攻速，验证吞噬看 modifier 在不在，不只看攻速
+
 ## 原版技能 modifier
 
 借某个英雄技能的现成效果。
@@ -124,4 +128,4 @@ grep "缴械" docs/reference/<version>/abilities_schinese.txt
 
 **4. 实机验证**——名字猜错**不会报错**，只是静默没效果。拿到候选后必须在 Dota Tools 里挂上去确认真的生效，不要凭名字看着像就写进代码。
 
-四步都没找到，才按 SKILL.md 第二步选模式自己实现。
+四步都没找到，才自己实现：物品按 `custom-item` 第 2 步「选模式」，技能按 `custom-ability` 第二步「实现方式选型」。
