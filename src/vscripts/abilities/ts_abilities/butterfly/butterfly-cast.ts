@@ -177,13 +177,16 @@ function restoreCooldownAndCharges(
 ): void {
   const snapshot = pendingRestores.finish(abilityId, token);
   if (snapshot === undefined || ability.IsNull()) return;
-  if (snapshot.charges !== undefined) {
-    ability.SetCurrentAbilityCharges(snapshot.charges);
-    return;
-  }
+  setButterflyMarker(ability, undefined);
   const remaining = remainingCooldown(snapshot.cooldownExpiry, GameRules.GetGameTime());
   ability.EndCooldown();
   if (remaining > 0) ability.StartCooldown(remaining);
+  if (snapshot.charges !== undefined) ability.SetCurrentAbilityCharges(snapshot.charges);
+}
+
+// 多重施法（ogre_magi_multicast_lua.lua）读技能上的这个字段，免费施放期间不能被它复制
+function setButterflyMarker(ability: CDOTABaseAbility, value: true | undefined): void {
+  (ability as unknown as { butterfly_triggered?: true }).butterfly_triggered = value;
 }
 
 function targetName(plan: TargetPlan<CDOTA_BaseNPC>): string {
@@ -214,6 +217,7 @@ export function freeCast(
         cooldownExpiry: now + ability.GetCooldownTimeRemaining(),
         charges: hasCharges ? ability.GetCurrentAbilityCharges() : undefined,
       }).token;
+      setButterflyMarker(ability, true);
       castPoints.capture(abilityId, ability.GetCastPoint());
       ability.SetOverrideCastPoint(0);
       ability.EndCooldown();

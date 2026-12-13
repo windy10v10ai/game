@@ -1,5 +1,6 @@
 import { ModifierEventHub } from '../../../modules/modifier-event/modifier-event-hub';
 import { registerAbility, registerModifier } from '../../../utils/dota_ts_adapter';
+import { butterflyChainGuard } from './butterfly-cast';
 import { ReflectWindows } from './butterfly-logic';
 import { ButterflyPassiveAbility, ButterflyPassiveModifier } from './butterfly-passive';
 
@@ -54,6 +55,7 @@ export class modifier_trigger_on_spell_reflect extends ButterflyPassiveModifier 
     const parent = this.GetParent();
     if (caster === undefined || caster.IsNull()) return;
     if (caster.GetTeamNumber() === parent.GetTeamNumber()) return;
+    if (butterflyChainGuard.isGuarded(caster.GetEntityIndex(), GameRules.GetGameTime())) return;
     if (!this.isActive() || !this.isInternalCooldownReady()) return;
 
     const now = GameRules.GetGameTime();
@@ -68,8 +70,6 @@ export class modifier_trigger_on_spell_reflect extends ButterflyPassiveModifier 
         `[Butterfly] ${this.butterflyAbility().GetAbilityName()} reflect_window spell=${spell.GetAbilityName()} caster=${caster.GetUnitName()}`,
       );
     }
-    // 不在引擎询问吸收的过程中施法，下一帧再放
-    this.tryTrigger({ label: spell.GetAbilityName(), unit: caster }, { castDelay: FrameTime() });
   }
 
   private onDamaged(event: ModifierInstanceEvent): void {
@@ -95,6 +95,13 @@ export class modifier_trigger_on_spell_reflect extends ButterflyPassiveModifier 
       ability,
     });
     this.playReflectEffect(parent, caster);
+    // 先反弹成功，才有机会免费施放；不在伤害回调里直接施法，下一帧再放
+    if (this.reflectWindows.markReflected(inflictor.GetEntityIndex())) {
+      this.tryTrigger(
+        { label: inflictor.GetAbilityName(), unit: caster },
+        { castDelay: FrameTime() },
+      );
+    }
     if (IsInToolsMode()) {
       print(
         `[Butterfly] ${ability.GetAbilityName()} reflect spell=${inflictor.GetAbilityName()} damage=${Math.floor(damage)} to=${caster.GetUnitName()}`,

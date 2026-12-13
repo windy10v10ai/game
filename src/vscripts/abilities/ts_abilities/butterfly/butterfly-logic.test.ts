@@ -163,6 +163,16 @@ describe('Green reflect windows', () => {
     expect(windows.sourceFor(7, 11.5)).toBeUndefined();
   });
 
+  it('lets only the first reflect in a window roll the free cast', () => {
+    const windows = new ReflectWindows<string>();
+    expect(windows.markReflected(7)).toBe(false);
+    windows.open(7, 'lion', 10, 1);
+    expect(windows.markReflected(7)).toBe(true);
+    expect(windows.markReflected(7)).toBe(false);
+    windows.open(7, 'lion', 20, 1);
+    expect(windows.markReflected(7)).toBe(true);
+  });
+
   it('starts a fresh window when the same spell is reflected again', () => {
     const windows = new ReflectWindows<string>();
     windows.open(7, 'lion', 10, 1);

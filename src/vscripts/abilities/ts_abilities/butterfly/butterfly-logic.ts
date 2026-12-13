@@ -111,7 +111,7 @@ export function lingerSeconds(abilityName: string): number {
 
 /** 绿莲掷中后按技能开一段反弹窗口，只反弹那次施法的技能在窗口内打来的伤害。 */
 export class ReflectWindows<T> {
-  private readonly windows = new Map<number, { source: T; until: number }>();
+  private readonly windows = new Map<number, { source: T; until: number; reflected: boolean }>();
   private lastRoll: { abilityId: number; time: number } | undefined;
 
   /** 同一技能在同一时刻重复通知时只算一次施法，只掷一次。 */
@@ -123,7 +123,15 @@ export class ReflectWindows<T> {
   }
 
   open(abilityId: number, source: T, now: number, seconds: number): void {
-    this.windows.set(abilityId, { source, until: now + seconds });
+    this.windows.set(abilityId, { source, until: now + seconds, reflected: false });
+  }
+
+  /** 每个窗口只在第一次真正反弹时返回 true，用来只掷一次免费施放。 */
+  markReflected(abilityId: number): boolean {
+    const window = this.windows.get(abilityId);
+    if (window === undefined || window.reflected) return false;
+    window.reflected = true;
+    return true;
   }
 
   /** 伤害来自窗口内的技能时返回该向谁反弹，过期的窗口顺手清掉。 */

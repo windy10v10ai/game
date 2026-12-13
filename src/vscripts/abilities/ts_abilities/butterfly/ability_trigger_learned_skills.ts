@@ -28,6 +28,8 @@ export class modifier_trigger_learned_skills extends ButterflyPassiveModifier {
   private onAttackLanded(event: ModifierAttackEvent): void {
     const target = event.target;
     if (target.IsNull() || target.IsBuilding()) return;
+    // 梦境缠绕（Puck 神杖）的攻击带着技能来源，不算普攻
+    if (event.inflictor?.GetAbilityName() === 'puck_dream_coil') return;
     this.tryTrigger({ label: 'attack', unit: target });
   }
 
