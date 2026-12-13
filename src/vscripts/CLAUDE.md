@@ -32,6 +32,7 @@ TSTL 编译为 Lua，输出到 `game/scripts/vscripts/`。跨层契约见 `src/C
 
 ## TSTL 陷阱
 
+- **长数组字面量里不用展开**：带展开的数组字面量编成一次把全部元素当参数的函数调用，约 200 个以上就超出 Lua 寄存器上限，游戏里 `require` 报 `function or expression too complex`，整个模块和依赖它的技能都加载失败，`tstl` 和 jest 都不报。长名单写成不带展开的字面量，再用循环 `add` 合并其他来源
 - **对象 spread 的每个参数都要有值**：`{ ...maybeUndefined }` 编成 `__TS__ObjectAssign`，内部 `pairs(nil)` 运行时报 `bad argument #1 to 'pairs'`，jest 测不出。用显式 if 赋值，或 `?? {}` 兜底再 spread
 - **枚举用 normalized 成员名**：`UnitFilterResult.FAIL_CUSTOM`，不带 `UF_` / `DOTA_` 前缀，TSTL 会内联回 Lua 原生名
 - **引擎枚举只在函数体内求值**：normalized 枚举编译成 Lua 全局名，模块顶层的 `const FLAGS = DamageFlag.A + DamageFlag.B` 在 `require` 阶段读全局，某个全局不存在时整个模块加载失败，文件里所有 `@registerAbility` / `@registerModifier` 都不执行。症状是技能和 modifier 图标集体消失、没有崩溃弹窗，容易误判成图标问题
