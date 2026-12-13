@@ -52,11 +52,6 @@ export abstract class ButterflyPassiveModifier extends BaseModifier {
   /** 终极、普通两档各用一条伪随机通道，各蝴蝶互不共用。 */
   protected abstract getPseudoRandomChannels(): [PseudoRandom, PseudoRandom];
 
-  /** 延迟施放的蝴蝶在施放那一刻放弃施放的条件。 */
-  protected isBlockedAtCast(_hero: CDOTA_BaseNPC): boolean {
-    return false;
-  }
-
   /** 被动此刻是否生效：已学、存活、未被破坏、不是幻象。 */
   protected isActive(): boolean {
     const ability = this.GetAbility();
@@ -113,8 +108,6 @@ export abstract class ButterflyPassiveModifier extends BaseModifier {
     rolledBasic: boolean,
   ): void {
     const parent = this.GetParent();
-    if (this.isBlockedAtCast(parent)) return;
-
     const ability = this.butterflyAbility();
     const castable = collectCastableAbilities(parent, ability);
     const tier = pickTier(

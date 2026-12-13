@@ -65,6 +65,7 @@ function describe(ability: CDOTABaseAbility, self: CDOTABaseAbility): AbilityDes
     isSelf: ability === self,
     isItem: ability.IsItem(),
     isHidden: ability.IsHidden(),
+    isActivated: ability.IsActivated(),
     isPassive: ability.IsPassive(),
     isToggle: ability.IsToggle(),
     isChannelled: HasAbilityBehavior(behavior, AbilityBehavior.CHANNELLED),
@@ -240,12 +241,14 @@ function targetName(plan: TargetPlan<CDOTA_BaseNPC>): string {
   return plan.type === 'fallback_point' ? 'ground' : 'none';
 }
 
-/** 免费施放：不耗魔法、冷却与充能，前摇归零；找不到目标就不放，什么都不改。 */
+/** 免费施放：英雄无法施法时不放，不耗魔法、冷却与充能，前摇归零；找不到目标就不放，什么都不改。 */
 export function freeCast(
   hero: CDOTA_BaseNPC,
   ability: CDOTABaseAbility,
   trigger: ButterflyTrigger,
 ): FreeCastResult | undefined {
+  // 被控或沉默时引擎也会拒绝手动施法，免费施放不该绕过
+  if (hero.IsStunned() || hero.IsSilenced() || hero.IsHexed()) return undefined;
   const abilityId = ability.GetEntityIndex();
   const heroId = hero.GetEntityIndex();
   const now = GameRules.GetGameTime();

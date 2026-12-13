@@ -221,6 +221,8 @@ export interface AbilityDescriptor {
   isItem: boolean;
   isHidden: boolean;
   isPassive: boolean;
+  /** 被引擎或地图停用的技能放不出来。 */
+  isActivated: boolean;
   isToggle: boolean;
   isChannelled: boolean;
   castKind: CastKind | undefined;
@@ -228,7 +230,13 @@ export interface AbilityDescriptor {
 
 export function isCastableByButterfly(ability: AbilityDescriptor): boolean {
   if (ability.isSelf || ability.isItem || ability.level <= 0) return false;
-  if (ability.isHidden || ability.isPassive || ability.isToggle || ability.isChannelled) {
+  if (
+    !ability.isActivated ||
+    ability.isHidden ||
+    ability.isPassive ||
+    ability.isToggle ||
+    ability.isChannelled
+  ) {
     return false;
   }
   if (ability.castKind === undefined) return false;
