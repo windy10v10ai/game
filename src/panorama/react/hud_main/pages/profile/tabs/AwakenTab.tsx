@@ -54,11 +54,6 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
     freeTrial: true,
   },
   {
-    heroName: 'npc_dota_hero_abaddon',
-    abilityName: 'special_bonus_unique_abaddon_quickening_awaken',
-    freeTrial: true,
-  },
-  {
     heroName: 'npc_dota_hero_abyssal_underlord',
     abilityName: 'special_bonus_unique_underlord_demons_reach_awaken',
     freeTrial: true,
@@ -81,6 +76,11 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
   {
     heroName: 'npc_dota_hero_rattletrap',
     abilityName: 'special_bonus_unique_rattletrap_upgrade',
+    freeTrial: true,
+  },
+  {
+    heroName: 'npc_dota_hero_abaddon',
+    abilityName: 'special_bonus_unique_abaddon_quickening_awaken',
   },
   {
     heroName: 'npc_dota_hero_storm_spirit',
