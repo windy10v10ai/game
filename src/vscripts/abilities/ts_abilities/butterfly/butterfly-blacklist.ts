@@ -1,9 +1,11 @@
+import { butterflyPassiveAbilities } from '../../../modules/lottery/ability/lottery-abilities';
+
 /** 蝴蝶效应共用排除名单：名单内的技能与物品不会被任何蝴蝶免费释放。 */
 
 /** 施放后英雄状态会被打乱、或必须由玩家掌握时机的技能，按类别分组。 */
 export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
-  // 紫啸是主动蝴蝶，被动蝴蝶免费放出它会凭空多开一段狂放窗口
-  'ability_trigger_on_active',
+  // 蝴蝶免费放出蝴蝶会凭空多开一段触发窗口或连锁
+  ...butterflyPassiveAbilities,
   // 地图交互：占点、神灯、双子门、采果、传送等不是英雄技能
   'ability_capture',
   'ability_lamp_use',
@@ -25,6 +27,12 @@ export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
   'weaver_shukuchi',
   'jack_murderer_of_the_misty_night',
   'jack_presence_concealment',
+  'clinkz_wind_walk',
+  'bounty_hunter_wind_walk_ally',
+  'mirana_invis',
+  'visage_silent_as_the_grave',
+  'hoodwink_decoy',
+  'slark_depth_shroud',
 
   // 法球与切换：改变普攻或形态，自动开关会和玩家操作冲突
   'winter_wyvern_arctic_burn',
@@ -47,6 +55,7 @@ export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
   'zuus_lightning_hands',
   'kez_switch_weapons',
   'troll_warlord_switch_stance',
+  'brewmaster_drunken_brawler',
   'muerta_gunslinger',
   'mars_bulwark',
 
@@ -71,6 +80,9 @@ export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
   'generic_hidden',
   'sniper_concussive_grenade',
   'sniper_take_aim',
+  'phoenix_supernova',
+  'phoenix_icarus_dive',
+  'phoenix_fire_spirits',
 
   // 位移与冲刺：自动位移会把英雄带离玩家选好的位置
   'faceless_void_time_walk',
@@ -114,6 +126,14 @@ export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
   'primal_beast_onslaught',
   'primal_beast_onslaught_release',
   'ringmaster_summon_unicycle',
+  'kez_grappling_claw',
+  'pangolier_shield_crash',
+  'necrolyte_death_seeker',
+  'spirit_breaker_nether_strike',
+  'jack_maria_the_ripper',
+  'sword_master_thrust',
+  'sword_master_sweep',
+  'sword_master_chop_kill_with_one_sword',
 
   // 拖拽与击退：改变敌人位置会打乱队友的安排
   'tiny_toss',
@@ -128,6 +148,13 @@ export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
   'elder_titan_ancestral_spirit',
   'elder_titan_ancestral_spirit_awaken',
   'elder_titan_return_spirit',
+  'tinker_warp_grenade',
+  'magnataur_horn_toss',
+  'largo_catchy_lick',
+  'liu_kick',
+  'rubick_telekinesis',
+  'chaos_knight_reality_rift',
+  'earth_spirit_boulder_smash',
 
   // 召唤与幻象：单位数量失控、拖慢服务器
   'invoker_forge_spirit',
@@ -145,6 +172,10 @@ export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
   'imba_chaos_knight_phantasm',
   'dark_seer_wall_of_replica',
   'ringmaster_tame_the_beasts',
+  'grimstroke_dark_portrait',
+  'crystal_maiden_crystal_clone',
+  'warlock_rain_of_chaos',
+  'techies_land_mines',
 
   // 持续施法与蓄力：被打断就白费，部分自定义技能未标持续施法
   'tiny_tree_channel',
@@ -259,6 +290,22 @@ export const BUTTERFLY_EXCLUDED_ABILITIES = new Set<string>([
   'tidehunter_anchor_smash',
   'ability_fate_roulette',
   'enchantress_enchant',
+  'chen_holy_persuasion',
+  'kez_raptor_dance',
+  'tidehunter_anchor_smash_awaken',
+
+  // 刷新与刷资源：免费放出等于白拿刷新、符、冷却缩减或魔法
+  'arc_warden_scepter2',
+  'arc_warden_tempest_double',
+  'dazzle_bad_juju',
+  'keeper_of_the_light_chakra_magic',
+
+  // 觉醒自动施放开关：只有自动施放，手动放出没有效果还白占一次触发
+  'axe_auto_culling_blade',
+  'legion_commander_auto_duel',
+  'special_bonus_unique_zuus_upgrade',
+  'special_bonus_unique_skywrath_upgrade',
+  'special_bonus_unique_bristleback_upgrade',
 ]);
 
 /** 消耗品、位移、隐身与需要玩家掌握时机的物品。 */
@@ -292,6 +339,13 @@ export const BUTTERFLY_EXCLUDED_ITEMS = new Set<string>([
   'item_manta_2',
   'item_force_staff',
   'item_hurricane_pike',
+  'item_force_staff_2',
+  'item_force_staff_3',
+  'item_hurricane_pike_2',
+  'item_abyssal_blade_v2',
+  'item_war_lament',
+  'item_psychic_headband',
+  'item_book_of_shadows',
   'item_demonicon',
   'item_power_treads',
   'item_seer_stone',

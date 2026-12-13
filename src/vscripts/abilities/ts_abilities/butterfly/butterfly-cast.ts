@@ -63,6 +63,7 @@ function describe(ability: CDOTABaseAbility, self: CDOTABaseAbility): AbilityDes
     isSelf: ability === self,
     isItem: ability.IsItem(),
     isHidden: ability.IsHidden(),
+    isActivated: ability.IsActivated(),
     isPassive: ability.IsPassive(),
     isToggle: ability.IsToggle(),
     isChannelled: HasAbilityBehavior(behavior, AbilityBehavior.CHANNELLED),

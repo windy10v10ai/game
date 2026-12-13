@@ -188,6 +188,7 @@ function ability(overrides: Partial<AbilityDescriptor> = {}): AbilityDescriptor 
     isSelf: false,
     isItem: false,
     isHidden: false,
+    isActivated: true,
     isPassive: false,
     isToggle: false,
     isChannelled: false,
@@ -205,6 +206,7 @@ describe('Butterfly castable filter', () => {
     ['not learned', { level: 0 }],
     ['the butterfly itself', { isSelf: true }],
     ['an item', { isItem: true }],
+    ['deactivated', { isActivated: false }],
     ['hidden', { isHidden: true }],
     ['passive', { isPassive: true }],
     ['toggle', { isToggle: true }],
@@ -222,6 +224,8 @@ describe('Butterfly castable filter', () => {
     'invoker_ghost_walk',
     'zuus_lightning_hands',
     'faceless_void_time_walk',
+    'ability_trigger_on_active',
+    'ability_trigger_on_move',
   ])('rejects blacklisted %s', (name) => {
     expect(isCastableByButterfly(ability({ name }))).toBe(false);
   });
