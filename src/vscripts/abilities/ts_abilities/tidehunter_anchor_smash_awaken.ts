@@ -123,10 +123,9 @@ function applyGush(hero: CDOTA_BaseNPC, target: CDOTA_BaseNPC): void {
     return;
 
   if (!target.IsDebuffImmune() && !target.IsMagicImmune()) {
-    const armor = modifier_tidehunter_anchor_gush.apply(target, hero, gush, {
+    target.AddNewModifier(hero, gush, 'modifier_tidehunter_gush', {
       duration: calculateStatusResistedDuration(gush.GetDuration(), target),
     });
-    armor?.SetStackCount(gush.GetSpecialValueFor('negative_armor'));
   }
   ApplyDamage({
     victim: target,
@@ -230,30 +229,5 @@ export class modifier_tidehunter_awaken extends BaseModifier {
     ModifierEventHub.UnregisterAttackLandedByAttacker(this.GetParent(), this);
     if (this.spawned !== undefined) StopListeningToGameEvent(this.spawned);
     if (this.killed !== undefined) StopListeningToGameEvent(this.killed);
-  }
-}
-
-@registerModifier('abilities/ts_abilities/tidehunter_anchor_smash_awaken')
-// eslint-disable-next-line @typescript-eslint/naming-convention
-export class modifier_tidehunter_anchor_gush extends BaseModifier {
-  IsDebuff(): boolean {
-    return true;
-  }
-
-  IsPurgable(): boolean {
-    return true;
-  }
-
-  GetTexture(): string {
-    return 'tidehunter_gush';
-  }
-
-  DeclareFunctions(): ModifierFunction[] {
-    return [ModifierFunction.PHYSICAL_ARMOR_BONUS];
-  }
-
-  GetModifierPhysicalArmorBonus(): number {
-    // Direct Gush keeps its slow and takes precedence until it expires.
-    return this.GetParent().HasModifier('modifier_tidehunter_gush') ? 0 : -this.GetStackCount();
   }
 }
