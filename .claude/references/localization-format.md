@@ -62,6 +62,7 @@
 
 ## 措辞
 
+- 站在玩家角度写玩家能得到什么，读着像人话，不写系统视角和系统提示腔：「触发的技能会自动选择合适的目标：敌方技能对最近的敌人释放」改成「放出的技能会打向离你最近的敌人」。改到哪条旧文案就顺手按这条重写，中文先给用户对齐，英俄按中文定稿直接译
 - 魔抗降低按实现标注：Lua modifier 的 `MAGICAL_RESISTANCE_DIRECT_MODIFICATION` 写「（减法叠加）」/ `(additive)` / `(вычитается)`；`MAGICAL_RESISTANCE_BONUS` 是乘法，不加标注。两者算法见 `datadriven-properties.md`「魔抗的两种叠加」
 - 全属性总和写 `[自身属性总和]`，对齐英文 `the sum of all your attributes`
 - 「自动施法」指 `DOTA_ABILITY_BEHAVIOR_AUTOCAST` 的开关型自动触发（如法力之盾），「多样施法」指同一技能可切换多种施法方式（如萨尔岩浆流）。技能走 `AUTOCAST` 行为时写「自动施法」
