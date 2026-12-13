@@ -24,6 +24,11 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
     freeTrial: true,
   },
   {
+    heroName: 'npc_dota_hero_abaddon',
+    abilityName: 'special_bonus_unique_abaddon_quickening_awaken',
+    freeTrial: true,
+  },
+  {
     heroName: 'npc_dota_hero_monkey_king',
     abilityName: 'special_bonus_unique_monkey_king_upgrade',
     freeTrial: true,
@@ -73,15 +78,14 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
     abilityName: 'special_bonus_unique_slark_permanent_essence_awaken',
     freeTrial: true,
   },
-  {
-    heroName: 'npc_dota_hero_lina',
-    abilityName: 'special_bonus_unique_lina_upgrade',
-    freeTrial: true,
-  },
   { heroName: 'npc_dota_hero_windrunner', abilityName: 'windrunner_whirlwind_custom' },
   {
     heroName: 'npc_dota_hero_storm_spirit',
     abilityName: 'special_bonus_unique_storm_spirit_upgrade',
+  },
+  {
+    heroName: 'npc_dota_hero_lina',
+    abilityName: 'special_bonus_unique_lina_upgrade',
   },
   { heroName: 'npc_dota_hero_skywrath_mage', abilityName: 'special_bonus_unique_skywrath_upgrade' },
   { heroName: 'npc_dota_hero_legion_commander', abilityName: 'legion_commander_auto_duel' },
@@ -103,10 +107,6 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
   {
     heroName: 'npc_dota_hero_nyx_assassin',
     abilityName: 'special_bonus_unique_nyx_assassin_mobile_burrow_awaken',
-  },
-  {
-    heroName: 'npc_dota_hero_abaddon',
-    abilityName: 'special_bonus_unique_abaddon_quickening_awaken',
   },
   { heroName: 'npc_dota_hero_dazzle', abilityName: 'special_bonus_unique_dazzle_upgrade' },
   { heroName: 'npc_dota_hero_undying', abilityName: 'special_bonus_unique_undying_upgrade' },
