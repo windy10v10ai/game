@@ -88,7 +88,7 @@ export class TidehunterAnchorSmashAwaken extends BaseAbility {
     const native = hero.FindAbilityByName(NATIVE);
     if (!native) return;
     const radius = hero.Script_GetAttackRange() + native.GetSpecialValueFor('additional_range');
-    const targetTypes = UnitTargetType.HERO + UnitTargetType.BASIC;
+    const targetTypes = UnitTargetType.HERO + UnitTargetType.CREEP;
     const targets = FindUnitsInRadius(
       hero.GetTeamNumber(),
       hero.GetAbsOrigin(),
@@ -98,7 +98,7 @@ export class TidehunterAnchorSmashAwaken extends BaseAbility {
       native.GetSpecialValueFor('targets_buildings') > 0
         ? targetTypes + UnitTargetType.BUILDING
         : targetTypes,
-      UnitTargetFlags.MAGIC_IMMUNE_ENEMIES,
+      UnitTargetFlags.NONE,
       FindOrder.ANY,
       false,
     );
