@@ -6,4 +6,4 @@
 
 ## 原生技能悬停提示补神杖说明
 
-**原生技能悬停提示只给英雄自己技能列表（`npc_heroes_custom.txt` 的 `AbilityN`）里的技能找神杖/魔晶说明**：抽选加的额外技能会显示「未找到阿哈利姆升级效果」，选秀列表与技能位置都无效。`content/panorama/scripts/custom_game/aghs_tooltip_fix.js` 在提示出现后按本地化 `_scepter_description` / `_shard_description` 补上两栏，原生已有说明的技能不动，觉醒技能名要去掉颜色标签再匹配。补丁依赖原生控件 id（`ScepterUpgradeDescription`、`AghsScepterSnippet` 等），游戏更新改结构时静默失效，排查看控制台 `[aghs_tooltip_fix]`
+**原生技能悬停提示只给英雄自己技能列表（`npc_heroes_custom.txt` 的 `AbilityN`）里的技能找神杖/魔晶说明**：抽选加的额外技能会显示「未找到阿哈利姆升级效果」，选秀列表与技能位置都无效。`content/panorama/scripts/custom_game/aghs_tooltip_fix.js` 在提示出现后按本地化 `_scepter_description` / `_shard_description` 补上两栏，自带技能（服务端出生时写入 net table `hero_native_abilities`）与没有记录的单位一律不碰，保持原生，觉醒技能名要去掉颜色标签再匹配。补丁依赖原生控件 id（`ScepterUpgradeDescription`、`AghsScepterSnippet` 等），游戏更新改结构时静默失效，排查看控制台 `[aghs_tooltip_fix]`
