@@ -153,13 +153,9 @@
     buildDescription(desc, kind, text, owned);
   }
 
-  // 自带技能原生就有神杖、魔晶说明，不碰；幻象、分身等英雄单位按主英雄的记录判断，其余没有记录的单位同样保持原生
+  // 自带技能原生就有神杖、魔晶说明，不碰；没有记录的单位同样保持原生
   function isAddedAbility(unit, abilityName) {
     var native = CustomNetTables.GetTableValue('hero_native_abilities', String(unit));
-    if (!native && Entities.IsHero(unit)) {
-      var hero = Players.GetPlayerHeroEntityIndex(Entities.GetPlayerOwnerID(unit));
-      native = CustomNetTables.GetTableValue('hero_native_abilities', String(hero));
-    }
     return !!native && !native[abilityName];
   }
 
