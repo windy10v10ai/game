@@ -172,6 +172,8 @@ description: 新增或修改英雄觉醒技能（觉醒石替换技能槽）。
 
 重做已有觉醒（玩法有明显变化）同样加入限免。问移出时给推荐：清单保持原有人数一进一出，优先移出觉醒最近一次改动最久的（按英雄名搜 `git log`，看觉醒技能、KV、本地化的最近提交），不看进入限免的时间：轮换时随机补进来的英雄可能很久没改过。
 
+官网觉醒页从游戏生成：改动合并进 `develop` 后，到 `../firebase` 读它的 `game-sync` skill 全文照做（全量 `npm run game:sync`、校验、PR 截图），不要只跑单步脚本。
+
 ### 6) 验证
 
 `npm run build:vscripts` 不报错 + `npx jest awaken-replacer` 过。槽位顺序 / 点数退还 / 飘字 / 运行时行为须 Dota tools 实跑确认。改完 vscripts 只看编译是否通过，不读编译产物 `.lua`。
