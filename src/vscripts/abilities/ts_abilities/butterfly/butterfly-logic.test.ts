@@ -5,7 +5,9 @@ import {
   executeFreeCast,
   InternalCooldown,
   isCastableByButterfly,
+  isOffensiveItemForButterfly,
   isValidEnemyTarget,
+  ItemDescriptor,
   lingerSeconds,
   moveMultiplier,
   MoveTracker,
@@ -15,6 +17,7 @@ import {
   planTarget,
   ReflectWindows,
   remainingCooldown,
+  rotateAfter,
   scaleChance,
   TargetRules,
 } from './butterfly-logic';
@@ -269,6 +272,19 @@ describe('Butterfly target priority', () => {
     expect(planTarget(enemyRules, self, candidates)).toEqual({ type: 'unit', unit: source });
   });
 
+  it('puts heroes before other units while keeping distance order within each group', () => {
+    const creepNear = unit('creep_near');
+    const heroFar = unit('hero_far');
+    const heroFarther = unit('hero_farther');
+    const candidates = orderEnemyCandidates(
+      undefined,
+      [creepNear, heroFar, heroFarther],
+      (u) => isValidEnemyTarget(u, false),
+      (u) => u.name.startsWith('hero'),
+    );
+    expect(candidates.map((u) => u.name)).toEqual(['hero_far', 'hero_farther', 'creep_near']);
+  });
+
   it('falls back to the nearest valid enemy when the source is an ally or immune', () => {
     const ally = unit('ally', { isEnemy: false });
     const immune = unit('bkb', { isDebuffImmune: true });
@@ -402,5 +418,67 @@ describe('Butterfly free cast flow', () => {
     const { calls, steps: s } = steps('target', new Error('engine error'));
     expect(() => executeFreeCast(s)).toThrow();
     expect(calls).toEqual(['plan', 'override', 'cast', 'restoreNow', 'scheduleRestore']);
+  });
+});
+
+function item(overrides: Partial<ItemDescriptor> = {}): ItemDescriptor {
+  return {
+    name: 'item_dagon',
+    isPassive: false,
+    isToggle: false,
+    isChannelled: false,
+    castKind: 'unit',
+    targetsEnemy: true,
+    targetsHero: true,
+    requiresCharges: false,
+    ...overrides,
+  };
+}
+
+describe('Purple offensive item filter', () => {
+  it('uses unit-target items that can hit enemy heroes', () => {
+    expect(isOffensiveItemForButterfly(item())).toBe(true);
+    // 虚灵刀敌我都能指向，仍算攻击类
+    expect(isOffensiveItemForButterfly(item({ name: 'item_ethereal_blade' }))).toBe(true);
+  });
+
+  it.each([
+    ['a no-target item', { castKind: 'no_target' as const }],
+    ['a point-target item such as a blink', { castKind: 'point' as const }],
+    ['a self or ally item', { targetsEnemy: false }],
+    ['a creep-only item such as Hand of Midas', { targetsHero: false }],
+    ['an item that spends charges', { requiresCharges: true }],
+    ['a passive item', { isPassive: true }],
+    ['a toggle item', { isToggle: true }],
+    ['a channelled item', { isChannelled: true }],
+  ])('skips %s', (_label, overrides) => {
+    expect(isOffensiveItemForButterfly(item(overrides))).toBe(false);
+  });
+
+  it('keeps the shared item exclusions', () => {
+    expect(isOffensiveItemForButterfly(item({ name: 'item_force_staff' }))).toBe(false);
+    expect(isOffensiveItemForButterfly(item({ name: 'item_harpoon' }))).toBe(false);
+  });
+});
+
+describe('Purple rotation', () => {
+  const names = ['a', 'b', 'c'];
+  const key = (name: string) => name;
+
+  it('starts from the first candidate before anything was cast', () => {
+    expect(rotateAfter(names, key)).toEqual(['a', 'b', 'c']);
+  });
+
+  it('continues after the last cast and wraps around', () => {
+    expect(rotateAfter(names, key, 'a')).toEqual(['b', 'c', 'a']);
+    expect(rotateAfter(names, key, 'c')).toEqual(['a', 'b', 'c']);
+  });
+
+  it('starts over when the last cast is no longer a candidate', () => {
+    expect(rotateAfter(names, key, 'gone')).toEqual(['a', 'b', 'c']);
+  });
+
+  it('returns nothing when nothing is castable', () => {
+    expect(rotateAfter([], key, 'a')).toEqual([]);
   });
 });

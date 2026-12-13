@@ -8,7 +8,9 @@ import {
   ChainGuard,
   executeFreeCast,
   isCastableByButterfly,
+  isOffensiveItemForButterfly,
   isValidEnemyTarget,
+  ItemDescriptor,
   lingerSeconds,
   orderEnemyCandidates,
   PendingRestoreStore,
@@ -17,13 +19,13 @@ import {
   TargetPlan,
 } from './butterfly-logic';
 
-/** 蝴蝶效应共用施放：挑技能、选目标、免费施放并还原，以及所有蝴蝶共用的防连锁标记。 */
+/** 蝴蝶效应共用施放：挑技能与物品、选目标、免费施放并还原，以及所有蝴蝶共用的防连锁标记。 */
 
 export const butterflyChainGuard = new ChainGuard();
 const pendingRestores = new PendingRestoreStore();
 const castPoints = new CastPointStore();
 
-// 施法距离为 0 的点目标技能找敌人与朝前方施放的距离
+// 施法距离为 0 的点目标技能找敌人与朝前方施放的距离，也是紫啸判断身边有没有敌人的范围
 const FALLBACK_SEARCH_RADIUS = 1200;
 const FALLBACK_FORWARD_DISTANCE = 600;
 
@@ -85,8 +87,57 @@ export function collectCastableAbilities(
   return result;
 }
 
+function describeItem(item: CDOTA_Item): ItemDescriptor {
+  const behavior = GetAbilityBehaviorBits(item);
+  return {
+    name: item.GetAbilityName(),
+    isPassive: item.IsPassive(),
+    isToggle: item.IsToggle(),
+    isChannelled: HasAbilityBehavior(behavior, AbilityBehavior.CHANNELLED),
+    castKind: getCastKind(behavior),
+    targetsEnemy: (item.GetAbilityTargetTeam() & UnitTargetTeam.ENEMY) !== 0,
+    targetsHero: (item.GetAbilityTargetType() & UnitTargetType.HERO) !== 0,
+    requiresCharges: item.RequiresCharges(),
+  };
+}
+
+/** 六格物品栏与中立物品栏里能对敌方英雄使用的主动物品，背包里的不算。 */
+export function collectOffensiveItems(hero: CDOTA_BaseNPC): CDOTA_Item[] {
+  const slots: number[] = [];
+  for (let slot = InventorySlot.SLOT_1; slot <= InventorySlot.SLOT_6; slot++) slots.push(slot);
+  slots.push(InventorySlot.NEUTRAL_ACTIVE_SLOT);
+
+  const result: CDOTA_Item[] = [];
+  for (const slot of slots) {
+    const item = hero.GetItemInSlot(slot);
+    if (item !== undefined && isOffensiveItemForButterfly(describeItem(item))) result.push(item);
+  }
+  return result;
+}
+
+/** 身边最近的、能被技能选中的敌方单位。 */
+export function findNearestEnemy(hero: CDOTA_BaseNPC): CDOTA_BaseNPC | undefined {
+  const enemies = FindUnitsInRadius(
+    hero.GetTeamNumber(),
+    hero.GetAbsOrigin(),
+    undefined,
+    FALLBACK_SEARCH_RADIUS,
+    UnitTargetTeam.ENEMY,
+    UnitTargetType.HERO + UnitTargetType.BASIC,
+    UnitTargetFlags.FOW_VISIBLE + UnitTargetFlags.NO_INVIS + UnitTargetFlags.MAGIC_IMMUNE_ENEMIES,
+    FindOrder.CLOSEST,
+    false,
+  );
+  return enemies.find((unit) => unit.IsAlive() && !unit.IsInvulnerable());
+}
+
 function piercesImmunity(ability: CDOTABaseAbility): boolean {
   return (ability.GetAbilityTargetFlags() & UnitTargetFlags.MAGIC_IMMUNE_ENEMIES) !== 0;
+}
+
+// 单位目标技能的目标类型不含小兵时，引擎只接受英雄，选了小兵会被拒绝
+function allowsCreeps(ability: CDOTABaseAbility): boolean {
+  return (ability.GetAbilityTargetType() & (UnitTargetType.BASIC + UnitTargetType.CREEP)) !== 0;
 }
 
 function searchRange(hero: CDOTA_BaseNPC, ability: CDOTABaseAbility): number {
@@ -117,8 +168,11 @@ function resolveTarget(
 
   const pierces = piercesImmunity(ability);
   const heroTeam = hero.GetTeamNumber();
+  const heroOnly = castKind === 'unit' && (ability.IsItem() || !allowsCreeps(ability));
+  const isHero = (unit: CDOTA_BaseNPC) => unit.IsHero();
   const isValid = (unit: CDOTA_BaseNPC) =>
     !unit.IsNull() &&
+    (!heroOnly || isHero(unit)) &&
     isValidEnemyTarget(
       {
         isAlive: unit.IsAlive(),
@@ -140,7 +194,7 @@ function resolveTarget(
     FindOrder.CLOSEST,
     false,
   );
-  return planTarget(rules, hero, orderEnemyCandidates(trigger.unit, nearby, isValid));
+  return planTarget(rules, hero, orderEnemyCandidates(trigger.unit, nearby, isValid, isHero));
 }
 
 function fallbackPoint(
@@ -201,8 +255,9 @@ export function freeCast(
   ability: CDOTABaseAbility,
   trigger: ButterflyTrigger,
 ): FreeCastResult | undefined {
-  // 被控或沉默时引擎也会拒绝手动施法，免费施放不该绕过
-  if (hero.IsStunned() || hero.IsSilenced() || hero.IsHexed()) return undefined;
+  // 被控时什么都放不了，沉默只禁技能，禁用物品（缴械类 mute）只禁物品，引擎手动施法同理
+  if (hero.IsStunned() || hero.IsHexed()) return undefined;
+  if (ability.IsItem() ? hero.IsMuted() : hero.IsSilenced()) return undefined;
   const abilityId = ability.GetEntityIndex();
   const heroId = hero.GetEntityIndex();
   const now = GameRules.GetGameTime();
