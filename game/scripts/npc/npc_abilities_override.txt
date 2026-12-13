@@ -4169,7 +4169,6 @@
 	{
 		"AbilityValues"
 		{
-			"fish_attack_range"				"4"		// 2 x2
 			"fish_damage_block"				"4"		// 1 x4
 			"fish_health_bonus"				"100"	// 5 x20
 		}
