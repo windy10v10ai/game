@@ -1,12 +1,7 @@
-import { HeroUtil } from '../../ai/hero/hero-util';
 import { ModifierEventHub } from '../../modules/modifier-event/modifier-event-hub';
 import { calculateStatusResistedDuration } from '../../utils/damage-calculation';
-import {
-  BaseAbility,
-  BaseModifier,
-  registerAbility,
-  registerModifier,
-} from '../../utils/dota_ts_adapter';
+import { BaseModifier, registerAbility, registerModifier } from '../../utils/dota_ts_adapter';
+import { AutoCastAbility, findEnemiesInRange } from './shared/auto-cast-ability';
 
 const NATIVE = 'tidehunter_anchor_smash';
 const WRAPPER = 'tidehunter_anchor_smash_awaken';
@@ -14,8 +9,7 @@ const FISH = 'item_tidehunter_fish';
 const ROSHAN = 'npc_dota_roshan';
 
 @registerAbility(WRAPPER)
-export class TidehunterAnchorSmashAwaken extends BaseAbility {
-  private castFrame?: number;
+export class TidehunterAnchorSmashAwaken extends AutoCastAbility {
   private smashHits?: Map<EntityIndex, CDOTA_BaseNPC>;
 
   Spawn(): void {
@@ -45,7 +39,6 @@ export class TidehunterAnchorSmashAwaken extends BaseAbility {
     const native = hero.FindAbilityByName(NATIVE);
     if (!native) return;
 
-    this.castFrame = GetFrameCount();
     const hits = new Map<EntityIndex, CDOTA_BaseNPC>();
     this.smashHits = hits;
     try {
@@ -58,56 +51,55 @@ export class TidehunterAnchorSmashAwaken extends BaseAbility {
   }
 
   onAttackLanded(event: ModifierAttackEvent): void {
-    if (!event.attacker.HasModifier('modifier_tidehunter_anchor_smash_caster')) {
-      this.tryAutoCast(event.target);
-      return;
-    }
+    if (!event.attacker.HasModifier('modifier_tidehunter_anchor_smash_caster')) return;
 
     if (this.smashHits && ((event.damage_flags ?? 0) & DamageFlag.REFLECTION) === 0) {
       this.smashHits.set(event.target.entindex(), event.target);
     }
   }
 
-  private tryAutoCast(target: CDOTA_BaseNPC): void {
-    const hero = this.GetCaster();
+  OnAutoCastThink(caster: CDOTA_BaseNPC_Hero): void {
     if (
-      this.castFrame === GetFrameCount() ||
-      !this.GetAutoCastState() ||
       this.GetLevel() === 0 ||
       !this.IsActivated() ||
       this.IsInAbilityPhase() ||
       !this.IsFullyCastable() ||
-      HeroUtil.NotActionable(hero) ||
-      hero.IsSilenced() ||
-      hero.IsCommandRestricted() ||
-      hero.IsChanneling() ||
-      hero.IsOutOfGame()
+      caster.IsCommandRestricted() ||
+      caster.IsOutOfGame() ||
+      // Casting would break the player's invisibility.
+      caster.IsInvisible()
     )
       return;
-
-    const native = hero.FindAbilityByName(NATIVE);
+    const native = caster.FindAbilityByName(NATIVE);
     if (!native) return;
-    // The smash radius always covers attack range, so the attacked unit alone decides
-    // whether the cast can hit anything.
-    const targetTypes = UnitTargetType.HERO + UnitTargetType.CREEP;
-    if (
-      target.GetUnitName() === ROSHAN ||
-      target.IsAttackImmune() ||
-      UnitFilter(
-        target,
-        UnitTargetTeam.ENEMY,
-        native.GetSpecialValueFor('targets_buildings') > 0
-          ? targetTypes + UnitTargetType.BUILDING
-          : targetTypes,
-        UnitTargetFlags.NONE,
-        hero.GetTeamNumber(),
-      ) !== UnitFilterResult.SUCCESS
-    )
-      return;
+    const radius = caster.Script_GetAttackRange() + native.GetSpecialValueFor('additional_range');
+    const targets = findEnemiesInRange(caster, radius, smashTargetTypes(native));
+    if (!targets.some((target) => canSmash(target, native, caster))) return;
 
     this.UseResources(true, false, false, true);
     this.OnSpellStart();
   }
+}
+
+function smashTargetTypes(native: CDOTABaseAbility): UnitTargetType {
+  const types = UnitTargetType.HERO + UnitTargetType.CREEP;
+  return native.GetSpecialValueFor('targets_buildings') > 0
+    ? types + UnitTargetType.BUILDING
+    : types;
+}
+
+function canSmash(target: CDOTA_BaseNPC, native: CDOTABaseAbility, hero: CDOTA_BaseNPC): boolean {
+  return (
+    target.GetUnitName() !== ROSHAN &&
+    !target.IsAttackImmune() &&
+    UnitFilter(
+      target,
+      UnitTargetTeam.ENEMY,
+      smashTargetTypes(native),
+      UnitTargetFlags.NONE,
+      hero.GetTeamNumber(),
+    ) === UnitFilterResult.SUCCESS
+  );
 }
 
 function applyGush(hero: CDOTA_BaseNPC, target: CDOTA_BaseNPC): void {
