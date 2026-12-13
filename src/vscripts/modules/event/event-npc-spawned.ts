@@ -24,14 +24,15 @@ export function applyMeleePressure(hero: CDOTA_BaseNPC_Hero): void {
 }
 
 /**
- * 记下英雄出生时自带的技能名，供客户端区分自带技能与后加的技能（原生悬停提示只认自带技能的神杖、魔晶说明）。
+ * 按英雄 KV 的技能列表记下自带技能名，供客户端区分自带技能与后加的技能（原生悬停提示只认自带技能的神杖、魔晶说明）。
+ * 不读出生时的实际技能：永久觉醒可能在这之前就替换了技能。
  */
 function publishNativeAbilities(hero: CDOTA_BaseNPC_Hero): void {
+  const kv = GetUnitKeyValuesByName(hero.GetUnitName()) as Record<string, unknown>;
   const abilities: Record<string, 1> = {};
-  for (let i = 0; i < hero.GetAbilityCount(); i++) {
-    const ability = hero.GetAbilityByIndex(i);
-    if (ability) {
-      abilities[ability.GetAbilityName()] = 1;
+  for (const [key, value] of Object.entries(kv)) {
+    if (string.match(key, '^Ability%d+$')[0] !== undefined && typeof value === 'string') {
+      abilities[value] = 1;
     }
   }
   CustomNetTables.SetTableValue(
