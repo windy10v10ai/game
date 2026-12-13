@@ -36,6 +36,10 @@ const UNMANAGED_BACKPACK_ITEMS: string[] = [
   'item_passive_skill_tome',
   'item_treasure_passive_skill_tome',
   'item_inventory_slot_unlock',
+  'item_treasure_salve',
+  'item_treasure_clarity',
+  'item_treasure_cheese',
+  'item_treasure_slot_machine',
 
   // 代为重跑装备流程会重置物品自身的倒计时
   'item_aegis',

@@ -59,7 +59,7 @@ autocast 自动触发（共享基类 `AutoCastAbility`）、监听某技能施�
 
 ## 收尾
 
-- **进抽奖池** → 在 `src/vscripts/modules/lottery/lottery-abilities.ts`（及 `lottery-abilities-bot.ts`）加技能名。
+- **进抽奖池** → 在 `src/vscripts/modules/lottery/ability/lottery-abilities.ts` 加技能名。
 - **bot 会用** → 见 `bot-ability-usage`。
 - **验证** → `npm run build:vscripts` 看报错；运行时行为靠 jest（自己的分支逻辑）+ Dota tools 实跑（`dota-live-test`）。维护已有纯 Lua 时 `script_reload` 实跑。
 

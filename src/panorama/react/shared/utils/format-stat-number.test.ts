@@ -47,6 +47,19 @@ describe('formatStatNumber', () => {
     });
   });
 
+  describe('向下取整', () => {
+    it('未达标的进度不会显示成目标值', () => {
+      expect(formatStatNumber(1395000, false)).toBe('1.39M');
+      expect(formatStatNumber(1400000, false)).toBe('1.4M');
+      expect(formatStatNumber(139950, true)).toBe('13.9万');
+      expect(formatStatNumber(140000, true)).toBe('14万');
+    });
+    it('不进位到下一个单位', () => {
+      expect(formatStatNumber(999999, false)).toBe('999K');
+      expect(formatStatNumber(99999999, true)).toBe('9999万');
+    });
+  });
+
   describe('防御', () => {
     it('负数与非有限数按 0', () => {
       expect(formatStatNumber(-5, false)).toBe('0');

@@ -1,6 +1,6 @@
 /**
  * 觉醒替换配置：物品觉醒（路线 A）与未来数据觉醒（路线 B）共用同一张表。
- * 增删觉醒英雄后，记得同步更新觉醒预览页 AwakenTab.tsx 的 AWAKEN_ABILITIES（含顺序，新增的排最前）。
+ * 增删觉醒英雄后，记得同步更新觉醒预览页 AwakenTab.tsx 的 AWAKEN_ABILITIES，顺序规则见 awaken-ability skill 步骤 4。
  */
 
 export interface AbilityReplacement {
@@ -326,12 +326,12 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
  * 新觉醒发布时加入，下次发版由 awaken-ability skill 流程确认移出。
  */
 export const FREE_TRIAL_HEROES: string[] = [
+  'npc_dota_hero_monkey_king', // 齐天大圣
   'npc_dota_hero_spirit_breaker', // 裂魂人
   'npc_dota_hero_morphling', // 水人
   'npc_dota_hero_centaur', // 半人马战行者
   'npc_dota_hero_antimage', // 敌法师
   'npc_dota_hero_phantom_assassin', // 幻影刺客
-  'npc_dota_hero_storm_spirit', // 蓝猫
   'npc_dota_hero_rattletrap', // 发条技师
   'npc_dota_hero_juggernaut', // 剑圣
   'npc_dota_hero_abaddon', // 亚巴顿

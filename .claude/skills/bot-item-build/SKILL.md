@@ -208,8 +208,8 @@ tier 目标数量下限定为 **至少 8 件**（而不是恰好 6）的根本�
 ## 第六步：展示提案，等待确认
 
 按英雄分组、按 tier 列出"现状 → 提案"，标明每个新增装备的来源。改动规模较小（几个英雄、几个 tier）
-时可直接在对话中用表格展示 + 一次性征求确认；改动规模大（批量英雄/多轮迭代）时应按
-`superpowers:writing-plans` 规范写入 plan 文件。
+时可直接在对话中用表格展示 + 一次性征求确认；改动规模大（批量英雄/多轮迭代）时把同样的表写成
+一份 Markdown 提案文件（放 scratchpad）发给用户确认。
 
 第五步第 5 条产生的"纯判断"装备，必须在展示时单独高亮，不要和数据支撑的条目混在一起，避免用户误以为
 有数据背书。
@@ -228,9 +228,8 @@ tier 目标数量下限定为 **至少 8 件**（而不是恰好 6）的根本�
 
 ### 7.1 首次迁移新英雄时的额外注册
 
-新出装系统已是 `BotBaseAIModifier` 的唯一默认行为——`Init()` 会对 `bot-build-config.ts` 中有配置的英雄无条件调用 `InitializeHeroBuild`，不再有英雄名单开关。老 Lua 出装系统（`modifier_bot_think_strategy`）已随全部英雄迁移完成一并移除。为新英雄首次添加 `bot-build-config.ts` 配置后**不需要**额外注册到任何名单，也**不需要**额外新建 `src/vscripts/ai/hero/hero-<name>.ts`：
-`AI.ts` 的 `getModifierName()` 对没有专属判断分支的英雄会默认落到通用的 `BotBaseAIModifier`，
-已迁移的 abaddon/axe/bane/bloodseeker/bounty_hunter 均无专属文件、全部走这条默认路径。只有当英雄
+`BotBaseAIModifier` 的 `Init()` 对 `bot-build-config.ts` 中有配置的英雄调用 `InitializeHeroBuild`。新英雄加了 `bot-build-config.ts` 配置就生效，**不需要**注册到任何名单，也**不需要**新建 `src/vscripts/ai/hero/hero-<name>.ts`：
+`AI.ts` 的 `getModifierName()` 对没有专属判断分支的英雄默认落到通用的 `BotBaseAIModifier`。只有当英雄
 需要**自定义技能施法逻辑**（超出通用出装/攻击行为）时才新建专属文件并在 `AI.ts` 的
 `getModifierName()` 里加判断分支，参考 `hero-viper.ts`、`hero-drow-ranger.ts` 等既有实现。
 
