@@ -1244,7 +1244,7 @@
 
 		// 蝴蝶效应·红魔 (施法触发)
 		"DOTA_Tooltip_ability_ability_trigger_on_cast"							"<font color='#FF0000'>Butterfly Effect: Red</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"After you cast an ability, there is a chance to cast another one of your learned abilities for free. Cannot be owned together with Multicast.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"After you cast an ability, there is a chance to cast another one of your learned abilities for free.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_Lore"						"Chewing gum, right? Little colorful flag, right? Can't stop, right?"
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_basic_trigger_chance"		"%Basic Ability Trigger Chance:"
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_ultimate_trigger_chance"	"%Ultimate Ability Trigger Chance:"
@@ -1274,7 +1274,7 @@
 		"DOTA_Tooltip_ability_ability_trigger_on_move_basic_trigger_chance"		"%Base Basic Ability Trigger Chance (at speed 500):"
 		"DOTA_Tooltip_ability_ability_trigger_on_move_ultimate_trigger_chance"	"%Base Ultimate Ability Trigger Chance (at speed 500):"
 		"DOTA_Tooltip_ability_ability_trigger_on_move_cooldown_duration"		"Internal Cooldown:"
-		"DOTA_Tooltip_ability_ability_trigger_on_move_Note0"					"Triggered abilities hit the nearest enemy. Abilities like heals and shields are cast on yourself."
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Note0"					"Triggered abilities target nearby enemy heroes first. Abilities like heals and shields are cast on yourself."
 		"DOTA_Tooltip_ability_ability_trigger_on_move_Note1"					"Abilities cast by a Butterfly Effect do not trigger Butterfly Effects again."
 		"DOTA_Tooltip_ability_ability_trigger_on_move_Note2"					"Invisibility, teleport, channeled and transformation abilities are never cast."
 
@@ -1298,7 +1298,7 @@
 		"DOTA_Tooltip_ability_ability_trigger_on_active_duration"		"Duration:"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cast_interval"	"Cast Interval:"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cd_reduction"	"%Ability Cooldown Reduction:"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_Note0"			"Triggered abilities hit the nearest enemy. Abilities like heals and shields are cast on yourself."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Note0"			"Triggered abilities target nearby enemy heroes first. Abilities like heals and shields are cast on yourself."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note1"			"Abilities cast by a Butterfly Effect do not trigger Butterfly Effects again."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note2"			"Invisibility, teleport, channeled and transformation abilities are never cast."
 

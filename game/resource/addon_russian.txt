@@ -1244,7 +1244,7 @@
 
 		// 蝴蝶效应·红魔 (施法触发)
 		"DOTA_Tooltip_ability_ability_trigger_on_cast"							"<font color='#FF0000'>Эффект бабочки: Багрянец</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"После применения способности есть шанс бесплатно применить ещё одну из изученных способностей. Нельзя иметь одновременно с Multicast.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"После применения способности есть шанс бесплатно применить ещё одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_Lore"						"Жвачка, да? Флажок, да? Не остановиться, да?"
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_basic_trigger_chance"		"%Шанс срабатывания обычной способности:"
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_ultimate_trigger_chance"	"%Шанс срабатывания ультимативной способности:"
@@ -1274,7 +1274,7 @@
 		"DOTA_Tooltip_ability_ability_trigger_on_move_basic_trigger_chance"		"%Базовый шанс срабатывания обычной способности (при скорости 500):"
 		"DOTA_Tooltip_ability_ability_trigger_on_move_ultimate_trigger_chance"	"%Базовый шанс срабатывания ультимативной способности (при скорости 500):"
 		"DOTA_Tooltip_ability_ability_trigger_on_move_cooldown_duration"		"Внутренний откат:"
-		"DOTA_Tooltip_ability_ability_trigger_on_move_Note0"					"Сработавшие способности применяются на ближайшего к тебе врага, а лечение, щиты и подобные способности — на тебя."
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Note0"					"Сработавшие способности применяются в первую очередь на вражеских героев рядом, а лечение, щиты и подобные способности — на тебя."
 		"DOTA_Tooltip_ability_ability_trigger_on_move_Note1"					"Способности, применённые эффектом бабочки, не запускают эффекты бабочки повторно."
 		"DOTA_Tooltip_ability_ability_trigger_on_move_Note2"					"Способности невидимости, телепортации, превращения и поддерживаемые способности никогда не применяются."
 
@@ -1298,7 +1298,7 @@
 		"DOTA_Tooltip_ability_ability_trigger_on_active_duration"		"Длительность:"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cast_interval"	"Интервал применения:"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cd_reduction"	"%Сокращение откатов способностей:"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_Note0"			"Сработавшие способности применяются на ближайшего к тебе врага, а лечение, щиты и подобные способности — на тебя."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Note0"			"Сработавшие способности применяются в первую очередь на вражеских героев рядом, а лечение, щиты и подобные способности — на тебя."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note1"			"Способности, применённые эффектом бабочки, не запускают эффекты бабочки повторно."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note2"			"Способности невидимости, телепортации, превращения и поддерживаемые способности никогда не применяются."
 

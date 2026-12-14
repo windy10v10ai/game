@@ -1244,7 +1244,7 @@
 
 		// 蝴蝶效应·红魔 (施法触发)
 		"DOTA_Tooltip_ability_ability_trigger_on_cast"							"<font color='#FF0000'>蝴蝶效应：红魔</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"你施放技能后，有概率免费再释放一个你已学会的技能。与多重施法不能同时拥有。<br><br>触发的技能不消耗魔法，不影响冷却。"
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"你施放技能后，有概率免费再释放一个你已学会的技能。<br><br>触发的技能不消耗魔法，不影响冷却。"
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_Lore"						"炫迈是吧，小彩旗是吧，停不下来是吧"
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_basic_trigger_chance"		"%普通技能触发概率："
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_ultimate_trigger_chance"	"%终极技能触发概率："
@@ -1274,7 +1274,7 @@
 		"DOTA_Tooltip_ability_ability_trigger_on_move_basic_trigger_chance"		"%基础普通技能触发概率（对应移速500）："
 		"DOTA_Tooltip_ability_ability_trigger_on_move_ultimate_trigger_chance"	"%基础终极技能触发概率（对应移速500）："
 		"DOTA_Tooltip_ability_ability_trigger_on_move_cooldown_duration"		"内置冷却时间："
-		"DOTA_Tooltip_ability_ability_trigger_on_move_Note0"					"放出的技能会打向离你最近的敌人，治疗、护盾这类技能放给自己。"
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Note0"					"放出的技能优先打向附近的敌方英雄，治疗、护盾这类技能放给自己。"
 		"DOTA_Tooltip_ability_ability_trigger_on_move_Note1"					"蝴蝶放出的技能不会再触发蝴蝶。"
 		"DOTA_Tooltip_ability_ability_trigger_on_move_Note2"					"隐身、传送、引导、变身类技能不会被放出。"
 
@@ -1298,7 +1298,7 @@
 		"DOTA_Tooltip_ability_ability_trigger_on_active_duration"		"持续时间："
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cast_interval"	"施法间隔："
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cd_reduction"	"%技能冷却缩短："
-		"DOTA_Tooltip_ability_ability_trigger_on_active_Note0"			"放出的技能会打向离你最近的敌人，治疗、护盾这类技能放给自己。"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Note0"			"放出的技能优先打向附近的敌方英雄，治疗、护盾这类技能放给自己。"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note1"			"蝴蝶放出的技能不会再触发蝴蝶。"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note2"			"隐身、传送、引导、变身类技能不会被放出。"
 
