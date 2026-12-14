@@ -10102,7 +10102,7 @@
 		"AbilityManaCost"				"50 60 70 80"
 		"AbilityValues"
 		{
-				"mana_cost_per_second"	"10 20 30 40"	// 20 40 60 x0.5 延伸
+				"mana_cost_per_second"	"20 40 60 80"	// 20 40 60 延伸
 				"damage"
 				{
 					"value"			"120 195 270 345"	// 80 130 180 x1.5 延伸
@@ -11628,7 +11628,7 @@
 		{
 			"overload_damage"
 			{
-				"value"			"75 150 225 300 375"	// 25 50 75 100 x3 延伸
+				"value"			"50 100 150 200 250"	// 25 50 75 100 x2
 			}
 			"shard_activation_charges"
 			{
