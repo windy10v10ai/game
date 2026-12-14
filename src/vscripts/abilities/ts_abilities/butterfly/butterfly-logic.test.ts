@@ -8,7 +8,6 @@ import {
   isOffensiveItemForButterfly,
   isValidEnemyTarget,
   ItemDescriptor,
-  lingerSeconds,
   moveMultiplier,
   MoveTracker,
   orderEnemyCandidates,
@@ -126,20 +125,6 @@ describe('Butterfly chain guard', () => {
       }),
     ).toThrow();
     expect(guard.depth(1)).toBe(0);
-  });
-});
-
-describe('Butterfly guard over attacks from a free-cast ability', () => {
-  it('keeps blocking triggers while Sleight of Fist is still landing attacks', () => {
-    const guard = new ChainGuard();
-    guard.run(1, 10, lingerSeconds('ember_spirit_sleight_of_fist'), () => undefined);
-    expect(guard.isGuarded(1, 12.5)).toBe(true);
-  });
-
-  it('frees the hero shortly after an ordinary free cast', () => {
-    const guard = new ChainGuard();
-    guard.run(1, 10, lingerSeconds('lina_dragon_slave'), () => undefined);
-    expect(guard.isGuarded(1, 10.5)).toBe(false);
   });
 });
 
@@ -476,6 +461,12 @@ describe('Purple rotation', () => {
 
   it('starts over when the last cast is no longer a candidate', () => {
     expect(rotateAfter(names, key, 'gone')).toEqual(['a', 'b', 'c']);
+  });
+
+  it('rotates over the full order so a cooling-down last cast does not restart the cycle', () => {
+    const ready = new Set(['a', 'c']);
+    const ordered = rotateAfter(names, key, 'b').filter((n) => ready.has(n));
+    expect(ordered).toEqual(['c', 'a']);
   });
 
   it('returns nothing when nothing is castable', () => {

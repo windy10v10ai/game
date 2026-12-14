@@ -3280,13 +3280,14 @@
 
 		"AbilityCastPoint"					"0.2"
 		"AbilityCooldown"					"60"
-		"AbilityManaCost"					"200 300 400"
+		"AbilityManaCost"					"200 250 300 350 400"
 
 		"AbilityValues"
 		{
 			"duration"						"4 5 6 7 8"
 			"cast_interval"					"0.3"
 			"cd_reduction"					"50 55 60 65 70"
+			"manacost_reduction"				"50"
 		}
 	}
 	//蝴蝶效应·青凝

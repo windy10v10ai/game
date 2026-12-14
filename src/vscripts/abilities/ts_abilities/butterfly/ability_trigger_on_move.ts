@@ -1,4 +1,5 @@
 import { registerAbility, registerModifier } from '../../../utils/dota_ts_adapter';
+import { isInAttackBurst } from './butterfly-cast';
 import { moveMultiplier, MoveTracker } from './butterfly-logic';
 import { ButterflyPassiveAbility, ButterflyPassiveModifier } from './butterfly-passive';
 
@@ -21,8 +22,11 @@ export class modifier_trigger_on_move extends ButterflyPassiveModifier {
   }
 
   OnIntervalThink(): void {
-    // 不能触发时照样记下位置，死亡、复活、被禁用期间的位移不攒到下一次
-    const distance = this.tracker.step(this.GetParent().GetAbsOrigin(), this.canTrigger());
+    // 不能触发时照样记下位置，死亡、复活、被禁用期间的位移不攒到下一次；
+    // 连续攻击技能的跳跃与回位同理，不算跑过的距离
+    const hero = this.GetParent();
+    const eligible = this.canTrigger() && !isInAttackBurst(hero);
+    const distance = this.tracker.step(hero.GetAbsOrigin(), eligible);
     const multiplier = moveMultiplier(
       distance,
       this.butterflyAbility().GetSpecialValueFor('base_distance'),

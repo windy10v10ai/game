@@ -1244,7 +1244,7 @@
 
 		// 蝴蝶效应·红魔 (施法触发)
 		"DOTA_Tooltip_ability_ability_trigger_on_cast"							"<font color='#FF0000'>Эффект бабочки: Багрянец</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"После применения способности есть шанс бесплатно применить ещё одну из изученных способностей. Нельзя иметь одновременно с Multicast.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"После применения способности есть шанс бесплатно применить ещё одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_Lore"						"Жвачка, да? Флажок, да? Не остановиться, да?"
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_basic_trigger_chance"		"%Шанс срабатывания обычной способности:"
 		"DOTA_Tooltip_ability_ability_trigger_on_cast_ultimate_trigger_chance"	"%Шанс срабатывания ультимативной способности:"
@@ -1274,7 +1274,7 @@
 		"DOTA_Tooltip_ability_ability_trigger_on_move_basic_trigger_chance"		"%Базовый шанс срабатывания обычной способности (при скорости 500):"
 		"DOTA_Tooltip_ability_ability_trigger_on_move_ultimate_trigger_chance"	"%Базовый шанс срабатывания ультимативной способности (при скорости 500):"
 		"DOTA_Tooltip_ability_ability_trigger_on_move_cooldown_duration"		"Внутренний откат:"
-		"DOTA_Tooltip_ability_ability_trigger_on_move_Note0"					"Сработавшие способности применяются на ближайшего к тебе врага, а лечение, щиты и подобные способности — на тебя."
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Note0"					"Сработавшие способности применяются в первую очередь на вражеских героев рядом, а лечение, щиты и подобные способности — на тебя."
 		"DOTA_Tooltip_ability_ability_trigger_on_move_Note1"					"Способности, применённые эффектом бабочки, не запускают эффекты бабочки повторно."
 		"DOTA_Tooltip_ability_ability_trigger_on_move_Note2"					"Способности невидимости, телепортации, превращения и поддерживаемые способности никогда не применяются."
 
@@ -1293,17 +1293,18 @@
 
 		// 蝴蝶效应·紫啸（主动释放）
 		"DOTA_Tooltip_ability_ability_trigger_on_active"				"<font color='#A74ABD'>Эффект бабочки: Пурпур</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"	"В течение нескольких секунд после активации по очереди автоматически применяет твои способности и атакующие предметы на ближайших врагов, а откаты способностей сильно сокращаются.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"	"Пока эффект активен, автоматически применяет твои способности и атакующие предметы на ближайших врагов, а откаты и затраты маны сильно снижены."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Lore"			"Эй, говорю же, этому пациенту в следующий раз стоит полегче: кнопки дымятся, а маны ни капли не осталось."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_duration"		"Длительность:"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cast_interval"	"Интервал применения:"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cd_reduction"	"%Сокращение откатов способностей:"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_Note0"			"Сработавшие способности применяются на ближайшего к тебе врага, а лечение, щиты и подобные способности — на тебя."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_manacost_reduction"	"%Снижение затрат маны:"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Note0"			"Сработавшие способности применяются в первую очередь на вражеских героев рядом, а лечение, щиты и подобные способности — на тебя."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note1"			"Способности, применённые эффектом бабочки, не запускают эффекты бабочки повторно."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note2"			"Способности невидимости, телепортации, превращения и поддерживаемые способности никогда не применяются."
 
 		"DOTA_Tooltip_modifier_trigger_on_active"						"Эффект бабочки: Пурпур"
-		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"По очереди автоматически применяет способности и атакующие предметы на ближайших врагов. Откаты способностей сокращены на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>."
+		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"Автоматически применяет способности и атакующие предметы на ближайших врагов. Откаты сокращены на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>, затраты маны снижены на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_MANACOST_PERCENTAGE_STACKING%%%</b></font>."
 
 		// 蝴蝶效应·青凝（积蓄能量）
 		"DOTA_Tooltip_ability_ability_charge_damage"						"<font color='#87CEEB'>Эффект бабочки: Бирюза</font>"

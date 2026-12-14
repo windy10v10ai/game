@@ -96,18 +96,12 @@ export class ChainGuard {
   }
 }
 
-// 放出后还会持续一段时间自动攻击或生效的技能：期间英雄仍受防连锁保护，这些攻击不再触发蝴蝶，冷却等效果结束再还原
-const LINGERING_ABILITY_SECONDS: Record<string, number> = {
-  juggernaut_omni_slash: 4,
-  ember_spirit_sleight_of_fist: 3,
-  windrunner_whirlwind_custom: 11,
-};
-const DEFAULT_LINGER_SECONDS = 0.1;
-
-/** 免费施放后防连锁标记与冷却还原要等的秒数。 */
-export function lingerSeconds(abilityName: string): number {
-  return LINGERING_ABILITY_SECONDS[abilityName] ?? DEFAULT_LINGER_SECONDS;
-}
+/** 通过普攻持续出手的技能，期间的攻击不是玩家的普攻，不触发靠普攻触发的蝴蝶。 */
+export const ATTACK_BURST_MODIFIERS = [
+  'modifier_juggernaut_omnislash',
+  'modifier_ember_spirit_sleight_of_fist_caster',
+  'modifier_windrunner_whirlwind_custom',
+];
 
 /** 绿莲掷中后按技能开一段反弹窗口，只反弹那次施法的技能在窗口内打来的伤害。 */
 export class ReflectWindows<T> {
