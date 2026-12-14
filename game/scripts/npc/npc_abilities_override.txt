@@ -8396,7 +8396,7 @@
 	{
 		"MaxLevel" "4"
 		"AbilityCooldown"				"50 45 40 35"
-		"AbilityDamage"					"200 300 400 500"	// 200 300 400 延伸
+		"AbilityDamage"					"200 300 400 500"				// 200 300 400 延伸
 		"AbilityValues"
 		{
 			"frostbite_duration"
@@ -8408,7 +8408,7 @@
 				"value"				"12 13 14 15"						// 12 13 14
 				"special_bonus_unique_ancient_apparition_5"	"+5"	// +4
 			}
-			"damage_per_second"			"12 24 36 48"	// 12 24 36
+			"damage_per_second"			"12 24 36 48"					// 12 24 36
 		}
 	}
 	// 刺骨严寒
@@ -10980,7 +10980,7 @@
 		{
 			"life_drain"
 			{
-				"value"					"300 450 600 750"	// 150 250 350 x1.2 延伸
+				"value"					"300 450 600 750"	// 150 250 350 延伸
 				"special_bonus_unique_pugna_1"	"+50"
 			}
 		}
@@ -11334,6 +11334,7 @@
 			"total_damage"
 			{
 				"value"					"200 320 440 560 680"	// 100 160 220 280 x2 延伸
+				"special_bonus_unique_shadow_shaman_6"	"+340"	// +170 x2
 			}
 			"channel_time"
 			{
