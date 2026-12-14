@@ -463,6 +463,12 @@ describe('Purple rotation', () => {
     expect(rotateAfter(names, key, 'gone')).toEqual(['a', 'b', 'c']);
   });
 
+  it('rotates over the full order so a cooling-down last cast does not restart the cycle', () => {
+    const ready = new Set(['a', 'c']);
+    const ordered = rotateAfter(names, key, 'b').filter((n) => ready.has(n));
+    expect(ordered).toEqual(['c', 'a']);
+  });
+
   it('returns nothing when nothing is castable', () => {
     expect(rotateAfter([], key, 'a')).toEqual([]);
   });

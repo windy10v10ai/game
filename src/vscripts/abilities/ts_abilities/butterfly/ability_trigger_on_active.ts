@@ -91,9 +91,10 @@ export class modifier_trigger_on_active extends BaseModifier {
 
     // 施法距离内没有敌人时，点目标技能朝最近的敌人方向放
     const trigger: ButterflyTrigger = { label: 'active', point: nearest.GetAbsOrigin() };
-    const ready = candidates.filter((c) => isReadyToCast(c));
-    const ordered = rotateAfter(ready, (c) => c.GetEntityIndex(), this.lastCastId);
+    // 先按完整候选顺序轮转再跳过没好的，上次放的在冷却中时也不会回到队首
+    const ordered = rotateAfter(candidates, (c) => c.GetEntityIndex(), this.lastCastId);
     for (const candidate of ordered) {
+      if (!isReadyToCast(candidate)) continue;
       const result = freeCast(hero, candidate, trigger, { payCosts: true });
       if (result === undefined) continue;
       this.lastCastId = candidate.GetEntityIndex();
