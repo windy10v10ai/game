@@ -6778,7 +6778,7 @@
 			}
 			"max_mana_as_damage_pct"
 			{
-				"value"		"25 30 35 40 45"
+				"value"		"20 25 30 35 40"	// 20 25 30 35 延伸
 			}
 			"mana_burn_pct"
 			{
@@ -6823,7 +6823,7 @@
 			}
 			"bonus_damage"
 			{
-				"value"					"300 500 700 900"	// 300 400 500 差值 x2
+				"value"					"300 600 900 1200"	// 300 400 500 差值 x3
 			}
 		}
 	}
@@ -6831,11 +6831,6 @@
 	"nyx_assassin_burrow"
 	{
 		"AbilityCooldown"				"5.0"	// 防止无限钻地
-		"AbilityValues"
-		{
-			"cast_range"			"600"			// 500
-			"cooldown_reduction"			"40"	// 25
-		}
 	}
 	// 法力燃烧 先天技能
 	"nyx_assassin_neuro_sting"
