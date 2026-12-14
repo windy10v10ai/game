@@ -1293,17 +1293,18 @@
 
 		// 蝴蝶效应·紫啸（主动释放）
 		"DOTA_Tooltip_ability_ability_trigger_on_active"				"<font color='#A74ABD'>Butterfly Effect: Purple</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"	"For a few seconds after activation, automatically casts your abilities and offensive items in turn on nearby enemies, and your ability cooldowns are greatly reduced.<br><br>Triggered abilities cost no mana and do not affect cooldowns."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"	"While active, automatically casts your abilities and offensive items on nearby enemies, with greatly reduced cooldowns and mana costs."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Lore"			"Hey, I'm telling you, this patient should take it easy next time. Mashed the buttons till they smoked, not a drop of mana left."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_duration"		"Duration:"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cast_interval"	"Cast Interval:"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cd_reduction"	"%Ability Cooldown Reduction:"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_manacost_reduction"	"%Mana Cost Reduction:"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note0"			"Triggered abilities target nearby enemy heroes first. Abilities like heals and shields are cast on yourself."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note1"			"Abilities cast by a Butterfly Effect do not trigger Butterfly Effects again."
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note2"			"Invisibility, teleport, channeled and transformation abilities are never cast."
 
 		"DOTA_Tooltip_modifier_trigger_on_active"						"Butterfly Effect: Purple"
-		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"Automatically casting your abilities and offensive items in turn on nearby enemies. Ability cooldowns reduced by <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>."
+		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"Automatically casting abilities and offensive items on nearby enemies. Cooldowns reduced by <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>, mana costs reduced by <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_MANACOST_PERCENTAGE%%%</b></font>."
 
 		// 蝴蝶效应·青凝（积蓄能量）
 		"DOTA_Tooltip_ability_ability_charge_damage"									"<font color='#87CEEB'>Butterfly Effect: Cyan</font>"

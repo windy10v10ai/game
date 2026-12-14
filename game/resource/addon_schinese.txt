@@ -1293,17 +1293,18 @@
 
 		// 蝴蝶效应·紫啸（主动释放）
 		"DOTA_Tooltip_ability_ability_trigger_on_active"				"<font color='#A74ABD'>蝴蝶效应：紫啸</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"	"开启后的几秒内，自动对身边的敌人轮流释放你的技能和攻击类物品，期间技能冷却大幅缩短。<br><br>触发的技能不消耗魔法，不影响冷却。"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"	"开启后的持续时间内，自动对周围的敌人释放技能和攻击类物品，期间冷却大幅缩短、耗蓝降低。"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Lore"			"欸我说，这位病人下次悠着点，技能都搓冒烟了，蓝是一滴也不剩啊"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_duration"		"持续时间："
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cast_interval"	"施法间隔："
 		"DOTA_Tooltip_ability_ability_trigger_on_active_cd_reduction"	"%技能冷却缩短："
+		"DOTA_Tooltip_ability_ability_trigger_on_active_manacost_reduction"	"%耗蓝降低："
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note0"			"放出的技能优先打向附近的敌方英雄，治疗、护盾这类技能放给自己。"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note1"			"蝴蝶放出的技能不会再触发蝴蝶。"
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note2"			"隐身、传送、引导、变身类技能不会被放出。"
 
 		"DOTA_Tooltip_modifier_trigger_on_active"						"蝴蝶效应：紫啸"
-		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"自动对身边的敌人轮流释放你的技能和攻击类物品，技能冷却缩短 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>。"
+		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"自动对周围的敌人释放技能和攻击类物品，冷却缩短 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>，耗蓝降低 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_MANACOST_PERCENTAGE%%%</b></font>。"
 
 		// 蝴蝶效应·青凝（积蓄能量）
 		"DOTA_Tooltip_ability_ability_charge_damage"									"<font color='#87CEEB'>蝴蝶效应：青凝</font>"
