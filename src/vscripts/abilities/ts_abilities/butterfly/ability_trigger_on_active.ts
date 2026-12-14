@@ -11,10 +11,11 @@ import {
   findNearestEnemy,
   freeCast,
   FreeCastResult,
+  isReadyToCast,
 } from './butterfly-cast';
 import { rotateAfter } from './butterfly-logic';
 
-/** 蝴蝶效应·紫啸：开启后一段时间内轮流对身边的敌人免费施放已学技能与攻击类物品，期间技能冷却缩短。 */
+/** 蝴蝶效应·紫啸：开启后一段时间内轮流对身边的敌人代为施放冷却好了且魔法够用的已学技能与攻击类物品，施放后照常耗魔法、进冷却，期间冷却与耗魔都缩短。 */
 @registerAbility('ability_trigger_on_active')
 export class AbilityTriggerOnActive extends BaseAbility {
   OnSpellStart(): void {
@@ -32,15 +33,16 @@ export class AbilityTriggerOnActive extends BaseAbility {
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export class modifier_trigger_on_active extends BaseModifier {
   private cooldownReduction = 0;
+  private manaCostReduction = 0;
   private lastCastId: EntityIndex | undefined;
 
   IsPurgable(): boolean {
     return false;
   }
 
-  // 冷却缩短只在开启期间生效，buff 随窗口结束移除，不常驻
+  // 冷却与耗魔缩短只在开启期间生效，buff 随窗口结束移除，不常驻
   DeclareFunctions(): ModifierFunction[] {
-    return [ModifierFunction.COOLDOWN_PERCENTAGE];
+    return [ModifierFunction.COOLDOWN_PERCENTAGE, ModifierFunction.MANACOST_PERCENTAGE_STACKING];
   }
 
   OnCreated(): void {
@@ -57,6 +59,10 @@ export class modifier_trigger_on_active extends BaseModifier {
 
   GetModifierPercentageCooldown(): number {
     return this.cooldownReduction;
+  }
+
+  GetModifierPercentageManacostStacking(): number {
+    return this.manaCostReduction;
   }
 
   GetEffectName(): string {
@@ -85,9 +91,10 @@ export class modifier_trigger_on_active extends BaseModifier {
 
     // 施法距离内没有敌人时，点目标技能朝最近的敌人方向放
     const trigger: ButterflyTrigger = { label: 'active', point: nearest.GetAbsOrigin() };
-    const ordered = rotateAfter(candidates, (c) => c.GetEntityIndex(), this.lastCastId);
+    const ready = candidates.filter((c) => isReadyToCast(c));
+    const ordered = rotateAfter(ready, (c) => c.GetEntityIndex(), this.lastCastId);
     for (const candidate of ordered) {
-      const result = freeCast(hero, candidate, trigger);
+      const result = freeCast(hero, candidate, trigger, { payCosts: true });
       if (result === undefined) continue;
       this.lastCastId = candidate.GetEntityIndex();
       this.logCast(butterfly, trigger, result);
@@ -95,11 +102,12 @@ export class modifier_trigger_on_active extends BaseModifier {
     }
   }
 
-  /** 客户端显示冷却与 buff 说明时也要读冷却缩短，在服务端判断之前缓存。 */
+  /** 客户端显示冷却、耗魔与 buff 说明时也要读缩短值，在服务端判断之前缓存。 */
   private refreshValues(): void {
     const ability = this.GetAbility();
     if (ability === undefined) return;
     this.cooldownReduction = ability.GetSpecialValueFor('cd_reduction');
+    this.manaCostReduction = ability.GetSpecialValueFor('manacost_reduction');
   }
 
   private logCast(

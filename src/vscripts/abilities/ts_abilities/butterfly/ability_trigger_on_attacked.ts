@@ -1,5 +1,6 @@
 import { ModifierEventHub } from '../../../modules/modifier-event/modifier-event-hub';
 import { registerAbility, registerModifier } from '../../../utils/dota_ts_adapter';
+import { isInAttackBurst } from './butterfly-cast';
 import { ButterflyPassiveAbility, ButterflyPassiveModifier } from './butterfly-passive';
 
 /** 蝴蝶效应·金身：被普攻命中时有概率免费释放一个已学技能，优先瞄准攻击者。 */
@@ -28,6 +29,7 @@ export class modifier_trigger_on_attacked extends ButterflyPassiveModifier {
   private onAttacked(event: ModifierAttackEvent): void {
     const attacker = event.attacker;
     if (attacker.IsNull() || attacker.IsBuilding()) return;
+    if (isInAttackBurst(attacker)) return;
     this.tryTrigger({ label: 'attacked', unit: attacker });
   }
 

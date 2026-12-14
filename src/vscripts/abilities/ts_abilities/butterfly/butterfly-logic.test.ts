@@ -8,7 +8,6 @@ import {
   isOffensiveItemForButterfly,
   isValidEnemyTarget,
   ItemDescriptor,
-  lingerSeconds,
   moveMultiplier,
   MoveTracker,
   orderEnemyCandidates,
@@ -126,20 +125,6 @@ describe('Butterfly chain guard', () => {
       }),
     ).toThrow();
     expect(guard.depth(1)).toBe(0);
-  });
-});
-
-describe('Butterfly guard over attacks from a free-cast ability', () => {
-  it('keeps blocking triggers while Sleight of Fist is still landing attacks', () => {
-    const guard = new ChainGuard();
-    guard.run(1, 10, lingerSeconds('ember_spirit_sleight_of_fist'), () => undefined);
-    expect(guard.isGuarded(1, 12.5)).toBe(true);
-  });
-
-  it('frees the hero shortly after an ordinary free cast', () => {
-    const guard = new ChainGuard();
-    guard.run(1, 10, lingerSeconds('lina_dragon_slave'), () => undefined);
-    expect(guard.isGuarded(1, 10.5)).toBe(false);
   });
 });
 
