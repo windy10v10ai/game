@@ -4266,7 +4266,7 @@
 				"bonus_armor"				"10 20 30 40"		// 5 10 15 x2
 				"bonus_damage"
 				{
-					"value"					"120 240 360 480"		// 60 120 180 x2
+					"value"					"90 180 270 360"		// 60 120 180 x1.5 延伸
 				}
 				"attack_speed_reduction"
 				{
