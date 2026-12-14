@@ -5786,6 +5786,15 @@
 		"AbilityValues"
 		{
 			"bear_armor"				"15"	// 0
+			"bear_hp"					"4500"	// 1500 x3
+			"bear_magic_resistance"
+			{
+				"value"				"50"	// 25 x2
+			}
+			"AbilityCooldown"
+			{
+				"value"				"60"	// 120
+			}
 			"bear_attack_leash_range"
 			{
 				"value"					"1800"		// 1100
@@ -6818,7 +6827,7 @@
 			}
 			"bonus_damage"
 			{
-				"value"					"300 600 900 1200"	// 300 400 500 差值 x3
+				"value"					"300 500 700 900"	// 300 400 500 差值 x2
 			}
 		}
 	}
@@ -7974,11 +7983,11 @@
 		{
 			"strike_damage"
 			{
-				"value"					"25 50 75 100 125"
+				"value"					"50 100 150 200 250"	// 25 50 75 100 x2 延伸
 			}
 			"tick_damage"
 			{
-				"value"					"10 40 70 100 130"
+				"value"					"20 80 140 200 260"	// 10 40 70 100 x2 延伸
 			}
 			"movement_slow"			"-35 -40 -45 -50 -55"
 			"radius"
@@ -8012,11 +8021,11 @@
 		{
 			"base_damage"
 			{
-				"value"					"40 70 100 130 160"
+				"value"					"80 140 200 260 320"	// 40 70 100 130 x2 延伸
 			}
 			"tick_damage"
 			{
-				"value"					"20 25 30 35 40"
+				"value"					"20 40 60 80 100"	// 10 20 30 40 x2 延伸
 			}
 		}
 	}
@@ -8078,10 +8087,10 @@
 			"debuff_duration"			"8"	// 4 x2
 			"impact_damage"
 			{
-				"value"								"150 200 250 300"
+				"value"								"225 300 375 450"	// 150 200 250 x1.5 延伸
 				"special_bonus_unique_venomancer_201"	"+200"
 			}
-			"damage_per_second"			"2 3 4 5"
+			"damage_per_second"			"4 6 8 10"	// 2 3 4 x2 延伸
 		}
 	}
 	// 剧毒新星
@@ -8319,7 +8328,7 @@
 		{
 			"damage_per_second"
 			{
-				"value"		"20 40 60 80 100"						// 20 40 60 80
+				"value"		"50 90 130 170 210"	// 25 45 65 85 x2 延伸
 			}
 			"break_distance"
 			{
@@ -8391,7 +8400,7 @@
 	{
 		"MaxLevel" "4"
 		"AbilityCooldown"				"50 45 40 35"
-		"AbilityDamage"					"200 300 400 500"				// 200 300 400 延伸
+		"AbilityDamage"					"600 900 1200 1500"	// 200 300 400 x3 延伸
 		"AbilityValues"
 		{
 			"frostbite_duration"
@@ -8403,7 +8412,7 @@
 				"value"				"12 13 14 15"						// 12 13 14
 				"special_bonus_unique_ancient_apparition_5"	"+5"	// +4
 			}
-			"damage_per_second"			"12 24 36 48"					// 12 24 36
+			"damage_per_second"			"36 72 108 144"	// 12 24 36 x3 延伸
 		}
 	}
 	// 刺骨严寒
@@ -8921,12 +8930,12 @@
 		"AbilityCooldown"				"10 9 8 7 6"
 		"AbilityValues"
 		{
-			"max_targets"			"5 6 7 8 9"	// 3 4 5 6 +2
-			"tooltip_max_targets_inc_dazzle"	"6 7 8 9 10"	// 4 5 6 7 +2
+			"max_targets"			"4 5 6 7 8"	// 3 4 5 6 +1
+			"tooltip_max_targets_inc_dazzle"	"5 6 7 8 9"	// 4 5 6 7 +1
 			"damage"
 			{
-				"value"					"170 210 250 290 330"	// 85 105 125 145 x2
-				"special_bonus_unique_dazzle_2" "+90"	// +45 x2
+				"value"					"130 160 190 220 250"	// 85 105 125 145 约 x1.5
+				"special_bonus_unique_dazzle_2" "+70"	// +45 约 x1.5
 			}
 		}
 	}
@@ -10058,7 +10067,7 @@
 		{
 				"damage"
 				{
-					"value"		"9 16 23 30 37"
+					"value"		"18 32 46 60 74"	// 9 16 23 30 x2 延伸
 				}
 		}
 	}
@@ -10097,10 +10106,10 @@
 		"AbilityManaCost"				"50 60 70 80"
 		"AbilityValues"
 		{
-				"mana_cost_per_second"	"20 40 60 80"	// 20 40 60 延伸
+				"mana_cost_per_second"	"10 20 30 40"	// 20 40 60 x0.5 延伸
 				"damage"
 				{
-					"value"			"80 130 180 230"	// 80 130 180 延伸
+					"value"			"120 195 270 345"	// 80 130 180 x1.5 延伸
 				}
 		}
 	}
@@ -10196,11 +10205,11 @@
 			}
 			"bonus_jump_damage"
 			{
-				"value"			"30 50 75 100"	// 20
+				"value"			"20 30 40 50"	// 20 差值10
 			}
 			"jumps"
 			{
-				"value"			"20 30 40 50"	// 10 10 10
+				"value"			"15 20 25 30"	// 10 10 10 x1.5 到 x3
 				"special_bonus_unique_lich_5"	"+50"	// 原版不存在，手动修改
 			}
 			"has_unlimited_jumps"
@@ -10468,13 +10477,13 @@
 	"necrolyte_death_pulse"
 	{
 		"MaxLevel"						"5"
-		"AbilityDamage"					"100 160 220 280 340"
+		"AbilityDamage"					"200 320 440 560 680"	// 100 160 220 280 x2 延伸
 		"AbilityManaCost"				"115 130 145 160 175"
 		"AbilityValues"
 		{
 				"heal"
 				{
-					"value"		"70 110 150 190 230"			// 70 90 110 130 +40
+					"value"		"140 220 300 380 460"			// 70 90 110 130 +40 x2
 				}
 				"AbilityCooldown"
 				{
@@ -10524,7 +10533,7 @@
 		"AbilityManaCost"				"250 375 500 625"
 		"AbilityValues"
 		{
-			"damage_per_health"			"0.7 0.8 0.9 1.0"
+			"damage_per_health"			"0.9 1.05 1.2 1.3"	// 0.7 0.8 0.9 x1.3 延伸
 			"hp_per_kill"				"2 4 6 8"		// 1 2 3 x2
 			"mana_per_kill"				"2 4 6 8"		// 1 2 3 x2
 		}
@@ -10541,9 +10550,8 @@
 		{
 			"mana_pool_damage_pct"
 			{
-				"value"										"9 10 11 12 13"	// 9 10 11 12 延伸
+				"value"										"14 15 17 18 20"	// 9 10 11 12 x1.5 延伸
 			}
-			"mana_cost_percentage"							"30"	// 20
 		}
 	}
 	// 星体禁锢
@@ -10562,11 +10570,11 @@
 			}
 			"damage"
 			{
-				"value"				"90 180 270 360 450"
+				"value"				"180 360 540 720 900"	// 90 180 270 360 x2 延伸
 			}
 			"mana_capacity_steal"
 			{
-				"value"										"12 14 16 18 20"	// 16 19 22 25 削弱
+				"value"										"16 19 22 25 28"	// 16 19 22 25 延伸
 				"special_bonus_unique_outworld_devourer_4"	"+5"				// +10
 			}
 			"mana_capacity_duration"
@@ -10599,22 +10607,6 @@
 			}
 		}
 	}
-	// 精华变迁（先天）
-	"obsidian_destroyer_equilibrium"
-	{
-		"AbilityValues"
-		{
-			"proc_chance"	"25"	// 30
-			"mana_restore"
-			{
-				"hero_levelup"	"+4"	// +5
-			}
-			"mana_restore_attack"
-			{
-				"hero_levelup"	"+3"	// +5
-			}
-		}
-	}
 	// 神智之蚀
 	"obsidian_destroyer_sanity_eclipse"
 	{
@@ -10623,6 +10615,7 @@
 		"AbilityValues"
 		{
 			"base_damage"				"180 270 360 450"	// 180 270 360 延伸
+			"damage_multiplier"			"0.5"	// 0.35 x1.5
 			"radius"
 			{
 				"value"			"450 500 550 600"
@@ -10972,8 +10965,14 @@
 	{
 		"AbilityValues"
 		{
+			"base_damage"			"100 140 180 220"	// 50 70 90 110 x2
+			"attacks_to_destroy"
+			{
+				"value"			"6 8 10 12"	// 3 4 5 6 x2
+			}
 			"mana_multiplier"
 			{
+				"value"			"2 2.4 2.8 3.2"	// 1 1.2 1.4 1.6 x2
 				"special_bonus_unique_pugna_3"		"+1.5"	// +1.9
 			}
 		}
@@ -10987,7 +10986,7 @@
 		{
 			"life_drain"
 			{
-				"value"					"250 375 500 625"	// 150 250 350
+				"value"					"500 750 1000 1250"	// 150 250 350 手动加强
 				"special_bonus_unique_pugna_1"	"+50"
 			}
 		}
@@ -11014,9 +11013,9 @@
 		{
 			"strike_damage"
 			{
-				"value"								"50 80 110 140 170"
+				"value"								"100 160 220 280 340"	// 50 80 110 140 x2 延伸
 			}
-			"duration_damage"		"25 50 75 100 125"	// 25 50 75 100 延伸
+			"duration_damage"		"50 100 150 200 250"	// 25 50 75 100 x2 延伸
 			"movement_slow"			"-25 -35 -45 -55 -65"
 		}
 	}
@@ -11050,7 +11049,7 @@
 			}
 			"damage"
 			{
-				"value"											"90 175 260 345 430"
+				"value"											"135 265 390 520 645"	// 90 175 260 345 x1.5 延伸
 			}
 		}
 	}
@@ -11308,7 +11307,7 @@
 				}
 				"damage"
 				{
-					"value"		"150 250 350 450 550"	// 125 190 255 320
+					"value"		"250 380 510 640 770"	// 125 190 255 320 x2 延伸
 				}
 		}
 	}
@@ -11340,7 +11339,7 @@
 			}
 			"total_damage"
 			{
-				"value"					"100 160 220 280 340"
+				"value"					"200 320 440 560 680"	// 100 160 220 280 x2 延伸
 			}
 			"channel_time"
 			{
@@ -11365,7 +11364,7 @@
 	// 群蛇守卫
 	"shadow_shaman_mass_serpent_ward"
 	{
-		"AbilityCooldown"				"100"		// 110
+		"AbilityCooldown"				"80"		// 110
 		"AbilityValues"
 		{
 			"ward_count"
@@ -11378,12 +11377,12 @@
 			}
 			"hits_to_destroy_tooltip"
 			{
-				"value"		"4"		// 2
+				"value"		"8"		// 2 x4
 			}
 			"ward_health"
 			{
-				"value"						"4"						// 2 x2
-				"special_bonus_unique_shadow_shaman_1"		"+2"	// +1 x2
+				"value"						"8"						// 2 x4
+				"special_bonus_unique_shadow_shaman_1"		"+4"	// +1 x4
 			}
 			"ward_damage_tooltip"
 			{
@@ -11599,7 +11598,7 @@
 		{
 				"static_remnant_damage"
 				{
-					"value"		"100 160 220 280 340"
+					"value"		"200 320 440 560 680"	// 100 160 220 280 x2 延伸
 					"special_bonus_unique_storm_spirit_5"	"+360" // 60 x6
 				}
 		}
@@ -11634,7 +11633,7 @@
 		{
 			"overload_damage"
 			{
-				"value"			"50 100 150 200 250"	// 25 50 75 100 x2
+				"value"			"75 150 225 300 375"	// 25 50 75 100 x3 延伸
 			}
 			"shard_activation_charges"
 			{
@@ -11662,6 +11661,7 @@
 		"AbilityValues"
 		{
 				"ball_lightning_initial_mana_percentage"		"3.5"	// 7.5 -4
+			"ball_lightning_travel_cost_percent"		"0.4"	// 0.65
 				"ball_lightning_move_speed"			"1400 1850 2300 2750"
 				"auto_remnant_interval"	// 球状闪电残影距离（减少单位降低卡顿）
 				{
@@ -11674,8 +11674,8 @@
 	{
 		"AbilityValues"
 		{
-			"perma_mp_per_kill"		"0.5"	// 0.1 x5
-			"mp_per_kill"			"1.25"	// 0.25 x5
+			"perma_mp_per_kill"		"1"	// 0.1 x10
+			"mp_per_kill"			"2.5"	// 0.25 x10
 		}
 	}
 	//=================================================================================================================
@@ -12026,7 +12026,7 @@
 			}
 			"damage_share_percentage"
 			{
-				"value"						"24 27 30 33 36"	// 15 18 21 24
+				"value"						"30 36 42 48 54"	// 15 18 21 24 x2 延伸
 			}
 			"duration"						"10"	// 18
 			"search_aoe"
@@ -12046,7 +12046,7 @@
 		{
 			"damage"
 			{
-				"value"				"30 50 70 90 110"	// 15 25 35 45 x2
+				"value"				"45 75 105 135 165"	// 15 25 35 45 x3
 			}
 			"spell_aoe"
 			{
@@ -12078,7 +12078,7 @@
 			"damage_per_second"		"40"	// 10 x4
 			"max_damage"
 			{
-				"value"		"70 120 170 220 270"	// 35 60 85 110 x2
+				"value"		"140 240 340 440 540"	// 35 60 85 110 x4
 				"special_bonus_unique_warlock_3"	"+100"	// +50 x2
 			}
 
@@ -12091,7 +12091,7 @@
 	"warlock_rain_of_chaos"
 	{
 		"MaxLevel" "4"
-		"AbilityManaCost"				"400 800 1200 1600"	// 200 400 600 x2
+		"AbilityManaCost"				"300 600 900 1200"	// 200 400 600 x1.5
 		"AbilityValues"
 		{
 			"stun_duration"				"1.6"	// 0.8
