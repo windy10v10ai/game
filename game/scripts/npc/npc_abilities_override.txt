@@ -5655,8 +5655,8 @@
 		{
 			"blade_fury_damage"
 			{
-				"value"		"80 160 240 320 400"			// 80 110 140 170 差值+80
-				"special_bonus_unique_juggernaut"	"+240"	// +120 x2
+				"value"		"130 175 220 265 310"			// 85 115 145 175 x1.5 延伸
+				"special_bonus_unique_juggernaut"	"+180"	// +120 x1.5
 			}
 			"blade_fury_radius"
 			{
@@ -6300,7 +6300,7 @@
 		{
 			"impact_damage"
 			{
-				"value"						"220 400 580 760"	// 110 200 290 380 x2
+				"value"						"165 300 435 570"	// 110 200 290 380 x1.5
 			}
 		}
 	}
@@ -12440,7 +12440,7 @@
 				}
 				"heal"
 				{
-					"value"			"80 120 160 200 240"	// 20 30 40 50 60 x4
+					"value"			"60 90 120 150 180"	// 20 30 40 50 x3 延伸
 					"special_bonus_unique_witch_doctor_voodoo_restoration_heal"	"+200"	// 原版不存在，自定义天赋
 				}
 		}
