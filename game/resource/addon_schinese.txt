@@ -1304,7 +1304,7 @@
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note2"			"隐身、传送、引导、变身类技能不会被放出。"
 
 		"DOTA_Tooltip_modifier_trigger_on_active"						"蝴蝶效应：紫啸"
-		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"自动对周围的敌人释放技能和攻击类物品，冷却缩短 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>，耗蓝降低 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_MANACOST_PERCENTAGE%%%</b></font>。"
+		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"自动对周围的敌人释放技能和攻击类物品，冷却缩短 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>，耗蓝降低 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_MANACOST_PERCENTAGE_STACKING%%%</b></font>。"
 
 		// 蝴蝶效应·青凝（积蓄能量）
 		"DOTA_Tooltip_ability_ability_charge_damage"									"<font color='#87CEEB'>蝴蝶效应：青凝</font>"

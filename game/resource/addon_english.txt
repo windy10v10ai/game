@@ -1304,7 +1304,7 @@
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note2"			"Invisibility, teleport, channeled and transformation abilities are never cast."
 
 		"DOTA_Tooltip_modifier_trigger_on_active"						"Butterfly Effect: Purple"
-		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"Automatically casting abilities and offensive items on nearby enemies. Cooldowns reduced by <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>, mana costs reduced by <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_MANACOST_PERCENTAGE%%%</b></font>."
+		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"Automatically casting abilities and offensive items on nearby enemies. Cooldowns reduced by <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>, mana costs reduced by <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_MANACOST_PERCENTAGE_STACKING%%%</b></font>."
 
 		// 蝴蝶效应·青凝（积蓄能量）
 		"DOTA_Tooltip_ability_ability_charge_damage"									"<font color='#87CEEB'>Butterfly Effect: Cyan</font>"

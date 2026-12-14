@@ -1304,7 +1304,7 @@
 		"DOTA_Tooltip_ability_ability_trigger_on_active_Note2"			"Способности невидимости, телепортации, превращения и поддерживаемые способности никогда не применяются."
 
 		"DOTA_Tooltip_modifier_trigger_on_active"						"Эффект бабочки: Пурпур"
-		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"Автоматически применяет способности и атакующие предметы на ближайших врагов. Откаты сокращены на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>, затраты маны снижены на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_MANACOST_PERCENTAGE%%%</b></font>."
+		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"Автоматически применяет способности и атакующие предметы на ближайших врагов. Откаты сокращены на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>, затраты маны снижены на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_MANACOST_PERCENTAGE_STACKING%%%</b></font>."
 
 		// 蝴蝶效应·青凝（积蓄能量）
 		"DOTA_Tooltip_ability_ability_charge_damage"						"<font color='#87CEEB'>Эффект бабочки: Бирюза</font>"
