@@ -13350,13 +13350,13 @@
 			}
 			"shield_base"
 			{
-				"value"					"1200 2400 3600 4800"	// 600 1200 1800 延伸 x2
+				"value"					"1800 3600 5400 7200"	// 600 1200 1800 延伸 x3
 				"special_bonus_unique_bex_howling_mass_shield_base"	"+1100"	// +550 x2
 			}
 			"horror_release_threshold"
 			{
 				"value"					"0"
-				"special_bonus_shard"	"1600"	// 300 减少召唤物数量
+				"special_bonus_shard"	"2400"	// 300 减少召唤物数量
 			}
 			"damage_per_second"			"200 280 360 440"	// 100 140 180 延伸 x2
 			"madness_per_second"		"18 20 22 24"	// 18 20 22 延伸
