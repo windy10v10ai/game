@@ -8915,7 +8915,7 @@
 			}
 			"AbilityCooldown"
 			{
-				"value"				"30 26 22 18 14"
+				"value"				"30 27 24 21 18"	// 30 26 22 18
 			}
 		}
 	}
@@ -8926,12 +8926,12 @@
 		"AbilityCooldown"				"10 9 8 7 6"
 		"AbilityValues"
 		{
-			"max_targets"			"4 5 6 7 8"	// 3 4 5 6 +1
-			"tooltip_max_targets_inc_dazzle"	"5 6 7 8 9"	// 4 5 6 7 +1
+			"max_targets"			"5 6 7 8 9"	// 3 4 5 6 +2
+			"tooltip_max_targets_inc_dazzle"	"6 7 8 9 10"	// 4 5 6 7 +2
 			"damage"
 			{
-				"value"					"150 185 220 255 290"	// 85 105 125 145 约 x1.75
-				"special_bonus_unique_dazzle_2" "+80"	// +45 约 x1.75
+				"value"					"170 210 250 290 330"	// 85 105 125 145 x2
+				"special_bonus_unique_dazzle_2" "+90"	// +45 x2
 			}
 		}
 	}
