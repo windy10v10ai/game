@@ -6833,7 +6833,7 @@
 		"AbilityCooldown"				"5.0"	// 防止无限钻地
 		"AbilityValues"
 		{
-			"cast_range"			"600"			// 500
+			"cast_range"			"600"			// 400
 			"cooldown_reduction"			"30"	// 25
 		}
 	}
@@ -10980,7 +10980,7 @@
 		{
 			"life_drain"
 			{
-				"value"					"300 450 600 750"	// 150 250 350 延伸
+				"value"					"300 450 600 750"	// 150 250 350
 				"special_bonus_unique_pugna_1"	"+50"
 			}
 		}
