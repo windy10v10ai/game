@@ -677,7 +677,7 @@
 			}
 			"aura_damage"
 			{
-				"value"							"0.8 1.0 1.2 1.4 1.6"	// 0.6 0.9 1.2 1.5 1.8 满级削弱，觉醒版伤害吃技能增强
+				"value"							"0.8 1.0 1.2 1.4 1.6"	// 觉醒版伤害吃技能增强，所以整体压在原版光环之下
 				"special_bonus_unique_necrophos_2"	"+0.5"
 				"CalculateSpellDamageTooltip"	"1"
 				"DamageTypeTooltip"				"DAMAGE_TYPE_MAGICAL"
