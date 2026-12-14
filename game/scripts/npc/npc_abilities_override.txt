@@ -12450,15 +12450,11 @@
 	{
 		"MaxLevel"						"5"
 		"AbilityCastRange"				"900"				// 600 +300
-		"AbilityCooldown"				"30 26 22 18 14"
+		"AbilityCooldown"				"30 27 24 21 18"	// 30 26 22 18
 		"AbilityDamage"					"54 66 78 90 102"	// 18 22 26 30 x3
 		"AbilityManaCost"				"105 110 115 120 125"
 		"AbilityValues"
 		{
-				"radius"
-				{
-					"value"			"250"				// 200 +50
-				}
 				"bonus_damage"
 				{
 					"value"			"16 22 28 34 40"	// 16 24 32 40 百分比伤害 最大值不变
