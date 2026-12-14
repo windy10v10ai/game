@@ -2503,4 +2503,9 @@
 			}
 		}
 	}
+	// 贝格至友
+	"npc_dota_hero_bex"
+	{
+		"ArmorPhysical"		"4"	// -1 加强生存
+	}
 }
