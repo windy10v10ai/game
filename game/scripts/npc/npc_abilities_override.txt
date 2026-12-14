@@ -12020,7 +12020,7 @@
 			}
 			"damage_share_percentage"
 			{
-				"value"						"22 25 28 31 34"	// 15 18 21 24 延伸
+				"value"						"24 27 30 33 36"	// 15 18 21 24
 			}
 			"duration"						"10"	// 18
 			"search_aoe"
