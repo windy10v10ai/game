@@ -5655,7 +5655,7 @@
 		{
 			"blade_fury_damage"
 			{
-				"value"		"130 175 220 265 310"			// 85 115 145 175 x1.5 延伸
+				"value"		"80 160 240 320 400"			// 80 110 140 170 差值+80
 				"special_bonus_unique_juggernaut"	"+180"	// +120 x1.5
 			}
 			"blade_fury_radius"
