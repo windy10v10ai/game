@@ -5,6 +5,107 @@
 	// 英雄专属强化/替换技能，通过抽奖池获得
 	//=================================================================================================================
 
+	"huskar_life_break_awaken"
+	{
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"abilities/ts_abilities/huskar_life_break_awaken"
+		"AbilityTextureName"			"huskar_life_break"
+		"AbilityType"					"ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_CREEP"
+		"AbilityUnitTargetFlags"		"DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
+		"HasScepterUpgrade"				"1"
+		"FightRecapLevel"				"2"
+		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_4"
+		"AbilityCastPoint"				"0.3"
+		"AbilityManaCost"				"0"
+		"MaxLevel"						"4"
+		"AbilityValues"
+		{
+			"AbilityCastRange"
+			{
+				"value"								"1000 2000 3000 4000"
+				"special_bonus_scepter"				"+250"
+			}
+			"AbilityCooldown"
+			{
+				"value"								"15 14 13 12"
+				"special_bonus_unique_huskar_7"		"-5"
+			}
+			"tooltip_health_damage"
+			{
+				"value"								"32 38 44 50"
+				"special_bonus_unique_huskar"		"+22"
+			}
+			"tooltip_health_cost_percent"	"32 38 44 50"
+			"movespeed"						"-60"
+			"attack_speed"					"90 150 210 270"
+			"slow_duration_tooltip"
+			{
+				"value"								"3 4 5 6"
+				"special_bonus_unique_huskar_4"		"+2"
+			}
+			"radius"						"500"
+			"charge_speed"					"1200"
+			"immunity_resist"				"80"
+			"cast_range_bonus"				"250"
+			"taunt_duration"				"3"
+			"pull_distance"					"400"
+		}
+		"precache"
+		{
+			"particle"	"particles/units/heroes/hero_huskar/huskar_life_break_cast.vpcf"
+			"particle"	"particles/units/heroes/hero_huskar/huskar_life_break.vpcf"
+			"particle"	"particles/units/heroes/hero_huskar/huskar_inner_fire.vpcf"
+		}
+	}
+
+	"huskar_burning_spear_awaken"
+	{
+		"BaseClass"					"huskar_burning_spear"
+		"AbilityTextureName"			"huskar_burning_spear"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AUTOCAST | DOTA_ABILITY_BEHAVIOR_ATTACK"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_PURE"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"
+		"SpellDispellableType"		"SPELL_DISPELLABLE_NO"
+		"AbilitySound"				"Hero_Huskar.Burning_Spear"
+		"AbilityCastRange"			"450"
+		"AbilityCastPoint"			"0"
+		"AbilityCooldown"			"0"
+		"AbilityManaCost"			"0"
+		"MaxLevel"					"5"
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_2"
+		"AbilityValues"
+		{
+			"max_health_cost"
+			{
+				"value"					"2.0"
+				"DamageTypeTooltip"		"DAMAGE_TYPE_MAGICAL"
+			}
+			"burn_damage"
+			{
+				"value"					"10 20 30 40 50"
+				"special_bonus_unique_huskar_2"	"+10"
+			}
+			"burn_damage_max_pct"
+			{
+				"value"					"0.6"
+				"DamageTypeTooltip"		"DAMAGE_TYPE_PURE"
+			}
+			"duration"
+			{
+				"value"					"9"
+				"special_bonus_unique_huskar_5"	"+6"
+			}
+		}
+	}
+
 	// 潮汐猎人 锚击觉醒
 	"tidehunter_anchor_smash_awaken"
 	{

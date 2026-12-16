@@ -1389,6 +1389,29 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 哈斯卡觉醒
+		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>Life Break Awakened</font>"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"Life Break damages and slows enemies around the target point, and Burning Spear deals pure burn damage."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"Huskar applies a basic dispel to himself on takeoff and gains <font color='#FFCC66'>Debuff Immunity</font> and %immunity_resist%%% bonus magic resistance during the leap.<br><br><font color='#d000ff'>Awakening:</font><br>Life Break targets a point. On landing, Huskar deals <font color='#05CAFF'>magical damage</font> to nearby enemies based on each enemy's current health and slows their movement and attack speed. Huskar pays a percentage of his current health once per landing, even if he hits no enemies.<br>All burn damage from Burning Spear becomes <font color='#FFE56E'>pure damage</font>."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"Increases cast range by %cast_range_bonus% and taunts enemies hit for %taunt_duration% seconds on landing.<br>If Inner Fire is learned, it also deals its current damage and <font color='#6DB6E9'>silences</font> enemies, pulling them up to %pull_distance% units toward the landing point. Casting Inner Fire manually still knocks enemies back."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_radius"									"RADIUS:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_damage"					"%DAMAGE DEALT:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_cost_percent"				"%DAMAGE TAKEN:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_movespeed"								"%MOVEMENT SLOW:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_attack_speed"							"ATTACK SPEED SLOW:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_slow_duration_tooltip"					"SLOW DURATION:"
+
+		"DOTA_Tooltip_ability_huskar_burning_spear_awaken"										"<font color='#d000ff'>Burning Spear Awakened</font>"
+		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Description"							"Huskar spends a percentage of his maximum health with each attack to set the target ablaze. The burn stacks with each hit.<br><br><font color='#d000ff'>Awakening: </font>Each stack deals <font color='#FFE56E'>pure damage</font> equal to a flat amount plus a percentage of the target's maximum health."
+		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Note0"								"There is no limit to the number of burn stacks."
+		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Note1"								"Huskar cannot kill himself with this ability."
+		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Note2"								"Roshan takes no burn damage based on his maximum health."
+		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Note3"								"Burn damage does not trigger spell lifesteal."
+		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_max_health_cost"						"%MAX HEALTH COST:"
+		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_burn_damage"							"BURN DAMAGE PER SECOND:"
+		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_burn_damage_max_pct"					"%MAX HEALTH BURN PER SECOND:"
+		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_duration"								"DURATION:"
+
 		// 英雄 潮汐猎人觉醒
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash Awakened</font>"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"Tidehunter swings his mighty anchor to attack and deal bonus damage to nearby enemies and reduce their attack damage. The radius of Anchor Smash is Tidehunter's attack range plus %additional_range% units.<br><br><font color='#00CED1'>Autocast: </font>Anchor Smash casts automatically when enemies are nearby.<br><font color='#d000ff'>Gush: </font>Once Gush is learned, Anchor Smash applies Gush's damage and effects to enemies hit.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter automatically eats his own fish. Killing a lane creep or a regular neutral has a <font color='#FFFFFF'><b>5%%</b></font> chance to grant a fish, and an Ancient neutral or Roshan has a <font color='#FFFFFF'><b>10%%</b></font> chance."
