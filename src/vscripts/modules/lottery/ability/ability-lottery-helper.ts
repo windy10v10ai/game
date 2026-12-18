@@ -52,6 +52,9 @@ export class AbilityLotteryHelper {
     if (ownedNames.has(name) || hero?.FindAbilityByName(name) !== undefined) {
       return true;
     }
+    if (name === 'medusa_split_shot') {
+      return this.isOwned('medusa_split_shot_awaken', hero, ownedNames);
+    }
     return name.endsWith('2') && this.isOwned(name.slice(0, -1), hero, ownedNames);
   }
 

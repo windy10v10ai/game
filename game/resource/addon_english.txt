@@ -1389,6 +1389,16 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 美杜莎觉醒
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>Split Shot Awakened</font>"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"Medusa fires secondary arrows at up to %arrow_count% additional nearby enemies. All arrows deal the same percentage of her attack damage.<br><br><font color='#d000ff'>Awakening Bonus:</font> Attacks split in both modes. Serpent Arrows is off by default, and all arrows deal physical damage.<br>Toggle on Serpent Arrows to make all arrows deal <font color='#05CAFF'>magic damage</font> unaffected by spell amplification.<br>Each Serpent Arrow benefits from spell lifesteal and restores mana equal to %mana_restore_pct%%% of the life stolen, even at full health."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_scepter_description"						"Secondary arrows apply attack effects such as critical strikes. The number of extra targets stays the same.<br>Once Medusa learns Stone Gaze, each primary and secondary arrow has an independent %stone_chance%%% chance on hit to petrify its target for the same duration as Stone Gaze at its current level.<br>Stone Gaze's damage bonus applies to all damage types against enemies petrified by arrows, Stone Gaze or Cold Blooded."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_SummaryDescription"						"Attacks always split. Toggle on Serpent Arrows to deal <font color='#05CAFF'>magic damage</font> and restore mana through spell lifesteal."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note0"									"Secondary arrows target the nearest other enemies and can travel %split_shot_bonus_range% units beyond Medusa's attack range."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note1"									"The Split Shot damage talent applies to both modes."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_physical_damage_pct"						"%ATTACK DAMAGE (OFF):"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_magical_damage_pct"						"%ATTACK DAMAGE (ON):"
+
 		// 英雄 潮汐猎人觉醒
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash Awakened</font>"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"Tidehunter swings his mighty anchor to attack and deal bonus damage to nearby enemies and reduce their attack damage. The radius of Anchor Smash is Tidehunter's attack range plus %additional_range% units.<br><br><font color='#00CED1'>Autocast: </font>Anchor Smash casts automatically when enemies are nearby.<br><font color='#d000ff'>Gush: </font>Once Gush is learned, Anchor Smash applies Gush's damage and effects to enemies hit.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter automatically eats his own fish. Killing a lane creep or a regular neutral has a <font color='#FFFFFF'><b>5%%</b></font> chance to grant a fish, and an Ancient neutral or Roshan has a <font color='#FFFFFF'><b>10%%</b></font> chance."

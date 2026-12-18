@@ -1,3 +1,4 @@
+import type { modifier_medusa_split_shot_awaken } from '../../abilities/ts_abilities/medusa_split_shot_awaken';
 import { Lifesteal } from '../../modules/lifesteal/lifesteal';
 import { ModifierEventHub } from '../../modules/modifier-event/modifier-event-hub';
 import { calculateStatusResistedDuration } from '../../utils/damage-calculation';
@@ -367,6 +368,11 @@ export class ModifierItemSixPathsReincarnationGunActive extends BaseItemModifier
   }
 
   private getOrCreateDamageType(record: number): DamageTypes {
+    // Magical arrows already convert damage. Non-proccing arrows skip the item's OnAttackLanded.
+    const arrows = this.GetParent().FindModifierByName('modifier_medusa_split_shot_awaken') as
+      | modifier_medusa_split_shot_awaken
+      | undefined;
+    if (arrows?.SkipsAttackConversion(record)) return DamageTypes.PHYSICAL;
     const existing = this.attackDamageTypes[record];
     if (existing !== undefined) return existing;
 

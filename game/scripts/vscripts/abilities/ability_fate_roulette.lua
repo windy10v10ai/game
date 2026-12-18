@@ -120,7 +120,14 @@ function modifier_ability_fate_roulette_counter:IsWhirlwindAttack(params)
         and whirlwind:IsRegisteringWhirlwindAttack()
 end
 
+function modifier_ability_fate_roulette_counter:IsAwakenedSplit(params)
+    local arrows = self:GetParent():FindModifierByName("modifier_medusa_split_shot_awaken")
+    return arrows and arrows:IsSplitAttack(params.record, params.target)
+end
+
 function modifier_ability_fate_roulette_counter:IsSupportedSplitAttack(params)
+    -- During record creation the engine has not yet set no_attack_cooldown.
+    if self:IsAwakenedSplit(params) then return self:GetParent():HasScepter() end
     if params.no_attack_cooldown ~= true and params.no_attack_cooldown ~= 1 then return true end
     if self:IsWhirlwindAttack(params) then return true end
 
@@ -200,6 +207,7 @@ function modifier_ability_fate_roulette_counter:OnAttackRecord(params)
     if params.attacker == self:GetParent()
         and params.target
         and not params.target:IsNull()
+        and not self:IsAwakenedSplit(params)
         and params.no_attack_cooldown ~= true
         and params.no_attack_cooldown ~= 1 then
         self.primary_attack_targets = self.primary_attack_targets or {}
