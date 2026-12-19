@@ -8544,4 +8544,64 @@
 			}
 		}
 	}
+
+	//TEMP prototype for issue 1799: reuse vanilla martyrs plate modifiers
+	"item_test_martyr"
+	{
+		"ID"							"10501"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_martyrs_plate"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityCooldown"				"20"
+		"AbilityManaCost"				"0"
+		"ItemCost"						"1"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"AbilityValues"
+		{
+			"duration"					"6"
+			"magic_resist"				"15"
+			"damage_redirection"		"50"
+			"aura_radius"				"600"
+			"hp_regen"					"3"
+		}
+	}
+
+	"item_test_martyr100"
+	{
+		"ID"							"10502"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_martyrs_plate"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityCooldown"				"20"
+		"AbilityManaCost"				"0"
+		"ItemCost"						"1"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"AbilityValues"
+		{
+			"duration"					"6"
+			"damage_redirection"		"100"
+			"aura_radius"				"1200"
+		}
+	}
+
+	"item_test_martyr75"
+	{
+		"ID"							"10503"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_martyrs_plate"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityCooldown"				"20"
+		"AbilityManaCost"				"0"
+		"ItemCost"						"1"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"AbilityValues"
+		{
+			"duration"					"6"
+			"damage_redirection"		"75"
+			"aura_radius"				"900"
+		}
+	}
 }
