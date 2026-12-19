@@ -25,8 +25,7 @@ export function needsPurchaserRebind(
   holder: CBaseEntity,
   reboundTo: CBaseEntity | undefined,
 ): boolean {
-  // 重新入包会再次触发入包事件。部分持有者（小熊、分身）改完购买者仍对不上，
-  // 只靠比较购买者会无限重来，卡死整局直到脚本内存耗尽。
+  // 重新入包会再次触发入包事件。只比较购买者的话，改购买者不生效时会无限重来。
   return COLLECTIBLE_ITEMS.has(itemName) && purchaser !== holder && reboundTo !== holder;
 }
 
@@ -45,7 +44,7 @@ export class CollectiblePurchaser {
   private onItemAdded(event: GameEventProvidedProperties & DotaInventoryItemAddedEvent): void {
     if (!COLLECTIBLE_ITEMS.has(event.itemname)) return;
     // 引擎还在处理入包，等下一帧再改，被并入堆叠的物品此时已经不存在。
-    // 延迟不能是 0：实际生效的 Timers 会在同一帧里接着执行新建的 0 秒定时器。
+    // 延迟不能是 0：实际生效的 Timers 可能在同一帧里接着执行新建的 0 秒定时器。
     Timers.CreateTimer(FrameTime(), () =>
       this.rebind(event.item_entindex, event.inventory_parent_entindex),
     );
@@ -58,6 +57,12 @@ export class CollectiblePurchaser {
       return;
     }
     const reboundTo = this.reboundTo.get(item);
+    // 玩家反馈日志用：改过一次仍对不上，说明这类持有者改购买者不生效
+    if (reboundTo === holder && item.GetPurchaser() !== holder) {
+      print(
+        `[CollectiblePurchaser] purchaser not applied: ${item.GetAbilityName()} on ${holder.GetUnitName()}`,
+      );
+    }
     if (!needsPurchaserRebind(item.GetAbilityName(), item.GetPurchaser(), holder, reboundTo))
       return;
 
