@@ -142,7 +142,11 @@ export class GameEnd {
       } catch (error) {
         print(`[LotteryRounds] failed: ${error}`);
       }
-      this.SendAnalyticsEvent(gameEndDto);
+      try {
+        this.SendAnalyticsEvent(gameEndDto);
+      } catch (error) {
+        print(`[GameEnd] analytics failed: ${error}`);
+      }
     };
     // send game end dto
     Game.EndGame(gameEndDto, (recorded) => {
