@@ -15,7 +15,7 @@ You don't need to know anything about the code, and you don't need a GitHub acco
 GitHub issues and pull requests are for code changes, made by the person who will write the code:
 
 - **Small fixes**: typos, documentation, translations and obvious small bug fixes can go straight to a pull request.
-- **Bug fixes and features you plan to implement yourself**: open an [issue](https://github.com/windy10v10ai/game/issues/new/choose) first. Explain the problem and how you would change the code, then wait for the maintainer to agree before you start. By default the maintainer implements features, so a feature pull request without prior agreement may be closed. This saves you from building something that doesn't fit the project.
+- **Bug fixes and features you plan to implement yourself**: open an [issue](https://github.com/windy10v10ai/game/issues/new/choose) first. Explain the problem and how you would change the code, then wait for the maintainer to agree before you start. By default the maintainer implements features, so a feature pull request without prior agreement may be closed. This saves you from building something that doesn't fit the project. Before merging, the maintainer may adjust or trim your design so it stays consistent with the rest of the project. You keep the credit.
 - **Only an idea, or you are not going to write it**: use the [feedback page](https://windy10v10ai.com/feedback) instead. The maintainer reads it and decides.
 - **Going to build it, but the approach is still vague**: use `/issue-spec` in Claude Code to work it out; see the [AI development workflow](../docs/ai-workflow.md).
 

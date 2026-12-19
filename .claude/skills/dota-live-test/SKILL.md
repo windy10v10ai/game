@@ -39,7 +39,7 @@ npm run perf -- --server tools --mode soak --soakMinutes 30 --soakTimescale 2 --
 
 验被动属性、主动效果、状态何时上何时掉、对单位和建筑的伤害时，不点界面：启动时带远程控制台端口（第 3 步），之后用 `npm run dota:cmd` 发 `-give` 发物品、`-cast` 代码施法、`-watch` 监视变化，直接读命令返回的日志。备用施法（Ctrl）代码触发不了，要用 computer-use 真实按键。命令清单与标准流程 → `references/remote-commands.md`。
 
-只有说明文字排版、真实键鼠手感这类必须看画面的，才截图。只要画面、不需要点击时，用引擎的 `screenshot` 命令截图，不用 computer-use，也不要用 PowerShell 截屏：切前台、截图、转 PNG、收起技能抽选面板、同一局反复截结算面板 → `references/screenshots.md`。要点击、按键、悬停时用 computer-use 操作，图仍用引擎命令截，窗口先最大化。
+只有说明文字排版、真实键鼠手感这类必须看画面的，才截图。只要画面、不需要点击时，用引擎截图命令截图，不用 computer-use，也不要用 PowerShell 截屏：切前台、截图、裁剪、清理原图、收起技能抽选面板、同一局反复截结算面板 → `references/screenshots.md`。要点击、按键、悬停时用 computer-use 操作，图仍用引擎命令截，窗口先最大化。
 
 加载或选队画面需要截图时，要同时临时改 `GameConfig` 的三处才留得住选队界面：`SetCustomGameSetupRemainingTime(3)` 改 600（它才是实际时限，只改 `SetCustomGameSetupAutoLaunchDelay` 留不住），`EnableCustomGameSetupAutoLaunch(...)` 改 `false`，`IS_DEBUG_RUN` 分支里的 `SetCustomGameSetupAutoLaunchDelay(3)` 改 600，编译并重新载入后取图。没起后端时「离线」状态条要等 `/game/start` 超时重试用完才出现，一到四分钟不等，日志出现 `[PlayerSnapshot] matched` 后再截，更早截到的是「加载中」。截图结束后恢复源码与本地编译产物，临时改动不提交。
 
@@ -86,6 +86,9 @@ end)
 - 施法用 `ExecuteOrderFromTable`（如 `DOTA_UNIT_ORDER_CAST_POSITION`）即可。验护盾、减伤时 `ApplyDamage` 的来源用敌方单位，英雄打自己不代表外部伤害；原版 modifier 的 `GetModifierIncomingDamageConstant` 等在 Lua 里是 nil，护盾剩余值只能靠打伤害看血量
 - 测伤害与闪避的目标用 `CreateUnitByName` 造在 `DOTA_TEAM_NEUTRALS` 的野怪（如 `npc_dota_neutral_kobold`）：造在天辉或夜魇的单位全图带泉水光环，护甲被加到约 102；造在中立队的英雄会被传到夜魇泉水并杀死，所以别用英雄做目标。例外是只追英雄的技能（如原版目标带 `NOT_CREEP_HERO` 的）：拿野怪测必然 0 伤害、结论无效，要把夜魇电脑英雄 `SetAbsOrigin` 拉到身边、`AddFOWViewer` 给视野，先关电脑思考，并给玩家英雄 `SetAttackCapability(DOTA_UNIT_CAP_NO_ATTACK)`，否则自动普攻会混进掉血读数
 - 英雄自带随机暴击等效果，伤害读数至少打 10 次取中位数
+- `CreateUnitByName` 带 owner 造的英雄会带上玩家饰品；owner 传 `nil` 只能得到默认模型，技能粒子仍可能按玩家饰品替换，不能当作无饰品玩家的依据
+- 验技能等级上限用 `DOTA_UNIT_ORDER_TRAIN_ABILITY` 下令，`UpgradeAbility` 无视上限
+- 设成 `DOTA_UNIT_CAP_MOVE_NONE` 的单位不会被投掷扔起来
 - `Purge(true, ...)` 会清掉 `IsPurgable 0` 的 DataDriven 增益
 - 检查脚本有语法错误时 `-run` 报的是 module not found，不是语法错误
 - 电脑会主动攻击野怪目标，脚本里先 `GameRules.AI.BotTeam:SetNativeThinking(false)` 并置 `require("modules.debug.perf-sampler").PerfSampler.aiThinkDisabled = true`
