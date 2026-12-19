@@ -1391,16 +1391,15 @@
 
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>Life Break Awakened</font>"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"Life Break damages and slows enemies around the target point, and Burning Spear deals pure burn damage."
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"Huskar applies a basic dispel to himself on takeoff and gains <font color='#FFCC66'>Debuff Immunity</font> and %immunity_resist%%% bonus magic resistance during the leap.<br><br><font color='#d000ff'>Awakening:</font><br>Life Break <font color='#FFFFFF'><b>targets a point</b></font>. On landing, Huskar deals <font color='#05CAFF'>magical damage</font> to nearby enemies based on each enemy's current health and slows their movement and attack speed. Huskar pays a percentage of his current health once per landing, even if he hits no enemies.<br>All burn damage from Burning Spear becomes <font color='#FFE56E'>pure damage</font>."
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"Increases cast range by %cast_range_bonus% and taunts enemies hit for %taunt_duration% seconds on landing.<br>If Inner Fire is learned, it also deals its current damage and <font color='#6DB6E9'>silences</font> enemies, pulling them up to %pull_distance% units toward the landing point. Casting Inner Fire manually still knocks enemies back."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"Life Break can leap to a point, damaging and slowing all enemies around the landing."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"Huskar leaps to a <font color='#FFFFFF'><b>target point</b></font> and, on landing, deals <font color='#05CAFF'>magical damage</font> to every nearby enemy based on a percentage of its current health, and slows their movement and attack speed. Landing costs a percentage of his own current health, paid once per leap. During the leap he dispels his own debuffs and gains <font color='#FFCC66'>Debuff Immunity</font> and %immunity_resist%%% magic resistance.<br><br><font color='#d000ff'>Awakening:</font>Life Break is cast on a point and hits every enemy in range."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"Increases cast range by %cast_range_bonus% and taunts enemies in range for %taunt_duration% seconds on landing."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_radius"									"RADIUS:"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_damage"					"%DAMAGE DEALT:"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_cost_percent"				"%DAMAGE TAKEN:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_damage"					"%TARGET CURRENT HEALTH DAMAGE:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_cost_percent"				"%YOUR CURRENT HEALTH COST:"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_movespeed"								"%MOVEMENT SLOW:"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_attack_speed"							"ATTACK SPEED SLOW:"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_slow_duration_tooltip"					"SLOW DURATION:"
-
 
 		// 英雄 潮汐猎人觉醒
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash Awakened</font>"

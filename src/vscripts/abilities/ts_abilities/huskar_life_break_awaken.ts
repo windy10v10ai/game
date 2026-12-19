@@ -1,8 +1,7 @@
-/** Point-target Life Break with an independent landing cost and a single Inner Fire pulse. */
+/** Point-target Life Break: one landing cost, hits every enemy in range. */
 import { calculateStatusResistedDuration } from '../../utils/damage-calculation';
 import {
   BaseAbility,
-  BaseModifier,
   BaseModifierMotionHorizontal,
   registerAbility,
   registerModifier,
@@ -12,22 +11,6 @@ const NATIVE = 'huskar_life_break';
 
 @registerAbility('huskar_life_break_awaken')
 export class HuskarLifeBreakAwaken extends BaseAbility {
-  Spawn(): void {
-    if (!IsServer()) return;
-    // An intrinsic modifier would wait until Life Break gets its first skill point.
-    this.SetContextThink(
-      'attach_awaken_modifier',
-      () => {
-        const hero = this.GetCaster();
-        if (hero && !hero.HasModifier(modifier_huskar_awaken.name)) {
-          modifier_huskar_awaken.apply(hero, hero, this);
-        }
-        return undefined;
-      },
-      0,
-    );
-  }
-
   OnUpgrade(): void {
     if (!IsServer()) return;
     const native = this.GetCaster().FindAbilityByName(NATIVE);
@@ -49,7 +32,6 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
     const hero = this.GetCaster();
     const native = hero.FindAbilityByName(NATIVE) ?? this;
     const scepter = hero.HasScepter();
-    const fire = scepter ? hero.FindAbilityByName('huskar_inner_fire') : undefined;
     const damageFraction = this.GetSpecialValueFor('tooltip_health_damage') / 100;
     // Snapshot before any hit can trigger retaliation, healing or forced movement.
     const radius = this.GetAOERadius();
@@ -99,6 +81,7 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
           ability: this,
           damage,
           damage_type: this.GetAbilityDamageType(),
+          damage_flags: DamageFlag.NO_SPELL_AMPLIFICATION | DamageFlag.NO_SPELL_LIFESTEAL,
         });
       }
       if (target.IsNull() || !target.IsAlive()) continue;
@@ -114,55 +97,6 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
         });
       }
     }
-
-    if (!fire || fire.GetLevel() === 0) return;
-    hero.EmitSound('Hero_Huskar.Inner_Fire');
-    const pulse = ParticleManager.CreateParticle(
-      'particles/units/heroes/hero_huskar/huskar_inner_fire.vpcf',
-      ParticleAttachment.WORLDORIGIN,
-      hero,
-    );
-    ParticleManager.SetParticleControl(pulse, 0, center);
-    ParticleManager.SetParticleControl(pulse, 1, Vector(radius, 0, 0));
-    ParticleManager.ReleaseParticleIndex(pulse);
-    for (const { target } of hits) {
-      if (target.IsNull() || !target.IsAlive()) continue;
-      ApplyDamage({
-        attacker: hero,
-        victim: target,
-        ability: fire,
-        damage: fire.GetSpecialValueFor('damage'),
-        damage_type: fire.GetAbilityDamageType(),
-      });
-      if (target.IsNull() || !target.IsAlive()) continue;
-      target.AddNewModifier(hero, fire, 'modifier_silence', {
-        duration: calculateStatusResistedDuration(
-          fire.GetSpecialValueFor('disarm_duration'),
-          target,
-        ),
-      });
-      this.pull(target, center, fire);
-    }
-  }
-
-  private pull(target: CDOTA_BaseNPC, center: Vector, fire: CDOTABaseAbility): void {
-    const position = target.GetAbsOrigin();
-    const delta = position.__sub(center);
-    const distance = Math.min(delta.Length2D(), this.GetSpecialValueFor('pull_distance'));
-    if (distance <= 0) return;
-    // Reflect the source across the target so native knockback points towards the landing site.
-    const origin = position.__add(delta);
-    const time = fire.GetSpecialValueFor('min_knockback_duration');
-    target.AddNewModifier(this.GetCaster(), fire, 'modifier_knockback', {
-      center_x: origin.x,
-      center_y: origin.y,
-      center_z: position.z,
-      duration: time,
-      knockback_duration: time,
-      knockback_distance: distance,
-      knockback_height: 0,
-      should_stun: 0,
-    });
   }
 }
 
@@ -249,45 +183,5 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
     FindClearSpaceForUnit(hero, hero.GetAbsOrigin(), true);
     const ability = this.GetAbility() as HuskarLifeBreakAwaken | undefined;
     if (this.landed && ability && !ability.IsNull()) ability.land(this.center);
-  }
-}
-
-@registerModifier('abilities/ts_abilities/huskar_life_break_awaken')
-// eslint-disable-next-line @typescript-eslint/naming-convention
-export class modifier_huskar_awaken extends BaseModifier {
-  IsHidden(): boolean {
-    return true;
-  }
-
-  IsPurgable(): boolean {
-    return false;
-  }
-
-  RemoveOnDeath(): boolean {
-    return false;
-  }
-
-  DeclareFunctions(): ModifierFunction[] {
-    return [ModifierFunction.TOTALDAMAGEOUTGOING_PERCENTAGE];
-  }
-
-  GetModifierTotalDamageOutgoing_Percentage(event: ModifierAttackEvent): number {
-    if (!IsServer() || event.damage_type !== DamageTypes.MAGICAL || !event.inflictor) return 0;
-    const hero = this.GetParent();
-    if (event.attacker !== hero || event.target === hero || event.original_damage <= 0) return 0;
-    // The native orb hardcodes magical damage, including ticks of stacks applied before awakening.
-    const name = event.inflictor.GetAbilityName();
-    if (name !== 'huskar_burning_spear') return 0;
-
-    ApplyDamage({
-      attacker: hero,
-      victim: event.target,
-      ability: event.inflictor,
-      damage: event.original_damage,
-      damage_type: DamageTypes.PURE,
-      damage_flags: event.damage_flags,
-    });
-    // Outgoing bonuses add together. A flat -100 would leak magic damage with any positive bonus.
-    return -10000;
   }
 }

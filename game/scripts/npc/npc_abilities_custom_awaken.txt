@@ -5,6 +5,7 @@
 	// 英雄专属强化/替换技能，通过抽奖池获得
 	//=================================================================================================================
 
+	// 哈斯卡 牺牲觉醒
 	"huskar_life_break_awaken"
 	{
 		"BaseClass"						"ability_lua"
@@ -28,7 +29,7 @@
 		{
 			"AbilityCastRange"
 			{
-				"value"								"1000 2000 3000 4000"
+				"value"								"800 900 1000 1100"
 				"special_bonus_scepter"				"+250"
 			}
 			"AbilityCooldown"
@@ -54,13 +55,11 @@
 			"immunity_resist"				"80"
 			"cast_range_bonus"				"250"
 			"taunt_duration"				"3"
-			"pull_distance"					"400"
 		}
 		"precache"
 		{
 			"particle"	"particles/units/heroes/hero_huskar/huskar_life_break_cast.vpcf"
 			"particle"	"particles/units/heroes/hero_huskar/huskar_life_break.vpcf"
-			"particle"	"particles/units/heroes/hero_huskar/huskar_inner_fire.vpcf"
 		}
 	}
 

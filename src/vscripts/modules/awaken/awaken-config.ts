@@ -352,7 +352,6 @@ export const FREE_TRIAL_HEROES: string[] = [
   'npc_dota_hero_juggernaut', // 剑圣
   'npc_dota_hero_abaddon', // 亚巴顿
   'npc_dota_hero_abyssal_underlord', // 孽主
-  'npc_dota_hero_slark', // 斯拉克
   'npc_dota_hero_centaur', // 半人马战行者
   'npc_dota_hero_rattletrap', // 发条技师
 ];

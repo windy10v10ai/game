@@ -85,6 +85,10 @@ end)
 - 命令输出只有 `check.expect` 与 `DONE` 行，脚本自己 `print` 的诊断行要读 `console.log`，下一次启动会清空，连跑多个英雄时每跑完拷一份
 - 施法用 `ExecuteOrderFromTable`（如 `DOTA_UNIT_ORDER_CAST_POSITION`）即可。验护盾、减伤时 `ApplyDamage` 的来源用敌方单位，英雄打自己不代表外部伤害；原版 modifier 的 `GetModifierIncomingDamageConstant` 等在 Lua 里是 nil，护盾剩余值只能靠打伤害看血量
 - 测伤害与闪避的目标用 `CreateUnitByName` 造在 `DOTA_TEAM_NEUTRALS` 的野怪（如 `npc_dota_neutral_kobold`）：造在天辉或夜魇的单位全图带泉水光环，护甲被加到约 102；造在中立队的英雄会被传到夜魇泉水并杀死，所以别用英雄做目标。例外是只追英雄的技能（如原版目标带 `NOT_CREEP_HERO` 的）：拿野怪测必然 0 伤害、结论无效，要把夜魇电脑英雄 `SetAbsOrigin` 拉到身边、`AddFOWViewer` 给视野，先关电脑思考，并给玩家英雄 `SetAttackCapability(DOTA_UNIT_CAP_NO_ATTACK)`，否则自动普攻会混进掉血读数
+- 玩家英雄身上有账号属性和防御塔光环给的加成，会混进读数：施法距离（`GetEffectiveCastRange` 含、`GetCastRange` 不含）、冷却缩减（先看 `GetCooldownReduction()`，塔光环会不断补上，读数期间每帧移除）、承伤百分比。读数与 KV 对不上时先列出英雄身上的 modifier 找来源
+- 读英雄的实际魔抗系数：用敌方单位打一次已知数值的魔法伤害，看实际掉血比例
+- 验「不触发法术吸血」用走 `Lifesteal.Set` 的物品。`item_dracula_mask` 是旧实现，不认 `NO_SPELL_LIFESTEAL`，拿它测会误判
+- 带减益免疫的位移中 `modifier_stunned` 挂得上但不生效，测位移中断用 `InterruptMotionControllers(true)`
 - 英雄自带随机暴击等效果，伤害读数至少打 10 次取中位数
 - `CreateUnitByName` 带 owner 造的英雄会带上玩家饰品；owner 传 `nil` 只能得到默认模型，技能粒子仍可能按玩家饰品替换，不能当作无饰品玩家的依据
 - 验技能等级上限用 `DOTA_UNIT_ORDER_TRAIN_ABILITY` 下令，`UpgradeAbility` 无视上限

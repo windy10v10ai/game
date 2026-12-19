@@ -69,11 +69,6 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
     freeTrial: true,
   },
   {
-    heroName: 'npc_dota_hero_slark',
-    abilityName: 'special_bonus_unique_slark_permanent_essence_awaken',
-    freeTrial: true,
-  },
-  {
     heroName: 'npc_dota_hero_centaur',
     abilityName: 'special_bonus_unique_centaur_upgrade',
     freeTrial: true,
@@ -150,6 +145,10 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
     abilityName: 'special_bonus_unique_sniper_assassinate_upgrade',
   },
   { heroName: 'npc_dota_hero_pudge', abilityName: 'pudge_meat_hook_lua' },
+  {
+    heroName: 'npc_dota_hero_slark',
+    abilityName: 'special_bonus_unique_slark_permanent_essence_awaken',
+  },
 ];
 
 // 与后端 hero-awakening 接口保持一致（固定消耗，不分英雄）

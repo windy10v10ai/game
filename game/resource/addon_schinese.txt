@@ -1391,16 +1391,15 @@
 
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>牺牲 觉醒</font>"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"牺牲可<font color='#FFFFFF'><b>点地</b></font>跳跃，对落点周围的敌人造成伤害和减速，沸血之矛的烧灼改为纯粹伤害。"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"哈斯卡起跳时对自身施加弱驱散，跳跃期间获得<font color='#FFCC66'>减益免疫</font>和%immunity_resist%%%魔法抗性加成。<br><br><font color='#d000ff'>觉醒强化：</font><br>牺牲可<font color='#FFFFFF'><b>跃向指定地点</b></font>，对落点周围的敌人造成基于各自当前生命值的<font color='#05CAFF'>魔法伤害</font>，降低其移动速度和攻击速度。落地时消耗自身当前生命值的一定比例。无论命中多少敌人都只消耗一次，未命中也会消耗。<br>沸血之矛的所有烧灼伤害均变为<font color='#FFE56E'>纯粹伤害</font>。"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"施法距离增加%cast_range_bonus%，落地时嘲讽命中的敌人%taunt_duration%秒。<br>若已学习心炎，还会造成当前等级心炎的伤害和<font color='#6DB6E9'>沉默</font>，并将敌人向落点中心牵引最多%pull_distance%码。手动施放心炎仍会击退敌人。"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"牺牲可以点地跳跃，落地时伤害并减速周围所有敌人。"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"哈斯卡<font color='#FFFFFF'><b>点地</b></font>跃出，落地时对周围每个敌人造成其当前生命值一定比例的<font color='#05CAFF'>魔法伤害</font>，并降低移动和攻击速度。落地时消耗自身当前生命值，每次跳跃只消耗一次。跳跃途中驱散自身负面效果，获得<font color='#FFCC66'>减益免疫</font>和%immunity_resist%%%魔法抗性。<br><br><font color='#d000ff'>觉醒强化：</font>牺牲改为点地施放，命中范围内所有敌人。"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"增加%cast_range_bonus%施法距离，落地时嘲讽范围内的敌人%taunt_duration%秒。"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_radius"									"作用范围："
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_damage"					"%伤害："
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_cost_percent"				"%生命损耗："
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_damage"					"%目标当前生命伤害："
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_cost_percent"				"%自身当前生命消耗："
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_movespeed"								"%移动速度减缓："
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_attack_speed"							"攻击速度降低："
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_slow_duration_tooltip"					"减速持续时间："
-
 
 		// 英雄 潮汐猎人觉醒
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>锚击 觉醒</font>"
