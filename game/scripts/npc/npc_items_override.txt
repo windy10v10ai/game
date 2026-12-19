@@ -239,7 +239,7 @@
 		"AbilityCastRange"				"1400"
 		"AbilityCastPoint"				"0.2"
 		"AbilityCooldown"				"15"	//30
-		"AbilityHealthCost"				"150"	//75
+		"AbilityHealthCost"				"200"	// 100 x2
 		"ItemCost"						"2005"
 		"AbilityValues"
 		{

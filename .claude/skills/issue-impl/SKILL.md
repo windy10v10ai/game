@@ -63,6 +63,8 @@ git switch -c <fix|feature>/<issue-id>-<3–6 个英文小写单词>   # Bug 用
 
 工作区不干净就停下，不动用户的文件。
 
+用户在场且要实机验证的，动手前先起 Dota 要齐权限，见 `dota-live-test`「computer-use 授权一次要齐」。
+
 开工时把这条 issue 在「开发计划」项目里的 Status 置为 In progress（命令与 ID 见 `.claude/references/issue-fields.md`）。这条是挂在父 issue 下的测量子 issue 时，父 issue 的 Status 保持 Plan 或 Todo，不置 In progress。
 
 ## 2. 先读
