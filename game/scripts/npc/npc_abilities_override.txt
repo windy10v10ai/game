@@ -4179,7 +4179,8 @@
 	// 山崩
 	"tiny_avalanche"
 	{
-		// 最大4级，之后技能特效无法正常显示
+		// 锁 4 级：5 级没有山崩特效
+		"MaxLevel"						"4"
 		"AbilityValues"
 		{
 				"AbilityCastRange"

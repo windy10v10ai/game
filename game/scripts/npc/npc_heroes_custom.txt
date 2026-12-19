@@ -2250,7 +2250,6 @@
 				"28"		"special_bonus_strength_10"
 				"29"		"special_bonus_unique_tiny_7"
 				"30"		"special_bonus_unique_tiny_3"
-				"31"		"tiny_avalanche"
 			}
 		}
 	}
