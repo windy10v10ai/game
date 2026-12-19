@@ -23,10 +23,8 @@ export function needsPurchaserRebind(
   itemName: string,
   purchaser: CBaseEntity | undefined,
   holder: CBaseEntity,
-  reboundTo: CBaseEntity | undefined,
 ): boolean {
-  // 重新入包会再次触发入包事件。只比较购买者的话，改购买者不生效时会无限重来。
-  return COLLECTIBLE_ITEMS.has(itemName) && purchaser !== holder && reboundTo !== holder;
+  return COLLECTIBLE_ITEMS.has(itemName) && purchaser !== holder;
 }
 
 /**
@@ -35,8 +33,6 @@ export function needsPurchaserRebind(
  * 只处理这几类不可卖物品，普通装备改购买者会让接收者能卖掉换钱。
  */
 export class CollectiblePurchaser {
-  private readonly reboundTo = new WeakMap<CDOTA_Item, CDOTA_BaseNPC>();
-
   constructor() {
     ListenToGameEvent('dota_inventory_item_added', (keys) => this.onItemAdded(keys), this);
   }
@@ -44,10 +40,7 @@ export class CollectiblePurchaser {
   private onItemAdded(event: GameEventProvidedProperties & DotaInventoryItemAddedEvent): void {
     if (!COLLECTIBLE_ITEMS.has(event.itemname)) return;
     // 引擎还在处理入包，等下一帧再改，被并入堆叠的物品此时已经不存在。
-    // 延迟不能是 0：实际生效的 Timers 可能在同一帧里接着执行新建的 0 秒定时器。
-    Timers.CreateTimer(FrameTime(), () =>
-      this.rebind(event.item_entindex, event.inventory_parent_entindex),
-    );
+    Timers.CreateTimer(0, () => this.rebind(event.item_entindex, event.inventory_parent_entindex));
   }
 
   private rebind(itemIndex: EntityIndex, holderIndex: EntityIndex): void {
@@ -56,15 +49,7 @@ export class CollectiblePurchaser {
     if (!item || !IsValidEntity(item) || !holder || !holder.IsBaseNPC() || !holder.IsRealHero()) {
       return;
     }
-    const reboundTo = this.reboundTo.get(item);
-    // 玩家反馈日志用：改过一次仍对不上，说明这类持有者改购买者不生效
-    if (reboundTo === holder && item.GetPurchaser() !== holder) {
-      print(
-        `[CollectiblePurchaser] purchaser not applied: ${item.GetAbilityName()} on ${holder.GetUnitName()}`,
-      );
-    }
-    if (!needsPurchaserRebind(item.GetAbilityName(), item.GetPurchaser(), holder, reboundTo))
-      return;
+    if (!needsPurchaserRebind(item.GetAbilityName(), item.GetPurchaser(), holder)) return;
 
     let inInventory = false;
     for (let slot = InventorySlot.SLOT_1; slot <= InventorySlot.SLOT_9; slot++) {
@@ -75,8 +60,10 @@ export class CollectiblePurchaser {
     }
     if (!inInventory) return;
 
-    this.reboundTo.set(item, holder);
     item.SetPurchaser(holder);
+    // 重新入包会再次触发入包事件，购买者没改成功时继续下去会无限重来。
+    if (item.GetPurchaser() !== holder) return;
+
     holder.TakeItem(item);
     holder.AddItem(item);
   }
