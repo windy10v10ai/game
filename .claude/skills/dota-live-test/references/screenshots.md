@@ -17,6 +17,10 @@ Dota 窗口先最大化：引擎截图的分辨率等于窗口分辨率，小窗
 3. **截图**：等 2 秒让画面刷新，再发 `npm run dota:cmd -- "screenshot"`。日志出现 `[ScreenShot] Screenshot written to: screenshots\shot_NNNN.tga`，文件在 `<dota>/game/dota/screenshots/`，1920×1080 的 TGA
 4. **转 PNG 并裁剪**：`python -c "from PIL import Image; Image.open('<tga>').convert('RGB').crop((x0, y0, x1, y1)).save('<png>')"`，存会话 scratchpad。鼠标停在界面上会带出 tooltip，裁掉无关区域
 
+- 拍短特效：`sv_cheats 1` 后 `host_timescale 0.2` 慢放，分几个时间点连拍。慢放下两条 `say` 相隔不足约 1 秒游戏时间时后一条被丢掉，且不报错
+- 连拍后比较相邻帧，完全相同说明窗口失焦、画面冻结，切回前台重拍。`dota-front.ps1` 返回 False 时最小化再还原 Dota 窗口
+- 引擎截图每张约 8 MB，不会自动清理。连拍后把本次的张数和占用告诉用户，同意后删掉
+
 找窗口要按标题 `Dota 2` 找：`Get-Process dota2` 的 `MainWindowHandle` 在 Tools 模式下指向一个 0×0 的隐藏窗口，对它切前台、取窗口区域都无效。脚本已经按标题找。
 
 ## 不点击出界面
