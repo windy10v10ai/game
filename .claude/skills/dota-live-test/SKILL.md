@@ -86,7 +86,7 @@ end)
 - 施法用 `ExecuteOrderFromTable`（如 `DOTA_UNIT_ORDER_CAST_POSITION`）即可。验护盾、减伤时 `ApplyDamage` 的来源用敌方单位，英雄打自己不代表外部伤害；原版 modifier 的 `GetModifierIncomingDamageConstant` 等在 Lua 里是 nil，护盾剩余值只能靠打伤害看血量
 - 测伤害与闪避的目标用 `CreateUnitByName` 造在 `DOTA_TEAM_NEUTRALS` 的野怪（如 `npc_dota_neutral_kobold`）：造在天辉或夜魇的单位全图带泉水光环，护甲被加到约 102；造在中立队的英雄会被传到夜魇泉水并杀死，所以别用英雄做目标。例外是只追英雄的技能（如原版目标带 `NOT_CREEP_HERO` 的）：拿野怪测必然 0 伤害、结论无效，要把夜魇电脑英雄 `SetAbsOrigin` 拉到身边、`AddFOWViewer` 给视野，先关电脑思考，并给玩家英雄 `SetAttackCapability(DOTA_UNIT_CAP_NO_ATTACK)`，否则自动普攻会混进掉血读数
 - 英雄自带随机暴击等效果，伤害读数至少打 10 次取中位数
-- `CreateUnitByName` 带 owner 造的英雄会带上玩家饰品，验原版外观时 owner 传 `nil`
+- `CreateUnitByName` 带 owner 造的英雄会带上玩家饰品；owner 传 `nil` 只能得到默认模型，技能粒子仍可能按玩家饰品替换，不能当作无饰品玩家的依据
 - 验技能等级上限用 `DOTA_UNIT_ORDER_TRAIN_ABILITY` 下令，`UpgradeAbility` 无视上限
 - 设成 `DOTA_UNIT_CAP_MOVE_NONE` 的单位不会被投掷扔起来
 - `Purge(true, ...)` 会清掉 `IsPurgable 0` 的 DataDriven 增益
