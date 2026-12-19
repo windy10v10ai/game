@@ -341,7 +341,7 @@
 		{
 			"hp_per_threshold"				"250"				// 100 (override)
 			"base_slow_resist"				"10"
-			"slow_resistance_per_threshold"	"1"
+			"slow_resistance_per_threshold"	"0.75"
 			"aoe_per_threshold"				"0.5"
 			"model_scale_per_stack"			"1.1"
 			"current_slow_resistance"
@@ -479,7 +479,7 @@
 		"AbilityValues"
 		{
 			"flame_cloak_duration"				"8"
-			"magic_resistance"					"15 20 25 30 35"
+			"magic_resistance"					"20 25 30 35 40"
 			"spell_amp"							"10 20 30 40 50"
 			"visualzdelta"						"100"
 			"zchangespeed"						"350"
