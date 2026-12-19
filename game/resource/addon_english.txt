@@ -277,6 +277,7 @@
 		"lottery_item_header"									"Pick Your Treasure"
 		"lottery_item_attribute_header"				"Choose an Attribute Tome"
 		"dota_hud_error_treasure_attribute_tome_invalid_caster"				"Only your own hero can use this item"
+		"dota_hud_error_martyr_armor_active"									"A teammate already has Martyrdom active"
 		"lottery_passive_tome_header"							"Choose a Passive Ability"
 		"lottery_forget_passive_tome_header"					"Choose a Passive Ability to Forget"
 		"lottery_forget_passive_tome_cancel"					"Cancel"
@@ -2652,6 +2653,28 @@
 
 		"DOTA_Tooltip_modifier_insight_armor_aura_buff"							"<font color='#00FF00'>Greater Aura of Insight</font>"
 		"DOTA_Tooltip_modifier_insight_armor_aura_buff_Description"				"Gaining %dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT% health regeneration, %dMODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS%%% bonus magical resistance, and %dMODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE%%% damage reduction."
+
+		// item_martyr_armor 殉道圣铠
+		"DOTA_Tooltip_ability_item_martyr_armor"								"Martyr's Sacred Armor"
+		"DOTA_Tooltip_ability_item_martyr_armor_Description"					"<h1>Active: Martyrdom</h1>For %duration% seconds, %damage_redirection%%% of the magical damage taken by nearby allied heroes is redirected to you, and the Guardian Aura is empowered. You take %self_damage_reduction%%% less damage during this time.<br><br>HP Regen: %aura_regen_buff%<br>Magic Resistance: %aura_magical_resis_buff%%%<br>Damage Reduction: %aura_damage_reduction_buff%%%<br><br>If a nearby teammate already has Martyrdom active, you do not redirect damage and only gain the empowered aura and your own damage reduction.<br><br>Radius: %aura_radius%\n<h1>Passive: Guardian Aura</h1>Nearby allied units gain <br><br>HP Regen: %aura_regen_base%<br>Magic Resistance: %aura_magical_resis_base%%%<br>Damage Reduction: %aura_damage_reduction_base%%%<br><br>Radius: %aura_radius%"
+		"DOTA_Tooltip_ability_item_martyr_armor_Lore"							"Worn by those willing to bear everything for their companions."
+		"DOTA_Tooltip_ability_item_martyr_armor_bonus_strength"				"+$str"
+		"DOTA_Tooltip_ability_item_martyr_armor_bonus_health"					"+$health"
+		"DOTA_Tooltip_ability_item_martyr_armor_bonus_armor"					"+$armor"
+		"DOTA_Tooltip_ability_item_martyr_armor_magical_resis"				"%+$spell_resist"
+		"DOTA_Tooltip_ability_item_martyr_armor_health_regen_pct"			"%+$health_regen"
+
+		"DOTA_Tooltip_modifier_martyr_armor_aura"								"Guardian Aura"
+		"DOTA_Tooltip_modifier_martyr_armor_aura_Description"					"Gains %dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT% HP regen, %dMODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS%%% magic resistance and %dMODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE%%% damage reduction."
+
+		"DOTA_Tooltip_modifier_martyr_armor_aura_buff"							"<font color='#00FF00'>Empowered Guardian Aura</font>"
+		"DOTA_Tooltip_modifier_martyr_armor_aura_buff_Description"			"Gains %dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT% HP regen, %dMODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS%%% magic resistance and %dMODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE%%% damage reduction."
+
+		"DOTA_Tooltip_modifier_martyr_armor_buff_caster"						"Martyrdom"
+		"DOTA_Tooltip_modifier_martyr_armor_buff_caster_Description"		"Takes %dMODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE%%% less damage. Part of the magical damage dealt to nearby allied heroes is redirected to you."
+
+		// item_recipe_martyr_armor 殉道圣铠图纸
+		"DOTA_Tooltip_ability_item_recipe_martyr_armor"						"Martyr's Sacred Armor Recipe"
 
 		// item_arcane_octarine_core 奥术之心
 		"DOTA_Tooltip_Ability_item_arcane_octarine_core"			"Arcane Core"
