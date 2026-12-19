@@ -1,4 +1,5 @@
 import { LotteryDto } from '../../../../common/dto/lottery';
+import { ABILITY_REPLACEMENTS } from '../../awaken/awaken-config';
 import { pickRandomTierByRate } from '../shared/random-tier';
 import { Tier } from '../shared/tier';
 import { heroAbilityConflicts } from './lottery-abilities';
@@ -50,6 +51,10 @@ export class AbilityLotteryHelper {
     ownedNames: Set<string>,
   ): boolean {
     if (ownedNames.has(name) || hero?.FindAbilityByName(name) !== undefined) {
+      return true;
+    }
+    const awakened = ABILITY_REPLACEMENTS.find((r) => r.targetAbility === name)?.newAbility;
+    if (awakened !== undefined && this.isOwned(awakened, hero, ownedNames)) {
       return true;
     }
     return name.endsWith('2') && this.isOwned(name.slice(0, -1), hero, ownedNames);

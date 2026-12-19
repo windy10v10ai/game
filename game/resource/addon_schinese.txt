@@ -1389,6 +1389,16 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 美杜莎觉醒
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>分裂箭 觉醒</font>"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"美杜莎的副箭最多可额外攻击附近%arrow_count%个敌人。主箭和副箭均按攻击力的相同比例造成伤害。<br><br><font color='#d000ff'>觉醒强化：</font>两种模式下攻击都会分裂。蛇矢默认关闭，所有箭矢造成物理伤害。<br>点击技能可切换<font color='#FFFFFF'><b>蛇矢</b></font>。开启后，所有箭矢改为造成<font color='#05CAFF'>魔法伤害</font>，不受技能增强影响，魔法免疫的单位不会受到伤害。<br>每支蛇矢都能触发法术吸血，并额外恢复相当于吸血量%mana_restore_pct%%%的法力，满血时依然有效。"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_scepter_description"						"副箭继承暴击等攻击特效，额外目标数不变。<br>学会石化凝视后，主箭和每支副箭命中时各有%stone_chance%%%的独立概率石化目标，石化时长与当前等级的石化凝视相同。<br>石化期间，敌人受到的所有伤害都会增加，增幅与石化凝视的物理伤害加成相同。冷血动物触发的石化也享受此效果。"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_SummaryDescription"						"攻击始终分裂。开启蛇矢可将攻击转为<font color='#05CAFF'>魔法伤害</font>，通过法术吸血恢复法力。"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note0"									"副箭优先攻击距离美杜莎最近的其他敌人，射程比主箭远%split_shot_bonus_range%。"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note1"									"分裂箭伤害天赋对两种模式都生效。"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_physical_damage_pct"						"%关闭蛇矢时的攻击力百分比："
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_magical_damage_pct"						"%开启蛇矢时的攻击力百分比："
+
 		// 英雄 潮汐猎人觉醒
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>锚击 觉醒</font>"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"潮汐猎人挥动他巨大的锚攻击附近的敌人，攻击时获得攻击力加成，同时降低敌人的攻击力。锚击的作用范围为潮汐猎人的攻击距离 + %additional_range%。<br><br><font color='#00CED1'>自动施法：</font>附近有敌人时自动施放锚击。<br><font color='#d000ff'>巨浪：</font>学会巨浪后，锚击对命中的敌人造成巨浪的伤害和效果。<br><font color='#d000ff'>利维坦的渔获：</font>自动吃掉自己的渔获。击杀小兵或普通野怪有<font color='#FFFFFF'><b>5%%</b></font>几率获得一条鱼，远古野怪和肉山为<font color='#FFFFFF'><b>10%%</b></font>。"

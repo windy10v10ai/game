@@ -100,11 +100,11 @@ function replaceAbility(
     return true;
   }
   const keepHidden = shouldKeepNewAbilityHidden(hero, replacement, targetAbilityName);
-  if (
-    targetAbilityName !== undefined &&
-    !keepHidden &&
-    hero.FindAbilityByName(targetAbilityName) !== undefined
-  ) {
+  if (targetAbilityName !== undefined && !keepHidden && oldAbility) {
+    // Removing a toggled-on ability leaves its modifier active even after respawn.
+    if (oldAbility.GetToggleState()) {
+      oldAbility.ToggleAbility();
+    }
     hero.RemoveAbility(targetAbilityName);
   }
   const added = addAbilityAtLevel(hero, replacement.newAbility, newAbilityLevel);
