@@ -101,8 +101,8 @@ function replaceAbility(
   }
   const keepHidden = shouldKeepNewAbilityHidden(hero, replacement, targetAbilityName);
   if (targetAbilityName !== undefined && !keepHidden && oldAbility) {
-    // Removing a toggled Split Shot leaves its native modifier active even after respawn.
-    if (targetAbilityName === 'medusa_split_shot' && oldAbility.GetToggleState()) {
+    // Removing a toggled-on ability leaves its modifier active even after respawn.
+    if (oldAbility.GetToggleState()) {
       oldAbility.ToggleAbility();
     }
     hero.RemoveAbility(targetAbilityName);
