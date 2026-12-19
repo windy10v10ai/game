@@ -1389,6 +1389,20 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 哈斯卡觉醒
+		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>Life Break: пробуждение</font>"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"Life Break можно применять на землю: все враги в области приземления получают урон и замедляются."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"Хаскар жертвует своим здоровьем, чтобы сокрушить врагов: он прыгает в <font color='#FFFFFF'><b>указанную точку</b></font> и наносит всем врагам в области приземления <font color='#05CAFF'>магический урон</font> в процентах от их текущего здоровья, а также замедляет их передвижение и атаку. Во время прыжка Хаскар <font color='#FFCC66'>невосприимчив к негативным эффектам</font>, а его сопротивление магии увеличено на %immunity_resist%%%.<br><br>Тип развеивания: простое<br><br><font color='#d000ff'>Пробуждение:</font>Life Break можно применять на землю, способность действует на всех врагов в области приземления."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"При приземлении заставляет врагов в области атаковать Хаскара в течение %taunt_duration% сек. и увеличивает дальность применения."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note0"										"Урон не усиливается усилением способностей и вампиризмом от способностей."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note1"										"Здоровье Хаскара расходуется только один раз за прыжок."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_radius"									"РАДИУС ДЕЙСТВИЯ:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_damage"					"%УРОН:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_cost_percent"				"%РАСХОД СВОЕГО ЗДОРОВЬЯ:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_movespeed"								"%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_attack_speed"							"ЗАМЕДЛЕНИЕ АТАКИ:"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_slow_duration_tooltip"					"ДЛИТЕЛЬНОСТЬ ЗАМЕДЛЕНИЯ:"
+
 		// 英雄 潮汐猎人觉醒
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash: пробуждение</font>"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"Взмах могучего якоря наносит противникам вокруг урон, равный увеличенной атаке героя, и уменьшает урон от их атак. Радиус действия равен дальности атаки владельца + %additional_range%.<br><br><font color='#00CED1'>Автоприменение: </font>Anchor Smash применяется автоматически, если рядом есть враги.<br><font color='#d000ff'>Gush: </font>Если изучена Gush, Anchor Smash наносит поражённым врагам урон и эффекты Gush.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter автоматически съедает своих рыбок. Шанс получить рыбку за убийство крипа на линии или обычного нейтрального крипа — <font color='#FFFFFF'><b>5%%</b></font>, за древнего нейтрального крипа или Рошана — <font color='#FFFFFF'><b>10%%</b></font>."

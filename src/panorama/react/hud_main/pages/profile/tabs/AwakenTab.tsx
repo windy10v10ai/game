@@ -19,6 +19,11 @@ import { EXTERNAL_LINK_ICON } from './member/constants';
 // freeTrial 与 vscripts awaken-config 的 FREE_TRIAL_HEROES 对应，同样需手动同步
 export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTrial?: boolean }[] = [
   {
+    heroName: 'npc_dota_hero_huskar',
+    abilityName: 'huskar_life_break_awaken',
+    freeTrial: true,
+  },
+  {
     heroName: 'npc_dota_hero_tidehunter',
     abilityName: 'tidehunter_anchor_smash_awaken',
     freeTrial: true,
@@ -61,11 +66,6 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
   {
     heroName: 'npc_dota_hero_abyssal_underlord',
     abilityName: 'special_bonus_unique_underlord_demons_reach_awaken',
-    freeTrial: true,
-  },
-  {
-    heroName: 'npc_dota_hero_slark',
-    abilityName: 'special_bonus_unique_slark_permanent_essence_awaken',
     freeTrial: true,
   },
   {
@@ -145,6 +145,10 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
     abilityName: 'special_bonus_unique_sniper_assassinate_upgrade',
   },
   { heroName: 'npc_dota_hero_pudge', abilityName: 'pudge_meat_hook_lua' },
+  {
+    heroName: 'npc_dota_hero_slark',
+    abilityName: 'special_bonus_unique_slark_permanent_essence_awaken',
+  },
 ];
 
 // 与后端 hero-awakening 接口保持一致（固定消耗，不分英雄）

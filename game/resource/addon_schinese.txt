@@ -1389,6 +1389,20 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 哈斯卡觉醒
+		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>牺牲 觉醒</font>"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"牺牲可以对地施放，对着陆区域内所有敌人造成伤害和减速。"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"哈斯卡牺牲自己的生命来摧毁敌人的生命，他跃向<font color='#FFFFFF'><b>目标地点</b></font>，对着陆区域内所有敌人造成其当前生命值一定百分比的<font color='#05CAFF'>魔法伤害</font>，并且降低移动和攻击速度。哈斯卡在跳跃过程中为<font color='#FFCC66'>减益免疫</font>，并且魔法抗性提升%immunity_resist%%%。<br><br>驱散类型：弱驱散<br><br><font color='#d000ff'>觉醒强化：</font>牺牲可以对地施放，作用于着陆区域内所有敌人。"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"着陆时强迫区域内敌人攻击哈斯卡%taunt_duration%秒，并提升施法距离。"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note0"										"伤害不受技能增强，技能吸血影响。"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note1"										"每次跳跃只消耗一次自身生命。"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_radius"									"作用范围："
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_damage"					"%伤害："
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_cost_percent"				"%自身生命消耗："
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_movespeed"								"%移动速度减缓："
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_attack_speed"							"攻击速度降低："
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_slow_duration_tooltip"					"减速持续时间："
+
 		// 英雄 潮汐猎人觉醒
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>锚击 觉醒</font>"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"潮汐猎人挥动他巨大的锚攻击附近的敌人，攻击时获得攻击力加成，同时降低敌人的攻击力。锚击的作用范围为潮汐猎人的攻击距离 + %additional_range%。<br><br><font color='#00CED1'>自动施法：</font>附近有敌人时自动施放锚击。<br><font color='#d000ff'>巨浪：</font>学会巨浪后，锚击对命中的敌人造成巨浪的伤害和效果。<br><font color='#d000ff'>利维坦的渔获：</font>自动吃掉自己的渔获。击杀小兵或普通野怪有<font color='#FFFFFF'><b>5%%</b></font>几率获得一条鱼，远古野怪和肉山为<font color='#FFFFFF'><b>10%%</b></font>。"
