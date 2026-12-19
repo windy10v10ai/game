@@ -364,7 +364,7 @@
 			"curse_dps"
 			{
 				"value" "24 40 56 72 88"	// 12 20 28 36 x2
-				"special_bonus_unique_abaddon_5"	"+40"	// 20 x2
+				"special_bonus_unique_abaddon_5"	"+40"	// +20 x2
 			}
 		}
 	}
@@ -9516,7 +9516,7 @@
 			}
 			"images_movespeed_bonus"
 			{
-				"value" "50"	// 25
+				"value"	"50"	// 25
 			}
 		}
 	}

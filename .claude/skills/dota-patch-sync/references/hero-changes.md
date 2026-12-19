@@ -1,6 +1,6 @@
 # 英雄改动同步
 
-小改动不分 A / B / C：列出英雄后按第 2 节「要查的触点」核对，再按第 5 节分成需要确认的和建议直接改的，写进方案 artifact（见 `change-plan.md`）。其余内容只用于大改动。
+小改动不分 A / B / C：列出英雄后按第 2 节「要查的触点」核对，再按第 5 节分成需要确认的和建议直接改的，全部写进方案 artifact（见 `change-plan.md`），用户定稿后才改。第 5 节里「由执行者直接改」「记进 PR 与主 issue」的记录方式，以及其余各节，只用于大改动。
 
 按 `SKILL.md`「英雄改动」展开。样例是 7.42 同步：主 issue `windy10v10ai/game#2790`，它的两个 artifact「执行说明」「摸底分类」（`gh issue artifact view 2790 1|2 -R windy10v10ai/game`）和 C 类子 issue 可对照。
 
