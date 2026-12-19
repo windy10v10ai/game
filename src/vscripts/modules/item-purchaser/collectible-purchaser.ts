@@ -23,8 +23,11 @@ export function needsPurchaserRebind(
   itemName: string,
   purchaser: CBaseEntity | undefined,
   holder: CBaseEntity,
+  reboundTo: CBaseEntity | undefined,
 ): boolean {
-  return COLLECTIBLE_ITEMS.has(itemName) && purchaser !== holder;
+  // 重新入包会再次触发入包事件。部分持有者（小熊、分身）改完购买者仍对不上，
+  // 只靠比较购买者会无限重来，卡死整局直到脚本内存耗尽。
+  return COLLECTIBLE_ITEMS.has(itemName) && purchaser !== holder && reboundTo !== holder;
 }
 
 /**
@@ -33,6 +36,8 @@ export function needsPurchaserRebind(
  * 只处理这几类不可卖物品，普通装备改购买者会让接收者能卖掉换钱。
  */
 export class CollectiblePurchaser {
+  private readonly reboundTo = new WeakMap<CDOTA_Item, CDOTA_BaseNPC>();
+
   constructor() {
     ListenToGameEvent('dota_inventory_item_added', (keys) => this.onItemAdded(keys), this);
   }
@@ -40,7 +45,10 @@ export class CollectiblePurchaser {
   private onItemAdded(event: GameEventProvidedProperties & DotaInventoryItemAddedEvent): void {
     if (!COLLECTIBLE_ITEMS.has(event.itemname)) return;
     // 引擎还在处理入包，等下一帧再改，被并入堆叠的物品此时已经不存在。
-    Timers.CreateTimer(0, () => this.rebind(event.item_entindex, event.inventory_parent_entindex));
+    // 延迟不能是 0：实际生效的 Timers 会在同一帧里接着执行新建的 0 秒定时器。
+    Timers.CreateTimer(FrameTime(), () =>
+      this.rebind(event.item_entindex, event.inventory_parent_entindex),
+    );
   }
 
   private rebind(itemIndex: EntityIndex, holderIndex: EntityIndex): void {
@@ -49,7 +57,9 @@ export class CollectiblePurchaser {
     if (!item || !IsValidEntity(item) || !holder || !holder.IsBaseNPC() || !holder.IsRealHero()) {
       return;
     }
-    if (!needsPurchaserRebind(item.GetAbilityName(), item.GetPurchaser(), holder)) return;
+    const reboundTo = this.reboundTo.get(item);
+    if (!needsPurchaserRebind(item.GetAbilityName(), item.GetPurchaser(), holder, reboundTo))
+      return;
 
     let inInventory = false;
     for (let slot = InventorySlot.SLOT_1; slot <= InventorySlot.SLOT_9; slot++) {
@@ -60,6 +70,7 @@ export class CollectiblePurchaser {
     }
     if (!inInventory) return;
 
+    this.reboundTo.set(item, holder);
     item.SetPurchaser(holder);
     holder.TakeItem(item);
     holder.AddItem(item);
