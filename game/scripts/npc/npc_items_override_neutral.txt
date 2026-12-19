@@ -239,10 +239,10 @@
 		"AbilityValues"
 		{
 			"duration"					"10"	//10
-			"magic_resist"				"25"	//25
-			"damage_redirection"		"25"	//25
+			"magic_resist"				"0"		//25
+			"damage_redirection"		"0"		//25
 			"aura_radius"				"1200"	//900
-			"hp_regen"					"7"		//7
+			"hp_regen"					"0"		//7
 		}
 	}
 
