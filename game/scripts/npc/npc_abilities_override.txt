@@ -4179,6 +4179,7 @@
 	// 山崩
 	"tiny_avalanche"
 	{
+		"MaxLevel" "5"
 		"AbilityValues"
 		{
 				"AbilityCastRange"
@@ -4187,7 +4188,7 @@
 				}
 				"avalanche_damage"
 				{
-					"value"				"120 240 360 480"		// 90 180 270 360 加强
+					"value"				"120 240 360 480 600"		// 90 180 270 360 加强
 					"special_bonus_unique_tiny"			"+220"	// +90
 				}
 		}
