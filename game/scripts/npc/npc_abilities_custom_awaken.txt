@@ -41,6 +41,7 @@
 			{
 				"value"								"32 38 44 50"
 				"special_bonus_unique_huskar"		"+22"
+				"CalculateSpellDamageTooltip"		"0"
 			}
 			"tooltip_health_cost_percent"	"32 38 44 50"
 			"movespeed"						"-60"
@@ -53,7 +54,6 @@
 			"radius"						"500"
 			"charge_speed"					"1200"
 			"immunity_resist"				"80"
-			"cast_range_bonus"				"250"
 			"taunt_duration"				"3"
 		}
 		"precache"
