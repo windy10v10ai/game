@@ -6904,6 +6904,7 @@
 		"ItemRequirements"
 		{
 			"01"					"item_black_king_bar_2;item_vladmir_2;item_insight_armor;item_fusion_beast"
+			"02"					"item_black_king_bar_2;item_vladmir_2;item_martyr_armor;item_fusion_beast"
 		}
 	}
 
@@ -8540,6 +8541,177 @@
 				"Properties"
 				{
 					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"	"-60"
+				}
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// 殉道圣铠
+	//=================================================================================================================
+	"item_recipe_martyr_armor"
+	{
+		"BaseClass"						"item_datadriven"
+		"ID"							"10501"
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		"AbilityTextureName"			"item_recipe_insight_armor"
+
+		"ItemCost"						"1900"
+		"ItemShopTags"					""
+
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_martyr_armor"
+		"ItemRequirements"
+		{
+			"01"						"item_insight_armor;item_heart"
+		}
+	}
+
+	"item_martyr_armor"
+	{
+		"BaseClass"						"item_datadriven"
+		"ID"							"10502"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"Model"							"models/props_gameplay/red_box.vmdl"
+		"Effect"						"particles/generic_gameplay/dropped_item.vpcf"
+		"AbilityTextureName"			"item_martyrs_plate"
+
+		"ItemCost"						"18000"
+		"ItemShopTags"					"armor;resist"
+		"ItemQuality"					"epic"
+		"ItemAliases"					"martyr armor"
+		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
+
+		"AbilityCooldown"				"45.0"
+		"AbilityManaCost"				"300"
+
+		"AbilityValues"
+		{
+			"bonus_strength"				"50"
+			"bonus_health"					"1200"
+			"bonus_armor"					"25"
+			"magical_resis"					"35"
+			"health_regen_pct"				"1"
+
+			// 以下三项同时是原版殉道光环 modifier_item_martyrs_plate_aura 读取的字段名
+			"duration"						"10"
+			"damage_redirection"			"30"
+			"aura_radius"					"1200"
+
+			"aura_regen_base"				"25"
+			"aura_magical_resis_base"		"10"
+			"aura_damage_reduction_base"	"-6"
+
+			"aura_regen_buff"				"40"
+			"aura_magical_resis_buff"		"15"
+			"aura_damage_reduction_buff"	"-10"
+			"self_damage_reduction"			"-25"
+		}
+
+		"Precache"
+		{
+			"particle"					"particles/units/heroes/hero_medusa/medusa_mana_shield_oldbase.vpcf"
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"				"items/item_martyr_armor"
+				"Function"					"MartyrArmorOnSpellStart"
+			}
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_martyr_armor"
+			{
+				"Passive"					"1"
+				"IsHidden"					"1"
+				"Attributes"				"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+
+				"Aura"						"modifier_martyr_armor_aura"
+				"Aura_Radius"				"%aura_radius"
+				"Aura_Teams"				"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+				"Aura_Types"				"DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_HERO"
+				"Aura_Flags"				"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
+				"Aura_ApplyToCaster"		"1"
+
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"		"items/item_martyr_armor"
+						"Function"			"MartyrArmorOnItemLost"
+					}
+				}
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"			"%bonus_strength"
+					"MODIFIER_PROPERTY_HEALTH_BONUS"					"%bonus_health"
+					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"			"%bonus_armor"
+					"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"		"%magical_resis"
+					"MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE"			"%health_regen_pct"
+				}
+			}
+
+			"modifier_martyr_armor_aura"
+			{
+				"IsBuff"					"1"
+				"IsPurgable"				"0"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"			"%aura_regen_base"
+					"MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE"		"%aura_damage_reduction_base"
+					"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"		"%aura_magical_resis_base"
+				}
+			}
+
+			"modifier_martyr_armor_buff_caster"
+			{
+				"Passive"					"0"
+				"IsHidden"					"0"
+				"IsDebuff"					"0"
+				"IsPurgable"				"0"
+				"TextureName"				"item_martyrs_plate"
+
+				"Aura"						"modifier_martyr_armor_aura_buff"
+				"Aura_Radius"				"%aura_radius"
+				"Aura_Teams"				"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+				"Aura_Types"				"DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_HERO"
+				"Aura_Flags"				"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
+				"Aura_ApplyToCaster"		"1"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE"		"%self_damage_reduction"
+				}
+
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"		"items/item_martyr_armor"
+						"Function"			"MartyrArmorOnBuffDestroy"
+					}
+				}
+			}
+
+			"modifier_martyr_armor_aura_buff"
+			{
+				"IsBuff"					"1"
+				"IsPurgable"				"0"
+
+				"EffectName"				"particles/units/heroes/hero_medusa/medusa_mana_shield_oldbase.vpcf"
+				"EffectAttachType"			"PATTACH_ABSORIGIN"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"			"%aura_regen_buff"
+					"MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE"		"%aura_damage_reduction_buff"
+					"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"		"%aura_magical_resis_buff"
 				}
 			}
 		}
