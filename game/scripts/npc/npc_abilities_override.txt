@@ -332,7 +332,7 @@
 		{
 			"AbilityCooldown"
 			{
-				"value"				"10 9 8 7 6"	// 12 10 8 6 相邻-1 最后一档同末档
+				"value"				"11 10 9 8 7"	// 13 11 9 7 相邻-1 最后一档同末档
 			}
 			"damage_absorb"
 			{
@@ -364,7 +364,7 @@
 			"curse_dps"
 			{
 				"value" "24 40 56 72 88"	// 12 20 28 36 x2
-				"special_bonus_unique_abaddon_5"	"+50"	// 25 x2
+				"special_bonus_unique_abaddon_5"	"+40"	// +20 x2
 			}
 		}
 	}
@@ -980,7 +980,7 @@
 			"quill_release_threshold"
 			{
 				"value"		"450"	// 275 250 225 200
-				"special_bonus_unique_bristleback"	"-50"	// -25
+				"special_bonus_unique_bristleback"	"-50"	// -35
 			}
 			"activation_spray_interval"				"0.15"		// 0.4
 			"activation_cooldown"					"30"		// 24
@@ -1882,7 +1882,7 @@
 		{
 			"burn_damage"
 			{
-				"value"					"10 20 30 40 50"	// 5 10 15 20 25 x2
+				"value"					"8 16 24 32 40"	// 4 8 12 16 x2
 				"special_bonus_unique_huskar_2"	"+10"	// +5 x2
 			}
 		}
@@ -1933,7 +1933,7 @@
 			}
 			"AbilityCooldown"
 			{
-				"value"					"15 14 13 12"
+				"value"					"14 13 12 11"
 			}
 		}
 	}
@@ -3721,7 +3721,7 @@
 		{
 				"AbilityCooldown"
 				{
-					"value"		"18 17 16 15 14"	// 18/17/16/15
+					"value"		"17 16 15 14 13"
 				}
 				"projectile_speed"		"1800"						// 1200
 				"impact_damage"
@@ -3734,7 +3734,7 @@
 				}
 				"target_heal"
 				{
-					"special_bonus_shard"	"+800"	// 200
+					"special_bonus_shard"	"+800"	// +175
 				}
 		}
 	}
@@ -3743,7 +3743,7 @@
 	{
 		"MaxLevel"						"5"
 		"AbilityCooldown"				"24 21 18 15 12"	// 21 18 15 12
-		"AbilityManaCost"				"70 80 90 100 110"
+		"AbilityManaCost"				"60 65 70 75 80"	// 60 65 70 75 延伸
 		"AbilityValues"
 		{
 				"damage"					"20 35 50 65 80"
@@ -4179,7 +4179,7 @@
 	// 山崩
 	"tiny_avalanche"
 	{
-		// 最大4级，之后技能特效无法正常显示
+		"MaxLevel" "5"
 		"AbilityValues"
 		{
 				"AbilityCastRange"
@@ -4188,7 +4188,7 @@
 				}
 				"avalanche_damage"
 				{
-					"value"				"120 240 360 480"		// 90 180 270 360 加强
+					"value"				"120 240 360 480 600"		// 90 180 270 360 加强
 					"special_bonus_unique_tiny"			"+220"	// +90
 				}
 		}
@@ -4260,6 +4260,7 @@
 	// 长大
 	"tiny_grow"
 	{
+		// 原版最高 3 级，变身、山崩、山崩投射物的特效只到 lvl4。第 4 级要用的 lvl5 特效由本图补在 content/particles/units/heroes/hero_tiny/，再提高上限要接着补
 		"MaxLevel" "4"
 		"AbilityValues"
 		{
@@ -5357,7 +5358,7 @@
 		{
 			"radius"
 			{
-				"value"		"1200"	// 775
+				"value"		"1200"	// 700
 			}
 			"duration"				"6 7 8 9 10"	// 6 7 8 9 延伸
 			"slow"
@@ -5371,7 +5372,7 @@
 			"cooldown_percentage"	"30 40 50 60 70"
 			"damage_per_stack"
 			{
-				"value"				"12 16 20 24 28"	// 6 8 10 12 x2
+				"value"				"18 20 22 24 26"	// 9 10 11 12 x2
 				"special_bonus_unique_faceless_void_6" "+20"	// +6
 			}
 		}
@@ -6124,7 +6125,7 @@
 		{
 			"duration"
 			{
-				"value"							"5 5.5 6 6.5"	// 5 5.5 6
+				"value"							"4.5 5 5.5 6"	// 4.5 5 5.5 延伸
 			}
 			"bonus_physical_damage"
 			{
@@ -6957,11 +6958,11 @@
 			"base_damage"			"65 70 75 80 85"
 			"attack_factor"
 			{
-				"value"				"-70 -55 -40 -25 -10"
+				"value"				"-70 -60 -50 -40 -30"	// -75 -60 -45 -30 差值10 满级同官方
 			}
 			"attack_factor_tooltip"
 			{
-				"value"				"30 45 60 75 90"
+				"value"				"30 40 50 60 70"	// 25 40 55 70 差值10 满级同官方
 			}
 			"dagger_speed"
 			{
@@ -6981,7 +6982,7 @@
 		{
 			"bonus_attack_speed"
 			{
-				"value"				"80 120 160 200 240"
+				"value"				"75 100 125 150 175"	// 75 100 125 150 延伸
 			}
 			"AbilityCastRange"
 			{
@@ -7160,7 +7161,7 @@
 			}
 			"AbilityCooldown"
 			{
-				"value"								"15 14 13 12 11"
+				"value"								"16 15 14 13 12"
 			}
 		}
 	}
@@ -7215,7 +7216,7 @@
 			{
 				"value"										"4 3 2 1"
 			}
-			"bonus_xp_kill"									"130 260 390 520"
+			"bonus_xp_kill"									"100 200 300 400"	// 100 200 300 延伸
 		}
 	}
 	// 背刺 先天技能
@@ -7748,8 +7749,7 @@
 		{
 			"bonus_move_speed"
 			{
-				"value"		"15 25 35 45 55"
-
+				"value"		"15 20 25 30 35"	// 15 20 25 30 延伸
 			}
 			"ensnare_duration"		"0.8 1.2 1.6 2.0 2.4"
 			"maim_duration"			"0.8 1.2 1.6 2.0 2.4"
@@ -7814,10 +7814,6 @@
 			}
 			"lifesteal"			"40 60 80 100"
 			"attack_speed"			"140 170 200 230"
-			"movement_speed"
-			{
-				"value"		"25 30 35 40"
-			}
 		}
 	}
 	//=================================================================================================================
@@ -9274,7 +9270,7 @@
 			}
 			"eidolon_bonus_damage"
 			{
-				"special_bonus_unique_enigma_3"	"+150"	// +30 x5
+				"special_bonus_unique_enigma_3"	"+125"	// +25 x5
 			}
 			"eidolon_bonus_attack_speed"
 			{
@@ -9443,7 +9439,7 @@
 		{
 			"damage"
 			{
-				"value"		"100 160 220 280 340"
+				"value"		"110 160 210 260 310"	// 110 160 210 260 延伸
 			}
 			"bonus_damage_per_hero"
 			{
@@ -9521,7 +9517,7 @@
 			}
 			"images_movespeed_bonus"
 			{
-				"value" "50"	// 30
+				"value"	"50"	// 25
 			}
 		}
 	}
@@ -9530,7 +9526,6 @@
 	{
 		"MaxLevel"						"4"
 		"AbilityCooldown"				"60"	// 70 65 60
-		"AbilityCastRange"				"700 800 900 1000"
 		"AbilityManaCost"				"150 200 250 300"
 		"AbilityValues"
 		{
@@ -10340,7 +10335,7 @@
 	{
 		"AbilityValues"
 		{
-			"magic_resistance"					"50"	// 35
+			"magic_resistance"					"50"	// 40
 			"spell_amp"							"60"	// 30 x2
 		}
 	}
@@ -10525,7 +10520,7 @@
 	"necrolyte_reapers_scythe"
 	{
 		"MaxLevel" "4"
-		"AbilityCooldown"				"90"				// 100
+		"AbilityCooldown"				"90"				// 95
 		"AbilityManaCost"				"250 375 500 625"
 		"AbilityValues"
 		{
@@ -11322,7 +11317,7 @@
 	{
 		"MaxLevel"						"5"
 		"AbilityChannelTime"			"2.4 3.0 3.6 4.2 4.8"	// 2.4 3.0 3.6 4.2
-		"AbilityCooldown"				"14 13 12 11 10"	// 14 13 12 11
+		"AbilityCooldown"				"15 14 13 12 11"
 		"AbilityManaCost"				"125 140 155 170 185"	// 125 140 155 170
 		"AbilityValues"
 		{
@@ -12953,12 +12948,14 @@
 	"kez_talon_toss"
 	{
 		"MaxLevel"	"5"
+		"AbilityCastRange"				"650 750 850 950 1050"	// 650 750 850 950 延伸
 		"AbilityCooldown"				"13 11 9 7 5"
+		"AbilityManaCost"				"60 65 70 75 80"	// 60 65 70 75 延伸
 		"AbilityValues"
 		{
 			"damage"
 			{
-				"value"					"60 120 180 240 300"
+				"value"					"80 140 200 260 320"	// 80 140 200 260 延伸
 			}
 			"silence_duration"			"2.0 2.25 2.5 2.75 3.0"
 		}
@@ -13134,6 +13131,10 @@
 			}
 			"rhythm_interval"	"1"
 			"rhythm_grace_period"	"1"//
+			"max_stacks"
+			{
+				"value"		"4 5 6 7"	// 4 5 6 延伸
+			}
 			"armor_per_stack"				"8 12 16 20"	// 2 3 4 x4
 			"song_cost_reduction_per_stack_tooltip"	"1 1.5 2 2.5"
 			"stack_duration"

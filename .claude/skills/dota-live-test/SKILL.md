@@ -39,7 +39,7 @@ npm run perf -- --server tools --mode soak --soakMinutes 30 --soakTimescale 2 --
 
 验被动属性、主动效果、状态何时上何时掉、对单位和建筑的伤害时，不点界面：启动时带远程控制台端口（第 3 步），之后用 `npm run dota:cmd` 发 `-give` 发物品、`-cast` 代码施法、`-watch` 监视变化，直接读命令返回的日志。备用施法（Ctrl）代码触发不了，要用 computer-use 真实按键。命令清单与标准流程 → `references/remote-commands.md`。
 
-只有说明文字排版、真实键鼠手感这类必须看画面的，才截图。只要画面、不需要点击时，用引擎的 `screenshot` 命令截图，不用 computer-use，也不要用 PowerShell 截屏：切前台、截图、转 PNG、收起技能抽选面板、同一局反复截结算面板 → `references/screenshots.md`。要点击、按键、悬停时用 computer-use 操作，图仍用引擎命令截，窗口先最大化。
+只有说明文字排版、真实键鼠手感这类必须看画面的，才截图。只要画面、不需要点击时，用引擎截图命令截图，不用 computer-use，也不要用 PowerShell 截屏：切前台、截图、裁剪、清理原图、收起技能抽选面板、同一局反复截结算面板 → `references/screenshots.md`。要点击、按键、悬停时用 computer-use 操作，图仍用引擎命令截，窗口先最大化。
 
 加载或选队画面需要截图时，要同时临时改 `GameConfig` 的三处才留得住选队界面：`SetCustomGameSetupRemainingTime(3)` 改 600（它才是实际时限，只改 `SetCustomGameSetupAutoLaunchDelay` 留不住），`EnableCustomGameSetupAutoLaunch(...)` 改 `false`，`IS_DEBUG_RUN` 分支里的 `SetCustomGameSetupAutoLaunchDelay(3)` 改 600，编译并重新载入后取图。没起后端时「离线」状态条要等 `/game/start` 超时重试用完才出现，一到四分钟不等，日志出现 `[PlayerSnapshot] matched` 后再截，更早截到的是「加载中」。截图结束后恢复源码与本地编译产物，临时改动不提交。
 
@@ -86,6 +86,9 @@ end)
 - 施法用 `ExecuteOrderFromTable`（如 `DOTA_UNIT_ORDER_CAST_POSITION`）即可。验护盾、减伤时 `ApplyDamage` 的来源用敌方单位，英雄打自己不代表外部伤害；原版 modifier 的 `GetModifierIncomingDamageConstant` 等在 Lua 里是 nil，护盾剩余值只能靠打伤害看血量
 - 测伤害与闪避的目标用 `CreateUnitByName` 造在 `DOTA_TEAM_NEUTRALS` 的野怪（如 `npc_dota_neutral_kobold`）：造在天辉或夜魇的单位全图带泉水光环，护甲被加到约 102；造在中立队的英雄会被传到夜魇泉水并杀死，所以别用英雄做目标。例外是只追英雄的技能（如原版目标带 `NOT_CREEP_HERO` 的）：拿野怪测必然 0 伤害、结论无效，要把夜魇电脑英雄 `SetAbsOrigin` 拉到身边、`AddFOWViewer` 给视野，先关电脑思考，并给玩家英雄 `SetAttackCapability(DOTA_UNIT_CAP_NO_ATTACK)`，否则自动普攻会混进掉血读数
 - 英雄自带随机暴击等效果，伤害读数至少打 10 次取中位数
+- `CreateUnitByName` 带 owner 造的英雄会带上玩家饰品；owner 传 `nil` 只能得到默认模型，技能粒子仍可能按玩家饰品替换，不能当作无饰品玩家的依据
+- 验技能等级上限用 `DOTA_UNIT_ORDER_TRAIN_ABILITY` 下令，`UpgradeAbility` 无视上限
+- 设成 `DOTA_UNIT_CAP_MOVE_NONE` 的单位不会被投掷扔起来
 - `Purge(true, ...)` 会清掉 `IsPurgable 0` 的 DataDriven 增益
 - 检查脚本有语法错误时 `-run` 报的是 module not found，不是语法错误
 - 电脑会主动攻击野怪目标，脚本里先 `GameRules.AI.BotTeam:SetNativeThinking(false)` 并置 `require("modules.debug.perf-sampler").PerfSampler.aiThinkDisabled = true`
@@ -114,8 +117,8 @@ end)
 - **Tools 里服务端发不出 HTTP**：`CreateHTTPRequestScriptVM` 在 Tools 里返回 `nil`（实测，`IsInToolsMode()` 为真也一样），所有 `ApiClient` 请求都走客户端网页控件代发，开局日志里是 `routing /game/start through client proxy`。`api-client.local.ts` 的 `GetForceProxy()` 因此不用改，保持 `false`
 - **客户端代发链路在 Tools 里连不上本地 API**：网页控件请求 `http://localhost`、`http://127.0.0.1`、本机局域网 IP 与主机名，http 与 https 都一样，请求根本到不了本机（本机监听端口收不到任何连接），开局请求因此转成离线模式。验代发链路用真实域名：`api-client.local.ts` 的 `GetApiTarget()` 改返回 `'direct'`，网页控件就能请求到 `api.windy10v10ai.com`。用户已授权往开发者自己的账户写数据，结算类写入也可以验，账户冷却内回包是 `{"recorded":false}`，仍算代发成功。测完还原（文件带 skip-worktree，按内容确认）。结算流程用 `npm run dota:check -- <空检查脚本> --keep-open` 开局后，`npm run dota:cmd -- "say -end"` 触发。要验的接口只在本地后端有、或不能往线上写时，按 `references/local-backend.md`「游戏连本地后端」用临时 Lua 与 Node 桥换掉传输层，业务代码照常跑
 - **验结算后上报的统计（出装、抽奖轮次）**：按上一条连真实域名开局，用临时 Lua 脚本（`game/scripts/vscripts/checks/` 下，`say -run checks.<名字>` 执行，测完删掉）造出要统计的行为，再 `say -end`，统计约 1 秒内发完，直接到 BigQuery 对应表查。`recorded_at` 是 UTC。物品抽奖可在脚本里调 `GameRules.Lottery.Item:onTriggered(hero)`、`:pickItem(0, {roundId=, name=, level=})`、`:refreshItem(0, roundId)`：每次展示、刷新、关窗都让 `roundId` 加 1，选和刷新前先从 `CustomNetTables.GetTableValue('lottery_item', '0')` 取当前 `roundId`
-- **computer-use 授权一次要齐**：`request_access` 同时申请「Dota 2」「Steam」和 `dota2.exe`。只写开始菜单里的「Dota 2」只授权到 Steam 启动链接，实际窗口仍被遮成色块。`dota2.exe` 必须进程已在运行才能申请，否则请求不会弹给用户，所以先把 Dota 起起来再申请。授权弹窗只有用户本人能点，用户说要离开时，在离开前一次问齐，不要事后补问。被拒或没得到答复时，主会话按用户的派活约定改交能无人值守操作界面的执行者，不等用户
-- **后台操作与全屏操作分开授权**：桌面应用的 computer-use 默认后台操作，`app_*` 工具（`app_list_windows`、`app_screenshot` 等）不抢前台。`dota2.exe` 有「Asset Browser」和「Dota 2」两个窗口，`app_screenshot` 要传「Dota 2」那个的 `window_id`，被别的窗口挡住也截得到。整屏工具（`screenshot`、`left_click`、`key`）另要 `request_full_control` 批准，同样只有用户本人能点。用户要离开、之后要点游戏画面或按键时，`request_access` 之后接着把 `request_full_control` 也问掉，全屏步骤全做完再 `release_full_control`，中途释放会让用户重新批准
+- **computer-use 授权一次要齐**：`request_access` 同时申请「Dota 2」「Steam」和 `dota2.exe`。只写开始菜单里的「Dota 2」只授权到 Steam 启动链接，实际窗口仍被遮成色块。`dota2.exe` 必须进程已在运行才能申请，否则请求不会弹给用户，所以先把 Dota 起起来再申请。授权弹窗只有用户本人能点，所以在开工第一步就起 Dota 申请，不等用户说要离开，也不等到实测那一步。授权在本会话内一直有效，拿到后可以关掉 Dota，改完再重启加载改动（`npm run dota:check` 要求 Dota 没在运行）。被拒或没得到答复时，主会话按用户的派活约定改交能无人值守操作界面的执行者，不等用户
+- **后台操作与全屏操作分开授权**：桌面应用的 computer-use 默认后台操作，`app_*` 工具（`app_list_windows`、`app_screenshot` 等）不抢前台。`dota2.exe` 有「Asset Browser」和「Dota 2」两个窗口，`app_screenshot` 要传「Dota 2」那个的 `window_id`，被别的窗口挡住也截得到。整屏工具（`screenshot`、`left_click`、`key`）另要 `request_full_control` 批准，同样只有用户本人能点。验证里有要点游戏画面或按键的步骤时，`request_access` 之后接着把 `request_full_control` 也问掉，全屏步骤全做完再 `release_full_control`，中途释放会让用户重新批准
 - **窗口焦点**：系统常驻的「Windows 输入体验」（`TextInputHost.exe`，承载表情面板、剪贴板历史、输入法候选框）偶尔挂着不可见窗口抢走前台，computer-use 因前台不是已授权应用而拒绝操作。不是用户开了什么，也关不掉（系统常驻，结束后自动重启）。被挡时 computer-use 在点击前就拒绝，点 Dota 窗口、`WScript.Shell.AppActivate` 都抢不回来。`textinputhost.exe` 被策略永久拒绝，无法授权，不要申请。被挡时点击走不通，改走 `references/screenshots.md`「不点击出界面」，或请用户本人点一下 Dota 窗口
 - **computer-use 一条消息只发一个动作**：同一条消息里的连续点击、按键或整批 `computer_batch` 常被以「user interrupt」拒绝，单个动作能过。快捷键（如 F4）按不出来时改用点界面或控制台命令
 - **同一时间只能有一个 Dota 客户端**：客户端运行中再触发任何启动（`Start-Process`、`open_application "Dota 2"`、Steam 链接）都会弹 `Source2 - Warning: Only one instance of the game can be running at one time`，弹框抢走前台、后续操作全被拒。`-dedicated` 专用服可以和一个客户端同时跑。切语言或重启时按自己起的进程号关（`Stop-Process -Id <PID>`），不按进程名关，别的会话可能开着专用服；拉回窗口只用点击，不调用 `open_application`。交接里照抄这一条
