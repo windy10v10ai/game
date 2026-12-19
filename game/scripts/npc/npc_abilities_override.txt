@@ -4259,13 +4259,14 @@
 	// 长大
 	"tiny_grow"
 	{
-		// 锁 3 级：变身、山崩、山崩投射物的特效只做到 lvl4（第 4 个形态），提高等级上限要先补齐对应的特效
+		// 原版最高 3 级，变身、山崩、山崩投射物的特效只到 lvl4。第 4 级要用的 lvl5 特效由本图补在 content/particles/units/heroes/hero_tiny/，再提高上限要接着补
+		"MaxLevel" "4"
 		"AbilityValues"
 		{
-				"bonus_armor"				"10 20 30"		// 5 10 15 x2
+				"bonus_armor"				"10 20 30 40"		// 5 10 15 x2
 				"bonus_damage"
 				{
-					"value"					"90 180 270"		// 60 120 180 x1.5
+					"value"					"90 180 270 360"		// 60 120 180 x1.5 延伸
 				}
 				"attack_speed_reduction"
 				{
@@ -4274,9 +4275,9 @@
 				}
 				"toss_bonus_damage"
 				{
-					"value"					"100 350 600"		// 50 200 350 加强
+					"value"					"100 350 600 850"		// 50 175 300 x2
 				}
-				"move_speed"		"20 40 60"		// 10 20 30 x2
+				"move_speed"		"20 40 60 80"		// 10 20 30 x2
 		}
 	}
 	// 不可逾越 先天技能
