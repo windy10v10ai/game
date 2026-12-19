@@ -4179,8 +4179,6 @@
 	// 山崩
 	"tiny_avalanche"
 	{
-		// 锁 4 级：5 级没有山崩特效
-		"MaxLevel"						"4"
 		"AbilityValues"
 		{
 				"AbilityCastRange"
@@ -4261,13 +4259,13 @@
 	// 长大
 	"tiny_grow"
 	{
-		"MaxLevel" "4"
+		// 锁 3 级：变身、山崩等特效只做到 lvl4，4 级长大会请求不存在的 lvl5
 		"AbilityValues"
 		{
-				"bonus_armor"				"10 20 30 40"		// 5 10 15 x2
+				"bonus_armor"				"10 20 30"		// 5 10 15 x2
 				"bonus_damage"
 				{
-					"value"					"90 180 270 360"		// 60 120 180 x1.5 延伸
+					"value"					"90 180 270"		// 60 120 180 x1.5
 				}
 				"attack_speed_reduction"
 				{
@@ -4276,9 +4274,9 @@
 				}
 				"toss_bonus_damage"
 				{
-					"value"					"100 350 600 850"		// 50 175 300 x2
+					"value"					"100 350 600"		// 50 200 350 加强
 				}
-				"move_speed"		"20 40 60 80"		// 10 20 30 x2
+				"move_speed"		"20 40 60"		// 10 20 30 x2
 		}
 	}
 	// 不可逾越 先天技能
