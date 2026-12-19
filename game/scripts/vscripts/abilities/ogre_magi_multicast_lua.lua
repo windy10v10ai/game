@@ -88,7 +88,6 @@ no_support_abilitys = {
 	-- 攻击模式与法球
 	medusa_split_shot = 1,        -- 美杜莎 分裂箭
 	drow_ranger_frost_arrows = 1, -- 卓尔游侠 霜冻之箭
-	huskar_burning_spear_awaken = 1,
 	huskar_burning_spear = 1,     -- 哈斯卡 火矛
 	enchantress_impetus = 1,      -- 魅惑魔女 推进
 	silencer_glaives_of_wisdom = 1, -- 沉默术士 智慧之刃

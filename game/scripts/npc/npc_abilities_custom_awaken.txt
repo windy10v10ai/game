@@ -33,7 +33,7 @@
 			}
 			"AbilityCooldown"
 			{
-				"value"								"15 14 13 12"
+				"value"								"14 13 12 11"
 				"special_bonus_unique_huskar_7"		"-5"
 			}
 			"tooltip_health_damage"
@@ -61,48 +61,6 @@
 			"particle"	"particles/units/heroes/hero_huskar/huskar_life_break_cast.vpcf"
 			"particle"	"particles/units/heroes/hero_huskar/huskar_life_break.vpcf"
 			"particle"	"particles/units/heroes/hero_huskar/huskar_inner_fire.vpcf"
-		}
-	}
-
-	"huskar_burning_spear_awaken"
-	{
-		"BaseClass"					"huskar_burning_spear"
-		"AbilityTextureName"			"huskar_burning_spear"
-		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AUTOCAST | DOTA_ABILITY_BEHAVIOR_ATTACK"
-		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
-		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
-		"AbilityUnitDamageType"		"DAMAGE_TYPE_PURE"
-		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"
-		"SpellDispellableType"		"SPELL_DISPELLABLE_NO"
-		"AbilitySound"				"Hero_Huskar.Burning_Spear"
-		"AbilityCastRange"			"450"
-		"AbilityCastPoint"			"0"
-		"AbilityCooldown"			"0"
-		"AbilityManaCost"			"0"
-		"MaxLevel"					"5"
-		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_2"
-		"AbilityValues"
-		{
-			"max_health_cost"
-			{
-				"value"					"2.0"
-				"DamageTypeTooltip"		"DAMAGE_TYPE_MAGICAL"
-			}
-			"burn_damage"
-			{
-				"value"					"10 20 30 40 50"
-				"special_bonus_unique_huskar_2"	"+10"
-			}
-			"burn_damage_max_pct"
-			{
-				"value"					"0.6"
-				"DamageTypeTooltip"		"DAMAGE_TYPE_PURE"
-			}
-			"duration"
-			{
-				"value"					"9"
-				"special_bonus_unique_huskar_5"	"+6"
-			}
 		}
 	}
 

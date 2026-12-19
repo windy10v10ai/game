@@ -92,15 +92,8 @@ function replaceAbility(
   if (replacement.keepOriginal && oldAbility && targetAbilityName) {
     const wrapper = addAbilityAtLevel(hero, replacement.newAbility, newAbilityLevel);
     if (!wrapper) return false;
-    const autoCast = replacement.inheritAutoCast && oldAbility.GetAutoCastState();
-    if (autoCast) oldAbility.ToggleAutoCast();
     hero.SwapAbilities(targetAbilityName, replacement.newAbility, false, true);
     oldAbility.SetHidden(true);
-    if (replacement.inheritAutoCast) {
-      // Swapping a native attack modifier can leave the hidden orb active.
-      oldAbility.SetActivated(false);
-      if (autoCast !== wrapper.GetAutoCastState()) wrapper.ToggleAutoCast();
-    }
     wrapper.SetHidden(false);
     const remaining = oldAbility.GetCooldownTimeRemaining();
     if (remaining > 0) wrapper.StartCooldown(remaining);

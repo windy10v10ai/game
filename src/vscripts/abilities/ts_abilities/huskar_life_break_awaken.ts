@@ -277,7 +277,7 @@ export class modifier_huskar_awaken extends BaseModifier {
     if (event.attacker !== hero || event.target === hero || event.original_damage <= 0) return 0;
     // The native orb hardcodes magical damage, including ticks of stacks applied before awakening.
     const name = event.inflictor.GetAbilityName();
-    if (name !== 'huskar_burning_spear_awaken' && name !== 'huskar_burning_spear') return 0;
+    if (name !== 'huskar_burning_spear') return 0;
 
     ApplyDamage({
       attacker: hero,

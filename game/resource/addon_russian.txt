@@ -1392,7 +1392,7 @@
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>Life Break: пробуждение</font>"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"Life Break наносит урон и замедляет врагов вокруг указанной точки, а горение от Burning Spear наносит чистый урон."
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"В начале прыжка герой применяет на себя нормальное развеивание. Во время прыжка он получает <font color='#FFCC66'>невосприимчивость к негативным эффектам</font> и +%immunity_resist%%% к сопротивлению магии.<br><br><font color='#d000ff'>Пробуждение:</font><br>Life Break позволяет прыгнуть в указанную точку. При приземлении герой наносит врагам вокруг <font color='#05CAFF'>магический урон</font> в процентах от текущего здоровья каждого из них и замедляет их атаки и передвижение. Герой теряет долю своего текущего здоровья один раз за прыжок, даже если не задел врагов.<br>Горение от Burning Spear наносит только <font color='#FFE56E'>чистый урон</font>."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"В начале прыжка герой применяет на себя нормальное развеивание. Во время прыжка он получает <font color='#FFCC66'>невосприимчивость к негативным эффектам</font> и +%immunity_resist%%% к сопротивлению магии.<br><br><font color='#d000ff'>Пробуждение:</font><br>Life Break позволяет <font color='#FFFFFF'><b>прыгнуть в указанную точку</b></font>. При приземлении герой наносит врагам вокруг <font color='#05CAFF'>магический урон</font> в процентах от текущего здоровья каждого из них и замедляет их атаки и передвижение. Герой теряет долю своего текущего здоровья один раз за прыжок, даже если не задел врагов.<br>Горение от Burning Spear наносит только <font color='#FFE56E'>чистый урон</font>."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"Увеличивает дальность применения на %cast_range_bonus%. При приземлении герой провоцирует задетых врагов на %taunt_duration% сек.<br>Если изучена Inner Fire, она также наносит урон и накладывает <font color='#6DB6E9'>безмолвие</font> в соответствии со своим уровнем, притягивая врагов к точке приземления на расстояние до %pull_distance%. При ручном применении Inner Fire по-прежнему отталкивает врагов."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_radius"									"РАДИУС ДЕЙСТВИЯ:"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_damage"					"%УРОН ЦЕЛИ:"
@@ -1401,16 +1401,6 @@
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_attack_speed"							"ЗАМЕДЛЕНИЕ АТАКИ:"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_slow_duration_tooltip"					"ДЛИТЕЛЬНОСТЬ ЗАМЕДЛЕНИЯ:"
 
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken"										"<font color='#d000ff'>Burning Spear: пробуждение</font>"
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Description"							"С каждой атакой герой жертвует долей своего максимального здоровья и поджигает цель. Эффекты горения складываются.<br><br><font color='#d000ff'>Пробуждение: </font>Каждый эффект горения наносит <font color='#FFE56E'>чистый урон</font> как в фиксированном размере, так и в процентах от максимального здоровья цели."
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Note0"								"Число эффектов горения не ограничено."
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Note1"								"Этой способностью нельзя совершить самоубийство."
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Note2"								"Рошан не получает урон от горения, зависящий от его максимального здоровья."
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Note3"								"От урона горения не срабатывает вампиризм заклинаниями."
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_max_health_cost"						"%РАСХОД МАКС. ЗДОРОВЬЯ:"
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_burn_damage"							"УРОН ОТ ГОРЕНИЯ В СЕКУНДУ:"
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_burn_damage_max_pct"					"%ГОРЕНИЕ ОТ МАКС. ЗДОРОВЬЯ В СЕКУНДУ:"
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_duration"								"ДЛИТЕЛЬНОСТЬ:"
 
 		// 英雄 潮汐猎人觉醒
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash: пробуждение</font>"

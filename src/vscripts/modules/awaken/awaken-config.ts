@@ -9,8 +9,6 @@ export interface AbilityReplacement {
   targetAbility?: string;
   /** Keep the native ability instance for wrappers that delegate the spell effect. */
   keepOriginal?: boolean;
-  /** Transfer an existing attack toggle without leaving the hidden ability armed. */
-  inheritAutoCast?: boolean;
   /** 要插入的槽位（与 targetAbility 二选一）；命中非空槽位时执行插入，原技能保留等级重新加回 */
   targetSlot?: number;
   newAbility: string;
@@ -22,20 +20,12 @@ export interface AbilityReplacement {
 }
 
 export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
-  // Huskar
+  // 哈斯卡 觉醒
   {
     heroName: 'npc_dota_hero_huskar',
     targetAbility: 'huskar_life_break',
     keepOriginal: true,
     newAbility: 'huskar_life_break_awaken',
-    newLevel: 0,
-  },
-  {
-    heroName: 'npc_dota_hero_huskar',
-    targetAbility: 'huskar_burning_spear',
-    inheritAutoCast: true,
-    keepOriginal: true,
-    newAbility: 'huskar_burning_spear_awaken',
     newLevel: 0,
   },
   // 潮汐猎人 觉醒
@@ -352,7 +342,7 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
  * 新觉醒发布时加入，下次发版由 awaken-ability skill 流程确认移出。
  */
 export const FREE_TRIAL_HEROES: string[] = [
-  'npc_dota_hero_huskar', // Huskar
+  'npc_dota_hero_huskar', // 哈斯卡
   'npc_dota_hero_tidehunter', // 潮汐猎人
   'npc_dota_hero_monkey_king', // 齐天大圣
   'npc_dota_hero_spirit_breaker', // 裂魂人

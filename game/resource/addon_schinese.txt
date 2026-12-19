@@ -1391,8 +1391,8 @@
 
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>牺牲 觉醒</font>"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"牺牲可点地跳跃，对落点周围的敌人造成伤害和减速，沸血之矛的烧灼改为纯粹伤害。"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"哈斯卡起跳时对自身施加弱驱散，跳跃期间获得<font color='#FFCC66'>减益免疫</font>和%immunity_resist%%%魔法抗性加成。<br><br><font color='#d000ff'>觉醒强化：</font><br>牺牲可跃向指定地点，对落点周围的敌人造成基于各自当前生命值的<font color='#05CAFF'>魔法伤害</font>，降低其移动速度和攻击速度。落地时消耗自身当前生命值的一定比例。无论命中多少敌人都只消耗一次，未命中也会消耗。<br>沸血之矛的所有烧灼伤害均变为<font color='#FFE56E'>纯粹伤害</font>。"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"牺牲可<font color='#FFFFFF'><b>点地</b></font>跳跃，对落点周围的敌人造成伤害和减速，沸血之矛的烧灼改为纯粹伤害。"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"哈斯卡起跳时对自身施加弱驱散，跳跃期间获得<font color='#FFCC66'>减益免疫</font>和%immunity_resist%%%魔法抗性加成。<br><br><font color='#d000ff'>觉醒强化：</font><br>牺牲可<font color='#FFFFFF'><b>跃向指定地点</b></font>，对落点周围的敌人造成基于各自当前生命值的<font color='#05CAFF'>魔法伤害</font>，降低其移动速度和攻击速度。落地时消耗自身当前生命值的一定比例。无论命中多少敌人都只消耗一次，未命中也会消耗。<br>沸血之矛的所有烧灼伤害均变为<font color='#FFE56E'>纯粹伤害</font>。"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"施法距离增加%cast_range_bonus%，落地时嘲讽命中的敌人%taunt_duration%秒。<br>若已学习心炎，还会造成当前等级心炎的伤害和<font color='#6DB6E9'>沉默</font>，并将敌人向落点中心牵引最多%pull_distance%码。手动施放心炎仍会击退敌人。"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_radius"									"作用范围："
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_tooltip_health_damage"					"%伤害："
@@ -1401,16 +1401,6 @@
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_attack_speed"							"攻击速度降低："
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_slow_duration_tooltip"					"减速持续时间："
 
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken"										"<font color='#d000ff'>沸血之矛 觉醒</font>"
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Description"							"哈斯卡每次攻击消耗自身最大生命值的一定比例，点燃目标。多次攻击的烧灼效果可以叠加。<br><br><font color='#d000ff'>觉醒强化：</font>每层烧灼的固定伤害和按目标最大生命值计算的伤害均变为<font color='#FFE56E'>纯粹伤害</font>。"
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Note0"								"烧灼效果没有叠加上限。"
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Note1"								"哈斯卡不能使用此技能自杀。"
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Note2"								"按最大生命值计算的烧灼伤害对肉山无效。"
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_Note3"								"烧灼伤害不触发法术吸血。"
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_max_health_cost"						"%最大生命值消耗："
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_burn_damage"							"每秒烧灼伤害："
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_burn_damage_max_pct"					"%每秒最大生命值烧灼："
-		"DOTA_Tooltip_ability_huskar_burning_spear_awaken_duration"								"持续时间："
 
 		// 英雄 潮汐猎人觉醒
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>锚击 觉醒</font>"
