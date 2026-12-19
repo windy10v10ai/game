@@ -61,6 +61,10 @@ export class CollectiblePurchaser {
     if (!inInventory) return;
 
     item.SetPurchaser(holder);
+    // 小熊和天穹守望者分身的购买者始终是主英雄，改不成功。重新入包又会触发入包事件，
+    // 继续下去会无限重来，卡死整局。
+    if (item.GetPurchaser() !== holder) return;
+
     holder.TakeItem(item);
     holder.AddItem(item);
   }
