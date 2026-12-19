@@ -3734,7 +3734,7 @@
 				}
 				"target_heal"
 				{
-					"special_bonus_shard"	"+800"	// 175
+					"special_bonus_shard"	"+800"	// +175
 				}
 		}
 	}
