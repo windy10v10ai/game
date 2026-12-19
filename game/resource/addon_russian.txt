@@ -57,8 +57,8 @@
 		"respawn_time_percentage_0"						"Мгновенно (возможны сбои игры)"
 
 		"fixed_ability_none"							"Нет"
-		"fixed_ability_ability_trigger_on_spell_reflect_name"	"Эффект бабочки · Зелёный лотос"
-		"fixed_ability_ability_charge_damage_name"			"Эффект бабочки · Лазурная концентрация"
+		"fixed_ability_ability_trigger_on_spell_reflect_name"	"Эффект бабочки: Лотос"
+		"fixed_ability_ability_charge_damage_name"			"Эффект бабочки: Бирюза"
 
 		// 难度选择
 		"game_difficulty_choice"		"Выберите сложность"
@@ -1228,82 +1228,87 @@
 		"DOTA_Tooltip_modifier_rubick_might_and_magus2_Description"		"Радиус действия способностей увеличен на %dMODIFIER_PROPERTY_AOE_BONUS_CONSTANT_STACKING%, сопротивление магии — на %dMODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS%%%."
 
 		// 蝴蝶效应·蓝武（攻击触发）
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills"							"<font color='#0096FF'>Эффект бабочки · Лазурь</font>"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Description"				"<h1><font color='#0096FF'>Пассивно: Цепная реакция</font></h1>При попадании атакой есть шанс применить случайную изученную активную способность. Обычные и ультимативные способности срабатывают независимо по псевдослучайному распределению. Если способность не в откате, после срабатывания она ненадолго уходит в откат, а затем восстанавливается (у «Кругового удара» Джаггернаута отдельное восстановление через 4 с, у остальных — через 0,1 с). Если способность в откате, откат начинается заново."
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_basic_trigger_chance"		"%Шанс срабатывания одной из обычных способностей:"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_ultimate_trigger_chance"	"%Шанс срабатывания одной из ультимативных способностей:"
-
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note0"	"Не срабатывает для следующих типов способностей:"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note1"	"• Способности карты (телепортация, захват точки и т. п.)"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note2"	"• Способности невидимости"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note3"	"• Переключаемые способности и эффекты сфер"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note4"	"• Поддерживаемые и длительные способности"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note5"	"• Способности призыва"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note6"	"• Двухэтапные и отменяемые способности"
-		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note7"	"• Сферы и комбинированные способности Карла"
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills"							"<font color='#0096FF'>Эффект бабочки: Лазурь</font>"
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Description"				"При попадании атакой есть шанс бесплатно применить одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_basic_trigger_chance"		"%Шанс срабатывания обычной способности:"
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_ultimate_trigger_chance"	"%Шанс срабатывания ультимативной способности:"
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_cooldown_duration"			"Внутренний откат:"
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note0"						"Сработавшие способности применяются на врага, которого ты атакуешь, а лечение, щиты и подобные способности — на тебя."
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note1"						"Способности, применённые эффектом бабочки, не запускают эффекты бабочки повторно."
+		"DOTA_Tooltip_ability_ability_trigger_learned_skills_Note2"						"Способности невидимости, телепортации, превращения и поддерживаемые способности никогда не применяются."
 
 		// 死亡先知新大招·我！即是虫群！（攻击触发-地穴虫群）
 		"DOTA_Tooltip_ability_death_prophet_swarm_attack"						"Я! ЭТО РОЙ!"
 		"DOTA_Tooltip_ability_death_prophet_swarm_attack_Description"			"Пассивно: атаки с шансом призывают Рой склепов по псевдослучайному распределению. После срабатывания откат способности восстанавливается."
 		"DOTA_Tooltip_ability_death_prophet_swarm_attack_basic_trigger_chance"	"%Шанс призыва Роя склепов:"
-		// 蝴蝶效应·红魔 (施法触发)
-		"DOTA_Tooltip_ability_ability_trigger_on_cast"							"<font color='#FF0000'>Эффект бабочки · Багрянец</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"<h1><font color='#FF0000'>Пассивно: Одержимость</font></h1>При применении способности есть шанс применить случайную изученную активную способность. Обычные и ультимативные способности срабатывают независимо по псевдослучайному распределению. Несовместимо с многократным применением. Модель Обезьяньего короля не срабатывает.<br><br>Шанс срабатывания обычной способности: %basic_trigger_chance%%%<br>Шанс срабатывания ультимативной способности: %ultimate_trigger_chance%%%<br>"
-		"DOTA_Tooltip_ability_ability_trigger_on_cast_Lore"						"Жвачка, да? Флажок, да? Не остановиться, да?"
 
-		"DOTA_Tooltip_modifier_trigger_on_cast"				"Эффект бабочки · Багрянец"
-		"DOTA_Tooltip_modifier_trigger_on_cast_Description"	"Применение способностей с шансом срабатывает изученные способности."
+		// 蝴蝶效应·红魔 (施法触发)
+		"DOTA_Tooltip_ability_ability_trigger_on_cast"							"<font color='#FF0000'>Эффект бабочки: Багрянец</font>"
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Description"				"После применения способности есть шанс бесплатно применить ещё одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Lore"						"Жвачка, да? Флажок, да? Не остановиться, да?"
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_basic_trigger_chance"		"%Шанс срабатывания обычной способности:"
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_ultimate_trigger_chance"	"%Шанс срабатывания ультимативной способности:"
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_cooldown_duration"		"Внутренний откат:"
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Note0"					"Сработавшие способности применяются на цель только что применённой способности, а лечение, щиты и подобные способности — на тебя."
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Note1"					"Способности, применённые эффектом бабочки, не запускают эффекты бабочки повторно."
+		"DOTA_Tooltip_ability_ability_trigger_on_cast_Note2"					"Способности невидимости, телепортации, превращения и поддерживаемые способности никогда не применяются."
+
+		"DOTA_Tooltip_modifier_trigger_on_cast"									"Эффект бабочки: Багрянец"
+		"DOTA_Tooltip_modifier_trigger_on_cast_Description"						"Применение способностей с шансом срабатывает изученные способности."
 
 		// 蝴蝶效应·金身 (被攻击触发)
-		"DOTA_Tooltip_ability_ability_trigger_on_attacked"							"<font color='#FFFF00'>Эффект бабочки · Золото</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Description"				"<h1><font color='#FFFF00'>Пассивно: Золотое тело</font></h1>При получении атаки есть шанс применить изученные способности. Обычные и ультимативные способности срабатывают независимо по псевдослучайному распределению."
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked"							"<font color='#FFFF00'>Эффект бабочки: Золото</font>"
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Description"				"При получении атаки есть шанс бесплатно применить одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
 		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Lore"						"Ты явно чешешься от желания получить тумаков — чем сильнее бьют, тем больше заводишься."
 		"DOTA_Tooltip_ability_ability_trigger_on_attacked_basic_trigger_chance"		"%Шанс срабатывания обычной способности:"
 		"DOTA_Tooltip_ability_ability_trigger_on_attacked_ultimate_trigger_chance"	"%Шанс срабатывания ультимативной способности:"
 		"DOTA_Tooltip_ability_ability_trigger_on_attacked_cooldown_duration"		"Внутренний откат:"
-
-		"DOTA_Tooltip_modifier_trigger_on_attacked_cooldown"				"Откат эффекта бабочки"
-		"DOTA_Tooltip_modifier_trigger_on_attacked_cooldown_Description"	"Способность «Эффект бабочки» на внутреннем откате."
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Note0"					"Сработавшие способности применяются на врага, который тебя атакует, а лечение, щиты и подобные способности — на тебя."
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Note1"					"Способности, применённые эффектом бабочки, не запускают эффекты бабочки повторно."
+		"DOTA_Tooltip_ability_ability_trigger_on_attacked_Note2"					"Способности невидимости, телепортации, превращения и поддерживаемые способности никогда не применяются."
 
 		// 蝴蝶效应·橙影（移动触发）
-		"DOTA_Tooltip_ability_ability_trigger_on_move"							"<font color='#FFCC66'>Эффект бабочки · Янтарь</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_move_Description"				"<h1><font color='#FFCC66'>Пассивно: Тень</font></h1>Срабатывает изученные способности с шансом, зависящим от пройденного за определённое время расстояния. Чем быстрее бежишь, тем выше шанс."
+		"DOTA_Tooltip_ability_ability_trigger_on_move"							"<font color='#FFCC66'>Эффект бабочки: Янтарь</font>"
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Description"				"Во время движения есть шанс бесплатно применить одну из изученных способностей. Чем быстрее бежишь, тем выше шанс. Мгновенные перемещения и рывки считаются движением с максимальной скоростью.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
 		"DOTA_Tooltip_ability_ability_trigger_on_move_Lore"						"Я просто вышел пробежаться, а вы уже подрались."
 		"DOTA_Tooltip_ability_ability_trigger_on_move_basic_trigger_chance"		"%Базовый шанс срабатывания обычной способности (при скорости 500):"
 		"DOTA_Tooltip_ability_ability_trigger_on_move_ultimate_trigger_chance"	"%Базовый шанс срабатывания ультимативной способности (при скорости 500):"
-		"DOTA_Tooltip_ability_ability_trigger_on_move_check_interval"			"Интервал срабатывания:"
-		"DOTA_Tooltip_ability_ability_trigger_on_move_Note1"					"Сработавшие способности сами выбирают подходящую цель: вражеские — ближайшего врага, дружественные — себя."
-		"DOTA_Tooltip_ability_ability_trigger_on_move_Note2"					"Некоторые особые способности (невидимость, телепортация, поддерживаемые и т. п.) не срабатывают."
+		"DOTA_Tooltip_ability_ability_trigger_on_move_cooldown_duration"		"Внутренний откат:"
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Note0"					"Сработавшие способности применяются в первую очередь на вражеских героев рядом, а лечение, щиты и подобные способности — на тебя."
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Note1"					"Способности, применённые эффектом бабочки, не запускают эффекты бабочки повторно."
+		"DOTA_Tooltip_ability_ability_trigger_on_move_Note2"					"Способности невидимости, телепортации, превращения и поддерживаемые способности никогда не применяются."
 
 		// 蝴蝶效应·绿莲（指向技能反弹触发）
-		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect"							"<font color='#90EE90'>Эффект бабочки · Лотос</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Description"				"<h1><font color='#90EE90'>Пассивно: Лотос</font></h1>При получении урона от направленных способностей есть шанс отразить урон, а при успешном отражении — шанс применить изученные способности."
-		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Lore"						"Даже взглянуть нельзя, сразу в драку."
+		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect"							"<font color='#90EE90'>Эффект бабочки: Лотос</font>"
+		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Description"				"Когда враг применяет на тебя направленную способность, есть шанс полностью отразить её урон обратно. После успешного отражения есть ещё шанс бесплатно применить одну из изученных способностей.<br><br>Сработавшие способности не тратят ману и не влияют на откат."
+		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Lore"					"Даже взглянуть нельзя, сразу в драку."
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_reflect_chance"			"%Шанс отражения:"
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_reflect_damage_pct"		"%Доля отражённого урона:"
-		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_basic_trigger_chance"		"%Шанс срабатывания обычной способности после отражения:"
+		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_basic_trigger_chance"	"%Шанс срабатывания обычной способности после отражения:"
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_ultimate_trigger_chance"	"%Шанс срабатывания ультимативной способности после отражения:"
 		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_cooldown_duration"		"Внутренний откат:"
-		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Note0"					"Тип отражённого урона совпадает с исходным. Сработавшие способности сами выбирают подходящую цель: вражеские — атакующего, дружественные — себя."
-		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Note1"					"Некоторые особые способности (невидимость, телепортация, поддерживаемые и т. п.) не срабатывают."
-
-		"DOTA_Tooltip_modifier_trigger_on_spell_reflect_cooldown"				"Откат отражения способностей"
-		"DOTA_Tooltip_modifier_trigger_on_spell_reflect_cooldown_Description"	"Способность отражения способностей на внутреннем откате."
+		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Note0"					"Сработавшие способности применяются на врага, применившего на тебя способность, а лечение, щиты и подобные способности — на тебя."
+		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Note1"					"Способности, применённые эффектом бабочки, не запускают эффекты бабочки повторно."
+		"DOTA_Tooltip_ability_ability_trigger_on_spell_reflect_Note2"					"Способности невидимости, телепортации, превращения и поддерживаемые способности никогда не применяются."
 
 		// 蝴蝶效应·紫啸（主动释放）
-		"DOTA_Tooltip_ability_ability_trigger_on_active"							"<font color='#A74ABD'>Эффект бабочки · Пурпур</font>"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"				"<h1><font color='#A74ABD'>Активно: Безумие</font></h1>С невиданной скоростью обрушивает на врагов в указанной области все доступные способности и предметы. Во время действия все откаты сокращены в 1/5, убраны задержки применения, поддерживаемые состояния нельзя прервать, пока не кончится мана, но герой не может двигаться.<br><br>Длительность: %duration% сек."
-		"DOTA_Tooltip_ability_ability_trigger_on_active_Lore"						"Эй, говорю же, этому пациенту в следующий раз стоит полегче: кнопки дымятся, а маны ни капли не осталось."
-		"DOTA_Tooltip_ability_ability_trigger_on_active_duration"					"Длительность:"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_search_radius"			"Радиус поиска:"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_auto_cast_interval"		"Интервал применения:"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_cd_reduction_pct"			"%Сокращение откатов:"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_cast_time_reduction_pct"	"%Снижение задержки применения:"
-		"DOTA_Tooltip_ability_ability_trigger_on_active_bonus_cast_range"			"Дополнительная дальность применения:"
+		"DOTA_Tooltip_ability_ability_trigger_on_active"				"<font color='#A74ABD'>Эффект бабочки: Пурпур</font>"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Description"	"Пока эффект активен, автоматически применяет твои способности и атакующие предметы на ближайших врагов, а откаты и затраты маны сильно снижены."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Lore"			"Эй, говорю же, этому пациенту в следующий раз стоит полегче: кнопки дымятся, а маны ни капли не осталось."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_duration"		"Длительность:"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_cast_interval"	"Интервал применения:"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_cd_reduction"	"%Сокращение откатов способностей:"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_manacost_reduction"	"%Снижение затрат маны:"
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Note0"			"Сработавшие способности применяются в первую очередь на вражеских героев рядом, а лечение, щиты и подобные способности — на тебя."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Note1"			"Способности, применённые эффектом бабочки, не запускают эффекты бабочки повторно."
+		"DOTA_Tooltip_ability_ability_trigger_on_active_Note2"			"Способности невидимости, телепортации, превращения и поддерживаемые способности никогда не применяются."
+
+		"DOTA_Tooltip_modifier_trigger_on_active"						"Эффект бабочки: Пурпур"
+		"DOTA_Tooltip_modifier_trigger_on_active_Description"			"Автоматически применяет способности и атакующие предметы на ближайших врагов. Откаты сокращены на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_COOLDOWN_PERCENTAGE%%%</b></font>, затраты маны снижены на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_MANACOST_PERCENTAGE_STACKING%%%</b></font>."
 
 		// 蝴蝶效应·青凝（积蓄能量）
-		"DOTA_Tooltip_ability_ability_charge_damage"						"<font color='#87CEEB'>Эффект бабочки · Бирюза</font>"
-		"DOTA_Tooltip_ability_ability_charge_damage_Description"			"<h1><font color='#87CEEB'>Пассивно: Сосредоточенность</font></h1>Сосредоточившись, герой копит энергию, пока способности готовы, но не применены, усиливая первый урон от следующего применения.<br><br>Ультимативные способности начинают копить через %ultimate_ready_delay% сек., обычные — через %normal_ready_delay% сек.<br>Достигнув порога, герой получает дополнительно %base_amplify%x базового усиления.<br>Усиление урона длится %amplify_duration% сек.<br>Максимальный множитель усиления: %max_times%x."
+		"DOTA_Tooltip_ability_ability_charge_damage"						"<font color='#87CEEB'>Эффект бабочки: Бирюза</font>"
+		"DOTA_Tooltip_ability_ability_charge_damage_Description"			"Сосредоточившись, герой копит энергию, пока способности готовы, но не применены, усиливая первый урон от следующего применения.<br><br>Ультимативные способности начинают копить через %ultimate_ready_delay% сек., обычные — через %normal_ready_delay% сек.<br>Достигнув порога, герой получает дополнительно %base_amplify%x базового усиления.<br>Усиление урона длится %amplify_duration% сек.<br>Максимальный множитель усиления: %max_times%x."
 		"DOTA_Tooltip_ability_ability_charge_damage_Lore"					"Ты сдерживал одну... способность, и как долго?"
 		"DOTA_Tooltip_modifier_ability_charge_damage_display"				"Сосредоточенность"
 		"DOTA_Tooltip_modifier_ability_charge_damage_display_Description"	"Следующее применение нанесёт %dMODIFIER_PROPERTY_TOOLTIP2%%% урона."
@@ -1383,6 +1388,17 @@
 		//
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
+
+		// 英雄 潮汐猎人觉醒
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash: пробуждение</font>"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"Взмах могучего якоря наносит противникам вокруг урон, равный увеличенной атаке героя, и уменьшает урон от их атак. Радиус действия равен дальности атаки владельца + %additional_range%.<br><br><font color='#00CED1'>Автоприменение: </font>Anchor Smash применяется автоматически, если рядом есть враги.<br><font color='#d000ff'>Gush: </font>Если изучена Gush, Anchor Smash наносит поражённым врагам урон и эффекты Gush.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter автоматически съедает своих рыбок. Шанс получить рыбку за убийство крипа на линии или обычного нейтрального крипа — <font color='#FFFFFF'><b>5%%</b></font>, за древнего нейтрального крипа или Рошана — <font color='#FFFFFF'><b>10%%</b></font>."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Lore"								"Увесистый якорь, украденный c адмиральского флагмана, служит Левиафану великолепным оружием."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_SummaryDescription"					"Anchor Smash применяется автоматически, если рядом есть враги, и наносит урон и эффекты Gush. Tidehunter автоматически съедает своих рыбок и может получить дополнительных рыбок за убийство крипов или Рошана."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note0"								"Действует на всех древних крипов, кроме Рошана."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note1"								"Урон, который эта способность наносит при развеивании от Kraken Shell, считается отражённым. Его нельзя отразить вновь, и от него не срабатывает вампиризм."
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_attack_damage"						"ДОП. УРОН:"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_damage_reduction"					"%СНИЖЕНИЕ УРОНА:"
+		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_reduction_duration"				"ДЛИТЕЛЬНОСТЬ:"
 
 		// 英雄 裂魂人觉醒
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots"						"<font color='#d000ff'>Spirit Breaker: пробуждение</font>"

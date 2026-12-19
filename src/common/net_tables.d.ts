@@ -131,6 +131,10 @@ declare global {
     awaken_random: {
       [steamAccountID: string]: { candidates?: string[] };
     };
+    // 玩家英雄出生时自带的技能名（值为 1），key = 英雄实体索引，不含之后抽选、觉醒加上的技能
+    hero_native_abilities: {
+      [heroEntityIndex: string]: { [abilityName: string]: 1 };
+    };
     // 每日任务：本局候选、本地选择与当日完成状态，key = playerId
     daily_task: {
       [playerId: string]: DailyTaskNetTableEntry;

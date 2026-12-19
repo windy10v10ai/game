@@ -5,6 +5,59 @@
 	// 英雄专属强化/替换技能，通过抽奖池获得
 	//=================================================================================================================
 
+	// 潮汐猎人 锚击觉醒
+	"tidehunter_anchor_smash_awaken"
+	{
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"abilities/ts_abilities/tidehunter_anchor_smash_awaken"
+		"AbilityTextureName"			"tidehunter_anchor_smash"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_AUTOCAST"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
+		"FightRecapLevel"				"1"
+		"AbilitySound"					"Hero_Tidehunter.AnchorSmash"
+		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_3"
+		"AbilityCastPoint"				"0.4"
+		"MaxLevel"						"5"
+		"AbilityCooldown"				"7.0 6.0 5.0 4.0 3.0"
+		"AbilityManaCost"				"40 45 50 55 60"
+		"AbilityValues"
+		{
+			"attack_damage"
+			{
+				"value"									"50 100 150 200 250"
+				"CalculateSpellDamageTooltip"			"0"
+			}
+			"damage_reduction"
+			{
+				"value"									"-25 -30 -35 -40 -45"
+				"special_bonus_unique_tidehunter_3"		"-10"
+				"CalculateSpellDamageTooltip"			"0"
+				"DamageTypeTooltip"						"DAMAGE_TYPE_NONE"
+			}
+			"reduction_duration"						"4"
+			"targets_buildings"
+			{
+				"value"									"0"
+				"special_bonus_unique_tidehunter_10"	"+1"
+			}
+			"building_pct_damage"
+			{
+				"value"									"0"
+				"special_bonus_unique_tidehunter_10"	"+50"
+			}
+			"creep_chance"						"5"
+			"neutral_chance"						"5"
+			"epic_chance"						"10"
+			"additional_range"
+			{
+				"value"									"225"
+				"affected_by_aoe_increase"				"1"
+			}
+		}
+	}
+
 	"spirit_breaker_charge_of_darkness_awaken"
 	{
 		"BaseClass"				"ability_lua"
@@ -624,7 +677,7 @@
 			}
 			"aura_damage"
 			{
-				"value"							"0.6 0.9 1.2 1.5 1.8"
+				"value"							"0.8 1.0 1.2 1.4 1.6"	// 觉醒版伤害吃技能增强，所以整体压在原版光环之下
 				"special_bonus_unique_necrophos_2"	"+0.5"
 				"CalculateSpellDamageTooltip"	"1"
 				"DamageTypeTooltip"				"DAMAGE_TYPE_MAGICAL"
@@ -720,7 +773,7 @@
 			"AbilityCooldown"
 			{
 				"value"				"6"
-				"special_bonus_unique_phantom_assassin_7"	"-2.0"
+				"special_bonus_unique_phantom_assassin_7"	"-2.5"
 			}
 			"move_slow"						"-50"
 			"dagger_speed"					"2100"
@@ -728,13 +781,13 @@
 			"base_damage"					"65 70 75 80 85"
 			"attack_factor"
 			{
-				"value"				"-70 -55 -40 -25 -10"
-				"special_bonus_unique_phantom_assassin_5"	"+15"
+				"value"				"-70 -60 -50 -40 -30"
+				"special_bonus_unique_phantom_assassin_5"	"+20"
 			}
 			"attack_factor_tooltip"
 			{
-				"value"				"30 45 60 75 90"
-				"special_bonus_unique_phantom_assassin_5"	"+15"
+				"value"				"30 40 50 60 70"
+				"special_bonus_unique_phantom_assassin_5"	"+20"
 				"DamageTypeTooltip"	"DAMAGE_TYPE_PHYSICAL"
 			}
 			"strike_immune_duration"

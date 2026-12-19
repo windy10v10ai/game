@@ -23,6 +23,25 @@ export function applyMeleePressure(hero: CDOTA_BaseNPC_Hero): void {
   hero.AddNewModifier(hero, ability, 'modifier_item_enhancement_titanic', {});
 }
 
+/**
+ * 按英雄 KV 的技能列表记下自带技能名，供客户端区分自带技能与后加的技能（原生悬停提示只认自带技能的神杖、魔晶说明）。
+ * 不读出生时的实际技能：永久觉醒可能在这之前就替换了技能。
+ */
+function publishNativeAbilities(hero: CDOTA_BaseNPC_Hero): void {
+  const kv = GetUnitKeyValuesByName(hero.GetUnitName()) as Record<string, unknown>;
+  const abilities: Record<string, 1> = {};
+  for (const [key, value] of Object.entries(kv)) {
+    if (string.match(key, '^Ability%d+$')[0] !== undefined && typeof value === 'string') {
+      abilities[value] = 1;
+    }
+  }
+  CustomNetTables.SetTableValue(
+    'hero_native_abilities',
+    hero.GetEntityIndex().toString(),
+    abilities,
+  );
+}
+
 export class EventNpcSpawned {
   // 小兵出生到己方一塔的预设旅行时间(秒)，在 Dota Tools 中校准（仅一塔存活时生效）
   // 地图对角对称：Radiant 下路 ↔ Dire 上路为长线(一塔离基地远)，另一对较短，中路最短
@@ -195,6 +214,9 @@ export class EventNpcSpawned {
 
   // 英雄出生
   private OnRealHeroSpawned(hero: CDOTA_BaseNPC_Hero): void {
+    if (PlayerHelper.IsHumanPlayer(hero)) {
+      publishNativeAbilities(hero);
+    }
     this.SetHeroSpawnPoint(hero);
     // 近战buff，仅对玩家生效
     if (

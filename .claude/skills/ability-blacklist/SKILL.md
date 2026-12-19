@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 | 黑名单 | 文件 | 表名 | 写法 |
 |---|---|---|---|
-| 蝴蝶效应 | `game/scripts/vscripts/abilities/ability_blacklist_butterfly.lua` | `EXCLUDED_ABILITIES_ALLBUTTER`（技能）/ `EXCLUDED_ITEMS`（物品） | `["ability_name"] = true,` |
+| 蝴蝶效应 | `src/vscripts/abilities/ts_abilities/butterfly/butterfly-blacklist.ts` | `BUTTERFLY_EXCLUDED_ABILITIES`（技能）/ `BUTTERFLY_EXCLUDED_ITEMS`（物品） | `'ability_name',` |
 | 多重施法 | `game/scripts/vscripts/abilities/ogre_magi_multicast_lua.lua` | `no_support_abilitys`（技能）/ `no_support_items`（物品） | `ability_name = 1,` |
 
 ## 系统名确认

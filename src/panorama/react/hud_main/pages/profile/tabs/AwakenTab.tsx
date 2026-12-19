@@ -19,6 +19,11 @@ import { EXTERNAL_LINK_ICON } from './member/constants';
 // freeTrial 与 vscripts awaken-config 的 FREE_TRIAL_HEROES 对应，同样需手动同步
 export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTrial?: boolean }[] = [
   {
+    heroName: 'npc_dota_hero_tidehunter',
+    abilityName: 'tidehunter_anchor_smash_awaken',
+    freeTrial: true,
+  },
+  {
     heroName: 'npc_dota_hero_monkey_king',
     abilityName: 'special_bonus_unique_monkey_king_upgrade',
     freeTrial: true,
@@ -56,11 +61,6 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
   {
     heroName: 'npc_dota_hero_abyssal_underlord',
     abilityName: 'special_bonus_unique_underlord_demons_reach_awaken',
-    freeTrial: true,
-  },
-  {
-    heroName: 'npc_dota_hero_lina',
-    abilityName: 'special_bonus_unique_lina_upgrade',
     freeTrial: true,
   },
   {
@@ -119,6 +119,10 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
   {
     heroName: 'npc_dota_hero_winter_wyvern',
     abilityName: 'special_bonus_unique_winter_wyvern_upgrade',
+  },
+  {
+    heroName: 'npc_dota_hero_lina',
+    abilityName: 'special_bonus_unique_lina_upgrade',
   },
   {
     heroName: 'npc_dota_hero_bristleback',

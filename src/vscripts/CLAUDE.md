@@ -26,12 +26,14 @@ TSTL 编译为 Lua，输出到 `game/scripts/vscripts/`。跨层契约见 `src/C
 - **判断目标能否被施加负面效果用 `IsDebuffImmune()`**：开着 BKB 的单位 `IsMagicImmune()` 返回 false（已实测）。`AddNewModifier` 不检查免疫，减益照样挂上，但引擎会屏蔽其中的状态（变羊、沉默）与减魔抗
 - **负面状态时长先过 `utils/damage-calculation.ts` 的 `calculateStatusResistedDuration(duration, target)`**：`AddNewModifier` 不按目标状态抗性缩短 `duration`（已实测），原版 modifier 同样适用。给友方或自己的增益不折算
 - **永久增减属性用 `ModifyStrength` / `ModifyAgility` / `ModifyIntellect` 改基础值**（负数即减，自行兜底下限）：一次生效、零持续开销（参考 `game/scripts/vscripts/items/item_tome_of_luoshu.lua`）。声明 `MODIFIER_PROPERTY_STATS_*_BONUS` 的自定义 modifier 每次重算属性都要回调 Lua，还得 `SetHasCustomTransmitterData` 同步才能在 tooltip 显示。要 buff 图标时另挂一个不声明属性回调的纯显示 modifier，数值放 stack count
-- **全局事件走共享分发**：受伤（有按攻击者、按受害者两条通道，共用一个监听，要看「谁挨了打」用 `RegisterDamageByVictim`）、普攻命中（按攻击者）、单位被加 modifier 三类监听经 `modules/modifier-event/modifier-event-hub.ts` 的 `ModifierEventHub` 按单位登记，不在自己的 modifier 里声明 `MODIFIER_EVENT_ON_TAKEDAMAGE` / `ON_ATTACK_LANDED` / `ON_MODIFIER_ADDED`：引擎对全场每次事件都回调一次每个声明者，只要有一个就有固定开销。伤害通道入口统一跳过伤害 < 20 的事件（持续伤害零碎小跳），新处理不必自己再过滤。吸血与法术吸血用 `modules/lifesteal/` 的 `Lifesteal.Set(unit, modifier, 普攻%, 法术%)` / `Remove` 登记百分比，不另写回血处理
+- **全局事件走共享分发**：受伤（有按攻击者、按受害者两条通道，共用一个监听，要看「谁挨了打」用 `RegisterDamageByVictim`）、普攻命中（按攻击者、按被攻击者，共用一个监听）、单位被加 modifier 三类监听经 `modules/modifier-event/modifier-event-hub.ts` 的 `ModifierEventHub` 按单位登记，不在自己的 modifier 里声明 `MODIFIER_EVENT_ON_TAKEDAMAGE` / `ON_ATTACK_LANDED` / `ON_MODIFIER_ADDED`：引擎对全场每次事件都回调一次每个声明者，只要有一个就有固定开销。伤害通道入口统一跳过伤害 < 20 的事件（持续伤害零碎小跳），新处理不必自己再过滤。吸血与法术吸血用 `modules/lifesteal/` 的 `Lifesteal.Set(unit, modifier, 普攻%, 法术%)` / `Remove` 登记百分比，不另写回血处理
+- **耗蓝减免用 `MANACOST_PERCENTAGE_STACKING`**（`GetModifierPercentageManacostStacking`，时光宝石同款）：普通版 `MANACOST_PERCENTAGE` 实测不生效。`GetManaCost(-1)` 不反映减免，判断蓝够不够用 `IsOwnersManaEnough()`
 - KV 数值块叫 `AbilityValues`（`AbilitySpecial` 已废弃），变量名与注释写 `abilityValue` / `rangeFromAbilityValue`；引擎 API `GetSpecialValueFor` 照常调用
 - 开发期间在 VConsole 用 `script_reload` 热重载
 
 ## TSTL 陷阱
 
+- **长数组字面量里不用展开**：带展开的数组字面量编成一次把全部元素当参数的函数调用，约 200 个以上就超出 Lua 寄存器上限，游戏里 `require` 报 `function or expression too complex`，整个模块和依赖它的技能都加载失败，`tstl` 和 jest 都不报。长名单写成不带展开的字面量，再用循环 `add` 合并其他来源
 - **对象 spread 的每个参数都要有值**：`{ ...maybeUndefined }` 编成 `__TS__ObjectAssign`，内部 `pairs(nil)` 运行时报 `bad argument #1 to 'pairs'`，jest 测不出。用显式 if 赋值，或 `?? {}` 兜底再 spread
 - **枚举用 normalized 成员名**：`UnitFilterResult.FAIL_CUSTOM`，不带 `UF_` / `DOTA_` 前缀，TSTL 会内联回 Lua 原生名
 - **引擎枚举只在函数体内求值**：normalized 枚举编译成 Lua 全局名，模块顶层的 `const FLAGS = DamageFlag.A + DamageFlag.B` 在 `require` 阶段读全局，某个全局不存在时整个模块加载失败，文件里所有 `@registerAbility` / `@registerModifier` 都不执行。症状是技能和 modifier 图标集体消失、没有崩溃弹窗，容易误判成图标问题

@@ -14,6 +14,7 @@ npm run perf -- --server tools --scenes <场景> --conditions <条件,...> --swa
 
 - 合成物品先拆部件测：`--swapItems <成品>` 量整件，`--itemModifiers <成品>:<modifier>:native`（原版）或 `<成品>:<modifier>:<脚本路径>`（Lua）以成品为来源单挂某个部件，组合条件 `a+b` 量几个部件合计
 - 同一局里条件段与基线段交替、顺序打乱，结果读各条件相对前后基线的差，不拿不同对局的绝对值比
+- 2026-12-03 的 Dota 官方更新后，同样负载的基线每 tick 开销约减半（`dmgbench` 12.8 → 6.3 ms，`atkbench` 33.5 → 12.0 ms）：这之前测的读数只看相对量级，不与之后的读数比大小
 - 物品开销对比只用 `dmgbench` / `atkbench`：`fight` 逐轮波动可达几十 ms/tick，量不出单件物品。要跑 `fight` 时放在 `--scenes` 最后，打过团的英雄伤害结算变贵且不恢复，排在它后面的基准场景基线会失真（tick 掉到个位数）
 - 物品开销用 `--swapItems <物品>` 的 `swap_<物品>` 减 `swap_empty`（空格对照），`swap_empty` 的逐轮波动就是这一轮的噪声
 - 要分清开销算在出手方还是挨打方时加 `--benchSide attacker`（只换给不被选为目标的 18 人）或 `--benchSide victim`（只换给两队 1 号，各挨对面 10 人打），对 `--swapItems` 与 `--itemModifiers` 都生效。伤害基准里只有这 2 个挨打方，单件比较要按件数折算

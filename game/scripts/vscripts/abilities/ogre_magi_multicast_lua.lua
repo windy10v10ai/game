@@ -76,6 +76,9 @@ no_support_abilitys = {
 	dawnbreaker_converge = 1,   -- 破晓辰星 聚合
 	earth_spirit_stone_caller = 1, -- 大地之灵 残岩
 
+	-- 蝴蝶效应
+	ability_trigger_on_active = 1, -- 紫蝴蝶：重放会延长 buff 并重置冷却
+
 	-- 两段式与内部技能
 	alchemist_unstable_concoction = 1,    -- 炼金术士 不稳定化合物
 	alchemist_unstable_concoction_throw = 1, -- 炼金术士 不稳定化合物投掷

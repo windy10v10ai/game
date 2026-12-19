@@ -3142,7 +3142,7 @@
 	"ability_trigger_learned_skills"
 	{
 		"BaseClass"             "ability_lua"
-		"ScriptFile"            "abilities/ability_trigger_learned_skills"
+		"ScriptFile"            "abilities/ts_abilities/butterfly/ability_trigger_learned_skills"
 		"AbilityTextureName"    "ability_trigger_learned_skills"
 
 		"AbilityBehavior"       "DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -3160,13 +3160,16 @@
 
 			// 终极技能触发概率 (每级)
 			"ultimate_trigger_chance"   "2 2.6 3.3 4 4.8"
+
+			// 触发后的内置冷却(秒)
+			"cooldown_duration"			"0.3 0.26 0.22 0.19 0.15"
 		}
 	}
 	//蝴蝶效应·红魔
 	"ability_trigger_on_cast"
 	{
 		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_cast"
+		"ScriptFile"                    "abilities/ts_abilities/butterfly/ability_trigger_on_cast"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"            "ability_trigger_on_cast"
 			"MaxLevel"              "5"
@@ -3177,16 +3180,19 @@
 		"AbilityValues"
 		{
 			// 普通技能触发概率 (每级)
-			"basic_trigger_chance"      "35 45 55 65 75"
+			"basic_trigger_chance"		"30 39 48 56 65"
 			// 终极技能触发概率 (每级)
-			"ultimate_trigger_chance"   "15 20 25 30 35"
+			"ultimate_trigger_chance"	"12 16 20 24 28"
+
+			// 触发后的内置冷却(秒)
+			"cooldown_duration"			"0.5"
 		}
 	}
 	//蝴蝶效应·金身
 	"ability_trigger_on_attacked"
 	{
 		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_attacked"
+		"ScriptFile"                    "abilities/ts_abilities/butterfly/ability_trigger_on_attacked"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"            "jinshen"
 		"MaxLevel"              "5"
@@ -3207,7 +3213,7 @@
 	"ability_trigger_on_move"
 	{
 		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_move"
+		"ScriptFile"                    "abilities/ts_abilities/butterfly/ability_trigger_on_move"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"            "chengying"
 		"MaxLevel"                      "5"
@@ -3225,13 +3231,16 @@
 
 			// 基准距离
 			"base_distance"             "100"
+
+			// 触发后的内置冷却(秒)
+			"cooldown_duration"			"0.4"
 		}
 	}
 	//蝴蝶效应·绿莲
 	"ability_trigger_on_spell_reflect"
 	{
 		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_spell_reflect"
+		"ScriptFile"                    "abilities/ts_abilities/butterfly/ability_trigger_on_spell_reflect"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"            "lvlian"
 		"MaxLevel"                      "5"
@@ -3258,32 +3267,27 @@
 	//蝴蝶效应·紫啸
 	"ability_trigger_on_active"
 	{
-		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_active"
-		"AbilityTextureName"            "ziyao"
+		"BaseClass"							"ability_lua"
+		"ScriptFile"						"abilities/ts_abilities/butterfly/ability_trigger_on_active"
+		"AbilityTextureName"				"ziyao"
 
-    "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
-    "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_ENEMY"
-    "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
-		"AbilityType"                   "DOTA_ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior"					"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityType"						"DOTA_ABILITY_TYPE_ULTIMATE"
 
-		"MaxLevel"                      "5"
-		"RequiredLevel"                 "6"
-		"LevelsBetweenUpgrades"         "6"
+		"MaxLevel"							"5"
+		"RequiredLevel"						"6"
+		"LevelsBetweenUpgrades"				"6"
 
-		"AbilityCastPoint"              "0.2"
-		"AbilityCastRange"              "1200"
-		"AbilityCooldown"               "60"
-		"AbilityManaCost"               "200 300 400"
+		"AbilityCastPoint"					"0.2"
+		"AbilityCooldown"					"60"
+		"AbilityManaCost"					"200 250 300 350 400"
 
 		"AbilityValues"
 		{
-			"auto_cast_interval"        "0.4 0.4 0.3 0.3 0.2"
-			"duration"                  "3 4 5 6 7"  // 【新增】持续时间
-			"cd_reduction_pct"          "60 70 75 80 85"
-			"cast_time_reduction_pct"   "100"
-			"search_radius"             "300 400 500 600 700"
-			"bonus_cast_range"          "1200"
+			"duration"						"4 5 6 7 8"
+			"cast_interval"					"0.3"
+			"cd_reduction"					"50 55 60 65 70"
+			"manacost_reduction"				"50"
 		}
 	}
 	//蝴蝶效应·青凝
