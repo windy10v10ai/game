@@ -24,5 +24,7 @@ Tools 里服务端发不出 HTTP，网页控件又连不上本机任何地址（
 2. Node 桥轮询 `console.log` 里的 `[ci] REQ`，请求 `http://localhost:3001/api<路径与查询>&apiKey=local-apikey-a`，取回包 `<title>` 去掉 `<请求号>|`，`ERR:` 开头的走失败（去掉前缀当原因）、其余当成功数据，写成临时 Lua 返回表 `{id, ok, data}`，再 `say -run` 一个临时 Lua 取出存着的回调调用：回调的第一个参数是 `self`，要写 `p.s(nil, data)`、`p.f(nil, reason)`
 3. 开局请求在选队阶段就发出，此时 `say -run` 不生效，桥要对没收到 `[ci] resolved <请求号>` 的请求重复触发。让补丁在开局前生效：临时往生成的 `game/scripts/vscripts/addon_game_mode.lua` 的 `require("modules.index")` 后加一行 `pcall(require, "checks.ci_patch")`（该文件已 gitignore，重新 `build:vscripts` 会覆盖）
 4. 桥里放一个标记文件就返回失败、一个延时文件就拖长回包，可以拍「正在签到」「失败」这类中间状态
-5. 桥重启时 `console.log` 刚被清空，按行数游标要从当前行数起算，否则重放旧请求
+5. 桥启动时只读新增的日志，游标从当前行数起算：重放旧的 `[ci] REQ` 会把写入类请求再发一遍，新一局的请求号又与旧的撞上被当成已处理，页面一直停在加载中
+6. 远程控制台同一时间只收一个连接：桥常驻连着时 `npm run dota:cmd` 会挂住，要发的命令交给桥代发（如桥轮询一个命令文件）
+7. 要让后端处在别的日期（跨月、连签到第 N 天）时不改系统时间：给 API 进程加 `NODE_OPTIONS=--require <fake-date.js>` 平移全局 `Date`，假时间从文件读就能不重启换日期。签到板在模拟器的 `CheckInBoards/<steamId>_<YYYY-MM>`，预置 `flips` 的日期要早于假的今天
 
