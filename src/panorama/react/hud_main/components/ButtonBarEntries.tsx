@@ -2,17 +2,16 @@ import React from 'react';
 import { GetLocalPlayerSteamAccountID, GetWebsiteUrl, IsInHeroSelectionLayer } from '@utils/utils';
 import { useNavigation } from '../store/NavigationContext';
 import { useNetTable } from '../../shared/hooks/useNetTable';
+import { getButtonTheme } from '../pages/checkin/checkin-theme';
 import { ButtonBarEntry } from './ButtonBarEntry';
 
 const PROFILE_ICON = 'file://{images}/custom_game/profile/icon_profile.png';
 const MEMBER_ICON = 'file://{images}/custom_game/member/golden_crown.png';
 const MEMBER_ICON_INACTIVE = 'file://{images}/custom_game/member/golden_crown_grey.png';
 const WEBSITE_ICON = 'file://{images}/custom_game/website/icon_website.png';
-const FEEDBACK_ICON = 'file://{images}/custom_game/feedback/icon_feedback.png';
-const CHECK_IN_ICON = 'file://{images}/custom_game/website/icon_check_in_cake.png';
 
-// 12 月签到活动期间占用反馈入口的位置，反馈仍可从个人主页进入；载入时定一次，避免挂到 Dota 按钮栏的按钮中途增删
-const CHECK_IN_OPEN = Date.now() < Date.UTC(2027, 0, 1);
+// 载入时定一次外观，到点后下次进游戏才换，避免 render 里读时间
+const CHECK_IN_THEME = getButtonTheme(Date.now());
 
 /** 按钮栏里的自定义入口，按这里的先后排列 */
 export function ButtonBarEntries() {
@@ -54,22 +53,12 @@ export function ButtonBarEntries() {
         iconScale={84}
         onActivate={() => $.DispatchEvent('ExternalBrowserGoToURL', GetWebsiteUrl())}
       />
-      {CHECK_IN_OPEN ? (
-        <ButtonBarEntry
-          id="checkInButton"
-          icon={CHECK_IN_ICON}
-          tooltip={$.Localize('#check_in_button_tooltip')}
-          onActivate={() => (currentPage !== null ? closePage() : openPage('checkin'))}
-        />
-      ) : (
-        <ButtonBarEntry
-          id="feedbackButton"
-          icon={FEEDBACK_ICON}
-          tooltip={$.Localize('#feedback_open_button')}
-          iconScale={84}
-          onActivate={() => toggleProfile('feedback')}
-        />
-      )}
+      <ButtonBarEntry
+        id="checkInButton"
+        icon={CHECK_IN_THEME.buttonIcon}
+        tooltip={$.Localize(CHECK_IN_THEME.buttonTooltipKey)}
+        onActivate={() => (currentPage !== null ? closePage() : openPage('checkin'))}
+      />
     </>
   );
 }

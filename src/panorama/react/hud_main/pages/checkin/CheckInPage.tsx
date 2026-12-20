@@ -5,6 +5,7 @@ import { useNavigation } from '../../store/NavigationContext';
 import { CheckInCell } from './CheckInCell';
 import { RevealOverlay } from './RevealOverlay';
 import { format, prizeName } from './checkin-text';
+import { getPageTheme } from './checkin-theme';
 import {
   BOARD_COLUMNS,
   BOARD_SIZE,
@@ -50,6 +51,7 @@ export function CheckInPage() {
   const playerKey = String(Game.GetLocalPlayerID());
   const entry = useNetTable('check_in_board', playerKey);
   const view = useMemo(() => toBoardView(entry), [entry]);
+  const theme = getPageTheme(entry?.period);
 
   const [phase, setPhase] = useState<Phase>('none');
   const [overlayMounted, setOverlayMounted] = useState(false);
@@ -137,7 +139,7 @@ export function CheckInPage() {
     <Panel className="checkin-overlay" onactivate={closePage}>
       <Panel className="checkin-modal" hittest={true} onactivate={() => {}}>
         <Panel className="modal-header">
-          <Label className="modal-title" text={$.Localize('#check_in_title')} />
+          <Label className="modal-title" text={$.Localize(theme.titleKey)} />
           <Button className="btn-close" onactivate={closePage} />
         </Panel>
 
@@ -146,11 +148,11 @@ export function CheckInPage() {
             <Image
               className="checkin-art"
               scaling="stretch-to-fit-preserve-aspect"
-              src="file://{images}/custom_game/check_in/check_in_header.png"
+              src={theme.headerImage}
             />
             <Panel className="checkin-side-text">
               <Panel className="checkin-side-top">
-                <Label className="checkin-subtitle" text={$.Localize('#check_in_subtitle')} />
+                <Label className="checkin-subtitle" text={$.Localize(theme.subtitleKey)} />
                 <Panel
                   className="checkin-count"
                   style={{ visibility: view.load === 'ready' ? 'visible' : 'collapse' }}

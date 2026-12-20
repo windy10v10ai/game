@@ -112,6 +112,9 @@
 		// 游戏内签到
 		"check_in_title"							"6周年签到活动"
 		"check_in_subtitle"						"感谢一路同行"
+		"check_in_daily_button_tooltip"		"每日签到<br>每天签到领奖励"
+		"check_in_daily_title"				"每日签到"
+		"check_in_daily_subtitle"			"每天来签到，积分天天领"
 		"check_in_total_caption"					"累计签到天数"
 		"check_in_refresh"						"每天早上8点刷新（北京时间）"
 		"check_in_today"							"今天"
