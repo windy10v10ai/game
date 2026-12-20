@@ -46,12 +46,14 @@ function plaqueText(plaque: ReturnType<typeof getPlaque>): string {
   }
 }
 
+const LOADED_AT = Date.now();
+
 export function CheckInPage() {
   const { closePage } = useNavigation();
   const playerKey = String(Game.GetLocalPlayerID());
   const entry = useNetTable('check_in_board', playerKey);
   const view = useMemo(() => toBoardView(entry), [entry]);
-  const theme = getPageTheme(entry?.period);
+  const theme = getPageTheme(entry?.period, LOADED_AT);
 
   const [phase, setPhase] = useState<Phase>('none');
   const [overlayMounted, setOverlayMounted] = useState(false);

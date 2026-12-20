@@ -15,15 +15,24 @@ describe('getButtonTheme', () => {
 });
 
 describe('getPageTheme', () => {
-  it('uses the anniversary look for 2026-12', () => {
-    const theme = getPageTheme('2026-12');
+  const december = Date.UTC(2026, 11, 20);
+  const january = Date.UTC(2027, 0, 5);
+
+  it.each([
+    ['2026-12', january],
+    [undefined, december],
+  ])('uses the anniversary look for period %s', (period, nowMs) => {
+    const theme = getPageTheme(period, nowMs);
     expect(theme.titleKey).toBe('#check_in_title');
     expect(theme.subtitleKey).toBe('#check_in_subtitle');
     expect(theme.headerImage).toContain('check_in_header.png');
   });
 
-  it.each(['2027-01', undefined])('uses the daily look for %s', (period) => {
-    const theme = getPageTheme(period);
+  it.each([
+    ['2027-01', december],
+    [undefined, january],
+  ])('uses the daily look for period %s', (period, nowMs) => {
+    const theme = getPageTheme(period, nowMs);
     expect(theme.titleKey).toBe('#check_in_daily_title');
     expect(theme.subtitleKey).toBe('#check_in_daily_subtitle');
     expect(theme.headerImage).toContain('check_in_header_daily.png');

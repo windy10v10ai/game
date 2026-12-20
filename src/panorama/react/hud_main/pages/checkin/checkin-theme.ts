@@ -26,9 +26,11 @@ export function getButtonTheme(nowMs: number): CheckInTheme {
       };
 }
 
-/** 签到板还没加载出来（没有 period）时用普通版 */
-export function getPageTheme(period: string | undefined): CheckInPageTheme {
-  return period === ANNIVERSARY_PERIOD
+/** 签到板还没加载出来或读取失败时没有 period，按客户端时间选，免得周年庆期间先闪一下普通版 */
+export function getPageTheme(period: string | undefined, nowMs: number): CheckInPageTheme {
+  const anniversary =
+    period === undefined ? nowMs < ANNIVERSARY_END_MS : period === ANNIVERSARY_PERIOD;
+  return anniversary
     ? {
         titleKey: '#check_in_title',
         subtitleKey: '#check_in_subtitle',
