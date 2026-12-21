@@ -3,6 +3,11 @@ LinkLuaModifier("modifier_item_dracula_mask_active", "items/item_dracula_mask", 
 
 item_dracula_mask = class({})
 
+local function isUnenhancedSplit(parent, record)
+    local arrows = parent:FindModifierByName("modifier_medusa_split_shot_awaken")
+    return arrows and arrows:IsUnenhancedSplit(record)
+end
+
 function item_dracula_mask:GetIntrinsicModifierName()
     return "modifier_item_dracula_mask"
 end
@@ -111,6 +116,7 @@ function modifier_item_dracula_mask:OnAttackerDamage(params)
 
     -- 被动物理吸血:只对普通攻击的物理伤害生效
     if not params.inflictor and params.damage_type == DAMAGE_TYPE_PHYSICAL then
+        if isUnenhancedSplit(parent, params.record) then return end
         local heal = params.damage * (self.lifesteal_percent or 30) / 100
         parent:Heal(heal, self:GetAbility())
     end
@@ -207,6 +213,7 @@ function modifier_item_dracula_mask_active:OnAttackerDamage(params)
 
     -- 主动期间物理吸血
     if not params.inflictor and params.damage_type == DAMAGE_TYPE_PHYSICAL then
+        if isUnenhancedSplit(parent, params.record) then return end
         local heal = params.damage * (self.lifesteal_active or 200) / 100
         parent:Heal(heal, self:GetAbility())
     end

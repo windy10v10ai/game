@@ -1392,6 +1392,16 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 美杜莎觉醒
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>Split Shot: пробуждение</font>"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"Medusa атакует стрелами до %arrow_count% дополнительных целей рядом с собой. Все стрелы наносят одинаковую долю урона от атаки.<br><br><font color='#d000ff'>Бонус пробуждения:</font> Атаки расщепляются в обоих режимах. По умолчанию «Змеиные стрелы» выключены, и урон физический.<br>Нажмите на способность, чтобы переключить <font color='#FFFFFF'><b>«Змеиные стрелы»</b></font>. Когда режим включён, все стрелы наносят <font color='#05CAFF'>магический урон</font>, на который не влияет усиление урона от заклинаний, а цели с неуязвимостью к магии не получают урона.<br>Вампиризм от способностей работает с каждой змеиной стрелой и возвращает %mana_restore_pct%%% от объёма вампиризма в виде маны даже при полном здоровье."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_scepter_description"						"Дополнительные стрелы применяют эффекты атаки, включая критический урон. Число дополнительных целей не меняется.<br>После изучения Stone Gaze каждая стрела с вероятностью %stone_chance%%% обращает цель в камень на то же время, что и Stone Gaze текущего уровня. Шанс рассчитывается отдельно при каждом попадании.<br>Враги, обращённые в камень стрелами, Stone Gaze или Cold Blooded, получают больше урона всех типов. Бонус равен прибавке к физическому урону от Stone Gaze."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_SummaryDescription"						"Атаки всегда расщепляются. Включите режим «Змеиные стрелы», чтобы наносить <font color='#05CAFF'>магический урон</font> и восстанавливать ману за счёт вампиризма от способностей."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note0"									"Дополнительные стрелы летят в ближайших к Medusa противников и могут поразить цель на %split_shot_bonus_range% единиц дальше обычной дальности атаки."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note1"									"Талант на урон от Split Shot действует в обоих режимах."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_physical_damage_pct"						"%УРОН ОТ АТАКИ (ВЫКЛ.):"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_magical_damage_pct"						"%УРОН ОТ АТАКИ (ВКЛ.):"
+
 		// 英雄 潮汐猎人觉醒
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash: пробуждение</font>"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"Взмах могучего якоря наносит противникам вокруг урон, равный увеличенной атаке героя, и уменьшает урон от их атак. Радиус действия равен дальности атаки владельца + %additional_range%.<br><br><font color='#00CED1'>Автоприменение: </font>Anchor Smash применяется автоматически, если рядом есть враги.<br><font color='#d000ff'>Gush: </font>Если изучена Gush, Anchor Smash наносит поражённым врагам урон и эффекты Gush.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter автоматически съедает своих рыбок. Шанс получить рыбку за убийство крипа на линии или обычного нейтрального крипа — <font color='#FFFFFF'><b>5%%</b></font>, за древнего нейтрального крипа или Рошана — <font color='#FFFFFF'><b>10%%</b></font>."

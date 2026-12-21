@@ -37,6 +37,7 @@ const EXCLUDED_ABILITY_NAMES: string[] = [
   // 法球与切换：改变普攻或形态，自动开关会和玩家操作冲突
   'winter_wyvern_arctic_burn',
   'medusa_split_shot',
+  'medusa_split_shot_awaken',
   'drow_ranger_frost_arrows',
   'clinkz_searing_arrows',
   'obsidian_destroyer_arcane_orb',
@@ -376,6 +377,7 @@ export const BUTTERFLY_EXCLUDED_ITEMS = new Set<string>([
 export const RED_TRIGGER_EXCLUDED_ABILITIES = new Set<string>([
   'winter_wyvern_arctic_burn',
   'medusa_split_shot',
+  'medusa_split_shot_awaken',
   'drow_ranger_frost_arrows',
   'clinkz_searing_arrows',
   'obsidian_destroyer_arcane_orb',

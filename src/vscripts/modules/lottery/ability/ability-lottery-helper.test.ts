@@ -45,6 +45,15 @@ describe('AbilityLotteryHelper hero ability conflicts', () => {
 });
 
 describe('AbilityLotteryHelper owned abilities', () => {
+  it('treats awakened Split Shot as the original for draws and pending rewards', () => {
+    const hero = makeHero(['medusa_split_shot_awaken']);
+    expect(AbilityLotteryHelper.isOwnedByHero('medusa_split_shot', hero)).toBe(true);
+    const pool = [{ level: 1, names: ['medusa_split_shot', 'filler'] }];
+    expect(AbilityLotteryHelper.getRandomAbilities(pool, 1, hero)).toEqual([
+      { name: 'filler', level: 1 },
+    ]);
+  });
+
   it('filters an exact hidden innate that ability enumeration does not expose', () => {
     nameIndexes = [0];
     const results = AbilityLotteryHelper.getRandomAbilities(

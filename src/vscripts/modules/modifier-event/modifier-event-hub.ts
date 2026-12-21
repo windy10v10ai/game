@@ -89,15 +89,18 @@ class EventChannel<TEvent> {
 
   Dispatch(event: TEvent): void {
     if (this.accept !== undefined && !this.accept(event)) return;
+    // A sibling channel can keep the listener alive even when nobody needs this lookup.
+    if (this.registry.IsEmpty()) return;
     const unit = this.unitOf(event);
     if (unit === undefined) return;
     this.registry.Dispatch(unit.entindex(), event);
   }
 }
 
-// 受伤、普攻命中各自的两条通道共用一个监听。放在类外：静态字段互相引用时类还没赋值完，编译后会取到 nil
+// Share one listener per event outside the class to avoid reading uninitialized static fields.
 const damageListener = new SharedListener(DAMAGE_LISTENER_MODIFIER);
 const attackLandedListener = new SharedListener(ATTACK_LANDED_LISTENER_MODIFIER);
+const modifierAddedListener = new SharedListener(MODIFIER_ADDED_LISTENER_MODIFIER);
 
 // 高频低伤的持续伤害每跳都会进来，小伤害对各处理都没有意义，查表前先挡掉
 function acceptDamage(this: void, event: ModifierInstanceEvent): boolean {
@@ -128,8 +131,16 @@ export class ModifierEventHub {
   );
 
   private static readonly modifierAddedByUnit = new EventChannel<ModifierAddedEvent>(
-    new SharedListener(MODIFIER_ADDED_LISTENER_MODIFIER),
+    modifierAddedListener,
     (event) => event.unit,
+  );
+
+  private static readonly modifierAddedByCaster = new EventChannel<ModifierAddedEvent>(
+    modifierAddedListener,
+    (event) => {
+      const buff = event.added_buff;
+      return buff && !buff.IsNull() ? buff.GetCaster() : undefined;
+    },
   );
 
   /** 登记攻击者造成伤害时的处理，owner 用于注销，一般传 modifier 自身 */
@@ -212,8 +223,22 @@ export class ModifierEventHub {
     this.modifierAddedByUnit.Unregister(unit, owner);
   }
 
+  /** Watch effects applied by a caster whose targets are chosen by the engine. */
+  static RegisterModifierAddedByCaster(
+    caster: CDOTA_BaseNPC,
+    owner: object,
+    handler: Handler<ModifierAddedEvent>,
+  ): void {
+    this.modifierAddedByCaster.Register(caster, owner, handler);
+  }
+
+  static UnregisterModifierAddedByCaster(caster: CDOTA_BaseNPC, owner: object): void {
+    this.modifierAddedByCaster.Unregister(caster, owner);
+  }
+
   static DispatchModifierAdded(event: ModifierAddedEvent): void {
     this.modifierAddedByUnit.Dispatch(event);
+    this.modifierAddedByCaster.Dispatch(event);
   }
 }
 

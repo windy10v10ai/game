@@ -4,14 +4,20 @@ import { applyAwakenByHero, canAwaken, executeReplacement, isAwakened } from './
 /** 构造一个记录技能槽状态的假英雄，用于验证三分支的增删与退点数逻辑 */
 function createFakeHero(opts: {
   unitName?: string;
-  abilities?: { name: string; level: number; hidden?: boolean }[];
+  abilities?: { name: string; level: number; hidden?: boolean; toggled?: boolean }[];
   abilityPoints?: number;
 }) {
-  const abilities: { name: string; level: number; hidden?: boolean }[] = opts.abilities ?? [];
+  const abilities: { name: string; level: number; hidden?: boolean; toggled?: boolean }[] =
+    opts.abilities ?? [];
   let abilityPoints = opts.abilityPoints ?? 0;
   const addOrder: string[] = [];
 
-  const makeAbility = (entry: { name: string; level: number; hidden?: boolean }) => ({
+  const makeAbility = (entry: {
+    name: string;
+    level: number;
+    hidden?: boolean;
+    toggled?: boolean;
+  }) => ({
     GetAbilityName: () => entry.name,
     GetLevel: () => entry.level,
     IsHidden: () => entry.hidden ?? false,
@@ -22,6 +28,10 @@ function createFakeHero(opts: {
     GetMaxLevel: () => 25,
     SetLevel: (lvl: number) => {
       entry.level = lvl;
+    },
+    GetToggleState: () => entry.toggled ?? false,
+    ToggleAbility: () => {
+      entry.toggled = !entry.toggled;
     },
   });
 
@@ -77,6 +87,19 @@ describe('executeReplacement', () => {
       newLevel: 0,
     });
     expect(f.abilities.map((a) => a.name)).toEqual(['pudge_meat_hook_lua']);
+  });
+
+  it('分支3 替换：开启状态的旧技能先关掉再移除', () => {
+    const old = { name: 'old_toggle', level: 1, toggled: true };
+    const f = createFakeHero({ abilities: [old] });
+    executeReplacement(f.hero, {
+      heroName: 'npc_dota_hero_pudge',
+      targetAbility: 'old_toggle',
+      newAbility: 'new_toggle',
+      newLevel: 0,
+    });
+    expect(old.toggled).toBe(false);
+    expect(f.abilities.map((a) => a.name)).toEqual(['new_toggle']);
   });
 
   it('分支2 插入：原技能被移除后以原等级加回，新技能先入槽', () => {

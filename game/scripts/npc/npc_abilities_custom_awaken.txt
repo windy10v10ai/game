@@ -5,6 +5,37 @@
 	// 英雄专属强化/替换技能，通过抽奖池获得
 	//=================================================================================================================
 
+	// 美杜莎 分裂箭觉醒
+	"medusa_split_shot_awaken"
+	{
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"abilities/ts_abilities/medusa_split_shot_awaken"
+		"AbilityTextureName"			"medusa_split_shot"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_SILENCE | DOTA_ABILITY_BEHAVIOR_IGNORE_INVISIBLE"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
+		"HasScepterUpgrade"				"1"
+		"IsBreakable"					"1"
+		"MaxLevel"						"5"
+		"AbilityValues"
+		{
+			"physical_damage_pct"
+			{
+				"value"									"100 100 105 110 115"
+				"special_bonus_unique_medusa_2"			"+10"
+			}
+			"magical_damage_pct"
+			{
+				"value"									"50 60 70 80 90"
+				"special_bonus_unique_medusa_2"			"+10"
+			}
+			"arrow_count"								"4"
+			"split_shot_bonus_range"					"150"
+			"mana_restore_pct"							"50"
+			"stone_chance"								"5"
+		}
+	}
+
 	// 潮汐猎人 锚击觉醒
 	"tidehunter_anchor_smash_awaken"
 	{
