@@ -269,13 +269,9 @@ export class ModifierItemSixPathsReincarnationGunDebuff extends BaseItemModifier
 export class ModifierItemSixPathsReincarnationGunActive extends BaseItemModifier {
   override statsModifierName = '';
 
-  private attackDamageTypes: Record<number, DamageTypes> = {};
   private pureDamageCapMultiplier = 3;
 
   OnCreated(): void {
-    if (IsServer()) {
-      this.attackDamageTypes = {};
-    }
     const ability = this.GetAbility();
     if (ability) {
       this.pureDamageCapMultiplier = ability.GetSpecialValueFor('pure_damage_cap_multiplier');
@@ -303,17 +299,7 @@ export class ModifierItemSixPathsReincarnationGunActive extends BaseItemModifier
   }
 
   DeclareFunctions(): ModifierFunction[] {
-    return [
-      ModifierFunction.ON_ATTACK_RECORD,
-      ModifierFunction.ON_ATTACK_LANDED,
-      ModifierFunction.ON_ATTACK_RECORD_DESTROY,
-      ModifierFunction.TOTALDAMAGEOUTGOING_PERCENTAGE,
-    ];
-  }
-
-  OnAttackRecord(event: ModifierAttackEvent): void {
-    if (!IsServer() || event.attacker !== this.GetParent()) return;
-    this.attackDamageTypes[event.record] = rollReincarnationDamageType();
+    return [ModifierFunction.TOTALDAMAGEOUTGOING_PERCENTAGE];
   }
 
   GetModifierTotalDamageOutgoing_Percentage(event: ModifierAttackEvent): number {
@@ -321,57 +307,40 @@ export class ModifierItemSixPathsReincarnationGunActive extends BaseItemModifier
     if (event.attacker !== this.GetParent() || event.damage_category !== DamageCategory.ATTACK) {
       return 0;
     }
-    if (event.target.IsBuilding() || event.target.IsOther()) return 0;
+    const target = event.target;
+    if (target.IsBuilding() || target.IsOther()) return 0;
 
-    const damageType = this.getOrCreateDamageType(event.record);
-    return damageType === DamageTypes.PHYSICAL ? 0 : -100;
-  }
-
-  OnAttackLanded(event: ModifierAttackEvent): void {
-    if (!IsServer() || event.attacker !== this.GetParent()) return;
-    if (event.target.IsBuilding() || event.target.IsOther()) return;
-
-    const damageType = this.getOrCreateDamageType(event.record);
-    if (damageType === DamageTypes.PHYSICAL) return;
+    const damageType = rollReincarnationDamageType();
+    if (damageType === DamageTypes.PHYSICAL) return 0;
 
     const ability = this.GetAbility();
-    const target = event.target;
-    if (!ability || !target || target.IsNull()) return;
+    if (!ability || !target || target.IsNull()) return -100;
 
     let convertedDamage = Math.max(event.original_damage, 0);
-    if (convertedDamage <= 0) return;
+    if (convertedDamage > 0) {
+      if (damageType === DamageTypes.PURE) {
+        convertedDamage = capPureDamageByArmor(
+          convertedDamage,
+          target,
+          this.pureDamageCapMultiplier,
+        );
+      }
+      ApplyDamage({
+        victim: target,
+        attacker: this.GetParent(),
+        damage: convertedDamage,
+        damage_type: damageType,
+        damage_flags: DamageFlag.NO_SPELL_AMPLIFICATION + DamageFlag.REFLECTION,
+        ability,
+      });
 
-    if (damageType === DamageTypes.PURE) {
-      convertedDamage = capPureDamageByArmor(convertedDamage, target, this.pureDamageCapMultiplier);
+      const overheadAlert =
+        damageType === DamageTypes.PURE
+          ? OverheadAlert.BONUS_PURE_DAMAGE
+          : OverheadAlert.BONUS_SPELL_DAMAGE;
+      SendOverheadEventMessage(undefined, overheadAlert, target, convertedDamage, undefined);
     }
 
-    ApplyDamage({
-      victim: target,
-      attacker: this.GetParent(),
-      damage: convertedDamage,
-      damage_type: damageType,
-      damage_flags: DamageFlag.NO_SPELL_AMPLIFICATION + DamageFlag.REFLECTION,
-      ability,
-    });
-
-    const overheadAlert =
-      damageType === DamageTypes.PURE
-        ? OverheadAlert.BONUS_PURE_DAMAGE
-        : OverheadAlert.BONUS_SPELL_DAMAGE;
-    SendOverheadEventMessage(undefined, overheadAlert, target, convertedDamage, undefined);
-  }
-
-  OnAttackRecordDestroy(event: ModifierAttackEvent): void {
-    if (!IsServer() || event.attacker !== this.GetParent()) return;
-    delete this.attackDamageTypes[event.record];
-  }
-
-  private getOrCreateDamageType(record: number): DamageTypes {
-    const existing = this.attackDamageTypes[record];
-    if (existing !== undefined) return existing;
-
-    const rolled = rollReincarnationDamageType();
-    this.attackDamageTypes[record] = rolled;
-    return rolled;
+    return -100;
   }
 }
