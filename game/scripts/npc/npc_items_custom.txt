@@ -3246,25 +3246,20 @@
 					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"				"%bonus_agile"
 				}
 
-				"OnAttackStart"
+				"OnCreated"
 				{
-					"RemoveModifier"
+					"RunScript"
 					{
-						"ModifierName" 	"modifier_despotic_crit"
-						"Target" 		"CASTER"
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritPassiveOnCreated"
 					}
-
-					"Random"
+				}
+				"OnDestroy"
+				{
+					"RunScript"
 					{
-						"Chance" "%crit_chance"
-						"OnSuccess"
-						{
-							"ApplyModifier"
-							{
-								"ModifierName" 	"modifier_despotic_crit"
-								"Target"    	"CASTER"
-							}
-						}
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritPassiveOnDestroy"
 					}
 				}
 			}
@@ -3274,60 +3269,20 @@
 				"Passive"			"0"
 				"IsHidden"			"0"
 
-				"OnAttackStart"
+				"OnCreated"
 				{
-					"RemoveModifier"
+					"RunScript"
 					{
-						"ModifierName" 	"modifier_despotic_crit_active"
-						"Target" 		"CASTER"
-					}
-
-					"Random"
-					{
-						"Chance" "%active_crit_chance"
-						"OnSuccess"
-						{
-							"ApplyModifier"
-							{
-								"ModifierName" 	"modifier_despotic_crit_active"
-								"Target"    	"CASTER"
-							}
-						}
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritActiveOnCreated"
 					}
 				}
-			}
-
-			"modifier_despotic_crit"
-			{
-				"IsHidden"  "1"
-				"Properties"
+				"OnDestroy"
 				{
-					"MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE" 		"%crit_multiplier"
-				}
-
-				"OnAttackLanded"
-				{
-					"RemoveModifier"
+					"RunScript"
 					{
-						"ModifierName"  "modifier_despotic_crit"
-						"Target"   		"CASTER"
-					}
-				}
-			}
-			"modifier_despotic_crit_active"
-			{
-				"IsHidden"  "1"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE" 		"%active_crit_multiplier"
-				}
-
-				"OnAttackLanded"
-				{
-					"RemoveModifier"
-					{
-						"ModifierName"  "modifier_despotic_crit_active"
-						"Target"   		"CASTER"
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritActiveOnDestroy"
 					}
 				}
 			}
@@ -3436,25 +3391,20 @@
 					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"      "%attack_speed"
 				}
 
-				"OnAttackStart"
+				"OnCreated"
 				{
-					"RemoveModifier"
+					"RunScript"
 					{
-						"ModifierName" 	"modifier_callous_crit"
-						"Target" 		"CASTER"
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritPassiveOnCreated"
 					}
-
-					"Random"
+				}
+				"OnDestroy"
+				{
+					"RunScript"
 					{
-						"Chance" "%crit_chance"
-						"OnSuccess"
-						{
-							"ApplyModifier"
-							{
-								"ModifierName" 	"modifier_callous_crit"
-								"Target"    	"CASTER"
-							}
-						}
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritPassiveOnDestroy"
 					}
 				}
 			}
@@ -3470,24 +3420,6 @@
 					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"		"%move_speed"
 				}
 
-			}
-
-			"modifier_callous_crit"
-			{
-				"IsHidden"  "1"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE" 		"%crit_multiplier"
-				}
-
-				"OnAttackLanded"
-				{
-					"RemoveModifier"
-					{
-						"ModifierName"  "modifier_callous_crit"
-						"Target"   		"CASTER"
-					}
-				}
 			}
 		}
 	}
@@ -3596,25 +3528,20 @@
 					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"      "%attack_speed"
 				}
 
-				"OnAttackStart"
+				"OnCreated"
 				{
-					"RemoveModifier"
+					"RunScript"
 					{
-						"ModifierName" 	"modifier_soul_crit"
-						"Target" 		"CASTER"
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritPassiveOnCreated"
 					}
-
-					"Random"
+				}
+				"OnDestroy"
+				{
+					"RunScript"
 					{
-						"Chance" 		"%crit_chance"
-						"OnSuccess"
-						{
-							"ApplyModifier"
-							{
-								"ModifierName" 	"modifier_soul_crit"
-								"Target"    	"CASTER"
-							}
-						}
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritPassiveOnDestroy"
 					}
 				}
 			}
@@ -3630,62 +3557,20 @@
 					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"		"%move_speed"
 				}
 
-				"OnAttackStart"
+				"OnCreated"
 				{
-					"RemoveModifier"
+					"RunScript"
 					{
-						"ModifierName" 	"modifier_soul_crit_active"
-						"Target" 		"CASTER"
-					}
-
-					"Random"
-					{
-						"Chance" "%active_crit_chance"
-						"OnSuccess"
-						{
-							"ApplyModifier"
-							{
-									"ModifierName" 	"modifier_soul_crit_active"
-									"Target"    	"CASTER"
-							}
-						}
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritActiveOnCreated"
 					}
 				}
-			}
-
-			"modifier_soul_crit"
-			{
-				"IsHidden"  "1"
-				"Properties"
+				"OnDestroy"
 				{
-					"MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE" 		"%crit_multiplier"
-
-				}
-
-				"OnAttackLanded"
-				{
-					"RemoveModifier"
+					"RunScript"
 					{
-						"ModifierName"  "modifier_soul_crit"
-						"Target"   		"CASTER"
-					}
-				}
-			}
-			"modifier_soul_crit_active"
-			{
-				"IsHidden"  "1"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE" 		"%active_crit_multiplier"
-
-				}
-
-				"OnAttackLanded"
-				{
-					"RemoveModifier"
-					{
-						"ModifierName"  "modifier_soul_crit_active"
-						"Target"   		"CASTER"
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritActiveOnDestroy"
 					}
 				}
 			}
