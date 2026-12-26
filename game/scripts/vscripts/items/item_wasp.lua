@@ -4,7 +4,6 @@ LinkLuaModifier("modifier_wasp_crit", "modifiers/global/modifier_wasp_crit", LUA
 
 -- Handles are stored per item instance so several copies remove their own modifier.
 local PASSIVE_KEY = "waspCritPassive"
-local ACTIVE_KEY = "waspCritActive"
 
 -- The data-driven active buff of each item; the crit must not outlive it.
 local ACTIVE_SOURCE = {
@@ -45,15 +44,31 @@ function WaspCritPassiveOnDestroy(keys)
     RemoveCritModifier(keys, PASSIVE_KEY)
 end
 
+-- One data-driven active buff can be refreshed by another copy of the item, so the active crit is
+-- tracked by buff name rather than by item.
+local function RemoveActiveCrit(caster, source)
+    for _, modifier in pairs(caster:FindAllModifiersByName("modifier_wasp_crit")) do
+        if modifier.sourceModifier == source then
+            modifier:Destroy()
+        end
+    end
+end
+
 function WaspCritActiveOnCreated(keys)
-    if not keys.ability then return end
-    AddCritModifier(keys, ACTIVE_KEY, {
-        source_modifier = ACTIVE_SOURCE[keys.ability:GetAbilityName()],
+    if not IsServer() or not keys.caster or not keys.ability then return end
+
+    local source = ACTIVE_SOURCE[keys.ability:GetAbilityName()]
+    RemoveActiveCrit(keys.caster, source)
+    keys.caster:AddNewModifier(keys.caster, keys.ability, "modifier_wasp_crit", {
+        source_modifier = source,
         crit_chance_key = "active_crit_chance",
         crit_multiplier_key = "active_crit_multiplier",
     })
 end
 
 function WaspCritActiveOnDestroy(keys)
-    RemoveCritModifier(keys, ACTIVE_KEY)
+    -- A sold or combined item has no ability here; the modifier then removes itself.
+    if not IsServer() or not keys.caster or not keys.ability then return end
+
+    RemoveActiveCrit(keys.caster, ACTIVE_SOURCE[keys.ability:GetAbilityName()])
 end
