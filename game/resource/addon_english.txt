@@ -112,6 +112,9 @@
 		// 游戏内签到
 		"check_in_title"							"6th Anniversary Check-in Event"
 		"check_in_subtitle"						"Thanks for being with us"
+		"check_in_daily_button_tooltip"		"Daily Check-in<br>Check in every day for rewards"
+		"check_in_daily_title"				"Daily Check-in"
+		"check_in_daily_subtitle"			"Check in every day and earn points"
 		"check_in_total_caption"					"Days checked in"
 		"check_in_refresh"						"Resets every day at 00:00 UTC"
 		"check_in_today"							"Today"

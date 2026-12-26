@@ -112,6 +112,9 @@
 		// 游戏内签到
 		"check_in_title"							"Отметка к 6-летию"
 		"check_in_subtitle"						"Спасибо, что вы с нами"
+		"check_in_daily_button_tooltip"		"Ежедневная отметка<br>Отмечайтесь каждый день и получайте награды"
+		"check_in_daily_title"				"Ежедневная отметка"
+		"check_in_daily_subtitle"			"Отмечайтесь каждый день и получайте очки"
 		"check_in_total_caption"					"Всего отметок"
 		"check_in_refresh"						"Обновляется каждый день в 00:00 UTC"
 		"check_in_today"							"Сегодня"
