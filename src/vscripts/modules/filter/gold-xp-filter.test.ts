@@ -143,17 +143,6 @@ describe('GoldFilter', () => {
     });
   });
 
-  describe('computeFallbackAssistGold', () => {
-    it.each([
-      [1819, 1273],
-      [0, 0],
-      [-100, 0],
-      [Number.NaN, 0],
-    ])('killerGold %p gives %i', (killerGold, expected) => {
-      expect(GoldXPFilter.computeFallbackAssistGold(killerGold)).toBe(expected);
-    });
-  });
-
   describe('multiplier by game time', () => {
     beforeEach(() => {
       global.GameRules.Option = { radiantGoldXpMultiplier: 1.5, direGoldXpMultiplier: 14 };

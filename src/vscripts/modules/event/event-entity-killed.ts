@@ -2,8 +2,7 @@ import { Player } from '../../api/player';
 import { PlayerHelper } from '../helper/player-helper';
 import { GameEnd } from './game-end/game-end';
 import { ItemLotteryPool } from '../lottery/item/item-lottery-helper';
-import { GoldXPFilter } from '../filter/gold-xp-filter';
-import { teamKillGold } from '../filter/team-kill-gold';
+import { ASSIST_FALLBACK_RATE, computeFallbackAssistGold, teamKillGold } from '../filter/team-kill-gold';
 
 // 全局游戏状态 - 记录塔摧毁情况
 export class TowerPushStatus {
@@ -257,7 +256,7 @@ export class EventEntityKilled {
         // 到账值已算完所有倍率，飘字用同一个数；UNSPECIFIED 不再经过金币过滤器
         const gold =
           killerGold > 0
-            ? GoldXPFilter.computeFallbackAssistGold(killerGold, GoldXPFilter.ASSIST_FALLBACK_RATE)
+            ? computeFallbackAssistGold(killerGold, ASSIST_FALLBACK_RATE)
             : GameRules.GoldXPFilter.getHeroKillGold(playerId, fallbackBaseGold);
         if (gold <= 0) {
           return;

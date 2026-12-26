@@ -1,3 +1,18 @@
+export const ASSIST_FALLBACK_RATE = 0.7;
+
+/**
+ * Compute fallback assist gold as a share of the killer's filtered HERO_KILL reward.
+ */
+export function computeFallbackAssistGold(
+  killerGold: number,
+  rate = ASSIST_FALLBACK_RATE,
+): number {
+  if (!(killerGold > 0)) {
+    return 0;
+  }
+  return Math.floor(killerGold * rate);
+}
+
 /**
  * 击杀时分给未拿到击杀的队友的保底金币。
  *

@@ -5,7 +5,6 @@ import { farmRewardBonus } from './comeback-reward';
 
 @reloadable
 export class GoldXPFilter {
-  public static readonly ASSIST_FALLBACK_RATE = 0.7;
   private static readonly HERO_KILL_LEDGER_TTL_SECONDS = 1.0;
 
   private readonly REDUCE_RATE_3_MIN = 0.5;
@@ -106,16 +105,6 @@ export class GoldXPFilter {
 
   public getHeroKillGoldMap(tickTime: number): ReadonlyMap<PlayerID, number> | undefined {
     return this.heroKillLedger.get(tickTime);
-  }
-
-  public static computeFallbackAssistGold(
-    killerGold: number,
-    rate = GoldXPFilter.ASSIST_FALLBACK_RATE,
-  ): number {
-    if (!(killerGold > 0)) {
-      return 0;
-    }
-    return Math.floor(killerGold * rate);
   }
 
   filterHeroKillGold(gold: number): number {
