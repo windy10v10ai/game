@@ -53,7 +53,9 @@
 			}
 			"radius"						"500"
 			"charge_speed"					"1200"
-			"immunity_resist"				"80"
+			"immunity_duration"				"2"
+			// modifier_black_king_bar_immune 的魔抗
+			"spell_reduce"					"80"
 			"taunt_duration"				"3"
 		}
 		"precache"

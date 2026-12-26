@@ -1395,7 +1395,7 @@
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>牺牲 觉醒</font>"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"牺牲可以对地施放，对着陆区域内所有敌人造成伤害和减速。"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"哈斯卡牺牲自己的生命来摧毁敌人的生命，他跃向<font color='#FFFFFF'><b>目标地点</b></font>，对着陆区域内所有敌人造成其当前生命值一定百分比的<font color='#05CAFF'>魔法伤害</font>，并且降低移动和攻击速度。哈斯卡在跳跃过程中为<font color='#FFCC66'>减益免疫</font>，并且魔法抗性提升%immunity_resist%%%。<br><br>驱散类型：弱驱散<br><br><font color='#d000ff'>觉醒强化：</font>牺牲可以对地施放，作用于着陆区域内所有敌人。"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"哈斯卡牺牲自己的生命来摧毁敌人的生命，他跃向<font color='#FFFFFF'><b>目标地点</b></font>，对着陆区域内所有敌人造成其当前生命值一定百分比的<font color='#05CAFF'>魔法伤害</font>，并且降低移动和攻击速度。哈斯卡在跳跃过程中以及着陆后%immunity_duration%秒内为<font color='#FFCC66'>减益免疫</font>，并且魔法抗性提升%spell_reduce%%%。<br><br>驱散类型：弱驱散<br><br><font color='#d000ff'>觉醒强化：</font>牺牲可以对地施放，作用于着陆区域内所有敌人。"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"着陆时强迫区域内敌人攻击哈斯卡%taunt_duration%秒，并提升施法距离。"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note0"										"伤害不受技能增强，技能吸血影响。"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note1"										"每次跳跃只消耗一次自身生命。"

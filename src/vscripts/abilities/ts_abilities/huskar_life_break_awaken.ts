@@ -6,6 +6,7 @@ import {
   registerAbility,
   registerModifier,
 } from '../../utils/dota_ts_adapter';
+import { applyAwakenMagicImmunity } from './shared/awaken-magic-immunity';
 
 const NATIVE = 'huskar_life_break';
 
@@ -50,11 +51,18 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
       .filter((target) => target.GetAbsOrigin().__sub(center).Length2D() <= radius)
       .map((target) => ({ target, damage: target.GetHealth() * damageFraction }));
 
+    // Removing the immunity to pay the cost would let pending stuns through, so offset its resistance.
+    const immunity = hero.FindModifierByName('modifier_black_king_bar_immune');
+    const costTaken =
+      immunity?.GetAbility() === this ? 1 - this.GetSpecialValueFor('spell_reduce') / 100 : 1;
     ApplyDamage({
       attacker: hero,
       victim: hero,
       ability: this,
-      damage: (hero.GetHealth() * this.GetSpecialValueFor('tooltip_health_cost_percent')) / 100,
+      damage:
+        (hero.GetHealth() * this.GetSpecialValueFor('tooltip_health_cost_percent')) /
+        100 /
+        costTaken,
       damage_type: DamageTypes.MAGICAL,
       damage_flags:
         DamageFlag.HPLOSS |
@@ -62,6 +70,7 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
         DamageFlag.NO_SPELL_AMPLIFICATION |
         DamageFlag.NO_SPELL_LIFESTEAL,
     });
+    applyAwakenMagicImmunity(hero, this, this.GetSpecialValueFor('immunity_duration'), false);
 
     hero.EmitSound('Hero_Huskar.Life_Break.Impact');
     const burst = ParticleManager.CreateParticle(
@@ -97,6 +106,29 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
         });
       }
     }
+    // The leap still restricts commands while its modifier is being destroyed.
+    Timers.CreateTimer(FrameTime(), () => this.attackNearest(hits.map((hit) => hit.target)));
+  }
+
+  private attackNearest(targets: CDOTA_BaseNPC[]): void {
+    const hero = this.GetCaster();
+    if (hero.IsNull() || !hero.IsAlive()) return;
+    const origin = hero.GetAbsOrigin();
+    const attackable = targets
+      .filter(
+        (target) =>
+          !target.IsNull() &&
+          target.IsAlive() &&
+          !target.IsAttackImmune() &&
+          hero.CanEntityBeSeenByMyTeam(target),
+      )
+      .map((target) => ({
+        target,
+        isHero: target.IsHero(),
+        distance: target.GetAbsOrigin().__sub(origin).Length2D(),
+      }))
+      .sort((a, b) => (a.isHero === b.isHero ? a.distance - b.distance : a.isHero ? -1 : 1));
+    if (attackable.length > 0) hero.MoveToTargetToAttack(attackable[0].target);
   }
 }
 
@@ -124,6 +156,14 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
       this.Destroy();
       return;
     }
+    const ability = this.GetAbility()!;
+    const flightTime = this.center.__sub(hero.GetAbsOrigin()).Length2D() / this.speed;
+    // Outlasts the flight so an interrupted leap is still protected.
+    applyAwakenMagicImmunity(
+      hero,
+      ability,
+      flightTime + ability.GetSpecialValueFor('immunity_duration'),
+    );
     hero.EmitSound('Hero_Huskar.Life_Break');
   }
 
@@ -133,7 +173,6 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
 
   CheckState(): Partial<Record<ModifierState, boolean>> {
     return {
-      [ModifierState.DEBUFF_IMMUNE]: true,
       [ModifierState.NO_UNIT_COLLISION]: true,
       [ModifierState.COMMAND_RESTRICTED]: true,
       [ModifierState.DISARMED]: true,
@@ -141,12 +180,7 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
   }
 
   DeclareFunctions(): ModifierFunction[] {
-    return [ModifierFunction.MAGICAL_RESISTANCE_BONUS, ModifierFunction.OVERRIDE_ANIMATION];
-  }
-
-  // Keep the leap's resistance separate from any active Black King Bar.
-  GetModifierMagicalResistanceBonus(): number {
-    return this.GetAbility()!.GetSpecialValueFor('immunity_resist');
+    return [ModifierFunction.OVERRIDE_ANIMATION];
   }
 
   GetOverrideAnimation(): GameActivity {
