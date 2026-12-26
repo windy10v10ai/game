@@ -45,7 +45,7 @@ export function RevealOverlay({ mounted, shown, face, onActivate }: RevealOverla
       <Panel className={`checkin-big ${bigClass}`}>
         <Panel className="checkin-big-face" style={{ visibility: back ? 'collapse' : 'visible' }}>
           <Label className="checkin-big-cap" text={cap} />
-          <Image className="checkin-big-icon" src={icon} />
+          <Image className="checkin-big-icon" scaling="stretch-to-fit-preserve-aspect" src={icon} />
           <Label
             className="checkin-big-amount"
             text={amount}

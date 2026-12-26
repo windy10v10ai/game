@@ -129,6 +129,8 @@
 		"check_in_prize_member_short"				"Подписка {days} дн."
 		"check_in_prize_voucher"					"купон на сброс атрибутов"
 		"check_in_prize_voucher_short"			"Купон"
+		"check_in_prize_season"					"{amount} боевых очков"
+		"check_in_prize_season_short"				"{amount} очков"
 		"check_in_tip_season"						"Отметка №{n}: {amount} боевых очков"
 		"check_in_tip_member"						"Отметка №{n}: {amount} очков подписки"
 		"check_in_tip_prize_done"					"Отметка №{n}: получено — {prize}"

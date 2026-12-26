@@ -129,6 +129,8 @@
 		"check_in_prize_member_short"				"{days}天会员"
 		"check_in_prize_voucher"					"洗点券"
 		"check_in_prize_voucher_short"			"洗点券"
+		"check_in_prize_season"					"{amount}勇士积分"
+		"check_in_prize_season_short"				"{amount}积分"
 		"check_in_tip_season"						"第{n}次签到，获得{amount}勇士积分"
 		"check_in_tip_member"						"第{n}次签到，获得{amount}会员积分"
 		"check_in_tip_prize_done"					"第{n}次签到，领取了{prize}"
