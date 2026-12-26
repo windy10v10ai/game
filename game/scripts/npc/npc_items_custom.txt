@@ -3225,6 +3225,12 @@
 					"ModifierName"			"modifier_item_despotic_active"
 					"Duration"				"%active_boost_duration"
 			}
+			// Every cast, not OnCreated: a refresh by another copy must rebind the crit to it.
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_wasp"
+				"Function"		"WaspCritActiveOnCast"
+			}
 			"FireSound"
 			{
 				"EffectName"				"DOTA_Item.Armlet.Activate"
@@ -3269,14 +3275,6 @@
 				"Passive"			"0"
 				"IsHidden"			"0"
 
-				"OnCreated"
-				{
-					"RunScript"
-					{
-						"ScriptFile"	"items/item_wasp"
-						"Function"		"WaspCritActiveOnCreated"
-					}
-				}
 				"OnDestroy"
 				{
 					"RunScript"
@@ -3505,6 +3503,12 @@
 					"ModifierName"			"modifier_item_soul_active"
 					"Duration"				"%active_boost_duration"
 			}
+			// Every cast, not OnCreated: a refresh by another copy must rebind the crit to it.
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_wasp"
+				"Function"		"WaspCritActiveOnCast"
+			}
 			"FireSound"
 			{
 				"EffectName"				"DOTA_Item.Armlet.Activate"
@@ -3557,14 +3561,6 @@
 					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"		"%move_speed"
 				}
 
-				"OnCreated"
-				{
-					"RunScript"
-					{
-						"ScriptFile"	"items/item_wasp"
-						"Function"		"WaspCritActiveOnCreated"
-					}
-				}
 				"OnDestroy"
 				{
 					"RunScript"

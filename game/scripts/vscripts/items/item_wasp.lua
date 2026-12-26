@@ -54,7 +54,7 @@ local function RemoveActiveCrit(caster, source)
     end
 end
 
-function WaspCritActiveOnCreated(keys)
+function WaspCritActiveOnCast(keys)
     if not IsServer() or not keys.caster or not keys.ability then return end
 
     local source = ACTIVE_SOURCE[keys.ability:GetAbilityName()]
