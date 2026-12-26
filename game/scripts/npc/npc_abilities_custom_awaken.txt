@@ -51,7 +51,11 @@
 				"value"								"3 4 5 6"
 				"special_bonus_unique_huskar_4"		"+2"
 			}
-			"radius"						"500"
+			"radius"
+			{
+				"value"								"500"
+				"affected_by_aoe_increase"			"1"
+			}
 			"charge_speed"					"1200"
 			"immunity_duration"				"2"
 			// modifier_black_king_bar_immune 的魔抗
