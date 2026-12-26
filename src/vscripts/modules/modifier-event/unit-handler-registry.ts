@@ -27,8 +27,13 @@ export class UnitHandlerRegistry<TEvent> {
   Dispatch(unit: EntityIndex, event: TEvent): void {
     const handlers = this.byUnit.get(unit);
     if (handlers === undefined) return;
-    for (const handler of handlers.values()) {
-      handler(event);
+    // 处理函数里可能注销或新增登记，边遍历边改会让 Map 迭代器取到空值，先按当前 owner 名单快照逐个查表
+    const owners = Array.from(handlers.keys());
+    for (const owner of owners) {
+      const handler = handlers.get(owner);
+      if (handler !== undefined) {
+        handler(event);
+      }
     }
   }
 

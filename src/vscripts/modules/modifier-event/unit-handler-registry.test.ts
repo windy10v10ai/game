@@ -30,6 +30,34 @@ describe('UnitHandlerRegistry', () => {
     expect(received).toEqual(['lifesteal', 'spell_lifesteal']);
   });
 
+  it('does not call a handler added during dispatch until the next dispatch', () => {
+    const received: string[] = [];
+    registry.Add(unitA, {}, () => {
+      received.push('existing');
+      registry.Add(unitA, {}, () => received.push('added'));
+    });
+
+    registry.Dispatch(unitA, 'hit');
+    expect(received).toEqual(['existing']);
+
+    registry.Dispatch(unitA, 'hit');
+    expect(received).toEqual(['existing', 'existing', 'added']);
+  });
+
+  // JS Map tolerates deletion while iterating, but the transpiled Map iterator reads nil from its live links
+  it('skips a handler unregistered by an earlier handler in the same dispatch', () => {
+    const received: string[] = [];
+    const removed = {};
+    registry.Add(unitA, {}, () => {
+      received.push('first');
+      registry.Remove(unitA, removed);
+    });
+    registry.Add(unitA, removed, () => received.push('removed'));
+
+    expect(() => registry.Dispatch(unitA, 'hit')).not.toThrow();
+    expect(received).toEqual(['first']);
+  });
+
   it('replaces the handler when the same owner registers twice', () => {
     const owner = {};
     const received: string[] = [];
