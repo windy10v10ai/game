@@ -1392,6 +1392,18 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 美杜莎觉醒
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>Split Shot: пробуждение</font>"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_SummaryDescription"						"Split Shot действует всегда и может переключаться на магические стрелы, восстанавливающие ману. С Aghanim's Scepter стрелы периодически обращают вражеских героев в камень."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"Медуза разделяет выстрел на несколько стрел, каждая наносит процент от урона её атаки.<br><br><font color='#d000ff'>Пробуждение:</font> Split Shot действует всегда.<br>Включите способность, чтобы выпускать магические стрелы: атаки наносят <font color='#05CAFF'>магический урон</font>, а каждое попадание стрелы восстанавливает <font color='#FFFFFF'><b>%mana_restore_pct%%%</b></font> максимальной маны."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_scepter_description"						"После изучения Stone Gaze основная стрела при попадании по вражескому герою обращает его в <font color='#2DD5E4'>камень</font> на время окаменения от Stone Gaze, не чаще раза в %stone_cooldown% сек."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note0"									"Магические стрелы дают вампиризм от способностей вместо вампиризма от атак."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note1"									"Усиление способностей на магические стрелы не действует, по постройкам они остаются физическими."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_damage_modifier_tooltip"					"%УРОНА ОТ АТАКИ:"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_arrow_count"								"ДОПОЛНИТЕЛЬНЫЕ ЦЕЛИ:"
+		"DOTA_Tooltip_modifier_medusa_split_shot_awaken_stone_cooldown"		"Перезарядка каменной стрелы"
+		"DOTA_Tooltip_modifier_medusa_split_shot_awaken_stone_cooldown_Description"		"Когда эффект закончится, следующая основная стрела, попавшая по вражескому герою, обратит его в камень."
+
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>Life Break: пробуждение</font>"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"Life Break можно применять на землю: все враги в области приземления получают урон и замедляются."

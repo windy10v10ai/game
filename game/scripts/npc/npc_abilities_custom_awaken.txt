@@ -5,6 +5,37 @@
 	// 英雄专属强化/替换技能，通过抽奖池获得
 	//=================================================================================================================
 
+	// 美杜莎 分裂箭觉醒
+	"medusa_split_shot_awaken"
+	{
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"abilities/ts_abilities/medusa_split_shot_awaken"
+		"AbilityTextureName"			"medusa_split_shot"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_SILENCE | DOTA_ABILITY_BEHAVIOR_IGNORE_INVISIBLE"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
+		"HasScepterUpgrade"				"1"
+		"IsBreakable"					"1"
+		"MaxLevel"						"5"
+		"AbilityValues"
+		{
+			// 分裂比例与目标数仅供说明框显示，实际效果来自隐藏的分裂箭，改分裂箭数值时同步这里
+			"damage_modifier_tooltip"
+			{
+				"value"							"50 60 70 80 90"
+				"special_bonus_unique_medusa_2"	"+10"
+			}
+			"arrow_count"
+			{
+				"value"						"4"
+				"special_bonus_scepter"		"+1"
+			}
+			"magic_damage_pct"				"100"
+			"mana_restore_pct"				"0.2"
+			"stone_cooldown"				"8"
+		}
+	}
+
 	// 哈斯卡 牺牲觉醒
 	"huskar_life_break_awaken"
 	{
