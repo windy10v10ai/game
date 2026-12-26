@@ -14,18 +14,18 @@
 
 GitHub 的 Issue 和 PR 用于代码改动，由要写代码的人来提：
 
-- **小修复**：错别字、文档、翻译、明显的小 BUG，可以直接提交 PR。
-- **打算自己实现的 BUG 修复和新功能**：请先开 [Issue](https://github.com/windy10v10ai/game/issues/new/choose)，说明遇到的问题和你打算怎么改代码，等维护者同意后再动手。功能类改动原则上由维护者自己实现，没有事先达成一致就提交的功能 PR 可能会被关闭，免得你白做。合并前维护者可能会调整或精简方案，让它和项目里其他内容保持一致，你的署名会保留。
+- **BUG 修复和新功能**：可以直接提交 PR，不用先开 Issue。请在 PR 里写明背景和目标：想解决什么问题，做完后玩家会看到什么变化，涉及数值的写出具体数字和理由。
+- **小修复**：错别字、文档、翻译这类改动，在 PR 里用一句话说明就行。
+- **改动较大，或者不确定方向合不合适**：可以先开 [Issue](https://github.com/windy10v10ai/game/issues/new/choose) 聊聊，免得白做。
 - **只是想法，或者不打算自己写**：请用[反馈页面](https://windy10v10ai.com/feedback)，维护者会看并决定。
 - **打算自己做，但怎么实现还很模糊**：在 Claude Code 里用 `/issue-spec` 把想法谈清楚，用法见 [AI 开发流程](../docs/ai-workflow_ZH.md)。
 
-玩法改动包括新英雄、技能、物品、游戏模式，以及任何平衡性和数值调整。
+维护者会以你的 PR 为基础，直接调整或精简后合并，让它和项目里其他内容保持一致，你的署名会保留。不适合这个项目的改动可能不会合并。
 
 ## 提交 PR 之前
 
-1. 先搜索[已有的 Issue](https://github.com/windy10v10ai/game/issues)。
-2. 打算自己实现的 BUG 修复或功能：开一个 Issue，等维护者同意后再动手。
-3. 小修复不需要 Issue，在 PR 里说明改了什么、为什么改。
+1. 先搜索已有的 [Issue](https://github.com/windy10v10ai/game/issues) 和 [PR](https://github.com/windy10v10ai/game/pulls)，看看有没有人在做。
+2. 在 PR 里写明背景和目标。
 
 ## 沟通
 
@@ -42,12 +42,12 @@ GitHub 的 Issue 和 PR 用于代码改动，由要写代码的人来提：
 从最新的 `develop` 切分支。分支命名规则：
 
 - 为某个 Issue 开发：`feature/{issue 编号}-{简短英文描述}`
-- 没有 Issue 的小修复：`fix/{简短英文描述}`、`docs/{简短英文描述}`、`chore/{简短英文描述}`
+- 没有 Issue：`feature/{简短英文描述}`、`fix/{简短英文描述}`、`docs/{简短英文描述}`、`chore/{简短英文描述}`
 
 ### Pull Requests
 
 - 创建 PR，从你的分支到 `develop` 分支，并按模板填写。
-- 用 `Fixes #{issue 编号}` 关联 Issue。
+- 有对应的 Issue 时，用 `Fixes #{issue 编号}` 关联。
 - 改了界面，请附截图。
 - 写明测试了什么、没测什么。没勾选的项没关系，没验证却声称通过不行。
 - 推送前运行 `npm run lint`、`npm run test`、`npm run prettier-check`。

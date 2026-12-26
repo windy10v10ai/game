@@ -2,12 +2,20 @@
 
 - Fixes #9999
 
-<!-- 小修复没有 Issue 就删掉本段。功能和玩法改动请先开 Issue，等维护者同意后再提交。 -->
+<!-- 没有 Issue 就删掉本段。If there is no issue, delete this section. -->
+
+## 背景 / Background
+
+<!-- 想解决什么问题，为什么要改。What problem this solves and why. -->
+
+## 目标 / Goal
+
+<!-- 做完后玩家会看到什么变化，数值改动写出具体数字和理由。What players will notice, with exact numbers and reasons for balance changes. -->
 
 ## Checklist
 
 - [ ] I have tested the changes works well.
-- [ ] 功能和玩法改动：已有 Issue 且维护者已同意（小修复不适用）
+- [ ] 已写明背景和目标，数值改动写了具体数字和理由
 - [ ] 没有提交密钥、Token 或个人信息
 
 ## Release Note

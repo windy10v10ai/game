@@ -14,18 +14,18 @@ You don't need to know anything about the code, and you don't need a GitHub acco
 
 GitHub issues and pull requests are for code changes, made by the person who will write the code:
 
-- **Small fixes**: typos, documentation, translations and obvious small bug fixes can go straight to a pull request.
-- **Bug fixes and features you plan to implement yourself**: open an [issue](https://github.com/windy10v10ai/game/issues/new/choose) first. Explain the problem and how you would change the code, then wait for the maintainer to agree before you start. By default the maintainer implements features, so a feature pull request without prior agreement may be closed. This saves you from building something that doesn't fit the project. Before merging, the maintainer may adjust or trim your design so it stays consistent with the rest of the project. You keep the credit.
+- **Bug fixes and features**: open a pull request directly. You don't need an issue first. Give the background and goal in the pull request: what problem you want to solve and what players will notice when it is done. For numeric changes, include the exact numbers and your reasons.
+- **Small fixes**: for typos, documentation and translations, one sentence in the pull request is enough.
+- **Large changes, or not sure the direction fits**: you can open an [issue](https://github.com/windy10v10ai/game/issues/new/choose) to talk it over first, so you don't build something for nothing.
 - **Only an idea, or you are not going to write it**: use the [feedback page](https://windy10v10ai.com/feedback) instead. The maintainer reads it and decides.
 - **Going to build it, but the approach is still vague**: use `/issue-spec` in Claude Code to work it out; see the [AI development workflow](../docs/ai-workflow.md).
 
-Gameplay changes include new heroes, abilities, items and game modes, and any balance or numeric change.
+The maintainer builds on your pull request, adjusting or trimming it directly before merging so it stays consistent with the rest of the project. You keep the credit. Changes that don't fit the project may not be merged.
 
 ## Before you open a pull request
 
-1. Search the [existing issues](https://github.com/windy10v10ai/game/issues) first.
-2. For a bug fix or feature you will implement, open an issue and wait for the maintainer to agree.
-3. Small fixes don't need an issue. Say what you changed and why in the pull request.
+1. Search the existing [issues](https://github.com/windy10v10ai/game/issues) and [pull requests](https://github.com/windy10v10ai/game/pulls) to see whether someone is already working on it.
+2. Give the background and goal in the pull request.
 
 ## Communication
 
@@ -42,12 +42,12 @@ There are two ways to contribute code:
 Branch from the latest `develop`. Branch name rule:
 
 - Work for an issue: `feature/{issue number}-{short-summary}`
-- Small fixes without an issue: `fix/{short-summary}`, `docs/{short-summary}`, `chore/{short-summary}`
+- Without an issue: `feature/{short-summary}`, `fix/{short-summary}`, `docs/{short-summary}`, `chore/{short-summary}`
 
 ### Pull Requests
 
 - Create the pull request from your branch to `develop` and fill in the template.
-- Link the issue with `Fixes #{issue number}`.
+- If there is an issue for it, link it with `Fixes #{issue number}`.
 - For interface changes, attach a screenshot.
 - Say what you tested and what you did not. Unchecked items are fine, unverified claims are not.
 - Before pushing, run `npm run lint`, `npm run test` and `npm run prettier-check`.
