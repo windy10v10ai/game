@@ -41,7 +41,7 @@ export function CheckInCell({ cell, concealed, onToday }: CheckInCellProps) {
     >
       <Label className="checkin-cell-num" text={String(cell.n)} style={vis(kind === 'empty')} />
       <Panel className="checkin-cell-main" style={vis(kind !== 'empty' && kind !== 'today')}>
-        <Image className="checkin-cell-icon" src={icon} />
+        <Image className="checkin-cell-icon" scaling="stretch-to-fit-preserve-aspect" src={icon} />
         <Label
           className="checkin-cell-amount"
           text={String(cell.amount ?? '')}
