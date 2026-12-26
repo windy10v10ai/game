@@ -26,7 +26,6 @@ export class MedusaSplitShotAwaken extends BaseAbility {
     const splitShot = this.GetCaster().FindAbilityByName(SPLIT_SHOT);
     if (!splitShot) return;
     splitShot.SetLevel(this.GetLevel());
-    // An unlearned Split Shot stays off, as it would without the awakening
     if (this.GetLevel() > 0 && !splitShot.GetToggleState()) splitShot.ToggleAbility();
   }
 
@@ -67,14 +66,14 @@ export class modifier_medusa_split_shot_awaken extends BaseModifier {
     if (!ability) return 0;
 
     const target = event.target;
-    // Six Paths converts the same hit, so it takes over while active
-    const magical =
-      ability.GetToggleState() &&
-      !target.IsBuilding() &&
-      !target.IsOther() &&
-      !parent.HasModifier('modifier_item_six_paths_reincarnation_gun_active');
-    if (magical) {
+    const isMagicArrow = ability.GetToggleState() && !target.IsBuilding() && !target.IsOther();
+    if (isMagicArrow) {
       parent.GiveMana((parent.GetMaxMana() * ability.GetSpecialValueFor('mana_restore_pct')) / 100);
+    }
+    // Six Paths converts the same hit, so it decides the damage type while active
+    const converts =
+      isMagicArrow && !parent.HasModifier('modifier_item_six_paths_reincarnation_gun_active');
+    if (converts) {
       ApplyDamage({
         victim: target,
         attacker: parent,
@@ -85,7 +84,7 @@ export class modifier_medusa_split_shot_awaken extends BaseModifier {
       });
     }
     if (!event.inflictor) this.tryPetrify(target);
-    return magical ? -100 : 0;
+    return converts ? -100 : 0;
   }
 
   private tryPetrify(target: CDOTA_BaseNPC): void {
@@ -107,12 +106,17 @@ export class modifier_medusa_split_shot_awaken extends BaseModifier {
   }
 }
 
-/** Internal cooldown of the petrifying arrow, kept off the toggle so it stays usable */
+// Kept off the toggle's own cooldown so arrows can still be switched while it runs
 @registerModifier('abilities/ts_abilities/medusa_split_shot_awaken')
 // eslint-disable-next-line @typescript-eslint/naming-convention
 export class modifier_medusa_split_shot_awaken_stone_cooldown extends BaseModifier {
   IsDebuff(): boolean {
     return true;
+  }
+
+  // Otherwise a buyback would ready the next petrify early
+  RemoveOnDeath(): boolean {
+    return false;
   }
 
   IsPurgable(): boolean {

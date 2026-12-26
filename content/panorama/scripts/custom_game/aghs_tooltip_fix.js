@@ -77,11 +77,13 @@
 
   // 提示面板只给了本地化后的技能名，靠它在当前选中单位的技能里反查
   function findHoveredAbility(unit, title) {
+    // 英文、俄文客户端的提示标题是全大写
+    var upperTitle = title.toUpperCase();
     for (var i = 0; i < MAX_ABILITY_SLOTS; i++) {
       var ability = Entities.GetAbility(unit, i);
       if (ability === -1) continue;
       var name = Abilities.GetAbilityName(ability);
-      if (plainText($.Localize('#DOTA_Tooltip_ability_' + name)) === title)
+      if (plainText($.Localize('#DOTA_Tooltip_ability_' + name)).toUpperCase() === upperTitle)
         return { entity: ability, name: name };
     }
     return null;
