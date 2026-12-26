@@ -50,7 +50,10 @@ describe('GoldFilter', () => {
     const CREEP_KILL_XP = 2;
     const HERO_KILL_GOLD = 12;
 
+    let currentGameTime = 600;
+
     function setup(team: DotaTeam, multiplayer: boolean, kills: number, teamKills: number): void {
+      currentGameTime = 600;
       global.ModifyXpReason = { HERO_KILL: HERO_KILL_XP, CREEP_KILL: CREEP_KILL_XP };
       global.ModifyGoldReason = { HERO_KILL: HERO_KILL_GOLD };
       global.PlayerResource = {
@@ -60,6 +63,7 @@ describe('GoldFilter', () => {
         GetPlayerCountForTeam: () => 3,
       };
       global.GameRules.GetDOTATime = () => 600;
+      global.GameRules.GetGameTime = () => currentGameTime;
       global.GameRules.Option = { radiantGoldXpMultiplier: 1, direGoldXpMultiplier: 1 };
       jest.spyOn(PlayerHelper, 'IsHumanPlayerByPlayerId').mockReturnValue(true);
       jest.spyOn(PlayerHelper, 'IsGoodTeamPlayer').mockReturnValue(team === RADIANT);
@@ -111,6 +115,42 @@ describe('GoldFilter', () => {
       (goldFilter as unknown as { filterGold(a: typeof args): boolean }).filterGold(args);
       expect(goldFilter.getHeroKillGold(0 as PlayerID, 200)).toBe(150);
       expect(args.gold).toBe(150);
+    });
+
+    it('records and sums HERO_KILL payouts per tick with lazy TTL cleanup', () => {
+      setup(RADIANT, true, 0, 0);
+      const callFilterGold = (playerId: PlayerID, gold: number) => {
+        const args = { gold, player_id_const: playerId, reason_const: HERO_KILL_GOLD, reliable: 1 };
+        (goldFilter as unknown as { filterGold(a: typeof args): boolean }).filterGold(args);
+        return args.gold;
+      };
+
+      currentGameTime = 10;
+      const first = callFilterGold(0 as PlayerID, 200);
+      const second = callFilterGold(0 as PlayerID, 150);
+      expect(goldFilter.getHeroKillGoldMap(10)?.get(0 as PlayerID)).toBe(first + second);
+
+      currentGameTime = 10.033;
+      const nextTick = callFilterGold(1 as PlayerID, 100);
+      expect(goldFilter.getHeroKillGoldMap(10)?.get(0 as PlayerID)).toBe(first + second);
+      expect(goldFilter.getHeroKillGoldMap(10.033)?.get(1 as PlayerID)).toBe(nextTick);
+
+      currentGameTime = 12;
+      callFilterGold(0 as PlayerID, 50);
+      expect(goldFilter.getHeroKillGoldMap(10)).toBeUndefined();
+      expect(goldFilter.getHeroKillGoldMap(10.033)).toBeUndefined();
+      expect(goldFilter.getHeroKillGoldMap(12)?.get(0 as PlayerID)).toBe(50);
+    });
+  });
+
+  describe('computeFallbackAssistGold', () => {
+    it.each([
+      [1819, 1273],
+      [0, 0],
+      [-100, 0],
+      [Number.NaN, 0],
+    ])('killerGold %p gives %i', (killerGold, expected) => {
+      expect(GoldXPFilter.computeFallbackAssistGold(killerGold)).toBe(expected);
     });
   });
 

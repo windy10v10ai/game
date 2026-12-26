@@ -5,12 +5,19 @@ import { farmRewardBonus } from './comeback-reward';
 
 @reloadable
 export class GoldXPFilter {
+  public static readonly ASSIST_FALLBACK_RATE = 0.7;
+  private static readonly HERO_KILL_LEDGER_TTL_SECONDS = 1.0;
+
   private readonly REDUCE_RATE_3_MIN = 0.5;
   private readonly REDUCE_RATE_6_MIN = 0.7;
   private readonly REDUCE_RATE_HERO_KILL = 0.4;
   private readonly KILL_SHARE_MIN_TEAM_KILLS = 10;
   // 多人局强势玩家的领先在开局就形成，要更早介入
   private readonly KILL_SHARE_MIN_TEAM_KILLS_MULTIPLAYER = 5;
+
+  // Record HERO_KILL gold payouts per game tick to avoid double-paying real assists
+  // and to share 70% of the killer's filtered reward with teammates who received none.
+  private heroKillLedger = new Map<number, Map<PlayerID, number>>();
 
   constructor() {
     GameRules.GetGameModeEntity().SetModifyGoldFilter((args) => this.filterGold(args), this);
@@ -53,7 +60,9 @@ export class GoldXPFilter {
     }
 
     if (reason === ModifyGoldReason.HERO_KILL) {
-      args.gold = this.getHeroKillGold(playerID, gold);
+      const paid = this.getHeroKillGold(playerID, gold);
+      args.gold = paid;
+      this.recordHeroKillGold(playerID, paid);
       return true;
     }
 
@@ -78,6 +87,35 @@ export class GoldXPFilter {
   getHeroKillGold(playerID: PlayerID, gold: number): number {
     const mul = this.filterHeroKillGoldByMultiplier(this.getPlayerGoldXpMultiplier(playerID));
     return Math.floor(this.filterHeroKillGold(gold) * this.rewardFilterByKill(playerID) * mul);
+  }
+
+  private recordHeroKillGold(playerID: PlayerID, gold: number): void {
+    const now = GameRules.GetGameTime();
+    for (const [tick] of this.heroKillLedger) {
+      if (now - tick > GoldXPFilter.HERO_KILL_LEDGER_TTL_SECONDS) {
+        this.heroKillLedger.delete(tick);
+      }
+    }
+    let tickMap = this.heroKillLedger.get(now);
+    if (!tickMap) {
+      tickMap = new Map<PlayerID, number>();
+      this.heroKillLedger.set(now, tickMap);
+    }
+    tickMap.set(playerID, (tickMap.get(playerID) ?? 0) + gold);
+  }
+
+  public getHeroKillGoldMap(tickTime: number): ReadonlyMap<PlayerID, number> | undefined {
+    return this.heroKillLedger.get(tickTime);
+  }
+
+  public static computeFallbackAssistGold(
+    killerGold: number,
+    rate = GoldXPFilter.ASSIST_FALLBACK_RATE,
+  ): number {
+    if (!(killerGold > 0)) {
+      return 0;
+    }
+    return Math.floor(killerGold * rate);
   }
 
   filterHeroKillGold(gold: number): number {

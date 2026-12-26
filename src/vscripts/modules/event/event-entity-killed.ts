@@ -2,6 +2,7 @@ import { Player } from '../../api/player';
 import { PlayerHelper } from '../helper/player-helper';
 import { GameEnd } from './game-end/game-end';
 import { ItemLotteryPool } from '../lottery/item/item-lottery-helper';
+import { GoldXPFilter } from '../filter/gold-xp-filter';
 import { teamKillGold } from '../filter/team-kill-gold';
 
 // 全局游戏状态 - 记录塔摧毁情况
@@ -199,7 +200,11 @@ export class EventEntityKilled {
     });
   }
 
-  /** 天辉玩家击杀夜魇英雄时，给其余天辉玩家发保底金币。 */
+  // Deduplicate simultaneous kills by the same killer on the same tick so
+  // teammates receive 70% of the aggregated tick payout once instead of N times.
+  private fallbackAssistHandled = new Map<number, Set<PlayerID>>();
+
+  /** 天辉玩家击杀夜魇英雄时，给未拿到原生击杀/助攻金币的其余天辉玩家发放70%助攻补偿（或保底金币）。 */
   private rewardTeamKillGold(hero: CDOTA_BaseNPC_Hero, attackerIndex?: EntityIndex): void {
     if (!attackerIndex) {
       return;
@@ -217,19 +222,49 @@ export class EventEntityKilled {
       return;
     }
 
-    const baseGold = teamKillGold(hero.GetLevel(), PlayerHelper.IsMultiplayerGame());
-    PlayerHelper.ForEachPlayer((playerId) => {
-      if (playerId === killerId || !PlayerHelper.IsGoodTeamPlayer(playerId)) {
+    const killTickTime = GameRules.GetGameTime();
+    const fallbackBaseGold = teamKillGold(hero.GetLevel(), PlayerHelper.IsMultiplayerGame());
+    Timers.CreateTimer(FrameTime(), () => {
+      for (const [tick] of this.fallbackAssistHandled) {
+        if (killTickTime - tick > 1.0) {
+          this.fallbackAssistHandled.delete(tick);
+        }
+      }
+      let handledKillers = this.fallbackAssistHandled.get(killTickTime);
+      if (handledKillers?.has(killerId)) {
         return;
       }
-      const teammate = PlayerResource.GetSelectedHeroEntity(playerId);
-      if (!teammate) {
-        return;
+      if (!handledKillers) {
+        handledKillers = new Set<PlayerID>();
+        this.fallbackAssistHandled.set(killTickTime, handledKillers);
       }
-      // 到账值已算完所有倍率，飘字用同一个数；UNSPECIFIED 不再经过金币过滤器
-      const gold = GameRules.GoldXPFilter.getHeroKillGold(playerId, baseGold);
-      teammate.ModifyGold(gold, true, ModifyGoldReason.UNSPECIFIED);
-      SendOverheadEventMessage(undefined, OverheadAlert.GOLD, teammate, gold, undefined);
+      handledKillers.add(killerId);
+
+      const killMap = GameRules.GoldXPFilter.getHeroKillGoldMap(killTickTime);
+      const killerGold = killMap?.get(killerId) ?? 0;
+
+      PlayerHelper.ForEachPlayer((playerId) => {
+        if (playerId === killerId || !PlayerHelper.IsGoodTeamPlayer(playerId)) {
+          return;
+        }
+        if ((killMap?.get(playerId) ?? 0) > 0) {
+          return;
+        }
+        const teammate = PlayerResource.GetSelectedHeroEntity(playerId);
+        if (!teammate) {
+          return;
+        }
+        // 到账值已算完所有倍率，飘字用同一个数；UNSPECIFIED 不再经过金币过滤器
+        const gold =
+          killerGold > 0
+            ? GoldXPFilter.computeFallbackAssistGold(killerGold, GoldXPFilter.ASSIST_FALLBACK_RATE)
+            : GameRules.GoldXPFilter.getHeroKillGold(playerId, fallbackBaseGold);
+        if (gold <= 0) {
+          return;
+        }
+        teammate.ModifyGold(gold, true, ModifyGoldReason.UNSPECIFIED);
+        SendOverheadEventMessage(undefined, OverheadAlert.GOLD, teammate, gold, undefined);
+      });
     });
   }
 
