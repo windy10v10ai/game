@@ -8,7 +8,10 @@ body:
         **如果你是玩家，只是想报告问题，请到[反馈页面](https://windy10v10ai.com/feedback)，不需要懂代码。** 这里只给打算自己写代码修复的人。
         If you are a player who just wants to report a problem, please use the [feedback page](https://windy10v10ai.com/feedback). This form is for people who will write the fix themselves.
 
-        请先搜索[已有的 Issue](https://github.com/windy10v10ai/game/issues)，并等维护者回复同意后再动手。请不要贴密钥、Token 或个人信息。
+        也可以不开 Issue，直接提交 PR，在 PR 里写明背景和目标。
+        You can also skip the issue and open a pull request directly. Give the background and goal there.
+
+        请先搜索[已有的 Issue](https://github.com/windy10v10ai/game/issues)。请不要贴密钥、Token 或个人信息。
   - type: textarea
     id: what
     attributes:
@@ -40,7 +43,7 @@ body:
     attributes:
       label: 提交前确认 / Before you submit
       options:
-        - label: 我打算自己实现，并会等维护者同意后再动手 / I will implement it myself and wait for the maintainer to agree first
+        - label: 我打算自己实现 / I will implement it myself
           required: true
         - label: 我搜索过已有的 Issue，没有重复 / I searched existing issues and found no duplicate
           required: true
