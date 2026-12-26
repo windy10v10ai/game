@@ -119,7 +119,8 @@ function modifier_item_dracula_mask:OnAttackerDamage(params)
     if params.inflictor and params.damage_type ~= DAMAGE_TYPE_PURE then
         -- 排除反弹伤害和HP移除
         if bit.band(params.damage_flags, DOTA_DAMAGE_FLAG_REFLECTION) == 0 and
-            bit.band(params.damage_flags, DOTA_DAMAGE_FLAG_HPLOSS) == 0 then
+            bit.band(params.damage_flags, DOTA_DAMAGE_FLAG_HPLOSS) == 0 and
+            bit.band(params.damage_flags, DOTA_DAMAGE_FLAG_NO_SPELL_LIFESTEAL) == 0 then
             local spell_heal = params.damage * (self.spell_lifesteal or 25) / 100
 
             -- 非英雄目标降低吸血效果
@@ -214,7 +215,8 @@ function modifier_item_dracula_mask_active:OnAttackerDamage(params)
     -- 主动期间法术吸血
     if params.inflictor and params.damage_type ~= DAMAGE_TYPE_PURE then
         if bit.band(params.damage_flags, DOTA_DAMAGE_FLAG_REFLECTION) == 0 and
-            bit.band(params.damage_flags, DOTA_DAMAGE_FLAG_HPLOSS) == 0 then
+            bit.band(params.damage_flags, DOTA_DAMAGE_FLAG_HPLOSS) == 0 and
+            bit.band(params.damage_flags, DOTA_DAMAGE_FLAG_NO_SPELL_LIFESTEAL) == 0 then
             local spell_heal = params.damage * (self.spell_lifesteal_active or 100) / 100
 
             if not params.unit:IsHero() then
