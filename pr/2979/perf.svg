@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1240" width="1400" height="1240" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect width="1400" height="1240" fill="#fcfcfb"/>
+<text x="40.0" y="52.0" font-size="30" font-weight="700" fill="#0b0b0b" text-anchor="start">黄金暴击改为实时判定后，服务器每帧多花的时间</text>
+<text x="40.0" y="86.0" font-size="18" font-weight="400" fill="#52514e" text-anchor="start">数值是相对同一局基线多花的毫秒数，20 个英雄同时带这件装备，越短越好</text>
+<text x="40.0" y="136.0" font-size="24" font-weight="700" fill="#0b0b0b" text-anchor="start">普攻</text>
+<text x="40.0" y="172.0" font-size="20" font-weight="700" fill="#52514e" text-anchor="start">比现状多 0.83 毫秒，变慢了，但低于 1.0 毫秒的门槛</text>
+<rect x="402.0" y="186" width="256.0" height="232" fill="#b4b2a9" fill-opacity="0.25"/>
+<text x="530.0" y="464.0" font-size="14" font-weight="400" fill="#52514e" text-anchor="middle">灰带 = 测量误差范围 ±0.4，带内读作约等于 0</text>
+<line x1="370.0" y1="186" x2="370.0" y2="418" stroke="#e1e0d9"/>
+<text x="370.0" y="442.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.5</text>
+<line x1="530.0" y1="186" x2="530.0" y2="418" stroke="#e1e0d9"/>
+<text x="530.0" y="442.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">0.0</text>
+<line x1="690.0" y1="186" x2="690.0" y2="418" stroke="#e1e0d9"/>
+<text x="690.0" y="442.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.5</text>
+<line x1="850.0" y1="186" x2="850.0" y2="418" stroke="#e1e0d9"/>
+<text x="850.0" y="442.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.0</text>
+<line x1="1010.0" y1="186" x2="1010.0" y2="418" stroke="#e1e0d9"/>
+<text x="1010.0" y="442.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.5</text>
+<line x1="1170.0" y1="186" x2="1170.0" y2="418" stroke="#e1e0d9"/>
+<text x="1170.0" y="442.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.0</text>
+<line x1="1330.0" y1="186" x2="1330.0" y2="418" stroke="#e1e0d9"/>
+<text x="1330.0" y="442.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.5</text>
+<line x1="530.0" y1="186" x2="530.0" y2="418" stroke="#898781" stroke-width="2"/>
+<text x="356.0" y="217.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">现状（改前）</text>
+<rect x="530.0" y="194" width="35.2" height="34" rx="4" fill="#eb6834"/>
+<text x="573.2" y="218.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.11</text>
+<text x="356.0" y="273.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">实时判定（改后）</text>
+<rect x="530.0" y="250" width="300.8" height="34" rx="4" fill="#2a78d6"/>
+<text x="838.8" y="274.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.94</text>
+<text x="356.0" y="329.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">改后并开启主动</text>
+<rect x="530.0" y="306" width="646.4" height="34" rx="4" fill="#2a78d6"/>
+<text x="1184.4" y="330.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+2.02</text>
+<text x="356.0" y="385.0" font-size="17" font-weight="400" fill="#0b0b0b" text-anchor="end">原版大炮（参照）</text>
+<rect x="530.0" y="362" width="150.4" height="34" rx="4" fill="#b4b2a9"/>
+<text x="688.4" y="386.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.47</text>
+<text x="40.0" y="496.0" font-size="24" font-weight="700" fill="#0b0b0b" text-anchor="start">分裂箭</text>
+<text x="40.0" y="532.0" font-size="20" font-weight="700" fill="#52514e" text-anchor="start">比现状多 0.33 毫秒，基本持平</text>
+<rect x="434.0" y="546" width="192.0" height="176" fill="#b4b2a9" fill-opacity="0.25"/>
+<text x="530.0" y="768.0" font-size="14" font-weight="400" fill="#52514e" text-anchor="middle">灰带 = 测量误差范围 ±0.3，带内读作约等于 0</text>
+<line x1="370.0" y1="546" x2="370.0" y2="722" stroke="#e1e0d9"/>
+<text x="370.0" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.5</text>
+<line x1="530.0" y1="546" x2="530.0" y2="722" stroke="#e1e0d9"/>
+<text x="530.0" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">0.0</text>
+<line x1="690.0" y1="546" x2="690.0" y2="722" stroke="#e1e0d9"/>
+<text x="690.0" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.5</text>
+<line x1="850.0" y1="546" x2="850.0" y2="722" stroke="#e1e0d9"/>
+<text x="850.0" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.0</text>
+<line x1="1010.0" y1="546" x2="1010.0" y2="722" stroke="#e1e0d9"/>
+<text x="1010.0" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.5</text>
+<line x1="1170.0" y1="546" x2="1170.0" y2="722" stroke="#e1e0d9"/>
+<text x="1170.0" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.0</text>
+<line x1="1330.0" y1="546" x2="1330.0" y2="722" stroke="#e1e0d9"/>
+<text x="1330.0" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.5</text>
+<line x1="530.0" y1="546" x2="530.0" y2="722" stroke="#898781" stroke-width="2"/>
+<text x="356.0" y="577.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">现状（改前）</text>
+<rect x="530.0" y="554" width="3.0" height="34" rx="4" fill="#eb6834"/>
+<text x="541.0" y="578.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">0.00</text>
+<text x="356.0" y="633.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">实时判定（改后）</text>
+<rect x="530.0" y="610" width="105.6" height="34" rx="4" fill="#2a78d6"/>
+<text x="643.6" y="634.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.33</text>
+<text x="356.0" y="689.0" font-size="17" font-weight="400" fill="#0b0b0b" text-anchor="end">原版大炮（参照）</text>
+<rect x="530.0" y="666" width="38.4" height="34" rx="4" fill="#b4b2a9"/>
+<text x="576.4" y="690.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.12</text>
+<text x="40.0" y="856.0" font-size="24" font-weight="700" fill="#0b0b0b" text-anchor="start">无影拳</text>
+<text x="40.0" y="892.0" font-size="20" font-weight="700" fill="#52514e" text-anchor="start">比现状多 0.71 毫秒，变慢了，但低于 1.0 毫秒的门槛</text>
+<rect x="402.0" y="906" width="256.0" height="176" fill="#b4b2a9" fill-opacity="0.25"/>
+<text x="530.0" y="1128.0" font-size="14" font-weight="400" fill="#52514e" text-anchor="middle">灰带 = 测量误差范围 ±0.4，带内读作约等于 0</text>
+<line x1="370.0" y1="906" x2="370.0" y2="1082" stroke="#e1e0d9"/>
+<text x="370.0" y="1106.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.5</text>
+<line x1="530.0" y1="906" x2="530.0" y2="1082" stroke="#e1e0d9"/>
+<text x="530.0" y="1106.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">0.0</text>
+<line x1="690.0" y1="906" x2="690.0" y2="1082" stroke="#e1e0d9"/>
+<text x="690.0" y="1106.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.5</text>
+<line x1="850.0" y1="906" x2="850.0" y2="1082" stroke="#e1e0d9"/>
+<text x="850.0" y="1106.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.0</text>
+<line x1="1010.0" y1="906" x2="1010.0" y2="1082" stroke="#e1e0d9"/>
+<text x="1010.0" y="1106.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+1.5</text>
+<line x1="1170.0" y1="906" x2="1170.0" y2="1082" stroke="#e1e0d9"/>
+<text x="1170.0" y="1106.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.0</text>
+<line x1="1330.0" y1="906" x2="1330.0" y2="1082" stroke="#e1e0d9"/>
+<text x="1330.0" y="1106.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+2.5</text>
+<line x1="530.0" y1="906" x2="530.0" y2="1082" stroke="#898781" stroke-width="2"/>
+<text x="356.0" y="937.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">现状（改前）</text>
+<rect x="530.0" y="914" width="9.6" height="34" rx="4" fill="#eb6834"/>
+<text x="547.6" y="938.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.03</text>
+<text x="356.0" y="993.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">实时判定（改后）</text>
+<rect x="530.0" y="970" width="236.8" height="34" rx="4" fill="#2a78d6"/>
+<text x="774.8" y="994.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.74</text>
+<text x="356.0" y="1049.0" font-size="17" font-weight="400" fill="#0b0b0b" text-anchor="end">原版大炮（参照）</text>
+<rect x="530.0" y="1026" width="144.0" height="34" rx="4" fill="#b4b2a9"/>
+<text x="682.0" y="1050.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.45</text>
+<text x="40.0" y="1218.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="start">一帧上限 33 毫秒。分裂箭场景改用真实普攻。空格对照为 −0.10、+0.03、+0.09 毫秒。方案 A 功能不成立，未测开销。</text>
+</svg>
