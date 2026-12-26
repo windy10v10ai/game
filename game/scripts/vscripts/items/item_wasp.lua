@@ -6,6 +6,12 @@ LinkLuaModifier("modifier_wasp_crit", "modifiers/global/modifier_wasp_crit", LUA
 local PASSIVE_KEY = "waspCritPassive"
 local ACTIVE_KEY = "waspCritActive"
 
+-- The data-driven active buff of each item; the crit must not outlive it.
+local ACTIVE_SOURCE = {
+    item_wasp_despotic = "modifier_item_despotic_active",
+    item_wasp_golden = "modifier_item_soul_active",
+}
+
 local function AddCritModifier(keys, key, params)
     if not IsServer() then return end
 
@@ -40,7 +46,9 @@ function WaspCritPassiveOnDestroy(keys)
 end
 
 function WaspCritActiveOnCreated(keys)
+    if not keys.ability then return end
     AddCritModifier(keys, ACTIVE_KEY, {
+        source_modifier = ACTIVE_SOURCE[keys.ability:GetAbilityName()],
         crit_chance_key = "active_crit_chance",
         crit_multiplier_key = "active_crit_multiplier",
     })
