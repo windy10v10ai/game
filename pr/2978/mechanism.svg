@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 660" width="1400" height="660" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect width="1400" height="660" fill="#fcfcfb"/>
+<text x="40" y="52" font-size="30" font-weight="700" fill="#0b0b0b" text-anchor="start">六道轮转：分裂箭副箭也能造成伤害</text>
+
+<text x="40" y="100" font-size="24" font-weight="700" fill="#eb6834" text-anchor="start">修改前</text>
+<rect x="40" y="120" width="210" height="110" rx="12" fill="#f1efe8" stroke="#898781" stroke-width="3"/>
+<text x="145.0" y="168.0" font-size="22" font-weight="700" fill="#0b0b0b" text-anchor="middle">六道轮转</text>
+<text x="145.0" y="198.0" font-size="16" font-weight="400" fill="#52514e" text-anchor="middle">一次攻击命中</text>
+<line x1="250" y1="175" x2="310" y2="175" stroke="#898781" stroke-width="4"/>
+<polygon points="310,175 296,166 296,184" fill="#898781"/>
+<rect x="310" y="120" width="500" height="110" rx="12" fill="#faece7" stroke="#eb6834" stroke-width="3"/>
+<text x="560.0" y="166.0" font-size="21" font-weight="700" fill="#0b0b0b" text-anchor="middle">第 1 步：伤害回调</text>
+<text x="560.0" y="198.0" font-size="16" font-weight="400" fill="#52514e" text-anchor="middle">不是物理伤害就清零这笔攻击伤害</text>
+<line x1="810" y1="175" x2="870" y2="175" stroke="#898781" stroke-width="4"/>
+<polygon points="870,175 856,166 856,184" fill="#898781"/>
+<rect x="870" y="120" width="490" height="110" rx="12" fill="#f1efe8" stroke="#898781" stroke-width="3"/>
+<text x="1115.0" y="166.0" font-size="21" font-weight="700" fill="#0b0b0b" text-anchor="middle">第 2 步：命中落地回调</text>
+<text x="1115.0" y="198.0" font-size="16" font-weight="400" fill="#52514e" text-anchor="middle">再补上魔法或纯粹伤害</text>
+<rect x="310" y="248" width="1050" height="46" rx="10" fill="#fff4ee" stroke="#eb6834" stroke-width="2"/>
+<text x="335" y="278" font-size="17" font-weight="400" fill="#a8431b" text-anchor="start">分裂箭副箭（没有神杖）不触发第 2 步 → 约三分之二的副箭没有伤害</text>
+
+<text x="40" y="350" font-size="24" font-weight="700" fill="#2a78d6" text-anchor="start">修改后</text>
+<rect x="40" y="370" width="210" height="200" rx="12" fill="#f1efe8" stroke="#898781" stroke-width="3"/>
+<text x="145.0" y="464.0" font-size="22" font-weight="700" fill="#0b0b0b" text-anchor="middle">六道轮转</text>
+<text x="145.0" y="494.0" font-size="16" font-weight="400" fill="#52514e" text-anchor="middle">一次攻击命中</text>
+<line x1="250" y1="470" x2="310" y2="470" stroke="#898781" stroke-width="4"/>
+<polygon points="310,470 296,461 296,479" fill="#898781"/>
+<rect x="310" y="370" width="1050" height="200" rx="14" fill="#fafaf9" stroke="#2a78d6" stroke-width="3"/>
+<text x="335" y="404" font-size="20" font-weight="700" fill="#2a78d6" text-anchor="start">同一次伤害回调里完成转换</text>
+<rect x="340" y="425" width="410" height="110" rx="12" fill="#e6f1fb" stroke="#2a78d6" stroke-width="3"/>
+<text x="545.0" y="470.0" font-size="21" font-weight="700" fill="#0b0b0b" text-anchor="middle">随机选出伤害类型</text>
+<text x="545.0" y="502.0" font-size="16" font-weight="400" fill="#52514e" text-anchor="middle">物理 → 原样结算</text>
+<text x="790" y="486" font-size="34" font-weight="700" fill="#2a78d6" text-anchor="middle">或</text>
+<rect x="830" y="425" width="500" height="110" rx="12" fill="#eaf3de" stroke="#3b6d11" stroke-width="3"/>
+<text x="1080.0" y="470.0" font-size="21" font-weight="700" fill="#0b0b0b" text-anchor="middle">魔法 / 纯粹 → 当场造成新伤害</text>
+<text x="1080.0" y="502.0" font-size="16" font-weight="400" fill="#52514e" text-anchor="middle">同时抵掉原伤害；纯粹仍按护甲封顶</text>
+<text x="40" y="618" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">主箭和分裂箭副箭走同一条路，每支只结算一次，有没有神杖都一样。</text>
+</svg>
