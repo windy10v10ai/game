@@ -95,7 +95,13 @@ function HasteMoonBundleOnSpell(keys)
 
 	local function consumeMoon()
 		ConsumeItem(hero, "item_moon_shard_datadriven", function(item)
-			AddStacks(item, hero, hero, "modifier_item_moon_shard_datadriven_consumed", 1, true)
+			local modifier = "modifier_item_moon_shard_datadriven_consumed"
+			local stacksBefore = hero:GetModifierStackCount(modifier, hero)
+			AddStacks(item, hero, hero, modifier, 1, true)
+			-- 层数没涨说明施加失败，保留物品让玩家手动吃
+			if hero:GetModifierStackCount(modifier, hero) <= stacksBefore then
+				return
+			end
 			EmitSoundOnClient("Item.MoonShard.Consume", hero)
 			item:SpendCharge(1)
 		end, function() end)
@@ -104,6 +110,10 @@ function HasteMoonBundleOnSpell(keys)
 		ConsumeItem(hero, "item_wings_of_haste", function(item)
 			if not hero:HasModifier("modifier_item_wings_of_haste_consumed") then
 				item:ApplyDataDrivenModifier(hero, hero, "modifier_item_wings_of_haste_consumed", {})
+			end
+			-- 没挂上说明施加失败，保留物品让玩家手动吃
+			if not hero:HasModifier("modifier_item_wings_of_haste_consumed") then
+				return
 			end
 			hero:EmitSound("Hero_Alchemist.Scepter.Cast")
 			UTIL_RemoveImmediate(item)
