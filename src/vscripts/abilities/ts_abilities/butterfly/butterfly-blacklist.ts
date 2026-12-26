@@ -110,6 +110,7 @@ const EXCLUDED_ABILITY_NAMES: string[] = [
   'rattletrap_hookshot',
   'rattletrap_jetpack',
   'huskar_life_break',
+  'huskar_life_break_awaken',
   'pangolier_swashbuckle',
   'pangolier_gyroshell',
   'techies_suicide',

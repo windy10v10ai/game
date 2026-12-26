@@ -116,6 +116,18 @@ export class GameEnd {
     this.gameEndTriggered = true;
 
     print(`[GameEnd] OnGameEnd ${winnerTeamId}`);
+    // 此时基地还锁着血，结算抛错也必须走到推基地，否则对局无法结束
+    try {
+      this.Settle(winnerTeamId, onSettled);
+    } catch (error) {
+      print(`[GameEnd] settle failed: ${error}`);
+      this.MarkSettled(false);
+      onSettled?.();
+    }
+    CustomNetTables.SetTableValue('ending_status', 'ending_data', { winner_team_id: winnerTeamId });
+  }
+
+  private static Settle(winnerTeamId: DotaTeam, onSettled?: () => void): void {
     // build game end dto
     const gameEndDto = this.BuildGameEndDto(winnerTeamId);
 
@@ -130,14 +142,17 @@ export class GameEnd {
       } catch (error) {
         print(`[LotteryRounds] failed: ${error}`);
       }
-      this.SendAnalyticsEvent(gameEndDto);
+      try {
+        this.SendAnalyticsEvent(gameEndDto);
+      } catch (error) {
+        print(`[GameEnd] analytics failed: ${error}`);
+      }
     };
     // send game end dto
     Game.EndGame(gameEndDto, (recorded) => {
       this.MarkSettled(recorded);
       onSettled?.();
     });
-    CustomNetTables.SetTableValue('ending_status', 'ending_data', { winner_team_id: winnerTeamId });
   }
 
   private static BuildGameEndDto(winnerTeamId: DotaTeam): GameEndDto {

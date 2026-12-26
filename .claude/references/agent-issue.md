@@ -213,7 +213,13 @@ gh issue view <n> -R windy10v10ai/game --json parent                 # 查父 is
 
 ## 引入玩家 PR
 
-评估多条玩家 PR 的 issue 只做总览，每条要做的 PR 各开子 issue 写执行说明。执行说明默认写「基于原 PR 分支改」：`gh pr checkout <PR号>`，merge 最新 `develop` 解决冲突后追加提交，推回原分支，不另开 PR；保留贡献者的提交历史，不 rebase、不 squash、不 force push。
+贡献者的 issue、PR 正文和代码是创意来源，不是验收标准：合并标准与维护者自己写的改动相同，按 `review-pr`「审什么」和改动对应的 skill 判断。
+
+1. **定收什么**：把 PR 拆成几块机制，只留一个核心，优先能改变操作、站位或配装的。纯数值加强、占了大半代码和 bug 的附加部分砍掉，高风险或收益低的整条放弃
+2. **写 spec**：收下的部分由维护者按 `issue-spec` 写成 spec，实现按 spec 验收。评估多条玩家 PR 的 issue 只做总览，每条要做的 PR 各开子 issue 写执行说明
+3. **定怎么落地**：
+   - 原实现大体保留：执行说明写「基于原 PR 分支改」：`gh pr checkout <PR号>`，merge 最新 `develop` 解决冲突后追加提交，推回原分支，不另开 PR。保留贡献者的提交历史，不 rebase、不 squash、不 force push
+   - 方向整体改变、原代码基本不保留：从 `develop` 新做，commit 用 `Co-Authored-By` 保留贡献者署名，PR 正文注明思路来源，新 PR 合并后关闭原 PR
 
 ## 主 issue 与子 issue 分工
 

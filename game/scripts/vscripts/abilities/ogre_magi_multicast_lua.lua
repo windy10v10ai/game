@@ -104,6 +104,7 @@ no_support_abilitys = {
 	spirit_breaker_charge_of_darkness_awaken = 1,
 	rattletrap_hookshot = 1,             -- 发条技师 发射钩爪
 	shredder_timber_chain = 1,           -- 伐木机 伐木锯链
+	huskar_life_break_awaken = 1,
 	huskar_life_break = 1,               -- 哈斯卡 牺牲
 	pangolier_swashbuckle = 1,           -- 石鳞剑士 虚张声势
 	pangolier_gyroshell = 1,             -- 石鳞剑士 地雷滚滚
