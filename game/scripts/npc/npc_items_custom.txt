@@ -2332,7 +2332,7 @@
 			"duration"				"12 11 10 9"
 			"max_level"				"4"
 			"model_scale"			"50"     // Percentage over model scale
-			"spell_reduce"			"100"
+			"spell_reduce"			"70"
 		}
 	}
 
@@ -6927,7 +6927,7 @@
 			"active_duration"				"8"
 			"active_bonus_multiplier_tooltip"	"100"
 			// modifier_black_king_bar_immune 的魔抗
-			"spell_reduce"					"100"
+			"spell_reduce"					"70"
 
 			// 被动属性
 			"passive_bonus_strength"			"80"
