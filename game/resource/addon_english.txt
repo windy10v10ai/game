@@ -129,6 +129,8 @@
 		"check_in_prize_member_short"				"{days}d Member"
 		"check_in_prize_voucher"					"Reset Voucher"
 		"check_in_prize_voucher_short"			"Voucher"
+		"check_in_prize_season"					"{amount} Battle Points"
+		"check_in_prize_season_short"				"{amount} BP"
 		"check_in_tip_season"						"Check-in #{n}: got {amount} Battle Points"
 		"check_in_tip_member"						"Check-in #{n}: got {amount} Member Points"
 		"check_in_tip_prize_done"					"Check-in #{n}: claimed {prize}"
