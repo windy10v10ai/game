@@ -173,3 +173,14 @@ Timers.CreateTimer(duration, () => {
 - 引导点到英雄的距离要大于一帧能走的距离（按当前移速 × `FrameTime()` 留余量），否则高移速时英雄越过引导点会掉头
 - 原版冲刺按自身规则加速，不受 550 移速上限限制，不需要另加「无视移速上限」
 - 鼠标位置由 Panorama 定时发给服务端，只在本地英雄正在冲刺时发
+
+### 进阶 13：普攻转换伤害类型、命中附带效果
+
+在自己身上挂一个 `TOTALDAMAGEOUTGOING_PERCENTAGE` modifier：回调里用 `ApplyDamage` 发出新类型的伤害，返回 `-100` 抵掉原来那笔（参考 `medusa_split_shot_awaken`）。原版技能继续负责弹道、目标数、天赋和神杖，其他系统不用为它加判断，每次命中只多一次回调。
+
+- 回调里 `event.original_damage` 是护甲减免前的值，已含暴击和原技能的伤害比例，不再另乘。`event.damage` 此时是 0。暴击红字照原版显示，不用自己做
+- 用 `damage_category === ATTACK` 认普攻。主箭没有 `inflictor`，分裂箭副箭的 `inflictor` 是 `medusa_split_shot`，按「有 `inflictor` 就跳过」写会漏掉副箭
+- 新伤害写明 `NO_SPELL_AMPLIFICATION`，否则吃到后期几倍的技能增强。转换后触发法术吸血，不再触发物理吸血
+- 金箍棒这类在回调之后才加的附加伤害会一起被抵掉
+- 六道轮转也转换同一笔普攻，它生效期间不要再转换，否则重复造成伤害
+- 开关技能附带的冷却做成自身 modifier（既当判定又当状态栏倒计时），不占开关的技能冷却，否则冷却中切换不了。`RemoveOnDeath()` 返回 `false`，否则买活能提前触发

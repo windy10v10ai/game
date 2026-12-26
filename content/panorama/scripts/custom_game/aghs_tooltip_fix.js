@@ -37,6 +37,7 @@
   $.GetContextPanel().aghsFixInstance = instance;
 
   var tooltipPanel = null;
+  var rebuilt = false;
 
   function localize(token) {
     var text = $.Localize(token);
@@ -77,11 +78,13 @@
 
   // 提示面板只给了本地化后的技能名，靠它在当前选中单位的技能里反查
   function findHoveredAbility(unit, title) {
+    // 英文、俄文客户端的提示标题是全大写
+    var upperTitle = title.toUpperCase();
     for (var i = 0; i < MAX_ABILITY_SLOTS; i++) {
       var ability = Entities.GetAbility(unit, i);
       if (ability === -1) continue;
       var name = Abilities.GetAbilityName(ability);
-      if (plainText($.Localize('#DOTA_Tooltip_ability_' + name)) === title)
+      if (plainText($.Localize('#DOTA_Tooltip_ability_' + name)).toUpperCase() === upperTitle)
         return { entity: ability, name: name };
     }
     return null;
@@ -107,6 +110,7 @@
 
   function buildDescription(desc, kind, text, owned) {
     var cfg = KINDS[kind];
+    rebuilt = true;
     desc.RemoveAndDeleteChildren();
 
     var header = $.CreatePanel('Panel', desc, '');
@@ -159,6 +163,7 @@
     return !!native && !native[abilityName];
   }
 
+  // 补过的技能返回 true
   function patch(tooltip) {
     var unit = Players.GetLocalPlayerPortraitUnit();
     var titleLabel = tooltip.FindChildTraverse('AbilityName');
@@ -167,23 +172,45 @@
     if (!hovered || !isAddedAbility(unit, hovered.name)) return;
     patchKind(tooltip, hovered, 'scepter', Entities.HasScepter(unit));
     patchKind(tooltip, hovered, 'shard', hasShard(unit));
+    return true;
+  }
+
+  // 原生只在弹出时按当时的高度定位，补高后超出屏幕就只上移内容框，箭头仍由原生对准图标
+  function keepOnScreen(tooltip, patched) {
+    var contents = tooltip.FindChildTraverse('Contents');
+    // 减掉已加的外边距就是原生位置，重复计算不会越移越偏
+    var top = contents.GetPositionWithinWindow().y - contents.actualyoffset;
+    var overflow = top + tooltip.actuallayoutheight - Game.GetScreenHeight();
+    // 面板还没排版时读到的是极大值，超过一屏的结果一律不用
+    var fits = overflow > 0 && overflow < Game.GetScreenHeight();
+    var shift = patched && fits ? overflow / contents.actualuiscale_y : 0;
+    // 上下外边距相抵，布局尺寸不变，原生对提示框和箭头的定位不受影响
+    contents.style.marginTop = -shift + 'px';
+    contents.style.marginBottom = shift + 'px';
+    if (!shift) return;
+    contents.GetParent().style.overflow = 'noclip';
+    tooltip.style.overflow = 'noclip';
   }
 
   function poll() {
     if ($.GetContextPanel().aghsFixInstance !== instance) return;
     if (!tooltipPanel) tooltipPanel = root.FindChildTraverse('DOTAAbilityTooltip');
     var tooltip = tooltipPanel;
-    var shown = !!tooltip && tooltip.visible;
-    if (shown) {
+    // 收起后面板仍是 visible，且淡出时不能移动它，只处理正在显示的提示
+    if (tooltip && tooltip.BHasClass('TooltipVisible')) {
       // 原生面板是复用的，冷启动时内容要晚一步才填好，所以每轮都补一次，补过会跳过
       try {
-        patch(tooltip);
+        rebuilt = false;
+        var patched = patch(tooltip);
+        // 刚重建时布局高度还是旧的，下一轮再挪，否则会先落回原位再弹上去
+        if (!rebuilt) keepOnScreen(tooltip, patched);
       } catch (e) {
         // 游戏更新改了原生控件结构时，保持原生提示不报错
         $.Msg('[aghs_tooltip_fix] ' + e);
       }
     }
-    $.Schedule(0.2, poll);
+    // 间隔要短，否则换到别的技能时能看到上一次的偏移
+    $.Schedule(0.03, poll);
   }
   poll();
 })();

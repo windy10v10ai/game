@@ -1392,10 +1392,22 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 美杜莎觉醒
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>Split Shot: пробуждение</font>"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_SummaryDescription"						"Split Shot действует всегда и может переключаться на магические стрелы, восстанавливающие ману. С Aghanim's Scepter основная стрела периодически обращает вражеских героев в камень."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"Герой магически расщепляет свои стрелы, атакуя несколько целей, но при этом нанося меньше урона.<br><br><font color='#d000ff'>Пробуждение:</font> Split Shot действует всегда.<br>Включите, чтобы выпускать магические стрелы, наносящие столько же <font color='#05CAFF'>магического урона</font>. Каждое попадание стрелы восстанавливает <font color='#FFFFFF'><b>%mana_restore_pct%%%</b></font> максимальной маны."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_scepter_description"						"Увеличивает число дополнительных целей. На них также накладываются эффекты атаки.<br><br><font color='#d000ff'>Пробуждение:</font> после изучения Stone Gaze основная стрела обращает вражеского героя в <font color='#2DD5E4'>камень</font> на тот же срок, что и окаменение от Stone Gaze, не чаще раза в %stone_cooldown% сек."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note0"									"На урон магических стрел действует вампиризм от способностей, а вампиризм от атак не действует."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note1"									"Усиление способностей не увеличивает урон магических стрел. Постройкам они по-прежнему наносят физический урон."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_damage_modifier_tooltip"					"%УРОН ОТ АТАКИ:"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_arrow_count"								"ДОПОЛНИТЕЛЬНЫЕ ЦЕЛИ:"
+		"DOTA_Tooltip_modifier_medusa_split_shot_awaken_stone_cooldown"		"Перезарядка каменной стрелы"
+		"DOTA_Tooltip_modifier_medusa_split_shot_awaken_stone_cooldown_Description"		"Когда эффект закончится, следующая основная стрела, попавшая по вражескому герою, обратит его в камень."
+
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>Life Break: пробуждение</font>"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"Life Break можно применять на землю: все враги в области приземления получают урон и замедляются."
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"Хаскар жертвует своим здоровьем, чтобы сокрушить врагов: он прыгает в <font color='#FFFFFF'><b>указанную точку</b></font> и наносит всем врагам в области приземления <font color='#05CAFF'>магический урон</font> в процентах от их текущего здоровья, а также замедляет их передвижение и атаку. Во время прыжка и в течение %immunity_duration% сек. после приземления Хаскар <font color='#FFCC66'>невосприимчив к негативным эффектам</font>, а его сопротивление магии увеличено на %spell_reduce%%%.<br><br>Тип развеивания: простое<br><br><font color='#d000ff'>Пробуждение:</font>Life Break можно применять на землю, способность действует на всех врагов в области приземления."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"Хаскар жертвует своим здоровьем, чтобы сокрушить врагов: он прыгает в <font color='#FFFFFF'><b>указанную точку</b></font> и наносит всем врагам в области приземления <font color='#05CAFF'>магический урон</font> в процентах от их текущего здоровья, а также замедляет их передвижение и атаку. Во время прыжка и в течение %immunity_duration% сек. после приземления Хаскар <font color='#FFCC66'>невосприимчив к негативным эффектам</font>, а его сопротивление магии увеличено на %spell_reduce%%%.<br><br>Тип развеивания: простое<br><br><font color='#d000ff'>Пробуждение:</font> Life Break можно применять на землю, способность действует на всех врагов в области приземления."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"При приземлении заставляет врагов в области атаковать Хаскара в течение %taunt_duration% сек. и увеличивает дальность применения."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note0"										"Урон не усиливается усилением способностей и вампиризмом от способностей."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note1"										"Здоровье Хаскара расходуется только один раз за прыжок."

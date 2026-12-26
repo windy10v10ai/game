@@ -20,6 +20,14 @@ export interface AbilityReplacement {
 }
 
 export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
+  // 美杜莎 觉醒
+  {
+    heroName: 'npc_dota_hero_medusa',
+    targetAbility: 'medusa_split_shot',
+    keepOriginal: true,
+    newAbility: 'medusa_split_shot_awaken',
+    newLevel: 0,
+  },
   // 哈斯卡 觉醒
   {
     heroName: 'npc_dota_hero_huskar',
@@ -342,6 +350,7 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
  * 新觉醒发布时加入，下次发版由 awaken-ability skill 流程确认移出。
  */
 export const FREE_TRIAL_HEROES: string[] = [
+  'npc_dota_hero_medusa', // 美杜莎
   'npc_dota_hero_huskar', // 哈斯卡
   'npc_dota_hero_tidehunter', // 潮汐猎人
   'npc_dota_hero_monkey_king', // 齐天大圣
@@ -351,7 +360,6 @@ export const FREE_TRIAL_HEROES: string[] = [
   'npc_dota_hero_morphling', // 水人
   'npc_dota_hero_juggernaut', // 剑圣
   'npc_dota_hero_abaddon', // 亚巴顿
-  'npc_dota_hero_abyssal_underlord', // 孽主
   'npc_dota_hero_centaur', // 半人马战行者
   'npc_dota_hero_rattletrap', // 发条技师
 ];

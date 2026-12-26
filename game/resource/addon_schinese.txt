@@ -1392,6 +1392,18 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 美杜莎觉醒
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>分裂箭 觉醒</font>"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_SummaryDescription"						"分裂箭始终生效，可切换为回复魔法的魔法箭。神杖下主箭定期石化敌方英雄。"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"美杜莎施展魔法将她的箭分裂成若干支箭矢。分裂箭造成的伤害为正常攻击力的一定百分比。<br><br><font color='#d000ff'>觉醒强化：</font>分裂箭始终生效。<br>开启后改射魔法箭，造成等量<font color='#05CAFF'>魔法伤害</font>，每支箭命中回复<font color='#FFFFFF'><b>%mana_restore_pct%%%</b></font>最大魔法值。"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_scepter_description"						"使分裂箭的次级攻击也能继承攻击特效，并且目标数量提升。<br><br><font color='#d000ff'>觉醒强化：</font>学会石化凝视后，主箭每%stone_cooldown%秒可将命中的敌方英雄<font color='#2DD5E4'>石化</font>一次，时长与石化凝视的石化效果相同。"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note0"									"魔法箭触发法术吸血，不触发物理吸血。"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note1"									"魔法箭不受技能增强影响，对建筑仍为物理伤害。"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_damage_modifier_tooltip"					"%攻击力百分比："
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_arrow_count"								"额外目标数："
+		"DOTA_Tooltip_modifier_medusa_split_shot_awaken_stone_cooldown"		"石化箭冷却"
+		"DOTA_Tooltip_modifier_medusa_split_shot_awaken_stone_cooldown_Description"		"冷却结束后，下一支命中敌方英雄的主箭会石化目标。"
+
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>牺牲 觉醒</font>"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"牺牲可以对地施放，对着陆区域内所有敌人造成伤害和减速。"

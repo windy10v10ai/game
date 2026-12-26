@@ -1392,10 +1392,22 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 英雄 美杜莎觉醒
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>Split Shot Awakened</font>"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_SummaryDescription"						"Split Shot is always active and can switch to mana-restoring magic arrows. With Aghanim's Scepter, the main arrow periodically petrifies enemy heroes."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"Medusa magically splits her shot into several arrows. These arrows deal a lower percent of her normal damage.<br><br><font color='#d000ff'>Awakening:</font> Split Shot is always active.<br>Toggle on to fire magic arrows that deal the same amount as <font color='#05CAFF'>magical damage</font>. Each arrow that hits restores <font color='#FFFFFF'><b>%mana_restore_pct%%%</b></font> of max mana."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_scepter_description"						"Allows on-hit effects to apply to the secondary attacks from Split Shot. Increases arrow count.<br><br><font color='#d000ff'>Awakening:</font> Once Stone Gaze is learned, the main arrow <font color='#2DD5E4'>petrifies</font> the enemy hero it hits for the same time as Stone Gaze's petrify, at most once every %stone_cooldown% seconds."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note0"									"Magic arrows trigger spell lifesteal instead of attack lifesteal."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note1"									"Magic arrows ignore spell amplification and remain physical against buildings."
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_damage_modifier_tooltip"					"%ATTACK DAMAGE:"
+		"DOTA_Tooltip_ability_medusa_split_shot_awaken_arrow_count"								"EXTRA TARGETS:"
+		"DOTA_Tooltip_modifier_medusa_split_shot_awaken_stone_cooldown"		"Petrifying Arrow Cooldown"
+		"DOTA_Tooltip_modifier_medusa_split_shot_awaken_stone_cooldown_Description"		"Once this expires, the next main arrow that hits an enemy hero petrifies it."
+
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>Life Break Awakened</font>"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"Life Break becomes a ground target ability, damaging and slowing all enemies in the area where Huskar lands."
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"Huskar draws upon his health to break his enemies' lives, leaping to a <font color='#FFFFFF'><b>target point</b></font> to shatter a percentage of the current health of all enemies in the area where he lands, dealing <font color='#05CAFF'>magical damage</font> and slowing both their movement and attack speed. While leaping and for %immunity_duration% seconds after landing, Huskar is <font color='#FFCC66'>Debuff Immune</font> and has %spell_reduce%%% increased magic resistance.<br><br>DISPEL TYPE: Basic Dispel<br><br><font color='#d000ff'>Awakening:</font>Life Break becomes a ground target ability, affecting all enemies in the area where Huskar lands."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"Huskar draws upon his health to break his enemies' lives, leaping to a <font color='#FFFFFF'><b>target point</b></font> to shatter a percentage of the current health of all enemies in the area where he lands, dealing <font color='#05CAFF'>magical damage</font> and slowing both their movement and attack speed. While leaping and for %immunity_duration% seconds after landing, Huskar is <font color='#FFCC66'>Debuff Immune</font> and has %spell_reduce%%% increased magic resistance.<br><br>DISPEL TYPE: Basic Dispel<br><br><font color='#d000ff'>Awakening:</font> Life Break becomes a ground target ability, affecting all enemies in the area where Huskar lands."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"Forces enemies in the landing area to attack Huskar for %taunt_duration% seconds and increases cast range."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note0"										"Damage is not affected by spell amplification nor spell lifesteal."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note1"										"Huskar's health cost is paid only once per leap."
