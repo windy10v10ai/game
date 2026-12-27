@@ -15,23 +15,29 @@ function UpdateHeroSelection() {
     $.GetContextPanel().GetParent().GetParent().FindChild('PreGame').visible = false;
   }
 }
-let customPauseBound = false;
+let customPauseCommand = null;
 function TryBindDedicatedPause(value) {
-  if (customPauseBound) return;
   if (!value || value.is_dedicated !== 1) return;
-  customPauseBound = true;
-  Game.CreateCustomKeyBind('F9', '+custom_pause_toggle');
-  Game.AddCommand(
-    '+custom_pause_toggle',
-    function () {
-      GameEvents.SendCustomGameEventToServer('toggle_custom_pause', {});
-    },
-    '',
-    1 << 32,
-  );
+  if (!customPauseCommand) {
+    // Unique command name per UI context (matches src/panorama/utils/utils.ts AddKeyBind)
+    // so reconnecting to a new server without restarting the client binds a live callback.
+    customPauseCommand = '+custom_pause_toggle_' + Date.now();
+    Game.AddCommand(
+      customPauseCommand,
+      function () {
+        GameEvents.SendCustomGameEventToServer('toggle_custom_pause', {});
+      },
+      '',
+      1 << 32,
+    );
+  }
+  Game.CreateCustomKeyBind('F9', customPauseCommand);
 }
 (function () {
-  GameEvents.Subscribe('game_rules_state_change', UpdateHeroSelection);
+  GameEvents.Subscribe('game_rules_state_change', function () {
+    UpdateHeroSelection();
+    TryBindDedicatedPause(CustomNetTables.GetTableValue('server_env', 'server_env'));
+  });
   TryBindDedicatedPause(CustomNetTables.GetTableValue('server_env', 'server_env'));
   CustomNetTables.SubscribeNetTableListener('server_env', function (_table, key, value) {
     if (key === 'server_env') TryBindDedicatedPause(value);
