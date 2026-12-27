@@ -16,6 +16,7 @@ import { LagTelemetry } from '../lag-telemetry/lag-telemetry';
 import { HeroItemUsage } from '../../api/analytics/hero-item-usage';
 import { GameEnd } from './game-end/game-end';
 import { CreepBuffManager } from './game-in-progress/creep-buff-manager';
+import { TormentorSpawner } from './game-in-progress/tormentor-spawner';
 import { MidOnlyMode } from './pre-game/mid-only-mode';
 
 export class EventGameStateChange {
@@ -144,6 +145,7 @@ export class EventGameStateChange {
     GA4.FetchCountryCode();
     LagTelemetry.Start();
     HeroItemUsage.Start();
+    TormentorSpawner.Start();
     // 初始化 bot 团队调度，挂载到 GameRules.AI 供英雄 AI 访问
     GameRules.AI.BotTeam = new BotTeam();
     if (IS_DEBUG_RUN) {
