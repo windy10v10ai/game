@@ -336,7 +336,7 @@
 		}
 	}
 
-	// 痛苦魔方 坚韧护盾：等级按本局第几只递增
+	// 痛苦魔方 刚强巨盾：等级按本局第几只递增
 	"miniboss_unyielding_shield"
 	{
 		"MaxLevel"						"3"
