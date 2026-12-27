@@ -17,4 +17,14 @@ function UpdateHeroSelection() {
 }
 (function () {
   GameEvents.Subscribe('game_rules_state_change', UpdateHeroSelection);
+  // Use Game.CreateCustomKeyBind + Game.AddCommand (matches src/panorama/utils/utils.ts).
+  Game.CreateCustomKeyBind('F9', '+custom_pause_toggle');
+  Game.AddCommand(
+    '+custom_pause_toggle',
+    function () {
+      GameEvents.SendCustomGameEventToServer('toggle_custom_pause', {});
+    },
+    '',
+    1 << 32,
+  );
 })();
