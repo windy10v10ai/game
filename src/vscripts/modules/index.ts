@@ -62,6 +62,7 @@ declare global {
 export function ActivateModules() {
   CustomNetTables.SetTableValue('server_env', 'server_env', {
     is_local_host: ApiClient.IsLocalhost() ? 1 : 0,
+    is_dedicated: IsDedicatedServer() ? 1 : 0,
   });
 
   // 初始化所有的GameRules模块

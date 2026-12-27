@@ -15,9 +15,11 @@ function UpdateHeroSelection() {
     $.GetContextPanel().GetParent().GetParent().FindChild('PreGame').visible = false;
   }
 }
-(function () {
-  GameEvents.Subscribe('game_rules_state_change', UpdateHeroSelection);
-  // Use Game.CreateCustomKeyBind + Game.AddCommand (matches src/panorama/utils/utils.ts).
+let customPauseBound = false;
+function TryBindDedicatedPause(value) {
+  if (customPauseBound) return;
+  if (!value || value.is_dedicated !== 1) return;
+  customPauseBound = true;
   Game.CreateCustomKeyBind('F9', '+custom_pause_toggle');
   Game.AddCommand(
     '+custom_pause_toggle',
@@ -27,4 +29,11 @@ function UpdateHeroSelection() {
     '',
     1 << 32,
   );
+}
+(function () {
+  GameEvents.Subscribe('game_rules_state_change', UpdateHeroSelection);
+  TryBindDedicatedPause(CustomNetTables.GetTableValue('server_env', 'server_env'));
+  CustomNetTables.SubscribeNetTableListener('server_env', function (_table, key, value) {
+    if (key === 'server_env') TryBindDedicatedPause(value);
+  });
 })();
