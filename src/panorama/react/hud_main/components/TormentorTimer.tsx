@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { IsInGameHudLayer } from '@utils/utils';
 import { useNetTable } from '../../shared/hooks/useNetTable';
+import { TormentorTooltip, TormentorTooltipData } from './TormentorTooltip';
 import { getTormentorTimerState } from './tormentor-timer-state';
 
 const OWN_ID = 'WindyTormentorTimer';
@@ -44,6 +45,7 @@ function createIcon(timer: Panel) {
 export function TormentorTimer() {
   const status = useNetTable('tormentor_timer', 'status');
   const [inHudLayer] = useState(IsInGameHudLayer);
+  const [tooltip, setTooltip] = useState<TormentorTooltipData | null>(null);
   // 网表更新只换数据，控件与悬停状态保持
   const statusRef = useRef(status);
   const ready = status !== null;
@@ -58,6 +60,10 @@ export function TormentorTimer() {
     let scheduled: ScheduleID;
     let showTooltip: (() => void) | undefined;
     let hovered = false;
+    const hideTooltip = () => {
+      hovered = false;
+      setTooltip(null);
+    };
 
     const attach = () => {
       let root = $.GetContextPanel();
@@ -73,9 +79,8 @@ export function TormentorTimer() {
         showTooltip?.();
       });
       timer.SetPanelEvent('onmouseout', () => {
-        hovered = false;
         created.contents.style.brightness = '1';
-        $.DispatchEvent('DOTAHideTextTooltip');
+        hideTooltip();
       });
       return created;
     };
@@ -83,6 +88,8 @@ export function TormentorTimer() {
     const update = () => {
       scheduled = $.Schedule(1, update);
       if (!view || !view.contents.IsValid()) {
+        // 控件重建时收不到移开事件
+        hideTooltip();
         if (attempts >= MAX_FIND_ATTEMPTS) return;
         attempts++;
         view = attach();
@@ -103,11 +110,8 @@ export function TormentorTimer() {
         : 'gradient(radial, 50% 65%, 0% 0%, 55% 55%, from(#d4ecff30), color-stop(0.5, #c5d5ff15), to(#67BBFF00))';
       radial.style.visibility = state.alive ? 'collapse' : 'visible';
       radial.style.clip = `radial(50% 50%, 0deg, ${state.progress * 360}deg)`;
-      showTooltip = () => {
-        contents.SetDialogVariable('time', state.time);
-        const key = state.alive ? '#tormentor_timer_alive' : '#tormentor_timer_waiting';
-        $.DispatchEvent('DOTAShowTextTooltip', timer, $.Localize(key, contents));
-      };
+      showTooltip = () =>
+        setTooltip({ alive: state.alive, time: state.time, side, anchor: timer, inner: contents });
       // 原版提示在悬停期间跟着走字
       if (hovered) showTooltip();
     };
@@ -116,5 +120,5 @@ export function TormentorTimer() {
     return () => $.CancelScheduled(scheduled);
   }, [inHudLayer, ready]);
 
-  return null;
+  return <TormentorTooltip data={tooltip} />;
 }
