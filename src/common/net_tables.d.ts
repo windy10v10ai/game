@@ -97,6 +97,12 @@ declare global {
         poolType: string;
       };
     };
+    treasure_chests: {
+      state: {
+        bounds: { minX: number; minY: number; maxX: number; maxY: number };
+        chests: { [entIndex: string]: { x: number; y: number } };
+      };
+    };
     // 被动技能书抽奖与遗忘（key = playerId）
     lottery_passive_tome: {
       [playerId: string]: {

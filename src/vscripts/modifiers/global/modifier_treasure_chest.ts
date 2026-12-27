@@ -31,6 +31,7 @@ export class modifier_treasure_chest extends BaseModifier {
       [ModifierState.NO_HEALTH_BAR]: true,
       [ModifierState.INVULNERABLE]: true,
       [ModifierState.UNSELECTABLE]: true,
+      [ModifierState.NOT_ON_MINIMAP]: true,
     };
   }
 

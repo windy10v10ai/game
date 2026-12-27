@@ -28,6 +28,7 @@
     "lottery_passive_abilities_2",
     "lottery_status",
     "lottery_item",  // 藏宝箱触发物品抽奖
+    "treasure_chests",  // Active treasure chest coordinates for minimap overlay
     "lottery_passive_tome",  // 被动技能书触发被动技能抽奖
 	  "player_virtual_gold",
 	  "bot_passive_abilities",  // Bot 被动技能表

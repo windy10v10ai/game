@@ -80,6 +80,12 @@ global.CreateUnitByName = jest.fn(() => {
 });
 
 let mockState: number = global.GameState.CUSTOM_GAME_SETUP;
+global.CustomNetTables = { SetTableValue: jest.fn() };
+global.GetWorldMinX = () => -8288;
+global.GetWorldMinY = () => -8288;
+global.GetWorldMaxX = () => 8288;
+global.GetWorldMaxY = () => 8288;
+
 global.GameRules = {
   State_Get: () => mockState,
   Lottery: { Item: { onTriggered: jest.fn() } },
@@ -116,6 +122,7 @@ describe('Treasure', () => {
     (global.CreateUnitByName as jest.Mock).mockClear();
     (global.Timers.CreateTimer as jest.Mock).mockClear();
     (global.GameRules.Lottery.Item.onTriggered as jest.Mock).mockClear();
+    (global.CustomNetTables.SetTableValue as jest.Mock).mockClear();
     treasure = new Treasure();
   });
 
@@ -305,6 +312,33 @@ describe('Treasure', () => {
     it('多人局使用较长的刷新间隔', () => {
       const [, callback] = enterGameWithHumanCount(2);
       expect(callback()).toBe(Treasure.RESPAWN_INTERVAL_MULTI);
+    });
+  });
+
+  describe('minimap nettable sync', () => {
+    it('publishes string-keyed coordinates on spawn and clears them on open', () => {
+      treasure.spawnOne();
+      expect(global.CustomNetTables.SetTableValue).toHaveBeenCalledWith(
+        'treasure_chests',
+        'state',
+        expect.objectContaining({
+          bounds: { minX: -9216, minY: -9216, maxX: 9216, maxY: 9216 },
+          chests: {
+            '1': expect.objectContaining({ x: expect.any(Number), y: expect.any(Number) }),
+          },
+        }),
+      );
+
+      (global.CustomNetTables.SetTableValue as jest.Mock).mockClear();
+      treasure.openChest(createdUnits[0], fakeOpener);
+      expect(global.CustomNetTables.SetTableValue).toHaveBeenCalledWith(
+        'treasure_chests',
+        'state',
+        {
+          bounds: { minX: -9216, minY: -9216, maxX: 9216, maxY: 9216 },
+          chests: {},
+        },
+      );
     });
   });
 });

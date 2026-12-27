@@ -4,6 +4,7 @@ import { PageRouter } from './router/PageRouter';
 import { ButtonBarEntries } from './components/ButtonBarEntries';
 import { DailyTaskProgressWidget } from './components/DailyTaskProgressWidget';
 import { DailyTaskHeroSelectWidget } from './components/DailyTaskHeroSelectWidget';
+import { TreasureMinimapOverlay } from './components/TreasureMinimapOverlay';
 
 /**
  * hud_main 入口组件。
@@ -24,6 +25,7 @@ function HudMain() {
       <ButtonBarEntries />
       <DailyTaskProgressWidget />
       <DailyTaskHeroSelectWidget />
+      <TreasureMinimapOverlay />
       <PageRouter />
     </NavigationProvider>
   );

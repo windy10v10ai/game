@@ -122,6 +122,7 @@ export class Treasure {
         if (state === GameState.PRE_GAME) {
           this.spawnOne();
         } else if (state === GameState.GAME_IN_PROGRESS) {
+          this.syncMinimapNetTable();
           const interval = Treasure.getRespawnInterval();
           Timers.CreateTimer(0, () => {
             this.spawnOne();
@@ -131,6 +132,30 @@ export class Treasure {
       },
       undefined,
     );
+  }
+
+  // Dota 2 7.33+ (New Frontiers) minimap overview bounds; engine GetWorldMin/Max
+  // returns padded/expanded bounds (~±16384) which pulls overlay icons toward center.
+  static readonly MINIMAP_WORLD_BOUNDS = {
+    minX: -9216,
+    minY: -9216,
+    maxX: 9216,
+    maxY: 9216,
+  };
+
+  private getWorldBounds(): { minX: number; minY: number; maxX: number; maxY: number } {
+    return Treasure.MINIMAP_WORLD_BOUNDS;
+  }
+
+  private syncMinimapNetTable(): void {
+    const chests: { [entIndex: string]: { x: number; y: number } } = {};
+    for (const [entIndex, point] of this.activeChests) {
+      chests[String(entIndex)] = { x: point.x, y: point.y };
+    }
+    CustomNetTables.SetTableValue('treasure_chests', 'state', {
+      bounds: this.getWorldBounds(),
+      chests,
+    });
   }
 
   // <= 1 而非 === 1，兜底纯 bot 调试局
@@ -155,6 +180,7 @@ export class Treasure {
   }
 
   private cleanupInvalidChests(): void {
+    let removed = false;
     for (const entIndex of this.activeChests.keys()) {
       const entity = EntIndexToHScript(entIndex);
 
@@ -166,7 +192,11 @@ export class Treasure {
         !entity.IsAlive()
       ) {
         this.activeChests.delete(entIndex);
+        removed = true;
       }
+    }
+    if (removed) {
+      this.syncMinimapNetTable();
     }
   }
 
@@ -195,6 +225,7 @@ export class Treasure {
     const origin = chest.GetAbsOrigin();
     chest.SetAbsOrigin(Vector(origin.x, origin.y, origin.z - Treasure.Z_SINK));
     this.activeChests.set(chest.GetEntityIndex(), point);
+    this.syncMinimapNetTable();
     this.spawnCount++;
     print(`[Treasure] #${this.spawnCount} spawned at (${point.x}, ${point.y}, ${point.z})`);
   }
@@ -204,6 +235,7 @@ export class Treasure {
     const point = this.activeChests.get(entIndex);
     if (point === undefined) return;
     this.activeChests.delete(entIndex);
+    this.syncMinimapNetTable();
 
     const fx = ParticleManager.CreateParticle(
       Treasure.OPEN_PARTICLE,
