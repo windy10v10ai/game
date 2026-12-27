@@ -64,6 +64,7 @@ export class EventNpcSpawned {
 
   private roshanLevelBase = 1;
   private isFirstRoshan = true;
+  private tormentorSpawnCount = 0;
   private heroSpawnRetryCount = 0;
   private readonly MAX_SPAWN_RETRY = 100;
   // abiliti name list of roshan
@@ -315,6 +316,19 @@ export class EventNpcSpawned {
       if (this.roshanLevelBase < 5 - 1) {
         this.roshanLevelBase++;
       }
+      return;
+    }
+
+    if (creepName === 'npc_dota_miniboss') {
+      const spawnCount = ++this.tormentorSpawnCount;
+      // 引擎在 npc_spawned 之后才给技能升初始等级，当场设置会被多升一级
+      Timers.CreateTimer(0.1, () => {
+        if (creep.IsNull()) {
+          return;
+        }
+        const shield = creep.FindAbilityByName('miniboss_unyielding_shield');
+        shield?.SetLevel(Math.min(spawnCount, shield.GetMaxLevel()));
+      });
       return;
     }
 
