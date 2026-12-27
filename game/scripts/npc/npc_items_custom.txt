@@ -2329,7 +2329,7 @@
 		{
 			"bonus_strength"		"60"
 			"bonus_damage"			"100"
-			"duration"				"12 11 10 9"
+			"duration"				"11 10 9 8"
 			"max_level"				"4"
 			"model_scale"			"50"     // Percentage over model scale
 			"spell_reduce"			"100"
