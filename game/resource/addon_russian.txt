@@ -504,6 +504,10 @@
 		"member_points_save_fmt"		"Экономия ¥{n}"
 		"member_points_save_usd_fmt"	"Экономия ${n}"
 
+		// 痛苦魔方倒计时
+		"tormentor_timer_waiting"			"Терзатель появится через {s:time}"
+		"tormentor_timer_alive"				"Терзатель уже появился"
+
 		// 每日任务
 		"profile_tab_dailytask"			"Задания"
 		"dailytask_header_title"			"Мои ежедневные задания"

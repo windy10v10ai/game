@@ -364,7 +364,11 @@ export class EventEntityKilled {
       }
     } else if (creepName === 'npc_dota_miniboss') {
       if (PlayerHelper.IsGoodTeamUnit(attacker)) {
-        this.triggerItemLotteryForHumans(ItemLotteryPool.PREMIUM);
+        // 护盾等级即本局第几只
+        const spawnCount = creep.FindAbilityByName('miniboss_unyielding_shield')?.GetLevel() ?? 1;
+        this.triggerItemLotteryForHumans(
+          spawnCount >= 3 ? ItemLotteryPool.ULTRA : ItemLotteryPool.PREMIUM,
+        );
       }
     } else if (creep.IsAncient()) {
       // 击杀远古

@@ -139,13 +139,14 @@ export class EventGameStateChange {
       }
     });
     this.setPlayerColor();
+    // 赛前就写好首刷时间，倒计时界面才不会露出引擎自带的时间
+    TormentorSpawner.Start();
   }
 
   private OnGameInProgress(): void {
     GA4.FetchCountryCode();
     LagTelemetry.Start();
     HeroItemUsage.Start();
-    TormentorSpawner.Start();
     // 初始化 bot 团队调度，挂载到 GameRules.AI 供英雄 AI 访问
     GameRules.AI.BotTeam = new BotTeam();
     if (IS_DEBUG_RUN) {

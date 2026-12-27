@@ -16,12 +16,14 @@ export class TormentorSpawner {
 
     let current: CDOTA_BaseNPC | undefined;
     let nextSpawnTime = TormentorSpawner.FIRST_SPAWN_TIME;
+    TormentorSpawner.Publish(nextSpawnTime, TormentorSpawner.FIRST_SPAWN_TIME);
     Timers.CreateTimer(1, () => {
       const time = GameRules.GetDOTATime(false, false);
       if (current) {
         if (current.IsNull() || !current.IsAlive()) {
           current = undefined;
           nextSpawnTime = time + TormentorSpawner.RESPAWN_DELAY;
+          TormentorSpawner.Publish(nextSpawnTime, TormentorSpawner.RESPAWN_DELAY);
         }
       } else if (time >= nextSpawnTime) {
         const isNight = Math.floor(time / TormentorSpawner.HALF_DAY) % 2 === 1;
@@ -33,8 +35,14 @@ export class TormentorSpawner {
           undefined,
           DotaTeam.NEUTRALS,
         );
+        TormentorSpawner.Publish(0, 0);
       }
       return 1;
     });
+  }
+
+  /** 同步倒计时界面，nextSpawnTime 为 0 表示在场。 */
+  private static Publish(nextSpawnTime: number, duration: number): void {
+    CustomNetTables.SetTableValue('tormentor_timer', 'status', { nextSpawnTime, duration });
   }
 }

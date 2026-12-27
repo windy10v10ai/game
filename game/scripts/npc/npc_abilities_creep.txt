@@ -339,10 +339,10 @@
 	// 痛苦魔方 刚强巨盾：等级按本局第几只递增
 	"miniboss_unyielding_shield"
 	{
-		"MaxLevel"						"3"
+		"MaxLevel"						"5"
 		"AbilityValues"
 		{
-			"damage_absorb"			"8000 16000 24000"		// 4000
+			"damage_absorb"			"4000 8000 12000 16000 20000"		// 4000
 		}
 	}
 }
