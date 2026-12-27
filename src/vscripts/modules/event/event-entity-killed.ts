@@ -291,7 +291,6 @@ export class EventEntityKilled {
   private dropItemChanceRoshan = 100;
   private dropItemChanceAncient = 1.0;
   private dropItemChanceNeutral = 0.2;
-  private tormentorKillCount = 0;
   //符文
   private dropItemListFusionMaterial: string[] = [
     'item_fusion_hawkeye',
@@ -361,25 +360,11 @@ export class EventEntityKilled {
           true,
         );
 
-        // 击杀肉山：全体人类玩家各获得一次 ULTRA 物品抽奖
-        PlayerHelper.ForEachPlayer((playerId) => {
-          if (!PlayerHelper.IsHumanPlayerByPlayerId(playerId)) return;
-          const hero = PlayerResource.GetSelectedHeroEntity(playerId);
-          if (!hero) return;
-          GameRules.Lottery.Item.onTriggered(hero, ItemLotteryPool.ULTRA);
-        });
+        this.triggerItemLotteryForHumans(ItemLotteryPool.ULTRA);
       }
     } else if (creepName === 'npc_dota_miniboss') {
       if (PlayerHelper.IsGoodTeamUnit(attacker)) {
-        this.tormentorKillCount++;
-        if (this.tormentorKillCount === 1) {
-          this.dropItem(creep, ['item_treasure_inventory_fragment'], 100, false);
-        } else if (this.tormentorKillCount === 2) {
-          this.dropItem(creep, ['item_inventory_slot_unlock'], 100, false);
-        } else {
-          this.dropItem(creep, ['item_inventory_slot_unlock'], 100, false);
-          this.dropItem(creep, ['item_treasure_passive_skill_tome'], 100, false);
-        }
+        this.triggerItemLotteryForHumans(ItemLotteryPool.PREMIUM);
       }
     } else if (creep.IsAncient()) {
       // 击杀远古
@@ -416,6 +401,16 @@ export class EventEntityKilled {
         );
       }
     }
+  }
+
+  /** 全体人类玩家各获得一次物品抽奖。 */
+  private triggerItemLotteryForHumans(pool: ItemLotteryPool): void {
+    PlayerHelper.ForEachPlayer((playerId) => {
+      if (!PlayerHelper.IsHumanPlayerByPlayerId(playerId)) return;
+      const hero = PlayerResource.GetSelectedHeroEntity(playerId);
+      if (!hero) return;
+      GameRules.Lottery.Item.onTriggered(hero, pool);
+    });
   }
 
   /**
