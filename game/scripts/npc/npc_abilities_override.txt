@@ -10367,7 +10367,7 @@
 			"AbilityCooldown"			"14 13 12 11 10"
 			"AbilityCastRange"
 			{
-				"value"					"900"	// 650
+				"value"					"750"	// 650
 			}
 			"damage"
 			{
