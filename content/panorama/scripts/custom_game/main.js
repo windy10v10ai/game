@@ -32,7 +32,10 @@ function TryBindDedicatedPause(value) {
     );
   }
   // The built-in pause is disabled on dedicated servers, so take over whichever key the player uses.
-  const pauseKey = Game.GetKeybindForCommand(DOTAKeybindCommand_t.DOTA_KEYBIND_PAUSE);
+  let pauseKey = Game.GetKeybindForCommand(DOTAKeybindCommand_t.DOTA_KEYBIND_PAUSE);
+  // Alt combos come back as a localized display name, which CreateCustomKeyBind does not accept.
+  const altPrefix = `${$.Localize('#DOTA_Keybind_ALT')}-`;
+  if (pauseKey.startsWith(altPrefix)) pauseKey = `ALT+${pauseKey.slice(altPrefix.length)}`;
   if (pauseKey) Game.CreateCustomKeyBind(pauseKey, customPauseCommand);
 }
 (function () {
