@@ -6755,6 +6755,7 @@
 			"group_range"		"1800"
 			"group_xp"			"0.5"
 			"group_gold"		"120"
+			// Half of all lives, like the Thanos snap: balance the glove elsewhere, not here
 			"hero_kill_chance"	"50"
 			"chain_chance"		"30"
 			"chain_damage"		"500"
