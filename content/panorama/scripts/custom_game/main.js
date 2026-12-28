@@ -19,8 +19,8 @@ let customPauseCommand = null;
 function TryBindDedicatedPause(value) {
   if (!value || value.is_dedicated !== 1) return;
   if (!customPauseCommand) {
-    // Unique command name per UI context (matches src/panorama/utils/utils.ts AddKeyBind)
-    // so reconnecting to a new server without restarting the client binds a live callback.
+    // Unique command name per UI context, so reconnecting to a new server
+    // without restarting the client binds a live callback.
     customPauseCommand = '+custom_pause_toggle_' + Date.now();
     Game.AddCommand(
       customPauseCommand,
