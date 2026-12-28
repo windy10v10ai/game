@@ -31,11 +31,16 @@ function TryBindDedicatedPause(value) {
       1 << 32,
     );
   }
-  Game.CreateCustomKeyBind('F9', customPauseCommand);
+  // The built-in pause is disabled on dedicated servers, so take over whichever key the player uses.
+  const pauseKey = Game.GetKeybindForCommand(DOTAKeybindCommand_t.DOTA_KEYBIND_PAUSE);
+  if (pauseKey) Game.CreateCustomKeyBind(pauseKey, customPauseCommand);
 }
 (function () {
   GameEvents.Subscribe('game_rules_state_change', function () {
     UpdateHeroSelection();
+    TryBindDedicatedPause(CustomNetTables.GetTableValue('server_env', 'server_env'));
+  });
+  GameEvents.Subscribe('keybind_changed', function () {
     TryBindDedicatedPause(CustomNetTables.GetTableValue('server_env', 'server_env'));
   });
   TryBindDedicatedPause(CustomNetTables.GetTableValue('server_env', 'server_env'));
