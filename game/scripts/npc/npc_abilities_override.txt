@@ -6950,7 +6950,7 @@
 	"phantom_assassin_stifling_dagger"
 	{
 		"MaxLevel"						"5"
-		"AbilityCastRange"				"700 850 1000 1150 1300"		// 700 850 1000 1150
+		"AbilityCastRange"				"700 800 900 1000 1100"		// 700 850 1000 1150 差值100
 		"AbilityValues"
 		{
 			"duration"			"2.1 2.4 2.7 3 3.3"
@@ -7012,6 +7012,10 @@
 		"MaxLevel" "4"
 		"AbilityValues"
 		{
+			"crit_chance"
+			{
+				"value"			"20"		// 17
+			}
 			"crit_bonus"
 			{
 				"value"		"200 325 450 575"
@@ -10469,7 +10473,7 @@
 		{
 				"heal"
 				{
-					"value"		"140 220 300 380 460"			// 70 90 110 130 +40 x2
+					"value"		"210 330 450 570 690"			// 70 90 110 130 差值40 x3
 				}
 				"AbilityCooldown"
 				{

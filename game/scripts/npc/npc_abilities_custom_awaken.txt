@@ -852,7 +852,7 @@
 		"AbilityUnitDamageType"			"DAMAGE_TYPE_PHYSICAL"
 		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
 		"AbilitySound"					"Hero_PhantomAssassin.Dagger.Cast"
-		"AbilityCastRange"				"700 850 1000 1150 1300"
+		"AbilityCastRange"				"700 800 900 1000 1100"
 		"AbilityCastPoint"				"0.3"
 		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_1"
 		"AbilityManaCost"				"30"
