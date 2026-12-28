@@ -137,7 +137,7 @@ describe('ItemLottery', () => {
       expect(netTable['lottery_item']).toBeUndefined();
     });
 
-    it('吞噬过急速之翼后不再出快男的馈赠', () => {
+    it('排队期间吞噬了急速之翼，轮到显示时不再出快男的馈赠', () => {
       // 26 落在首箱能到的最低 T2，档内取第 3 件
       const rollBundle = (min: number, max: number) => (min === 0 ? Math.min(2, max) : 26);
       const names = () =>
@@ -148,10 +148,12 @@ describe('ItemLottery', () => {
       const before = names();
 
       delete netTable['lottery_item'];
+      passiveTomeStub.isShowing.mockReturnValue(true);
+      lottery.onTriggered(humanOpener);
       mockHero.HasModifier.mockImplementation(
         (name) => name === 'modifier_item_wings_of_haste_consumed',
       );
-      lottery.onTriggered(humanOpener);
+      lottery.showQueued(3 as PlayerID);
       const after = names();
       mockHero.HasModifier.mockImplementation(() => false);
 

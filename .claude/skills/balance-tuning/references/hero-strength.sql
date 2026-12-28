@@ -17,9 +17,10 @@ skill AS (
   GROUP BY a.p, a.h, a.d
 ),
 q AS (SELECT r.p, r.h, r.w, r.gap - k.k adj FROM r JOIN skill k USING (p, h, d)),
-m AS (SELECT h, AVG(adj) mean, AVG(w) win, COUNT(*) n FROM q GROUP BY h),
+m AS (SELECT h, AVG(adj) mean, AVG(w) win, COUNT(*) n,
+  COUNT(*) / SUM(COUNT(*)) OVER () pick FROM q GROUP BY h),
 c AS (SELECT q.h, q.p, SUM(q.adj - m.mean) e FROM q JOIN m USING (h) GROUP BY q.h, q.p)
-SELECT m.h hero, m.n games, ROUND(100 * m.n / SUM(m.n) OVER (), 1) pick_pct,
+SELECT m.h hero, m.n games, ROUND(100 * m.pick, 1) pick_pct,
   ROUND(100 * m.win, 1) win_pct, ROUND(100 * m.mean, 1) adjusted_gap,
   ROUND(100 * s.se, 1) se
 FROM m JOIN (SELECT h, SQRT(SUM(e * e)) / ANY_VALUE(n) se FROM c JOIN m USING (h) GROUP BY h) s USING (h)

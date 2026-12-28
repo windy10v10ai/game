@@ -30,7 +30,7 @@ export class ItemLottery {
   readonly paidRefreshCosts = [10, 20, 30, 50];
   readonly maxPaidRefreshCount = 5;
 
-  private readonly queuedRounds = new Map<PlayerID, ItemLotteryRound[]>();
+  private readonly queuedRounds = new Map<PlayerID, (() => ItemLotteryRound)[]>();
   private roundId = 0;
 
   constructor() {
@@ -51,7 +51,7 @@ export class ItemLottery {
     const playerId = opener!.GetPlayerOwnerID();
     if (playerId < 0) return;
 
-    const round: ItemLotteryRound = {
+    this.showOrQueue(playerId, () => ({
       candidates: ItemLotteryHelper.getRandomItems(
         ItemLottery.CANDIDATE_COUNT,
         pool,
@@ -59,25 +59,15 @@ export class ItemLottery {
       ),
       poolType: pool,
       isAttributeTome: 0,
-    };
-    if (this.isShowing(playerId) || GameRules.Lottery.PassiveTome.isShowing(playerId)) {
-      this.queueRound(playerId, round);
-    } else {
-      this.publish(playerId, round);
-    }
+    }));
   }
 
   onAttributeTomeUsed(playerId: PlayerID): void {
-    const round: ItemLotteryRound = {
+    this.showOrQueue(playerId, () => ({
       candidates: ATTRIBUTE_TOME_CHOICES,
       poolType: ItemLotteryPool.DEFAULT,
       isAttributeTome: 1,
-    };
-    if (this.isShowing(playerId) || GameRules.Lottery.PassiveTome.isShowing(playerId)) {
-      this.queueRound(playerId, round);
-    } else {
-      this.publish(playerId, round);
-    }
+    }));
   }
 
   isShowing(playerId: PlayerID): boolean {
@@ -88,10 +78,10 @@ export class ItemLottery {
   /** 窗口空出来后显示排队中的下一轮，没有排队则返回 false */
   showQueued(playerId: PlayerID): boolean {
     const queue = this.queuedRounds.get(playerId);
-    const nextRound = queue?.shift();
+    const createRound = queue?.shift();
     if (queue?.length === 0) this.queuedRounds.delete(playerId);
-    if (!nextRound) return false;
-    this.publish(playerId, nextRound);
+    if (!createRound) return false;
+    this.publish(playerId, createRound());
     return true;
   }
 
@@ -199,9 +189,14 @@ export class ItemLottery {
     return excluded;
   }
 
-  private queueRound(playerId: PlayerID, round: ItemLotteryRound): void {
+  // 排队的轮次到显示时才抽，排队期间觉醒或吞噬过的奖励才能排除掉
+  private showOrQueue(playerId: PlayerID, createRound: () => ItemLotteryRound): void {
+    if (!this.isShowing(playerId) && !GameRules.Lottery.PassiveTome.isShowing(playerId)) {
+      this.publish(playerId, createRound());
+      return;
+    }
     const queue = this.queuedRounds.get(playerId) ?? [];
-    queue.push(round);
+    queue.push(createRound);
     this.queuedRounds.set(playerId, queue);
   }
 
