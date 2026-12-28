@@ -31,7 +31,6 @@ const mockHero = {
   GetUnitName: () => 'npc_dota_hero_axe',
   FindAbilityByName: jest.fn(() => undefined),
   GetTeamNumber: () => 2,
-  HasModifier: jest.fn((_name: string) => false),
 };
 global.PlayerResource = {
   GetSelectedHeroEntity: jest.fn(() => mockHero),
@@ -135,30 +134,6 @@ describe('ItemLottery', () => {
     it('opener 为 undefined 直接 noop', () => {
       lottery.onTriggered(undefined);
       expect(netTable['lottery_item']).toBeUndefined();
-    });
-
-    it('排队期间吞噬了急速之翼，轮到显示时不再出快男的馈赠', () => {
-      // 26 落在首箱能到的最低 T2，档内取第 3 件
-      const rollBundle = (min: number, max: number) => (min === 0 ? Math.min(2, max) : 26);
-      const names = () =>
-        (activeRound().candidates as { name: string }[]).map((candidate) => candidate.name);
-
-      global.RandomInt = jest.fn(rollBundle);
-      lottery.onTriggered(humanOpener);
-      const before = names();
-
-      delete netTable['lottery_item'];
-      passiveTomeStub.isShowing.mockReturnValue(true);
-      lottery.onTriggered(humanOpener);
-      mockHero.HasModifier.mockImplementation(
-        (name) => name === 'modifier_item_wings_of_haste_consumed',
-      );
-      lottery.showQueued(3 as PlayerID);
-      const after = names();
-      mockHero.HasModifier.mockImplementation(() => false);
-
-      expect(before).toContain('item_haste_moon_bundle');
-      expect(after).not.toContain('item_haste_moon_bundle');
     });
 
     it('候选无重复', () => {

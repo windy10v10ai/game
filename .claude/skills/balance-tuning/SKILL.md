@@ -29,7 +29,7 @@ bq query --quiet --project_id=windy10v10ai --location=asia-northeast1 --use_lega
 | 上个版本刚调过 | 新版本满 150 局再看，不连着调 |
 | 样本不足 150 局或在误差内 | 不动，写进 PR「观察」 |
 
-能觉醒的英雄再跑 `references/awaken-strength.sql`（命令同上，换文件名），判断强弱来自英雄本身还是觉醒，和 `ALL` 行的平均值比，对应的 `z_*` 列超过 ±2 才算「明显」：
+能觉醒的英雄再跑 `references/awaken-strength.sql`（命令同上，换文件名），判断强弱来自英雄本身还是觉醒，和 `ALL` 行的平均值比，`clear` 列标出的才算「明显」（`not` 没觉醒，`awakened` 觉醒后，`pair` 同一个人觉醒前后，`+` / `-` 是高于或低于平均）：
 
 | 情况 | 改哪里 |
 |---|---|
@@ -40,7 +40,7 @@ bq query --quiet --project_id=windy10v10ai --location=asia-northeast1 --use_lega
 | `pair_diff` 接近 0 且样本够 | 觉醒没用，列入观察 |
 
 - 觉醒的多是老玩家，觉醒本来就是加强，胜率高是正常的：不拿觉醒和没觉醒的胜率直接比，看 `pair_diff`（同一个人用同一个英雄，自己和自己比）
-- `pair_players`（觉醒前后都玩过的人数）不足 30 的 `pair_diff` 只作参考，`z_pair` 刚到 2 的写成「可能」，不下定论
+- `pair_players`（觉醒前后都玩过的人数）不足 30 的 `pair_diff` 只作参考，`z_pair` 在 2 上下的写成「可能」，不下定论
 - 限时免费的英雄近期没有「没觉醒」的局，要取更早的版本。中途重做过觉醒的，旧版本数据不能代表现在的觉醒
 - 没有觉醒的英雄和其他没有觉醒的英雄比
 - 定改哪一项前，拿 `game_end_players` 的每分钟伤害、每分钟承伤和死亡数与同类英雄比：伤害高却输多补生存，承伤远低于同类的多半是安全距离太远

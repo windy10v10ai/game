@@ -22,15 +22,13 @@ const TREASURE_FRAGMENTS = new Set([
   'item_treasure_passive_fragment',
 ]);
 
-const CONSUMED_WINGS = 'modifier_item_wings_of_haste_consumed';
-
 @reloadable
 export class ItemLottery {
   static readonly CANDIDATE_COUNT = 4;
   readonly paidRefreshCosts = [10, 20, 30, 50];
   readonly maxPaidRefreshCount = 5;
 
-  private readonly queuedRounds = new Map<PlayerID, (() => ItemLotteryRound)[]>();
+  private readonly queuedRounds = new Map<PlayerID, ItemLotteryRound[]>();
   private roundId = 0;
 
   constructor() {
@@ -51,7 +49,7 @@ export class ItemLottery {
     const playerId = opener!.GetPlayerOwnerID();
     if (playerId < 0) return;
 
-    this.showOrQueue(playerId, () => ({
+    const round: ItemLotteryRound = {
       candidates: ItemLotteryHelper.getRandomItems(
         ItemLottery.CANDIDATE_COUNT,
         pool,
@@ -59,15 +57,25 @@ export class ItemLottery {
       ),
       poolType: pool,
       isAttributeTome: 0,
-    }));
+    };
+    if (this.isShowing(playerId) || GameRules.Lottery.PassiveTome.isShowing(playerId)) {
+      this.queueRound(playerId, round);
+    } else {
+      this.publish(playerId, round);
+    }
   }
 
   onAttributeTomeUsed(playerId: PlayerID): void {
-    this.showOrQueue(playerId, () => ({
+    const round: ItemLotteryRound = {
       candidates: ATTRIBUTE_TOME_CHOICES,
       poolType: ItemLotteryPool.DEFAULT,
       isAttributeTome: 1,
-    }));
+    };
+    if (this.isShowing(playerId) || GameRules.Lottery.PassiveTome.isShowing(playerId)) {
+      this.queueRound(playerId, round);
+    } else {
+      this.publish(playerId, round);
+    }
   }
 
   isShowing(playerId: PlayerID): boolean {
@@ -78,10 +86,10 @@ export class ItemLottery {
   /** 窗口空出来后显示排队中的下一轮，没有排队则返回 false */
   showQueued(playerId: PlayerID): boolean {
     const queue = this.queuedRounds.get(playerId);
-    const createRound = queue?.shift();
+    const nextRound = queue?.shift();
     if (queue?.length === 0) this.queuedRounds.delete(playerId);
-    if (!createRound) return false;
-    this.publish(playerId, createRound());
+    if (!nextRound) return false;
+    this.publish(playerId, nextRound);
     return true;
   }
 
@@ -179,24 +187,15 @@ export class ItemLottery {
     print('[ItemLottery] refreshed for player ' + playerId);
   }
 
-  // 对该英雄没用或效果大半浪费的奖励不出，否则抽到是废票
+  // 觉醒石只给能用上的英雄，否则抽到是废票
   private getExcludedNames(playerId: PlayerID): string[] {
     const hero = PlayerResource.GetSelectedHeroEntity(playerId);
-    const excluded: string[] = [];
-    if (!hero || !canAwaken(hero) || isAwakened(hero)) excluded.push('item_awaken_stone');
-    // 急速之翼只能吞噬一次，再开出馈赠就只剩银月之晶
-    if (hero?.HasModifier(CONSUMED_WINGS)) excluded.push('item_haste_moon_bundle');
-    return excluded;
+    return hero && canAwaken(hero) && !isAwakened(hero) ? [] : ['item_awaken_stone'];
   }
 
-  // 排队的轮次到显示时才抽，排队期间觉醒或吞噬过的奖励才能排除掉
-  private showOrQueue(playerId: PlayerID, createRound: () => ItemLotteryRound): void {
-    if (!this.isShowing(playerId) && !GameRules.Lottery.PassiveTome.isShowing(playerId)) {
-      this.publish(playerId, createRound());
-      return;
-    }
+  private queueRound(playerId: PlayerID, round: ItemLotteryRound): void {
     const queue = this.queuedRounds.get(playerId) ?? [];
-    queue.push(createRound);
+    queue.push(round);
     this.queuedRounds.set(playerId, queue);
   }
 
