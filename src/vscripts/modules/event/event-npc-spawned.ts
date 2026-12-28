@@ -62,7 +62,7 @@ export class EventNpcSpawned {
     { creep: CDOTA_BaseNPC; travelTime: number; spawnPos: Vector }
   >();
 
-  private roshanLevelBase = 1;
+  private roshanLevelBase = 2;
   private isFirstRoshan = true;
   private tormentorSpawnCount = 0;
   private heroSpawnRetryCount = 0;
@@ -299,21 +299,22 @@ export class EventNpcSpawned {
         this.isFirstRoshan = false;
         return;
       }
-      for (const abilityName of this.roshanLevelupBaseAbilities) {
-        const ability = creep.FindAbilityByName(abilityName);
-        if (ability) {
-          ability.SetLevel(this.roshanLevelBase);
+      const baseLevel = this.roshanLevelBase;
+      const extraLevel = this.getExtraRoshanLevel();
+      // 引擎在 npc_spawned 之后才给技能升初始等级，当场设置会被多升一级
+      Timers.CreateTimer(0.1, () => {
+        if (creep.IsNull() || !creep.IsAlive()) {
+          return;
         }
-      }
-      for (const abilityName of this.roshanLevelupExtraAbilities) {
-        const ability = creep.FindAbilityByName(abilityName);
-        const level = this.getExtraRoshanLevel();
-        if (ability) {
-          ability.SetLevel(level);
+        for (const abilityName of this.roshanLevelupBaseAbilities) {
+          creep.FindAbilityByName(abilityName)?.SetLevel(baseLevel);
         }
-      }
+        for (const abilityName of this.roshanLevelupExtraAbilities) {
+          creep.FindAbilityByName(abilityName)?.SetLevel(extraLevel);
+        }
+      });
 
-      if (this.roshanLevelBase < 5 - 1) {
+      if (this.roshanLevelBase < 5) {
         this.roshanLevelBase++;
       }
       return;
