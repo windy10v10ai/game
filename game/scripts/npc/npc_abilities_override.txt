@@ -4188,8 +4188,8 @@
 				}
 				"avalanche_damage"
 				{
-					"value"				"90 180 270 360 450"		// 90 180 270 360 延伸
-					"special_bonus_unique_tiny"			"+150"	// +90
+					"value"				"120 240 360 480 600"		// 90 180 270 360 加强
+					"special_bonus_unique_tiny"			"+220"	// +90
 				}
 		}
 	}
@@ -4247,16 +4247,6 @@
 			}
 		}
 	}
-	// 树木连掷
-	"tiny_tree_channel"
-	{
-		"AbilityCastRange"				"1500"		// 1200 +300
-		"AbilityValues"
-		{
-			"speed"		"1200.0"	// 1000 +200
-			"range"		"1500"		// 1200 +300
-		}
-	}
 	// 长大
 	"tiny_grow"
 	{
@@ -4267,7 +4257,7 @@
 				"bonus_armor"				"10 20 30 40"		// 5 10 15 x2
 				"bonus_damage"
 				{
-					"value"					"90 180 270 360"		// 60 120 180 x1.5 延伸
+					"value"					"60 120 180 240"		// 60 120 180 延伸
 				}
 				"attack_speed_reduction"
 				{
