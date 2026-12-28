@@ -10378,7 +10378,7 @@
 			"AbilityCooldown"			"14 13 12 11 10"
 			"AbilityCastRange"
 			{
-				"value"					"750"	// 650
+				"value"					"900"	// 650
 			}
 			"damage"
 			{
@@ -10391,7 +10391,7 @@
 	"lion_voodoo"
 	{
 		"MaxLevel"						"5"
-		"AbilityCastRange"				"750"	// 575 600 625 650 加强
+		"AbilityCastRange"				"900"	// 575 600 625 650 加强
 		"AbilityManaCost"				"110 140 170 200 230"
 		"AbilityValues"
 		{
@@ -10431,7 +10431,7 @@
 		{
 			"damage"
 			{
-				"value"					"900 1150 1400 1650"	// 570 685 800 差值250
+				"value"					"800 1000 1200 1400"	// 570 685 800 915
 				"special_bonus_scepter"	"+400"	// +100
 			}
 			"punch_bonus_movespeed"			"60"	// 30 x2
@@ -10508,7 +10508,7 @@
 			}
 			"AbilityCooldown"
 			{
-				"value"						"24 22 20 18 16"				// 28 24 20 16 差值2
+				"value"						"24 21 18 15 12"				// 28 24 20 16 差值3
 			}
 		}
 	}
@@ -10516,7 +10516,7 @@
 	"necrolyte_reapers_scythe"
 	{
 		"MaxLevel" "4"
-		"AbilityCooldown"				"90"				// 95
+		"AbilityCooldown"				"90 80 70 60"		// 95
 		"AbilityManaCost"				"250 375 500 625"
 		"AbilityValues"
 		{
@@ -11779,7 +11779,7 @@
 			}
 			"laser_damage"
 			{
-				"value" "100 200 300 400 500"	// 75 150 225 300 差值100
+				"value" "75 150 225 300 375"	// 75 150 225 300
 				"special_bonus_unique_tinker" "+125"	// +50
 			}
 			"scepter_bounce_radius"

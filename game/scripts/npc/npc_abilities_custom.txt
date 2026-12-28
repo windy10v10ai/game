@@ -2955,12 +2955,12 @@
 		{
 			"AbilityChannelTime"
 			{
-				"value"						"3.5 2.5 1.5"
+				"value"						"2.75 2.0 1.25"
 				"special_bonus_unique_tinker_rearm_lua"	"-0.5"
 			}
 			"AbilityManaCost"
 			{
-				"value"						"200 350 500"
+				"value"						"150 250 350"
 				"special_bonus_unique_tinker_rearm_lua"	"-200"
 			}
 		}
