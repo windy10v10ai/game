@@ -3,6 +3,7 @@ the recipe tree. Usage, from the repo root: python -I <this file> item_sacred_si
 
 Values are matched by KV field name only. Fields that mean the same thing under another name
 (armlet "unholy_*", hand of group "attack_speed", "_stats" tooltips) must be added up by hand.
+Every recipe of the item is listed. Nested materials are expanded through their first recipe.
 """
 import re
 import sys
@@ -45,8 +46,8 @@ def load():
     for k, v in items.items():
         needs = v.get('ItemRequirements')
         if isinstance(needs, dict) and needs:
-            parts = [p.strip('* ') for p in next(iter(needs.values())).split(';')]
-            recipes[v.get('ItemResult', 'item_' + k[len('item_recipe_'):])] = (k, [p for p in parts if p])
+            rows = [[p.strip('* ') for p in row.split(';') if p.strip('* ')] for row in needs.values()]
+            recipes[v.get('ItemResult', 'item_' + k[len('item_recipe_'):])] = (k, rows)
     return vanilla, items, recipes
 
 
@@ -74,28 +75,31 @@ def main(names):
     def cost(name):
         if name not in recipes:
             return int(items.get(name, {}).get('ItemCost') or 0)
-        recipe, parts = recipes[name]
-        return int(items[recipe].get('ItemCost') or 0) + sum(map(cost, parts))
+        return recipe_cost(name, recipes[name][1][0])
+
+    def recipe_cost(name, parts):
+        return int(items[recipes[name][0]].get('ItemCost') or 0) + sum(map(cost, parts))
 
     def bottom(name):
         if name in vanilla or name not in recipes:
             return [name]
-        return [leaf for part in recipes[name][1] for leaf in bottom(part)]
+        return [leaf for part in recipes[name][1][0] for leaf in bottom(part)]
 
     for name in names:
-        parts = recipes[name][1]
-        leaves = bottom(name)
-        print(f'\n{name}  cost {cost(name)}')
-        print('materials:', ', '.join(f'{p} {cost(p)}' for p in parts))
-        print('bottom   :', ', '.join(leaves))
+        rows = recipes[name][1]
         now = values(items[name])
-        direct = total(values(items.get(p, {})) for p in parts)
-        base = total(values(vanilla.get(p) or items.get(p, {})) for p in leaves)
-        print(f'{"field":34}{"now":>9}{"materials":>11}{"now/mat":>9}{"bottom":>9}{"now/bot":>9}')
-        for k in now:
-            row = [direct.get(k), base.get(k)]
-            cells = [(f'{v:g}', f'{now[k] / v:.0%}') if v else ('-', '-') for v in row]
-            print(f'{k:34}{now[k]:>9g}{cells[0][0]:>11}{cells[0][1]:>9}{cells[1][0]:>9}{cells[1][1]:>9}')
+        for number, parts in enumerate(rows, 1):
+            leaves = [leaf for part in parts for leaf in bottom(part)]
+            print(f'\n{name}  recipe {number}/{len(rows)}  cost {recipe_cost(name, parts)}')
+            print('materials:', ', '.join(f'{p} {cost(p)}' for p in parts))
+            print('bottom   :', ', '.join(leaves))
+            direct = total(values(items.get(p, {})) for p in parts)
+            base = total(values(vanilla.get(p) or items.get(p, {})) for p in leaves)
+            print(f'{"field":34}{"now":>9}{"materials":>11}{"now/mat":>9}{"bottom":>9}{"now/bot":>9}')
+            for k in now:
+                row = [direct.get(k), base.get(k)]
+                cells = [(f'{v:g}', f'{now[k] / v:.0%}') if v else ('-', '-') for v in row]
+                print(f'{k:34}{now[k]:>9g}{cells[0][0]:>11}{cells[0][1]:>9}{cells[1][0]:>9}{cells[1][1]:>9}')
 
 
 main(sys.argv[1:])

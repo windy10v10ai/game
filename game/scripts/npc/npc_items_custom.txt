@@ -6012,7 +6012,7 @@
 
 			// Desolator 参数（从 item_infernal_desolator 继承）
 			"bonus_damage"				"300"	// 攻击力
-			"corruption_armor"			"-45"	// 护甲降低
+			"corruption_armor"			"-40"	// 护甲降低
 			"corruption_duration"		"7.0"	// 护甲降低持续时间
 			"bonus_damage_per_kill"		"10"	// 每次击杀增加的攻击力
 			"bonus_damage_per_assist"	"2"		// 每次助攻增加的攻击力
@@ -6728,7 +6728,7 @@
 
 		"AbilityCooldown"			"0"
 		"AbilityCharges"			"2"
-		"AbilityChargeRestoreTime"	"90"
+		"AbilityChargeRestoreTime"	"120"
 		"ItemInitialCharges"		"1"
 		"ItemRequiresCharges"		"1"
 		"ItemDisplayCharges"		"1"
@@ -6930,8 +6930,8 @@
 			"spell_reduce"					"100"
 
 			// 被动属性
-			"passive_bonus_strength"			"80"
-			"passive_bonus_health"				"1200"
+			"passive_bonus_strength"			"60"
+			"passive_bonus_health"				"1000"
 			"passive_bonus_armor"				"40"
 			"passive_bonus_spell_resist"		"40"
 			"passive_bonus_health_regen"		"30"
@@ -7347,7 +7347,7 @@
 			"cleave_distance"				"1000"	// 溅射距离
 
 			// Desolator 参数（从 item_infernal_desolator 继承）
-			"corruption_armor"			"-35"	// 护甲降低
+			"corruption_armor"			"-40"	// 护甲降低
 			"corruption_duration"		"7.0"	// 护甲降低持续时间
 			"bonus_damage_per_kill"		"0"		// 每次击杀增加的攻击力
 			"bonus_damage_per_assist"	"0"		// 每次助攻增加的攻击力
