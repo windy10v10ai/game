@@ -16,11 +16,11 @@ export class GameConfig {
   constructor() {
     SendToServerConsole('dota_max_physical_items_purchase_limit 9999'); // 用来解决物品数量限制问题
     SendToServerConsole('dota_pause_cooldown_time 0'); // 暂停冷却时间
-    // 玩家电脑同时跑服务器和客户端，加载时短暂卡顿会被引擎当成恶意消息而踢人（溢出错误）
-    SendToServerConsole('net_limit_sv_message_process_time_ms_drop_burst 5000');
     // 设置bot模式
     Convars.SetBool('dota_bot_mode', true);
     Convars.SetBool('dota_bot_disable', false);
+    // 玩家电脑同时跑服务器和客户端，加载时短暂卡顿会被引擎当成恶意消息而踢人（溢出错误）
+    SendToServerConsole('net_limit_sv_message_process_time_ms_drop_burst 5000');
 
     GameRules.SetCustomGameTeamMaxPlayers(DotaTeam.GOODGUYS, 10); // 设置天辉队伍人数上限
     GameRules.SetCustomGameTeamMaxPlayers(DotaTeam.BADGUYS, 10); // 设置夜魇队伍人数上限
