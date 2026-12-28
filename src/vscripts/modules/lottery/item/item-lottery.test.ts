@@ -145,7 +145,9 @@ describe('ItemLottery', () => {
       const pickName = (match: (name: string) => boolean) => {
         const round = activeRound();
         const candidate = round.candidates.find((c: { name: string }) => match(c.name));
+        expect(candidate).toBeDefined();
         lottery.pickItem(3 as PlayerID, { ...candidate, roundId: round.roundId });
+        expect(activeRoundId()).not.toBe(round.roundId);
       };
       // 落在 T1 和 T2，档内取最后一件
       const useLowTiers = () => {
@@ -157,7 +159,9 @@ describe('ItemLottery', () => {
         mockGetMemberLevel.mockReturnValue(2);
         lottery.onTriggered(humanOpener);
         expect(treasures()).toHaveLength(4);
-        lottery.refreshItem(3 as PlayerID, activeRoundId());
+        const firstRoundId = activeRoundId();
+        lottery.refreshItem(3 as PlayerID, firstRoundId);
+        expect(activeRoundId()).not.toBe(firstRoundId);
         expect(treasures()).toHaveLength(4);
       });
 
