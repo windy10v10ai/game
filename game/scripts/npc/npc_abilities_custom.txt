@@ -2960,8 +2960,8 @@
 			}
 			"AbilityManaCost"
 			{
-				"value"						"150 250 350"
-				"special_bonus_unique_tinker_rearm_lua"	"-200"
+				"value"						"100 150 200"
+				"special_bonus_unique_tinker_rearm_lua"	"-100"
 			}
 		}
 	}
