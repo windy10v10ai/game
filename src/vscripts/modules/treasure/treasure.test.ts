@@ -316,13 +316,21 @@ describe('Treasure', () => {
   });
 
   describe('minimap nettable sync', () => {
-    it('publishes string-keyed coordinates on spawn and clears them on open', () => {
+    const expectedBounds = { minX: -9472, minY: -9472, maxX: 9472, maxY: 9472 };
+
+    it('does not publish before 180s, publishes when timer fires, and clears on open', () => {
       treasure.spawnOne();
+      expect(global.CustomNetTables.SetTableValue).not.toHaveBeenCalled();
+
+      const [delay, revealCb] = (global.Timers.CreateTimer as jest.Mock).mock.calls[0];
+      expect(delay).toBe(Treasure.MINIMAP_REVEAL_DELAY_SECONDS);
+      revealCb();
+
       expect(global.CustomNetTables.SetTableValue).toHaveBeenCalledWith(
         'treasure_chests',
         'state',
         expect.objectContaining({
-          bounds: { minX: -9216, minY: -9216, maxX: 9216, maxY: 9216 },
+          bounds: expectedBounds,
           chests: {
             '1': expect.objectContaining({ x: expect.any(Number), y: expect.any(Number) }),
           },
@@ -335,10 +343,55 @@ describe('Treasure', () => {
         'treasure_chests',
         'state',
         {
-          bounds: { minX: -9216, minY: -9216, maxX: 9216, maxY: 9216 },
+          bounds: expectedBounds,
           chests: {},
         },
       );
+    });
+
+    it('does not sync or reveal when removed before 180s', () => {
+      treasure.spawnOne();
+      const [, revealCb] = (global.Timers.CreateTimer as jest.Mock).mock.calls[0];
+
+      treasure.onChestRemoved(createdUnits[0].GetEntityIndex(), createdUnits[0]);
+      expect(global.CustomNetTables.SetTableValue).not.toHaveBeenCalled();
+
+      revealCb();
+      expect(global.CustomNetTables.SetTableValue).not.toHaveBeenCalled();
+    });
+
+    it('clears revealed chest immediately on onChestRemoved', () => {
+      treasure.spawnOne();
+      const [, revealCb] = (global.Timers.CreateTimer as jest.Mock).mock.calls[0];
+      revealCb();
+      (global.CustomNetTables.SetTableValue as jest.Mock).mockClear();
+
+      treasure.onChestRemoved(createdUnits[0].GetEntityIndex(), createdUnits[0]);
+      expect(global.CustomNetTables.SetTableValue).toHaveBeenCalledWith(
+        'treasure_chests',
+        'state',
+        {
+          bounds: expectedBounds,
+          chests: {},
+        },
+      );
+    });
+
+    it('ignores stale reveal timer when EntityIndex is reused by a new chest', () => {
+      treasure.spawnOne();
+      const firstChest = createdUnits[0];
+      const [, firstRevealCb] = (global.Timers.CreateTimer as jest.Mock).mock.calls[0];
+
+      treasure.onChestRemoved(firstChest.GetEntityIndex(), firstChest);
+      (global.CustomNetTables.SetTableValue as jest.Mock).mockClear();
+
+      // Simulate Source 2 reusing entity index 1 for a newly spawned chest
+      entityIndexCounter = 1;
+      treasure.spawnOne();
+      expect(createdUnits[1].GetEntityIndex()).toBe(1);
+
+      firstRevealCb();
+      expect(global.CustomNetTables.SetTableValue).not.toHaveBeenCalled();
     });
   });
 });

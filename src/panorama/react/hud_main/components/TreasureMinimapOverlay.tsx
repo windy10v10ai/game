@@ -7,6 +7,35 @@ const ICON_SIZE_PX = 18;
 const ICON_HALF_PX = ICON_SIZE_PX / 2;
 const ICON_SRC = 'file://{images}/custom_game/minimap_treasure_chest.png';
 const RETRY_DELAY_SECONDS = 0.25;
+const GEOMETRY_POLL_SECONDS = 0.5;
+
+interface MinimapGeometry {
+  mapWidthPx: number;
+  mapHeightPx: number;
+  offsetX: number;
+  offsetY: number;
+  key: string;
+}
+
+function readMinimapGeometry(minimap: Panel): MinimapGeometry | null {
+  if (!minimap.IsValid()) return null;
+  const scaleX = minimap.actualuiscale_x || 1;
+  const scaleY = minimap.actualuiscale_y || 1;
+  const mapWidthPx = minimap.actuallayoutwidth / scaleX;
+  const mapHeightPx = minimap.actuallayoutheight / scaleY;
+  const offsetX = minimap.actualxoffset / scaleX;
+  const offsetY = minimap.actualyoffset / scaleY;
+  if (!(mapWidthPx > 0) || !(mapHeightPx > 0)) {
+    return null;
+  }
+  return {
+    mapWidthPx,
+    mapHeightPx,
+    offsetX,
+    offsetY,
+    key: `${mapWidthPx}|${mapHeightPx}|${offsetX}|${offsetY}|${scaleX}|${scaleY}`,
+  };
+}
 
 function findMinimapTargets(): { container: Panel; minimap: Panel } | null {
   let minimap: Panel | null = null;
@@ -64,27 +93,28 @@ export function TreasureMinimapOverlay() {
   const rootRef = useRef<Panel | null>(null);
   const minimapRef = useRef<Panel | null>(null);
   const retryHandleRef = useRef<ScheduleID | null>(null);
+  const pollHandleRef = useRef<ScheduleID | null>(null);
+  const lastGeomRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!inHudLayer) return;
+    if (!inHudLayer) return undefined;
+
+    const hasChests = Boolean(chestState?.chests && Object.keys(chestState.chests).length > 0);
 
     const renderIcons = (root: Panel, minimap: Panel): boolean => {
       if (!root.IsValid() || !minimap.IsValid()) return false;
       clearOverlayChildren(root);
 
       if (!chestState || !chestState.bounds || !chestState.chests) {
+        lastGeomRef.current = null;
         return true;
       }
 
-      const scaleX = minimap.actualuiscale_x || 1;
-      const scaleY = minimap.actualuiscale_y || 1;
-      const mapWidthPx = minimap.actuallayoutwidth / scaleX;
-      const mapHeightPx = minimap.actuallayoutheight / scaleY;
-      const offsetX = minimap.actualxoffset / scaleX;
-      const offsetY = minimap.actualyoffset / scaleY;
-      if (!(mapWidthPx > 0) || !(mapHeightPx > 0)) {
+      const geom = readMinimapGeometry(minimap);
+      if (!geom) {
         return false;
       }
+      lastGeomRef.current = geom.key;
 
       const { minX, minY, maxX, maxY } = chestState.bounds;
       const worldWidth = maxX - minX;
@@ -99,8 +129,8 @@ export function TreasureMinimapOverlay() {
         if (!pos) continue;
         const u = clamp01((pos.x - minX) / worldWidth);
         const v = clamp01((maxY - pos.y) / worldHeight);
-        const leftPx = Math.round(offsetX + u * mapWidthPx - ICON_HALF_PX);
-        const topPx = Math.round(offsetY + v * mapHeightPx - ICON_HALF_PX);
+        const leftPx = Math.round(geom.offsetX + u * geom.mapWidthPx - ICON_HALF_PX);
+        const topPx = Math.round(geom.offsetY + v * geom.mapHeightPx - ICON_HALF_PX);
 
         const icon = $.CreatePanel('Image', root, `TreasureMinimapIcon_${entIndex}`);
         icon.hittest = false;
@@ -116,6 +146,24 @@ export function TreasureMinimapOverlay() {
       return true;
     };
 
+    const scheduleGeometryPoll = () => {
+      if (!hasChests || pollHandleRef.current !== null) return;
+      const checkGeometry = () => {
+        pollHandleRef.current = null;
+        if (!hasChests) return;
+        const currentRoot = rootRef.current;
+        const currentMinimap = minimapRef.current;
+        if (currentRoot && currentMinimap && currentRoot.IsValid() && currentMinimap.IsValid()) {
+          const geom = readMinimapGeometry(currentMinimap);
+          if (geom && geom.key !== lastGeomRef.current) {
+            renderIcons(currentRoot, currentMinimap);
+          }
+        }
+        pollHandleRef.current = $.Schedule(GEOMETRY_POLL_SECONDS, checkGeometry);
+      };
+      pollHandleRef.current = $.Schedule(GEOMETRY_POLL_SECONDS, checkGeometry);
+    };
+
     const attachAndRender = () => {
       retryHandleRef.current = null;
       try {
@@ -124,6 +172,8 @@ export function TreasureMinimapOverlay() {
         if (currentRoot && currentMinimap && currentRoot.IsValid() && currentMinimap.IsValid()) {
           if (!renderIcons(currentRoot, currentMinimap)) {
             retryHandleRef.current = $.Schedule(RETRY_DELAY_SECONDS, attachAndRender);
+          } else {
+            scheduleGeometryPoll();
           }
           return;
         }
@@ -139,6 +189,8 @@ export function TreasureMinimapOverlay() {
         minimapRef.current = targets.minimap;
         if (root && !renderIcons(root, targets.minimap)) {
           retryHandleRef.current = $.Schedule(RETRY_DELAY_SECONDS, attachAndRender);
+        } else {
+          scheduleGeometryPoll();
         }
       } catch (err) {
         $.Msg(`[TreasureMinimap] ERROR: ${String(err)}`);
@@ -152,15 +204,20 @@ export function TreasureMinimapOverlay() {
         $.CancelScheduled(retryHandleRef.current);
         retryHandleRef.current = null;
       }
+      if (pollHandleRef.current !== null) {
+        $.CancelScheduled(pollHandleRef.current);
+        pollHandleRef.current = null;
+      }
     };
   }, [inHudLayer, chestState]);
 
   useEffect(() => {
-    if (!inHudLayer) return;
+    if (!inHudLayer) return undefined;
     return () => {
       clearOverlayChildren(rootRef.current);
       rootRef.current = null;
       minimapRef.current = null;
+      lastGeomRef.current = null;
     };
   }, [inHudLayer]);
 

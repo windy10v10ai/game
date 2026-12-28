@@ -31,7 +31,6 @@ export class modifier_treasure_chest extends BaseModifier {
       [ModifierState.NO_HEALTH_BAR]: true,
       [ModifierState.INVULNERABLE]: true,
       [ModifierState.UNSELECTABLE]: true,
-      [ModifierState.NOT_ON_MINIMAP]: true,
     };
   }
 
@@ -58,6 +57,13 @@ export class modifier_treasure_chest extends BaseModifier {
   OnCreated(): void {
     if (!IsServer()) return;
     this.StartIntervalThink(modifier_treasure_chest.PROXIMITY_INTERVAL);
+  }
+
+  OnDestroy(): void {
+    if (!IsServer()) return;
+    const parent = this.GetParent();
+    if (!parent || parent.IsNull()) return;
+    GameRules.Treasure?.onChestRemoved(parent.GetEntityIndex(), parent);
   }
 
   OnIntervalThink(): void {

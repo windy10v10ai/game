@@ -111,6 +111,9 @@ export class Treasure {
 
   // value 是 spawn 时使用的原始 Vector 引用，open 时回查 tier 用
   private activeChests: Map<EntityIndex, Vector> = new Map();
+  private revealedChests: Set<EntityIndex> = new Set();
+  private chestTokens: Map<EntityIndex, number> = new Map();
+  private nextChestToken = 1;
   private spawnCount = 0;
   private openCount = 0;
 
@@ -134,14 +137,15 @@ export class Treasure {
     );
   }
 
-  // Dota 2 7.33+ (New Frontiers) minimap overview bounds; engine GetWorldMin/Max
-  // returns padded/expanded bounds (~±16384) which pulls overlay icons toward center.
+  // From game/resource/overviews/custom.txt (pos_x -9472, pos_y 9472, scale 18.500)
   static readonly MINIMAP_WORLD_BOUNDS = {
-    minX: -9216,
-    minY: -9216,
-    maxX: 9216,
-    maxY: 9216,
+    minX: -9472,
+    minY: -9472,
+    maxX: 9472,
+    maxY: 9472,
   };
+
+  static readonly MINIMAP_REVEAL_DELAY_SECONDS = 180;
 
   private getWorldBounds(): { minX: number; minY: number; maxX: number; maxY: number } {
     return Treasure.MINIMAP_WORLD_BOUNDS;
@@ -150,12 +154,28 @@ export class Treasure {
   private syncMinimapNetTable(): void {
     const chests: { [entIndex: string]: { x: number; y: number } } = {};
     for (const [entIndex, point] of this.activeChests) {
+      if (!this.revealedChests.has(entIndex)) continue;
       chests[String(entIndex)] = { x: point.x, y: point.y };
     }
     CustomNetTables.SetTableValue('treasure_chests', 'state', {
       bounds: this.getWorldBounds(),
       chests,
     });
+  }
+
+  onChestRemoved(entIndex: EntityIndex, expectedEntity?: CDOTA_BaseNPC): void {
+    if (expectedEntity !== undefined) {
+      const current = EntIndexToHScript(entIndex);
+      if (current && !current.IsNull() && current !== expectedEntity) {
+        return;
+      }
+    }
+    const wasRevealed = this.revealedChests.delete(entIndex);
+    this.activeChests.delete(entIndex);
+    this.chestTokens.delete(entIndex);
+    if (wasRevealed) {
+      this.syncMinimapNetTable();
+    }
   }
 
   // <= 1 而非 === 1，兜底纯 bot 调试局
@@ -180,7 +200,7 @@ export class Treasure {
   }
 
   private cleanupInvalidChests(): void {
-    let removed = false;
+    let removedRevealed = false;
     for (const entIndex of this.activeChests.keys()) {
       const entity = EntIndexToHScript(entIndex);
 
@@ -191,11 +211,14 @@ export class Treasure {
         entity.GetUnitName() !== Treasure.UNIT_NAME ||
         !entity.IsAlive()
       ) {
+        if (this.revealedChests.delete(entIndex)) {
+          removedRevealed = true;
+        }
         this.activeChests.delete(entIndex);
-        removed = true;
+        this.chestTokens.delete(entIndex);
       }
     }
-    if (removed) {
+    if (removedRevealed) {
       this.syncMinimapNetTable();
     }
   }
@@ -224,18 +247,55 @@ export class Treasure {
     // 绕过 CreateUnitByName 的地面 snap，让模型整体下降避免悬空
     const origin = chest.GetAbsOrigin();
     chest.SetAbsOrigin(Vector(origin.x, origin.y, origin.z - Treasure.Z_SINK));
-    this.activeChests.set(chest.GetEntityIndex(), point);
-    this.syncMinimapNetTable();
+    const entIndex = chest.GetEntityIndex();
+    const token = this.nextChestToken++;
+    this.activeChests.set(entIndex, point);
+    this.chestTokens.set(entIndex, token);
     this.spawnCount++;
     print(`[Treasure] #${this.spawnCount} spawned at (${point.x}, ${point.y}, ${point.z})`);
+
+    if (Treasure.MINIMAP_REVEAL_DELAY_SECONDS <= 0) {
+      this.revealedChests.add(entIndex);
+      this.syncMinimapNetTable();
+      return;
+    }
+
+    const spawnedNumber = this.spawnCount;
+    Timers.CreateTimer(Treasure.MINIMAP_REVEAL_DELAY_SECONDS, () => {
+      if (this.chestTokens.get(entIndex) !== token || !this.activeChests.has(entIndex)) {
+        return undefined;
+      }
+      const entity = EntIndexToHScript(entIndex);
+      if (
+        !entity ||
+        entity.IsNull() ||
+        entity !== chest ||
+        !entity.IsBaseNPC() ||
+        entity.GetUnitName() !== Treasure.UNIT_NAME ||
+        !entity.IsAlive()
+      ) {
+        this.onChestRemoved(entIndex, chest);
+        return undefined;
+      }
+      this.revealedChests.add(entIndex);
+      this.syncMinimapNetTable();
+      print(
+        `[Treasure] #${spawnedNumber} revealed on minimap after ${Treasure.MINIMAP_REVEAL_DELAY_SECONDS}s`,
+      );
+      return undefined;
+    });
   }
 
   openChest(chest: CDOTA_BaseNPC, opener: CDOTA_BaseNPC): void {
     const entIndex = chest.GetEntityIndex();
     const point = this.activeChests.get(entIndex);
     if (point === undefined) return;
+    const wasRevealed = this.revealedChests.delete(entIndex);
     this.activeChests.delete(entIndex);
-    this.syncMinimapNetTable();
+    this.chestTokens.delete(entIndex);
+    if (wasRevealed) {
+      this.syncMinimapNetTable();
+    }
 
     const fx = ParticleManager.CreateParticle(
       Treasure.OPEN_PARTICLE,
