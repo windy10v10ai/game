@@ -16,6 +16,14 @@ export class GameConfig {
   constructor() {
     SendToServerConsole('dota_max_physical_items_purchase_limit 9999'); // 用来解决物品数量限制问题
     SendToServerConsole('dota_pause_cooldown_time 0'); // 暂停冷却时间
+    if (IsDedicatedServer()) {
+      GameRules.GetGameModeEntity().SetPauseEnabled(false);
+      CustomGameEventManager.RegisterListener('toggle_custom_pause', () => {
+        const next = !GameRules.IsGamePaused();
+        print(`[CustomPause] PauseGame(${next})`);
+        PauseGame(next);
+      });
+    }
     // 设置bot模式
     Convars.SetBool('dota_bot_mode', true);
     Convars.SetBool('dota_bot_disable', false);

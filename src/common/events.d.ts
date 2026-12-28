@@ -30,6 +30,7 @@ interface CustomGameEventDeclarations {
   lottery_forget_passive_tome: LotteryForgetPassiveTomeEventData;
   lottery_cancel_forget_passive_tome: Record<string, never>;
   player_info_refresh: Record<string, never>;
+  toggle_custom_pause: Record<string, never>;
   awaken_unlock_hero: AwakenUnlockHeroEventData;
   awaken_unlock_result: Record<string, never>;
   awaken_random_request: Record<string, never>;
