@@ -939,7 +939,7 @@
 
 		"AbilityValues"
 		{
-			"bonus_damage"			"400"
+			"bonus_damage"			"350"
 			"bonus_spell_amp"		"50"
 			"bonus_damage_percent"	"100"
 		}
@@ -5633,7 +5633,7 @@
 		"AbilityTextureName"			"item_kaya_and_sange_1"
 		"AbilityValues"
 		{
-				"bonus_strength"		"50"
+				"bonus_strength"		"40"
 				"bonus_intellect"			"60"
 				"slow_resistance"			"50"	// 25
 				"mana_regen_multiplier"		"50"	// 25
@@ -5670,7 +5670,7 @@
 		"AbilityValues"
 		{
 				"bonus_strength"		"60"	// 16
-				"bonus_agility"			"50"	// 16
+				"bonus_agility"			"40"	// 16
 				"status_resistance"		"30"	// 15
 				"bonus_attack_speed"	"40"	// 20
 				"movement_speed_percent_bonus"	"25"	// 10
@@ -5706,7 +5706,7 @@
 		"AbilityValues"
 		{
 				"bonus_agility"			"60"
-				"bonus_intellect"		"50"
+				"bonus_intellect"		"40"
 				"bonus_attack_speed"	"40" // 20
 				"mana_regen_multiplier"	"50"	// 25
 				"movement_speed_percent_bonus"	"25"	// 10
@@ -6755,8 +6755,8 @@
 			"group_range"		"1800"
 			"group_xp"			"0.5"
 			"group_gold"		"120"
-			"hero_kill_chance"	"40"
-			"chain_chance"		"35"
+			"hero_kill_chance"	"50"
+			"chain_chance"		"30"
 			"chain_damage"		"500"
 			"chain_strikes"		"12"
 			"chain_radius"		"900"
