@@ -504,6 +504,10 @@
 		"member_points_save_fmt"		"Save ¥{n}"
 		"member_points_save_usd_fmt"	"Save ${n}"
 
+		// 痛苦魔方倒计时
+		"tormentor_timer_waiting"			"Tormentor spawns in {s:time}"
+		"tormentor_timer_alive"				"Tormentor has spawned"
+
 		// 每日任务
 		"profile_tab_dailytask"			"Tasks"
 		"dailytask_header_title"			"My Daily Tasks"

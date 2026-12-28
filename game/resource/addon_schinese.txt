@@ -504,6 +504,10 @@
 		"member_points_save_fmt"		"省¥{n}"
 		"member_points_save_usd_fmt"	"省${n}"
 
+		// 痛苦魔方倒计时
+		"tormentor_timer_waiting"			"痛苦魔方将在 {s:time} 后刷新"
+		"tormentor_timer_alive"				"痛苦魔方已刷新"
+
 		// 每日任务
 		"profile_tab_dailytask"			"每日任务"
 		"dailytask_header_title"			"我的每日任务"

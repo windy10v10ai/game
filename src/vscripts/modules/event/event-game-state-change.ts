@@ -16,6 +16,7 @@ import { LagTelemetry } from '../lag-telemetry/lag-telemetry';
 import { HeroItemUsage } from '../../api/analytics/hero-item-usage';
 import { GameEnd } from './game-end/game-end';
 import { CreepBuffManager } from './game-in-progress/creep-buff-manager';
+import { TormentorSpawner } from './game-in-progress/tormentor-spawner';
 import { MidOnlyMode } from './pre-game/mid-only-mode';
 
 export class EventGameStateChange {
@@ -138,6 +139,8 @@ export class EventGameStateChange {
       }
     });
     this.setPlayerColor();
+    // 赛前就写好首刷时间，倒计时界面才不会露出引擎自带的时间
+    TormentorSpawner.Start();
   }
 
   private OnGameInProgress(): void {

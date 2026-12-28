@@ -144,6 +144,10 @@ declare global {
     daily_task_progress: {
       [playerId: string]: { taskId: string; value: number };
     };
+    // 痛苦魔方倒计时，nextSpawnTime 为下次刷新的游戏时间，0 表示在场
+    tormentor_timer: {
+      status: { nextSpawnTime: number; duration: number };
+    };
     // 游戏内签到板：读取状态、本次签到状态与签到板内容，key = playerId，只在玩家打开签到界面后才有
     check_in_board: {
       [playerId: string]: CheckInBoardNetTableEntry;
