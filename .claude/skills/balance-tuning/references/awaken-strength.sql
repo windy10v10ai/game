@@ -1,6 +1,7 @@
 -- Awakened vs not awakened, per hero, in percentage points. Gap is adjusted as in hero-strength.sql.
 -- pair_diff compares the same player on the same hero, so it is not skewed by veterans owning awakenings.
--- Row ALL is the typical awakening gain. se is clustered by player; the 95% interval is about +-2 se.
+-- Row ALL is the average over heroes with an awakening. z_* = difference from ALL divided by its
+-- player-clustered standard error; treat it as real only beyond +-2.
 -- Free-trial heroes have no recent not-awakened games: start from an older version to get them.
 WITH g AS (
   SELECT steam_id p, hero_name h, difficulty d, version v, IF(awaken > 0, 1, 0) a, CAST(is_winner AS INT64) w
@@ -23,10 +24,17 @@ q AS (
   SELECT p, 'ALL', a, gap, adj FROM q0 WHERE h IN (SELECT h FROM q0 GROUP BY h HAVING SUM(a) >= 30)
 ),
 m AS (SELECT h, a, AVG(adj) mean, COUNT(*) n FROM q GROUP BY h, a),
+-- e = each player's share of the mean's error. Heroes and ALL share players, so the se of the
+-- difference has to be built from the per-player difference, not from two separate se values.
+i AS (
+  SELECT q.h, q.a, q.p, SUM(q.adj - m.mean) / ANY_VALUE(m.n) e
+  FROM q JOIN m USING (h, a) GROUP BY q.h, q.a, q.p
+),
 s AS (
-  SELECT h, a, SQRT(SUM(e * e)) / ANY_VALUE(n) se
-  FROM (SELECT q.h, q.a, q.p, SUM(q.adj - m.mean) e, ANY_VALUE(m.n) n FROM q JOIN m USING (h, a) GROUP BY q.h, q.a, q.p)
-  GROUP BY h, a
+  SELECT i.h, i.a, SQRT(SUM(i.e * i.e - 2 * i.e * t.e) + ANY_VALUE(v.var)) se
+  FROM i JOIN (SELECT * FROM i WHERE h = 'ALL') t USING (a, p)
+  JOIN (SELECT a, SUM(e * e) var FROM i WHERE h = 'ALL' GROUP BY a) v USING (a)
+  WHERE i.h != 'ALL' GROUP BY i.h, i.a
 ),
 -- Pairs are built per real hero, then pooled for ALL.
 pr AS (
@@ -34,18 +42,29 @@ pr AS (
   FROM q0 GROUP BY p, h HAVING SUM(a) BETWEEN 1 AND COUNT(*) - 1
 ),
 x AS (SELECT p, h, df, wt FROM pr UNION ALL SELECT p, 'ALL', df, wt FROM pr),
-pm AS (SELECT h, SUM(wt * df) / SUM(wt) mean, SUM(wt) sw FROM x GROUP BY h),
+pm AS (SELECT h, SUM(wt * df) / SUM(wt) mean, SUM(wt) sw, COUNT(DISTINCT p) players FROM x GROUP BY h),
+pi AS (
+  SELECT x.h, x.p, SUM(x.wt * (x.df - pm.mean)) / ANY_VALUE(pm.sw) e
+  FROM x JOIN pm USING (h) GROUP BY x.h, x.p
+),
 ps AS (
-  SELECT h, SQRT(SUM(e * e)) se
-  FROM (SELECT x.h, x.p, SUM(x.wt * (x.df - pm.mean)) / ANY_VALUE(pm.sw) e FROM x JOIN pm USING (h) GROUP BY x.h, x.p)
-  GROUP BY h
+  SELECT pi.h, SQRT(SUM(pi.e * pi.e - 2 * pi.e * t.e) + (SELECT SUM(e * e) FROM pi WHERE h = 'ALL')) se
+  FROM pi JOIN (SELECT * FROM pi WHERE h = 'ALL') t USING (p)
+  WHERE pi.h != 'ALL' GROUP BY pi.h
+),
+o AS (
+  SELECT m.h,
+    MAX(IF(m.a = 0, m.n, NULL)) n0, MAX(IF(m.a = 0, m.mean, NULL)) g0, MAX(IF(m.a = 0, s.se, NULL)) s0,
+    MAX(IF(m.a = 1, m.n, NULL)) n1, MAX(IF(m.a = 1, m.mean, NULL)) g1, MAX(IF(m.a = 1, s.se, NULL)) s1,
+    MAX(pm.players) players, MAX(pm.mean) pd, MAX(IF(pm.players >= 2, ps.se, NULL)) sp
+  FROM m LEFT JOIN s USING (h, a) LEFT JOIN pm USING (h) LEFT JOIN ps USING (h)
+  GROUP BY m.h
 )
-SELECT m.h hero,
-  MAX(IF(m.a = 0, m.n, NULL)) games_not, ROUND(100 * MAX(IF(m.a = 0, m.mean, NULL)), 1) gap_not,
-  ROUND(100 * MAX(IF(m.a = 0, s.se, NULL)), 1) se_not,
-  MAX(IF(m.a = 1, m.n, NULL)) games_awakened, ROUND(100 * MAX(IF(m.a = 1, m.mean, NULL)), 1) gap_awakened,
-  ROUND(100 * MAX(IF(m.a = 1, s.se, NULL)), 1) se_awakened,
-  ROUND(MAX(pm.sw)) pair_size, ROUND(100 * MAX(pm.mean), 1) pair_diff, ROUND(100 * MAX(ps.se), 1) pair_se
-FROM m JOIN s USING (h, a) LEFT JOIN pm USING (h) LEFT JOIN ps USING (h)
-GROUP BY m.h
+SELECT o.h hero,
+  o.n0 games_not, ROUND(100 * o.g0, 1) gap_not, ROUND((o.g0 - t.g0) / o.s0, 1) z_not,
+  o.n1 games_awakened, ROUND(100 * o.g1, 1) gap_awakened, ROUND((o.g1 - t.g1) / o.s1, 1) z_awakened,
+  o.players pair_players, ROUND(100 * o.pd, 1) pair_diff,
+  ROUND(100 * (o.pd - t.pd), 1) pair_vs_all, ROUND(100 * o.sp, 1) pair_vs_all_se,
+  ROUND((o.pd - t.pd) / o.sp, 1) z_pair
+FROM o CROSS JOIN (SELECT * FROM o WHERE h = 'ALL') t
 ORDER BY gap_awakened DESC;

@@ -7,7 +7,7 @@ description: 用线上数据做平衡性调整：判断英雄、物品、抽奖�
 
 ## 1. 取数
 
-英雄强度跑 `references/hero-strength.sql`（先改版本范围），得出每个英雄扣掉难度、版本和玩家水平后的胜率差与标准误：
+英雄强度跑 `references/hero-strength.sql`（先改版本范围），得出每个英雄扣掉难度、版本和玩家水平后的胜率差与标准误，`verdict` 列按下节前两行的门槛标出 `nerf` / `buff`：
 
 ```bash
 bq query --quiet --project_id=windy10v10ai --location=asia-northeast1 --use_legacy_sql=false --format=csv --max_rows=200 < .claude/skills/balance-tuning/references/hero-strength.sql
@@ -29,7 +29,7 @@ bq query --quiet --project_id=windy10v10ai --location=asia-northeast1 --use_lega
 | 上个版本刚调过 | 新版本满 150 局再看，不连着调 |
 | 样本不足 150 局或在误差内 | 不动，写进 PR「观察」 |
 
-能觉醒的英雄再跑 `references/awaken-strength.sql`（命令同上，换文件名），判断强弱来自英雄本身还是觉醒，和 `ALL` 行的平均值比，差距超过 2 倍标准误才算：
+能觉醒的英雄再跑 `references/awaken-strength.sql`（命令同上，换文件名），判断强弱来自英雄本身还是觉醒，和 `ALL` 行的平均值比，对应的 `z_*` 列超过 ±2 才算「明显」：
 
 | 情况 | 改哪里 |
 |---|---|
@@ -40,7 +40,7 @@ bq query --quiet --project_id=windy10v10ai --location=asia-northeast1 --use_lega
 | `pair_diff` 接近 0 且样本够 | 觉醒没用，列入观察 |
 
 - 觉醒的多是老玩家，觉醒本来就是加强，胜率高是正常的：不拿觉醒和没觉醒的胜率直接比，看 `pair_diff`（同一个人用同一个英雄，自己和自己比）
-- `pair_size` 不足 30 的 `pair_diff` 只作参考
+- `pair_players`（觉醒前后都玩过的人数）不足 30 的 `pair_diff` 只作参考，`z_pair` 刚到 2 的写成「可能」，不下定论
 - 限时免费的英雄近期没有「没觉醒」的局，要取更早的版本。中途重做过觉醒的，旧版本数据不能代表现在的觉醒
 - 没有觉醒的英雄和其他没有觉醒的英雄比
 - 定改哪一项前，拿 `game_end_players` 的每分钟伤害、每分钟承伤和死亡数与同类英雄比：伤害高却输多补生存，承伤远低于同类的多半是安全距离太远
@@ -53,6 +53,8 @@ bq query --quiet --project_id=windy10v10ai --location=asia-northeast1 --use_lega
 2. **这个技能比原版强在哪**：对照 `docs/reference/<version>/heroes/` 列全所有加强项，包括攻速、射程、弹道速度、神杖与魔晶技能、天赋、觉醒
 3. **怎么改最贴近原版**：削弱优先把加强项收回原版。原则上不改到比原版低，没有别的可削时才考虑，并单独说明
 4. **换个角度有没有更好的做法**：已经很强的部分（如增益很高的觉醒）不再加，改动觉醒前后都在用的技能，或换成治疗、射程、冷却、读条这类维度
+
+几条规则指向不同改法时，按这个顺序取：先定改觉醒还是基础技能（第 2 节），再在选中的技能里找问题 1 对应的维度（如射程），最后才收倍率。觉醒和基础技能共用同一个数值时两处一起改，并在 PR 写明没觉醒的也受影响。要低于原版的，用户同意才改。
 
 加强用 override 的常用规则（`xN`、`差值N`、`+N`），从 1 级起每级都加强，不只抬高后几级。
 
