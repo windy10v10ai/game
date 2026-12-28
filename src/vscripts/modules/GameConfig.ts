@@ -27,6 +27,8 @@ export class GameConfig {
     // 设置bot模式
     Convars.SetBool('dota_bot_mode', true);
     Convars.SetBool('dota_bot_disable', false);
+    // 启动器开局时服务器和客户端抢同一台电脑的资源，短暂卡顿会超出引擎的消息处理时限，玩家被踢（溢出错误）
+    SendToServerConsole('net_limit_sv_message_process_time_ms_drop_burst 5000');
 
     GameRules.SetCustomGameTeamMaxPlayers(DotaTeam.GOODGUYS, 10); // 设置天辉队伍人数上限
     GameRules.SetCustomGameTeamMaxPlayers(DotaTeam.BADGUYS, 10); // 设置夜魇队伍人数上限
