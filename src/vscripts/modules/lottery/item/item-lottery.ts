@@ -22,6 +22,8 @@ const TREASURE_FRAGMENTS = new Set([
   'item_treasure_passive_fragment',
 ]);
 
+const CONSUMED_WINGS = 'modifier_item_wings_of_haste_consumed';
+
 @reloadable
 export class ItemLottery {
   static readonly CANDIDATE_COUNT = 4;
@@ -187,10 +189,14 @@ export class ItemLottery {
     print('[ItemLottery] refreshed for player ' + playerId);
   }
 
-  // 觉醒石只给能用上的英雄，否则抽到是废票
+  // 对该英雄没用或效果大半浪费的奖励不出，否则抽到是废票
   private getExcludedNames(playerId: PlayerID): string[] {
     const hero = PlayerResource.GetSelectedHeroEntity(playerId);
-    return hero && canAwaken(hero) && !isAwakened(hero) ? [] : ['item_awaken_stone'];
+    const excluded: string[] = [];
+    if (!hero || !canAwaken(hero) || isAwakened(hero)) excluded.push('item_awaken_stone');
+    // 急速之翼只能吞噬一次，再开出馈赠就只剩银月之晶
+    if (hero?.HasModifier(CONSUMED_WINGS)) excluded.push('item_haste_moon_bundle');
+    return excluded;
   }
 
   private queueRound(playerId: PlayerID, round: ItemLotteryRound): void {

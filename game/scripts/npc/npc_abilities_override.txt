@@ -4188,8 +4188,8 @@
 				}
 				"avalanche_damage"
 				{
-					"value"				"120 240 360 480 600"		// 90 180 270 360 加强
-					"special_bonus_unique_tiny"			"+220"	// +90
+					"value"				"90 180 270 360 450"		// 90 180 270 360 延伸
+					"special_bonus_unique_tiny"			"+150"	// +90
 				}
 		}
 	}
@@ -5742,7 +5742,7 @@
 		"AbilityValues"
 		{
 			"attack_rate_multiplier"	"1.4 1.5 1.6 1.7"	// 1.4 差值+0.1
-			"bonus_damage"				"50 60 70 80"	// 25 30 35 40 x2
+			"bonus_damage"				"25 30 35 40"	// 25 30 35 延伸
 			"bonus_attack_speed"				"80"	// 40 x2
 			"duration"
 			{
@@ -5758,7 +5758,7 @@
 			}
 			"AbilityCooldown"
 			{
-				"value"					"90"	// 120
+				"value"					"105"	// 120
 			}
 		}
 	}
@@ -5773,7 +5773,7 @@
 			}
 			"agi_bonus_pct_per_stack"
 			{
-				"value"		"4.0"		// 2.5
+				"value"		"3.0"		// 2.5
 			}
 			"movement_speed_pct_per_stack"		"2"	// 1
 		}
@@ -6269,7 +6269,7 @@
 			}
 			"strike_crit_mult"
 			{
-				"value"						"120 150 180 210 240"	// 120 130 140 150 差值30
+				"value"						"120 140 160 180 200"	// 120 130 140 150 差值20
 			}
 			"strike_flat_damage"
 			{
@@ -6318,7 +6318,7 @@
 				}
 				"bonus_damage"
 				{
-					"value"						"60 120 180 240 300"	// 30 80 130 180
+					"value"						"30 80 130 180 230"	// 30 80 130 180 延伸
 				}
 				"lifesteal"					"20 40 60 80 100"
 		}
@@ -7013,10 +7013,6 @@
 		"MaxLevel" "4"
 		"AbilityValues"
 		{
-			"crit_chance"
-			{
-				"value"			"20"		// 17
-			}
 			"crit_bonus"
 			{
 				"value"		"200 325 450 575"
@@ -10435,7 +10431,7 @@
 		{
 			"damage"
 			{
-				"value"					"800 1000 1200 1400"	// 570 685 800 915
+				"value"					"900 1150 1400 1650"	// 570 685 800 差值250
 				"special_bonus_scepter"	"+400"	// +100
 			}
 			"punch_bonus_movespeed"			"60"	// 30 x2
@@ -10490,7 +10486,7 @@
 		{
 			"aura_damage"
 			{
-				"value"		"0.8 1.3 1.8 2.3 2.8"
+				"value"		"0.8 1.4 2.0 2.6 3.2"	// 0.8 1.3 1.8 2.3 差值0.6
 			}
 		}
 	}
@@ -11783,7 +11779,7 @@
 			}
 			"laser_damage"
 			{
-				"value" "75 150 225 300 375"	// 75 150 225 300
+				"value" "100 200 300 400 500"	// 75 150 225 300 差值100
 				"special_bonus_unique_tinker" "+125"	// +50
 			}
 			"scepter_bounce_radius"
