@@ -54,6 +54,8 @@ export class GameConfig {
     game.SetFreeCourierModeEnabled(true); // 是否启用免费信使模式
     game.SetSelectionGoldPenaltyEnabled(true); // 是否启用选择英雄时的金钱惩罚（超时每秒扣钱）
     game.SetLoseGoldOnDeath(false); // 是否在英雄死亡时扣除金钱
+    // 引擎的复活时间表不支持高等级，会读出极大的随机值；强制击杀不触发 entity_killed，只能靠固定值兜底
+    game.SetFixedRespawnTime(60);
     game.SetCustomBuybackCostEnabled(true); // 是否启用自定义买活价格
     game.SetCustomGlyphCooldown(180); // 防御符文冷却时间
 

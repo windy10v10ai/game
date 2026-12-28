@@ -174,29 +174,12 @@ export class EventEntityKilled {
   // 英雄击杀
   //--------------------------------------------------------------------------------------------------------
 
-  private readonly respawnCheckDelay = 1;
-
   private onHeroKilled(hero: CDOTA_BaseNPC_Hero, attackerIndex?: EntityIndex): void {
-    const reincarnating = hero.IsReincarnating();
-    if (!reincarnating) {
-      this.setRespawnTime(hero);
-      this.rewardTeamKillGold(hero, attackerIndex);
+    if (hero.IsReincarnating()) {
+      return;
     }
-
-    // 线上偶发复活时间异常巨大且来源未明，死后复查兜底并留日志追查
-    Timers.CreateTimer(this.respawnCheckDelay, () => {
-      if (hero.IsNull() || hero.IsAlive()) {
-        return;
-      }
-      const remaining = hero.GetTimeUntilRespawn();
-      // 写成取反比较以同时拦住 NaN
-      if (!(remaining <= this.respawnTimeMax)) {
-        this.setRespawnTime(hero);
-        print(
-          `[EventEntityKilled] respawn time fallback: ${hero.GetUnitName()} reincarnating=${reincarnating} ${remaining} -> ${hero.GetTimeUntilRespawn()}`,
-        );
-      }
-    });
+    this.setRespawnTime(hero);
+    this.rewardTeamKillGold(hero, attackerIndex);
   }
 
   /** 天辉玩家击杀夜魇英雄时，给其余天辉玩家发保底金币。 */
