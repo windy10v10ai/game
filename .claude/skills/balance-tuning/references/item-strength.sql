@@ -4,16 +4,19 @@
 -- Finished late-game items are inflated because winning players get more gold: compare items of similar
 -- price with each other, never read a gap as the item's own effect.
 -- Set the version range in the BETWEEN below.
+-- One game can arrive as several rows, each with part of the items, so rows are merged per player and game first.
 WITH u AS (
-  SELECT custom_match_id c, version v, difficulty d, steam_id p, is_win w, hero_name h,
-    LEAST(DIV(CAST(dota_time_msec/60000 AS INT64), 5), 12) b, items
+  SELECT custom_match_id c, version v, difficulty d, steam_id p, hero_name h, dota_time_msec t,
+    LOGICAL_OR(is_win) w, LEAST(DIV(dota_time_msec, 300000), 12) b,
+    ARRAY_CONCAT_AGG(ARRAY(SELECT item_name FROM UNNEST(items))) items
   FROM game_data.hero_item_usage
   WHERE steam_id > 0 AND player_count = 1 AND difficulty BETWEEN 1 AND 8 AND dota_time_msec >= 1200000
     AND SAFE_CAST(REGEXP_EXTRACT(version, r'^v(\d+\.\d+)') AS FLOAT64) BETWEEN 6.01 AND 99
+  GROUP BY c, v, d, p, h, t
 ),
 r AS (SELECT *, CAST(w AS INT64) - AVG(CAST(w AS INT64)) OVER (PARTITION BY d, b) gap FROM u),
 pt AS (SELECT p, SUM(gap) s, COUNT(*) n FROM r GROUP BY p),
-i AS (SELECT DISTINCT r.c, r.v, r.p, r.d, r.b, r.w, r.gap, it.item_name x FROM r, UNNEST(items) it),
+i AS (SELECT DISTINCT r.c, r.v, r.p, r.d, r.h, r.t, r.gap, x FROM r, UNNEST(items) x),
 pi AS (SELECT p, x, SUM(gap) s, COUNT(*) n FROM i GROUP BY p, x),
 z AS (SELECT pi.x, pi.p, pi.s, pi.n, (pt.s - pi.s) / (pt.n - pi.n + 10) k, pt.n - pi.n o,
   SAFE_DIVIDE(pt.s - pi.s, pt.n - pi.n) om FROM pi JOIN pt USING (p)),
