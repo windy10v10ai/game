@@ -5,6 +5,37 @@
 	// 英雄专属强化/替换技能，通过抽奖池获得
 	//=================================================================================================================
 
+	// 美杜莎 分裂箭觉醒
+	"medusa_split_shot_awaken"
+	{
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"abilities/ts_abilities/medusa_split_shot_awaken"
+		"AbilityTextureName"			"medusa_split_shot"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_SILENCE | DOTA_ABILITY_BEHAVIOR_IGNORE_INVISIBLE"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
+		"HasScepterUpgrade"				"1"
+		"IsBreakable"					"1"
+		"MaxLevel"						"5"
+		"AbilityValues"
+		{
+			// 仅供说明框显示，实际分裂由隐藏的原版分裂箭提供
+			"damage_modifier_tooltip"
+			{
+				"value"							"50 60 70 80 90"
+				"special_bonus_unique_medusa_2"	"+10"
+			}
+			"arrow_count"
+			{
+				"value"						"4"
+				"special_bonus_scepter"		"+1"
+			}
+			"magic_damage_pct"				"100"
+			"mana_restore_pct"				"0.2"
+			"stone_cooldown"				"8"
+		}
+	}
+
 	// 哈斯卡 牺牲觉醒
 	"huskar_life_break_awaken"
 	{
@@ -51,7 +82,11 @@
 				"value"								"3 4 5 6"
 				"special_bonus_unique_huskar_4"		"+2"
 			}
-			"radius"						"500"
+			"radius"
+			{
+				"value"								"500"
+				"affected_by_aoe_increase"			"1"
+			}
 			"charge_speed"					"1200"
 			"immunity_duration"				"2"
 			// modifier_black_king_bar_immune 的魔抗
@@ -817,7 +852,7 @@
 		"AbilityUnitDamageType"			"DAMAGE_TYPE_PHYSICAL"
 		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
 		"AbilitySound"					"Hero_PhantomAssassin.Dagger.Cast"
-		"AbilityCastRange"				"700 850 1000 1150 1300"
+		"AbilityCastRange"				"700 800 900 1000 1100"
 		"AbilityCastPoint"				"0.3"
 		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_1"
 		"AbilityManaCost"				"30"

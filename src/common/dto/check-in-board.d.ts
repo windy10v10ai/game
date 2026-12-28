@@ -1,5 +1,5 @@
 export type CheckInFlipType = 'season' | 'member';
-export type CheckInPrizeType = 'memberDays' | 'resetVoucher';
+export type CheckInPrizeType = 'memberDays' | 'resetVoucher' | 'season';
 
 export interface CheckInPrizeDto {
   type: CheckInPrizeType;

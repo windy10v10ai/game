@@ -19,6 +19,8 @@ const PRIZES = [
   { at: 28, type: 'memberDays' as const, amount: 3 },
 ];
 
+const SEASON_PRIZE = { at: 1, type: 'season' as const, amount: 2000 };
+
 // 模拟 net table 传到客户端的形状：数组变成带数字键的对象
 function asObject<T>(list: T[]): Record<string, T> {
   const obj: Record<string, T> = {};
@@ -105,6 +107,32 @@ describe('getCells', () => {
     expect(cells.some((c) => c.kind === 'today' || c.kind === 'todayPrize')).toBe(false);
   });
 
+  it('第 1 格节日大奖当天可领', () => {
+    const view = toBoardView(entry(0, false, { prizes: asObject([SEASON_PRIZE]) as never }));
+    expect(getCells(view)[0]).toEqual({
+      n: 1,
+      kind: 'todayPrize',
+      prize: { type: 'season', amount: 2000 },
+    });
+    expect(getPlaque(view)).toEqual({ kind: 'todayPrize', prize: SEASON_PRIZE });
+  });
+
+  it('第 1 格节日大奖领取后显示已领', () => {
+    const cells = getCells(
+      toBoardView(
+        entry(1, true, {
+          prizes: asObject([SEASON_PRIZE]) as never,
+          flips: asObject([{ day: 'd1', prize: { type: 'season', amount: 2000 } }]) as never,
+        }),
+      ),
+    );
+    expect(cells[0]).toEqual({
+      n: 1,
+      kind: 'prizeDone',
+      prize: { type: 'season', amount: 2000 },
+    });
+  });
+
   it('签满后全部是已签', () => {
     const view = toBoardView(entry(28, true));
     expect(getCells(view).every((c) => ['season', 'member', 'prizeDone'].includes(c.kind))).toBe(
@@ -161,6 +189,19 @@ describe('getRevealFace', () => {
       prize: { type: 'resetVoucher', amount: 1 },
     });
     expect(getRevealFace(toBoardView(entry(0, false)))).toBeNull();
+  });
+
+  it('揭晓节日大奖时牌面是 prize', () => {
+    const view = toBoardView(
+      entry(1, true, {
+        prizes: asObject([SEASON_PRIZE]) as never,
+        flips: asObject([{ day: 'd1', prize: { type: 'season', amount: 2000 } }]) as never,
+      }),
+    );
+    expect(getRevealFace(view)).toEqual({
+      kind: 'prize',
+      prize: { type: 'season', amount: 2000 },
+    });
   });
 });
 

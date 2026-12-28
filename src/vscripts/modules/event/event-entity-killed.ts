@@ -360,13 +360,15 @@ export class EventEntityKilled {
           true,
         );
 
-        // 击杀肉山：全体人类玩家各获得一次 ULTRA 物品抽奖
-        PlayerHelper.ForEachPlayer((playerId) => {
-          if (!PlayerHelper.IsHumanPlayerByPlayerId(playerId)) return;
-          const hero = PlayerResource.GetSelectedHeroEntity(playerId);
-          if (!hero) return;
-          GameRules.Lottery.Item.onTriggered(hero, ItemLotteryPool.ULTRA);
-        });
+        this.triggerItemLotteryForHumans(ItemLotteryPool.ULTRA);
+      }
+    } else if (creepName === 'npc_dota_miniboss') {
+      if (PlayerHelper.IsGoodTeamUnit(attacker)) {
+        // 护盾等级即本局第几只
+        const spawnCount = creep.FindAbilityByName('miniboss_unyielding_shield')?.GetLevel() ?? 1;
+        this.triggerItemLotteryForHumans(
+          spawnCount >= 3 ? ItemLotteryPool.ULTRA : ItemLotteryPool.PREMIUM,
+        );
       }
     } else if (creep.IsAncient()) {
       // 击杀远古
@@ -403,6 +405,16 @@ export class EventEntityKilled {
         );
       }
     }
+  }
+
+  /** 全体人类玩家各获得一次物品抽奖。 */
+  private triggerItemLotteryForHumans(pool: ItemLotteryPool): void {
+    PlayerHelper.ForEachPlayer((playerId) => {
+      if (!PlayerHelper.IsHumanPlayerByPlayerId(playerId)) return;
+      const hero = PlayerResource.GetSelectedHeroEntity(playerId);
+      if (!hero) return;
+      GameRules.Lottery.Item.onTriggered(hero, pool);
+    });
   }
 
   /**

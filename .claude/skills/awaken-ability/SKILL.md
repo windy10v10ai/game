@@ -28,6 +28,7 @@ description: 新增或修改英雄觉醒技能（觉醒石替换技能槽）。
 `AbilityReplacement` 字段：
 - `heroName`：适用英雄（`npc_dota_hero_xxx`）
 - `targetAbility?` / `targetSlot?`：替换目标技能名 或 插入槽位（二选一；都不填 = 纯新增）
+- `keepOriginal?`：替换时把原技能隐藏保留在英雄身上，由它继续提供原版效果
 - `newAbility`：觉醒后的新技能名
 - `newLevel`：新技能初始等级。替换分支里 `newLevel > 0` 用它，否则套用原技能已学等级
 - `inheritLevelFrom?`：见「进阶 1」
@@ -42,6 +43,7 @@ description: 新增或修改英雄觉醒技能（觉醒石替换技能槽）。
 | ---- | ---- | ---- |
 | 只改数值（伤害 / 范围 / 持续 / 冷却…） | **原技能不动**，在 `npc_abilities_override.txt` 的原技能数值块里加 `special_bonus_unique_<hero>_awaken` 加成行；觉醒发一个隐藏被动当触发器（纯新增，`newLevel: 1`） | `special_bonus_unique_bristleback_upgrade`、`special_bonus_unique_monkey_king_upgrade` |
 | 原版没有的新机制 | `ability_lua` 新技能 + TS 实现，纯新增不占原槽位 | `special_bonus_unique_underlord_demons_reach_awaken` |
+| 改普攻或分裂箭这类攻击的伤害类型，或加命中效果 | 原版技能隐藏保留并照常生效，原槽位放开关或被动，只在自己身上转换伤害，不重写原技能 | 进阶 13，`medusa_split_shot_awaken` |
 | 给原技能加自动施法 | `ability_lua` 壳技能 + `AUTOCAST`，用 `targetAbility` 替换原技能占**原槽位**；原生技能隐藏保留，壳技能调它的 `OnSpellStart()` | `elder_titan_ancestral_spirit_awaken`、`beastmaster_wild_axes_awaken` |
 
 **禁止为了改数值去克隆原版技能**（`BaseClass` 填原版技能名）。`BaseClass` 只继承代码类，**不继承 KV**：克隆块必须把原版 + override 的字段整份抄一遍，漏一个字段引擎就当 0 用；技能还换了名字，引擎按原名查找的 hardcode 联动（A 杖授予、碎晶升级、其他技能给它加层数）会静默失效。数值加成用 special bonus 一行就够，这些代价全部不存在。
@@ -134,9 +136,9 @@ description: 新增或修改英雄觉醒技能（觉醒石替换技能槽）。
   - `addon_schinese.txt` / `addon_english.txt`：放在 `Awaken Abilities 觉醒技能` 模块的**顶部**，中英同步。
   - `addon_russian.txt`：放在 `Creep / Tower` 区块末尾的 `Awaken Abilities 觉醒技能` 模块，位于 `// Сундук с сокровищами`（藏宝箱）之前。
   - 觉醒条目的开头注释统一使用中文 `// 英雄 xxx觉醒`。标题格式见下。
-  - **对玩家只有一个觉醒技能**：全部觉醒效果写进技能栏里那个技能的 `_Description`：先写原技能行为，再写 `<font color='#d000ff'>觉醒强化：</font>`，每项效果一行。觉醒预览页（步骤 4）指向同一个技能，技能栏和个人中心显示同一段文字。实现上也只做一个技能：壳技能还要当 special bonus key 时，直接把壳技能命名为 `special_bonus_unique_*`（参考 PA），不另加隐藏触发器。代价是壳技能没学时是 0 级，加成要等学了才生效，在说明里用灰色 `#7D7D7D` 注明「学习 X 后生效」。壳技能的被动效果按上文「觉醒那一刻就要可见」在 `Spawn()` 里提前挂 modifier。存量的兽王、天怒等多条配置是历史写法
+  - **对玩家只有一个觉醒技能**：全部觉醒效果写进技能栏里那个技能的 `_Description`：先写原技能行为（原技能没改的照抄官方三语原文，不自己改写），再写 `<font color='#d000ff'>觉醒强化：</font>`，每项效果一行。觉醒预览页（步骤 4）指向同一个技能，技能栏和个人中心显示同一段文字。实现上也只做一个技能：壳技能还要当 special bonus key 时，直接把壳技能命名为 `special_bonus_unique_*`（参考 PA），不另加隐藏触发器。代价是壳技能没学时是 0 级，加成要等学了才生效，在说明里用灰色 `#7D7D7D` 注明「学习 X 后生效」。壳技能的被动效果按上文「觉醒那一刻就要可见」在 `Spawn()` 里提前挂 modifier。存量的兽王、天怒等多条配置是历史写法
   - `_SummaryDescription`：一句话概括全部觉醒效果，必填、不能删。key 挂在觉醒预览页展示的那个技能上
-  - 神杖/魔晶升级效果写进 `_scepter_description` / `_shard_description`，KV 同步加 `HasScepterUpgrade` / `HasShardUpgrade`。提示里的「阿哈利姆神杖/魔晶」栏由客户端补丁按这两个 key 渲染，写死在 `_Description` 正文会和它重复（细节见进阶 9）。
+  - 神杖/魔晶升级效果写进 `_scepter_description` / `_shard_description`，KV 同步加 `HasScepterUpgrade` / `HasShardUpgrade`。原版神杖效果仍有效时同样先抄官方那句，再写「觉醒强化：」。提示里的「阿哈利姆神杖/魔晶」栏由客户端补丁按这两个 key 渲染，写死在 `_Description` 正文会和它重复（细节见进阶 9）。
 
 ### 3) 标题本地化格式（统一）
 
@@ -181,7 +183,7 @@ description: 新增或修改英雄觉醒技能（觉醒石替换技能槽）。
 
 ## 进阶技法
 
-12 条技法集中在 `references/advanced-techniques.md`，主流程不需要读。**命中下面任一条才去读对应项**：
+13 条技法集中在 `references/advanced-techniques.md`，主流程不需要读。**命中下面任一条才去读对应项**：
 
 | 需求 | 进阶 |
 | ---- | ---- |
@@ -197,6 +199,7 @@ description: 新增或修改英雄觉醒技能（觉醒石替换技能槽）。
 | 觉醒专属参数该**放哪个 KV** | 10 |
 | 需求本质是**简化原版操作**而非改效果 | 11 |
 | 原版位移技能要**跟着鼠标转向** | 12 |
+| **普攻转换伤害类型**，或命中时附带效果、内置冷却 | 13 |
 
 
 ## 不明确时询问

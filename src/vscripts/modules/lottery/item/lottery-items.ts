@@ -31,7 +31,6 @@ export const itemTiers: Tier[] = [
       'item_tome_of_intelligence',
       'item_tome_of_strength',
       'item_roshans_banner',
-      'item_treasure_bottle',
       'item_treasure_cheese',
     ],
   },
@@ -49,6 +48,7 @@ export const itemTiers: Tier[] = [
     level: 2,
     names: [
       'item_treasure_slot_machine',
+      'item_treasure_bottle',
       'item_tome_of_knowledge',
       'item_haste_moon_bundle',
       'item_aghanim_bundle',

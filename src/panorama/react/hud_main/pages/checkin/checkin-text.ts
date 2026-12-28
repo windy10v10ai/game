@@ -15,17 +15,21 @@ export function format(key: string, vars: Record<string, string | number> = {}):
 }
 
 export function prizeIcon(prize: CheckInPrizeDto): string {
+  if (prize.type === 'season') return SEASON_POINT_ICON;
   return prize.type === 'memberDays' ? MEMBER_DAYS_ICON : RESET_VOUCHER_ICON;
 }
 
 /** short 用于格子下方的贴签，放不下完整说明 */
 export function prizeName(prize: CheckInPrizeDto, short = false): string {
   const suffix = short ? '_short' : '';
-  const text =
-    prize.type === 'memberDays'
-      ? format(`#check_in_prize_member${suffix}`, { days: prize.amount })
-      : $.Localize(`#check_in_prize_voucher${suffix}`);
-  return prize.type === 'resetVoucher' && prize.amount > 1 ? `${text} ×${prize.amount}` : text;
+  if (prize.type === 'season') {
+    return format(`#check_in_prize_season${suffix}`, { amount: prize.amount });
+  }
+  if (prize.type === 'memberDays') {
+    return format(`#check_in_prize_member${suffix}`, { days: prize.amount });
+  }
+  const text = $.Localize(`#check_in_prize_voucher${suffix}`);
+  return prize.amount > 1 ? `${text} ×${prize.amount}` : text;
 }
 
 export function tipText(tip: CellTip): string {
