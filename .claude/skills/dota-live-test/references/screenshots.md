@@ -69,7 +69,7 @@ CustomNetTables:SetTableValue("ending_status", "ending_data", { winner_team_id =
 
 ## 判读
 
-画面里技能特效位置出现红色 X，是特效资源没加载（多见于克隆技能装到别的英雄），不是效果没触发。日志里不会有对应报错，只能看画面。
+画面里技能特效位置出现红色 X，是特效资源没加载（多见于技能装到别的英雄），不是效果没触发。日志里不会有对应报错，只能看画面。Tools 里的红色 X 不代表玩家也会看到，先按 `dedicated-server.md` 在专用服复核，专用服也缺才补预载。
 
 - 确认是缺预加载：运行时用临时 Lua 调 `PrecacheUnitByNameAsync("<原英雄单位名>", 回调)`，回调打印后再触发特效，红 X 消失即是。再把特效路径写进该技能 KV 的 `precache` 块，重开一局确认（预加载只在开局时做）
 - 特效路径在原版 KV 里查不到时，到 `game/dota/pak01_dir.vpk` 的目录里按技能名找
