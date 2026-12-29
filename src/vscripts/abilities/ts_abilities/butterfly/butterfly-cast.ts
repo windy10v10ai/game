@@ -166,9 +166,8 @@ function resolveTarget(
     castKind,
     targetsEnemy: (team & UnitTargetTeam.ENEMY) !== 0,
     targetsFriendly: (team & UnitTargetTeam.FRIENDLY) !== 0,
-    allowsPoint:
-      HasAbilityBehavior(behavior, AbilityBehavior.POINT) ||
-      HasAbilityBehavior(behavior, AbilityBehavior.AOE),
+    // AOE 只表示有作用范围，不代表能对地面放。单位目标技能没有目标就放出去，引擎可能崩溃
+    allowsPoint: HasAbilityBehavior(behavior, AbilityBehavior.POINT),
   };
   if (castKind === 'no_target' || (rules.targetsFriendly && !rules.targetsEnemy)) {
     return planTarget(rules, hero, []);
