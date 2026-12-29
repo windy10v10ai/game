@@ -6,6 +6,7 @@ var STATS_REFRESH_INTERVAL = 0.5;
 
 var bHeroPickerVisible = false;
 var bStatsVisible = false;
+var invulnerableSyncToken = 0;
 var bStatsFrozen = false;
 var statsPollToken = 0;
 var lastStatsSnapshot = null;
@@ -152,12 +153,32 @@ function ToggleInvulnerability() {
   DispatchForSelectedEntities('ToggleInvulnerabilityHero');
 }
 
-function InvulnerableOn() {
-  DispatchForSelectedEntities('InvulnOnHero');
+function ToggleSelectedInvulnerable() {
+  var on = $('#InvulnerableButton').IsSelected();
+  DispatchForSelectedEntities(on ? 'InvulnOnHero' : 'InvulnOffHero');
+  // Give the server time to apply it before the switch is read back from the unit.
+  StartInvulnerableSync(0.5);
 }
 
-function InvulnerableOff() {
-  DispatchForSelectedEntities('InvulnOffHero');
+function HasBuff(entindex, name) {
+  for (var i = 0; i < Entities.GetNumBuffs(entindex); i++) {
+    if (Buffs.GetName(entindex, Entities.GetBuff(entindex, i)) === name) return true;
+  }
+  return false;
+}
+
+// The switch shows the selected unit's state, so it follows selection changes while visible.
+function StartInvulnerableSync(delay) {
+  var token = ++invulnerableSyncToken;
+  function tick() {
+    if (token !== invulnerableSyncToken || !$.GetContextPanel().BHasClass('ExtraVisible')) return;
+    var targets = GetTargetEntities();
+    var on = targets.length > 0 && HasBuff(targets[0], 'modifier_debug_invulnerable');
+    $('#InvulnerableButton').SetSelected(on);
+    $.Schedule(0.25, tick);
+  }
+  if (delay) $.Schedule(delay, tick);
+  else tick();
 }
 
 function RefreshSelectedUnits() {
@@ -285,6 +306,7 @@ function ToggleHeroExtra() {
     CloseHeroStats();
   } else {
     panel.AddClass('ExtraVisible');
+    StartInvulnerableSync();
   }
 }
 
@@ -342,6 +364,7 @@ function ToggleHeroStats() {
   var panel = $.GetContextPanel();
   panel.RemoveClass('DetailsVisible');
   panel.AddClass('ExtraVisible');
+  StartInvulnerableSync();
   panel.AddClass('StatsVisible');
   panel.RemoveClass('StatsFrozen');
   bStatsVisible = true;

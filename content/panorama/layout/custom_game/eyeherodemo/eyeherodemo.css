@@ -98,7 +98,9 @@
 #ControlPanelSlideThumbContainer {
   width: 40px;
   height: 200px;
-  vertical-align: middle;
+  /* Drawers are taller than the main panel; centering would drag the thumb down with them. */
+  vertical-align: top;
+  margin-top: 90px;
 }
 
 #ControlPanelSlideThumb {

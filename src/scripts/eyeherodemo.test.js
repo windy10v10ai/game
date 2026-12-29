@@ -27,6 +27,7 @@ function makePanel(id = '') {
     },
     FindChildTraverse: () => ({ text: '', SetFocus: () => {} }),
     IsSelected: () => false,
+    SetSelected: () => {},
     GetChildCount: () => children.length,
     GetChild: (index) => children[index],
     _children: children,
@@ -61,7 +62,10 @@ function loadDebugPanel({ selected, portrait, inputs = {} }) {
   };
   $.GetContextPanel = () => contextPanel;
   $.Localize = (token) => token;
-  $.Schedule = (delay, fn) => scheduled.push({ delay, fn });
+  // The 0.25s invulnerability switch sync is left out so tests can step the stats poll alone.
+  $.Schedule = (delay, fn) => {
+    if (delay !== 0.25) scheduled.push({ delay, fn });
+  };
   $.Msg = (msg) => messages.push(msg);
   $.CreatePanel = (_type, parent) => {
     const child = makePanel();
@@ -74,6 +78,7 @@ function loadDebugPanel({ selected, portrait, inputs = {} }) {
 
   const sandbox = {
     $,
+    Entities: { GetNumBuffs: () => 0 },
     Game: {
       GetLocalPlayerID: () => 0,
       EmitSound: (sound) => sounds.push(sound),

@@ -150,12 +150,12 @@
 							</Button>
 						</Panel>
 						<Panel class="Row">
-							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="InvulnerableOn()">
-								<Label text="#InvulnOn_Button" />
-							</Button>
-							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="InvulnerableOff()">
-								<Label text="#InvulnOff_Button" />
-							</Button>
+							<ToggleButton id="InvulnerableButton" class="DemoToggleButton" acceptsjoyfocus="true" onactivate="ToggleSelectedInvulnerable()">
+									<Panel class="GlobalToggleSwitch" hittest="false">
+										<Panel class="GlobalToggleKnob" hittest="false" />
+									</Panel>
+									<Label text="#Invulnerable_Toggle" />
+								</ToggleButton>
 						</Panel>
 						<Panel class="Row">
 							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="SpawnDummyAtSelected()">
