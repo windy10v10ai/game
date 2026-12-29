@@ -155,8 +155,6 @@ distribution exception and notes on prior MIT releases in
 
 ## Activity
 
-![Alt](https://repobeats.axiom.co/api/embed/9528af5cb8e8d8b5f560ac532a775439dcf11b57.svg "Repobeats analytics image")
-
 [<img src="https://api.star-history.com/svg?repos=windy10v10ai/game&type=Date" width="560" alt="Star History Chart">](https://star-history.com/#windy10v10ai/game&Date)
 
 ![](https://api.moedog.org/count/@windybirth.readme)
