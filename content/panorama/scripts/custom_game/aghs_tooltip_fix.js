@@ -49,10 +49,13 @@
     return String(parseFloat(value.toFixed(2)));
   }
 
-  function fillPlaceholders(text, abilityEntity) {
+  function fillPlaceholders(text, ability) {
+    // 没拥有的技能没有实体，只能按技能名取数值
+    if (ability.entity === undefined)
+      return GameUI.ReplaceDOTAAbilitySpecialValues(ability.name, text) || text;
     return text
       .replace(/%([A-Za-z0-9_]+)%/g, function (match, key) {
-        var value = Abilities.GetSpecialValueFor(abilityEntity, key);
+        var value = Abilities.GetSpecialValueFor(ability.entity, key);
         return value === undefined || value === null ? match : formatValue(value);
       })
       .replace(/%%/g, '%');
@@ -76,25 +79,34 @@
     return stripped;
   }
 
+  // 英文、俄文客户端的提示标题是全大写
+  function matchesTitle(abilityName, title) {
+    var localized = plainText($.Localize('#DOTA_Tooltip_ability_' + abilityName));
+    return localized.toUpperCase() === title.toUpperCase();
+  }
+
   // 提示面板只给了本地化后的技能名，靠它在当前选中单位的技能里反查
-  function findHoveredAbility(unit, title) {
-    // 英文、俄文客户端的提示标题是全大写
-    var upperTitle = title.toUpperCase();
+  function findOwnedAbility(unit, title) {
     for (var i = 0; i < MAX_ABILITY_SLOTS; i++) {
       var ability = Entities.GetAbility(unit, i);
       if (ability === -1) continue;
       var name = Abilities.GetAbilityName(ability);
-      if (plainText($.Localize('#DOTA_Tooltip_ability_' + name)).toUpperCase() === upperTitle)
-        return { entity: ability, name: name };
+      if (matchesTitle(name, title)) return { entity: ability, name: name };
     }
     return null;
   }
 
+  // 觉醒预览、抽选面板里悬停的技能不在单位身上，名字由这些界面记下（utils/hovered-ability.ts）
+  function findPreviewedAbility(title) {
+    var name = GameUI.CustomUIConfig().hoveredAbilityName;
+    return name && matchesTitle(name, title) ? { name: name } : null;
+  }
+
   // 原生写法有 _description 与 _Description 两种大小写，本地化接口按原样匹配
-  function upgradeText(name, kind, abilityEntity) {
-    var base = '#DOTA_Tooltip_ability_' + name + '_' + kind + '_';
+  function upgradeText(ability, kind) {
+    var base = '#DOTA_Tooltip_ability_' + ability.name + '_' + kind + '_';
     var text = localize(base + 'description') || localize(base + 'Description');
-    return text === null ? null : fillPlaceholders(text, abilityEntity);
+    return text === null ? null : fillPlaceholders(text, ability);
   }
 
   // 原生已经有说明时最前面是标题行控件，没有时只有一行「未找到」
@@ -144,7 +156,7 @@
   function patchKind(tooltip, hovered, kind, owned) {
     var desc = tooltip.FindChildTraverse(KINDS[kind].descriptionId);
     if (!desc) return;
-    var text = upgradeText(hovered.name, kind, hovered.entity);
+    var text = upgradeText(hovered, kind);
     if (text === null) {
       // 没有说明文案时原生自己会显示「未找到」或留空，不能动它的内容，只摘掉我们留下的标记
       desc.RemoveClass(MARKER_CLASS);
@@ -168,8 +180,11 @@
     var unit = Players.GetLocalPlayerPortraitUnit();
     var titleLabel = tooltip.FindChildTraverse('AbilityName');
     if (unit === -1 || !titleLabel) return;
-    var hovered = findHoveredAbility(unit, titleLabel.text);
-    if (!hovered || !isAddedAbility(unit, hovered.name)) return;
+    var hovered = findPreviewedAbility(titleLabel.text);
+    if (!hovered) {
+      hovered = findOwnedAbility(unit, titleLabel.text);
+      if (!hovered || !isAddedAbility(unit, hovered.name)) return;
+    }
     patchKind(tooltip, hovered, 'scepter', Entities.HasScepter(unit));
     patchKind(tooltip, hovered, 'shard', hasShard(unit));
     return true;

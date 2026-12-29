@@ -1,4 +1,5 @@
 import { PrimaryButton } from '../../../../shared/components';
+import { abilityTooltipEvents } from '../../../../../utils/hovered-ability';
 
 interface AwakenHeroCardProps {
   heroName: string;
@@ -73,7 +74,7 @@ export function AwakenHeroCard({
         <DOTAAbilityImage
           className="awaken-ability-icon"
           abilityname={abilityName}
-          showtooltip={true}
+          {...abilityTooltipEvents(abilityName)}
         />
         {isUnlocked ? (
           <Panel className="awaken-unlocked-badge">
