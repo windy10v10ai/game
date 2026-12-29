@@ -118,12 +118,30 @@
 		"MaxLevel"						"5"
 		"AbilityValues"
 		{
-			"dodge_chance"		"15 20 25 30 35"
-			"crit_multiplier"			"120 140 160 180 200"
-			"attack_speed"	"10 15 20 25 30"
-			"magic_resist"	"5 10 15 20 25"
-			"bonus_armor"			"6 10 14 18 22"	// 3 5 7 9 x2
-			"bonus_move_speed"		"5 7 9 11 13"
+			"dodge_chance"
+			{
+				"value"					"15 20 25 30 35"
+			}
+			"crit_multiplier"
+			{
+				"value"					"120 140 160 180 200"
+			}
+			"attack_speed"
+			{
+				"value"					"10 15 20 25 30"
+			}
+			"magic_resist"
+			{
+				"value"					"5 10 15 20 25"
+			}
+			"bonus_armor"
+			{
+				"value"					"6 10 14 18 22"	// 3 5 7 9 x2
+			}
+			"bonus_move_speed"
+			{
+				"value"					"5 7 9 11 13"
+			}
 		}
 	}
 	// 永久献祭
