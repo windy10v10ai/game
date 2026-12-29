@@ -10,7 +10,7 @@
 <g transform="translate(52 98) scale(1)"><rect class="a-ig" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M5 4L1.5 8L5 12M11 4L14.5 8L11 12"/></g>
 <text class="a-t" x="86" y="116">Логика игры</text>
 <text class="a-d" x="54" y="142">VScripts: TypeScript → Lua</text>
-<text class="a-d" x="54" y="174">Умения, предметы, эффекты</text>
+<text class="a-d" x="54" y="174">Способности, предметы</text>
 <text class="a-d" x="54" y="196">ИИ ботов: пики, сборки, бои</text>
 <text class="a-d" x="54" y="218">Лотерея, пробужд., задания</text>
 <text class="a-d" x="54" y="240">NPC KV: числа и конфиг</text>
@@ -18,7 +18,7 @@
 <g transform="translate(376 98) scale(1)"><rect class="a-ig" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M1.5 3H14.5V13H1.5ZM1.5 6.5H14.5"/></g>
 <text class="a-t" x="410" y="116">Интерфейс</text>
 <text class="a-d" x="378" y="142">Panorama: React + TypeScript</text>
-<text class="a-d" x="378" y="174">Лотерея умений и предметов</text>
+<text class="a-d" x="378" y="174">Лотерея способностей</text>
 <text class="a-d" x="378" y="196">Профиль, магазин, отметка</text>
 <text class="a-d" x="378" y="218">Экраны загрузки и итогов</text>
 <path class="a-w" d="M364 160H250" marker-end="url(#ar-ru)"/>

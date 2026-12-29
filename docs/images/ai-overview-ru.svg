@@ -31,7 +31,7 @@
 <g transform="translate(672 58) scale(1)"><rect class="a-ig" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M4.5 3L13 8L4.5 13Z"/></g>
 <text class="a-t" x="706" y="76">Тест</text>
 <text class="a-d" x="673" y="110">Играют матч,</text>
-<text class="a-d" x="673" y="130">правят детали</text>
+<text class="a-d" x="673" y="130">просят правки</text>
 <rect class="a-gb" x="812" y="46" width="128" height="106" rx="12"/>
 <g transform="translate(824 58) scale(1)"><rect class="a-ig" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M8 14V3M3.5 7.5L8 3L12.5 7.5"/></g>
 <text class="a-t" x="858" y="76">Релиз</text>

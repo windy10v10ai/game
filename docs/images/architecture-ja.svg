@@ -54,7 +54,7 @@
 <text class="a-t" x="410" y="450">バックエンド API</text>
 <text class="a-d" x="378" y="476">NestJS（Cloud Functions）</text>
 <text class="a-d" x="378" y="506">プロフィール・ポイント・メンバーシップ・デイリータスク</text>
-<text class="a-d" x="378" y="528">試合結果・ランキング・対戦ルーム・フィードバック</text>
+<text class="a-d" x="378" y="528">試合結果・ランキング・マルチプレイ・フィードバック</text>
 <rect class="a-cb" x="816" y="420" width="120" height="130" rx="12"/>
 <g transform="translate(828 432) scale(1)"><rect class="a-ic" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M1.5 3H14.5V13H1.5ZM1.5 6.5H14.5"/></g>
 <text class="a-t" x="862" y="450">サイト</text>

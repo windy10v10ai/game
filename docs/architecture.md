@@ -22,7 +22,7 @@ The Dota 2 custom game is written in TypeScript: game logic compiles to Lua (VSc
 
 - **Match settlement fields**: Both repos keep their own definitions and stay aligned manually. Deploy the backend first.
 - **New backend APIs called from in-game**: Besides the endpoint itself, add a relay route for in-game clients.
-- **Adding or editing abilities, items, or awakenings**: Run `npm run game:sync` inside `web/` to update the website wiki. Both repos need to sit in the same parent folder.
+- **Adding or editing abilities, items, or awakenings**: Run `npm run game:sync` inside `web/` to update the website wiki. Both repos need to sit in the same parent folder, and the game repo needs the extracted vanilla Dota 2 files, so the maintainer usually runs it after the game change is merged.
 - **Game logs and room state read by the launcher**: Both sides share an agreed format.
 
 ## In-game data flow

@@ -117,7 +117,7 @@ For VConsole commands, PNG compilation and troubleshooting, see [Development Ref
 
 ### Expected local behavior
 
-Forks do not include backend API keys, and you can still launch and play a match normally. When player profiles cannot be fetched from the backend, the game falls back to bundled offline data (membership, attributes and awakenings may lag behind live servers), and match settlement will not be saved. This is normal for local development.
+Forks do not include backend API keys, and you can still launch and play a match normally. Player profiles cannot be loaded, so everyone starts as a new player without membership, attribute points or permanent awakenings, and match results are not saved. This is normal for local development.
 
 ### AI Agents (Optional)
 
