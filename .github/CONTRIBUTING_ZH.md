@@ -4,6 +4,8 @@
 
 感谢您参与 Windy10v10AI 的开发！
 
+官网、后端和启动器在 [windy10v10ai/firebase](https://github.com/windy10v10ai/firebase)，参与那边请看 [firebase 贡献指南](https://github.com/windy10v10ai/firebase/blob/develop/.github/CONTRIBUTING_ZH.md)。
+
 ## 玩家：请使用反馈页面
 
 如果你是玩家，想报告问题或提出建议，请到反馈页面：<https://windy10v10ai.com/feedback>。选择「报告问题」或「提出建议」，选好相关分类，用自己的话描述就行。从启动器上报还可以附带游戏日志，能更快找到原因。
@@ -21,6 +23,17 @@ GitHub 的 Issue 和 PR 用于代码改动，由要写代码的人来提：
 - **打算自己做，但怎么实现还很模糊**：在 Claude Code 里用 `/issue-spec` 把想法谈清楚，用法见 [AI 开发流程](../docs/ai-workflow_ZH.md)。
 
 维护者会以你的 PR 为基础，直接调整或精简后合并，让它和项目里其他内容保持一致，你的署名会保留。不适合这个项目的改动可能不会合并。
+
+## 第一个 PR 可以做什么
+
+| 改动 | 从哪开始 | 检查 |
+|---|---|---|
+| 调数值 | `game/scripts/npc/` 里技能、物品的数值，写明理由 | 进游戏试一局 |
+| 修翻译 | `game/resource/` 里的英文、俄文文案 | `npm run lint:localization` |
+| 补说明 | 两个仓库的 README 和 `docs/` | 预览并点一遍链接 |
+| 加游戏测试 | 仿照 `format-stat-number.test.ts` 补边界用例 | `npm test` |
+| 加后端测试 | firebase 的 `date.spec.ts` 补跨年用例 | `api/` 里 `npm test` |
+| 改官网文案 | firebase 的 `web/messages/` | `web/` 里 `npm test` |
 
 ## 提交 PR 之前
 
@@ -50,11 +63,19 @@ GitHub 的 Issue 和 PR 用于代码改动，由要写代码的人来提：
 - 有对应的 Issue 时，用 `Fixes #{issue 编号}` 关联。
 - 改了界面，请附截图。
 - 写明测试了什么、没测什么。没勾选的项没关系，没验证却声称通过不行。
-- 推送前运行 `npm run lint`、`npm run test`、`npm run prettier-check`。
+- 推送前运行 `npm run skills:check`、`npm run prettier-check`、`npm run lint`、`npm run test` 和 `npm run build`。
 
 ### 不要提交密钥
 
 不要提交 API Key、Token、密码或个人信息，也不要贴在 Issue 或 PR 里。发现安全问题请在 Discord 或 QQ 群私下联系维护者，不要公开提 Issue。
+
+## 感谢你的贡献
+
+对项目有一定贡献的朋友，维护者可能会送上 10v10 会员表示感谢。不是每个 PR 都有，送不送、送多少由维护者决定。
+
+愿意的话，可以在 PR 里留下你的 Dota2 好友 ID（也就是 32 位 Steam ID），在游戏内个人资料的会员订阅页可以复制。
+
+不想公开的话，也可以在 QQ 群或 Discord 私下告诉维护者。
 
 ## 关于贡献的授权
 

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="212" viewBox="0 0 960 212" role="img" aria-label="Разработка с ИИ: люди предлагают идеи и утверждают план, ИИ пишет код и проверяет, люди тестируют в игре и публикуют">
+<style>.a-t{font:600 14.5px 'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif}.a-d{font:12.5px 'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif}.a-b{font:700 13px 'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif}.a-m{font:12px ui-monospace,'Cascadia Mono',Consolas,monospace}.a-w{fill:none;stroke-width:1.6}.a-pw{fill:none;stroke-width:2;stroke-dasharray:6 5}.a-ig{fill:#7c5cff}.a-ic{fill:#12a594}.a-ix{fill:#8b8aa3}.a-ia{fill:#eaa81c}.a-i{fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.a-bg{fill:#ffffff}.a-band{fill:#f6f6fb}.a-t{fill:#1d1b2e}.a-d{fill:#5d5b73}.a-w{stroke:#8f8da8}.a-h{fill:#8f8da8}.a-box{fill:#ffffff;stroke:#dcdbe8}.a-g{fill:#f1edff;stroke:#cdbfff}.a-gt{fill:#6a45e8}.a-gb{fill:#ffffff;stroke:#cdbfff}.a-c{fill:#e3f8f4;stroke:#9be0d5}.a-ct{fill:#077f73}.a-cb{fill:#ffffff;stroke:#9be0d5}.a-p{fill:#fff5d6;stroke:#f3c64f}.a-pw{stroke:#f3c64f}.a-ph{fill:#f3c64f}@media (prefers-color-scheme:dark){.a-bg{fill:#16151f}.a-band{fill:#1f1e2b}.a-t{fill:#f0eefa}.a-d{fill:#b1aec6}.a-w{stroke:#8a87a3}.a-h{fill:#8a87a3}.a-box{fill:#23222f;stroke:#3d3b4f}.a-g{fill:#29233f;stroke:#5d4d9e}.a-gt{fill:#b9a5ff}.a-gb{fill:#23222f;stroke:#5d4d9e}.a-c{fill:#15302e;stroke:#2b7269}.a-ct{fill:#5fe0cf}.a-cb{fill:#23222f;stroke:#2b7269}.a-p{fill:#372e17;stroke:#a07f2c}.a-pw{stroke:#a07f2c}.a-ph{fill:#a07f2c}}</style>
+<defs><marker id="ai-ru" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="a-h" d="M0 0L10 5L0 10z"/></marker><marker id="ai-ru-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="a-ph" d="M0 0L10 5L0 10z"/></marker></defs><rect class="a-bg" x="0" y="0" width="960" height="212" rx="14"/>
+<rect class="a-g" x="8" y="8" width="304" height="196" rx="16"/>
+<text class="a-gt a-b" x="22" y="33">Люди решают</text>
+<rect class="a-gb" x="20" y="46" width="128" height="106" rx="12"/>
+<g transform="translate(32 58) scale(1)"><rect class="a-ig" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M5.5 10.5C2 7.5 4 2 8 2C12 2 14 7.5 10.5 10.5V12H5.5ZM6.5 14.5H9.5"/></g>
+<text class="a-t" x="66" y="76">Идея</text>
+<text class="a-d" x="33" y="110">Отзывы игроков</text>
+<text class="a-d" x="33" y="130">или новая идея</text>
+<rect class="a-gb" x="172" y="46" width="128" height="106" rx="12"/>
+<g transform="translate(184 58) scale(1)"><rect class="a-ig" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M3 2H13V14H3ZM5.5 5.5H10.5M5.5 8H10.5M5.5 10.5H8.5"/></g>
+<text class="a-t" x="218" y="76">План</text>
+<text class="a-d" x="185" y="110">ИИ готовит,</text>
+<text class="a-d" x="185" y="130">люди одобряют</text>
+<rect class="a-c" x="328" y="8" width="304" height="196" rx="16"/>
+<text class="a-ct a-b" x="342" y="33">ИИ делает работу</text>
+<rect class="a-cb" x="340" y="46" width="128" height="106" rx="12"/>
+<g transform="translate(352 58) scale(1)"><rect class="a-ic" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M5 4L1.5 8L5 12M11 4L14.5 8L11 12"/></g>
+<text class="a-t" x="386" y="76">Код</text>
+<text class="a-d" x="353" y="110">Тесты и запуск</text>
+<text class="a-d" x="353" y="130">в Dota 2</text>
+<rect class="a-cb" x="492" y="46" width="128" height="106" rx="12"/>
+<g transform="translate(504 58) scale(1)"><rect class="a-ic" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M3 8.5L6.5 12L13 4.5"/></g>
+<text class="a-t" x="538" y="76">Ревью</text>
+<text class="a-d" x="505" y="110">Другой ИИ:</text>
+<text class="a-d" x="505" y="130">код и скрины</text>
+<rect class="a-g" x="648" y="8" width="304" height="196" rx="16"/>
+<text class="a-gt a-b" x="662" y="33">Люди проверяют</text>
+<rect class="a-gb" x="660" y="46" width="128" height="106" rx="12"/>
+<g transform="translate(672 58) scale(1)"><rect class="a-ig" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M4.5 3L13 8L4.5 13Z"/></g>
+<text class="a-t" x="706" y="76">Тест</text>
+<text class="a-d" x="673" y="110">Играют матч,</text>
+<text class="a-d" x="673" y="130">правят детали</text>
+<rect class="a-gb" x="812" y="46" width="128" height="106" rx="12"/>
+<g transform="translate(824 58) scale(1)"><rect class="a-ig" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M8 14V3M3.5 7.5L8 3L12.5 7.5"/></g>
+<text class="a-t" x="858" y="76">Релиз</text>
+<text class="a-d" x="825" y="110">Обновление в</text>
+<text class="a-d" x="825" y="130">Мастерской</text>
+<path class="a-w" d="M149 99H170" marker-end="url(#ai-ru)"/>
+<path class="a-w" d="M301 99H338" marker-end="url(#ai-ru)"/>
+<path class="a-w" d="M469 99H490" marker-end="url(#ai-ru)"/>
+<path class="a-w" d="M621 99H658" marker-end="url(#ai-ru)"/>
+<path class="a-w" d="M789 99H810" marker-end="url(#ai-ru)"/>
+<path class="a-w" stroke-dasharray="5 4" d="M556 152V170H404V155" marker-end="url(#ai-ru)"/>
+<text class="a-d" x="480" y="191" text-anchor="middle">возврат на доработку</text>
+<text class="a-d" x="160" y="183" text-anchor="middle">Обсуждение через /issue-spec</text>
+<text class="a-d" x="800" y="183" text-anchor="middle">Слияние и релиз за людьми</text>
+</svg>

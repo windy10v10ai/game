@@ -4,6 +4,8 @@ English | [简体中文](CONTRIBUTING_ZH.md)
 
 Thanks for taking the time to contribute!
 
+This repository contains the Dota 2 custom game itself. The website, backend and launcher live in [windy10v10ai/firebase](https://github.com/windy10v10ai/firebase) — see the [firebase contributing guidelines](https://github.com/windy10v10ai/firebase/blob/develop/.github/CONTRIBUTING.md) if you want to work on those.
+
 ## Players: use the feedback page
 
 If you are a player and want to report a problem or suggest an idea, please use the feedback page: <https://windy10v10ai.com/feedback>. Choose "Report a problem" or "Suggest an idea", pick what it relates to, and describe it in your own words. Reporting from the launcher can attach game logs, which helps us find the cause faster.
@@ -21,6 +23,17 @@ GitHub issues and pull requests are for code changes, made by the person who wil
 - **Going to build it, but the approach is still vague**: use `/issue-spec` in Claude Code to work it out; see the [AI development workflow](../docs/ai-workflow.md).
 
 The maintainer builds on your pull request, adjusting or trimming it directly before merging so it stays consistent with the rest of the project. You keep the credit. Changes that don't fit the project may not be merged.
+
+## Good ideas for a first PR
+
+| Change | Where to start | How to verify |
+|---|---|---|
+| Tune numbers | Ability or item values in `game/scripts/npc/` (include your reasoning) | Play-test a match in game |
+| Fix translations | English or Russian strings in `game/resource/` | `npm run lint:localization` |
+| Improve docs | READMEs and `docs/` in either repository | Preview and click through links |
+| Add game tests | Add edge cases following `format-stat-number.test.ts` | `npm test` |
+| Add backend tests | Add cross-year cases in `date.spec.ts` in firebase | `npm test` in `api/` |
+| Edit website copy | `web/messages/` in firebase | `npm test` in `web/` |
 
 ## Before you open a pull request
 
@@ -50,11 +63,19 @@ Branch from the latest `develop`. Branch name rule:
 - If there is an issue for it, link it with `Fixes #{issue number}`.
 - For interface changes, attach a screenshot.
 - Say what you tested and what you did not. Unchecked items are fine, unverified claims are not.
-- Before pushing, run `npm run lint`, `npm run test` and `npm run prettier-check`.
+- Before pushing, run `npm run skills:check`, `npm run prettier-check`, `npm run lint`, `npm run test` and `npm run build`.
 
 ### Never commit secrets
 
 Do not commit API keys, tokens, passwords or personal data, and do not paste them into issues or pull requests. If you find a security problem, contact the maintainer privately on Discord instead of opening a public issue.
+
+## Thank you for contributing
+
+Contributors who make meaningful contributions to the project may be gifted a 10v10 membership as a thank-you. Not every PR qualifies, and whether a gift is given and how much is entirely up to the maintainer.
+
+If you like, you can leave your Dota 2 Friend ID (your 32-bit Steam ID) in your pull request. You can copy it from the membership page in your in-game profile.
+
+If you prefer not to share it publicly, you can message the maintainer privately on Discord instead.
 
 ## License of Contributions
 
