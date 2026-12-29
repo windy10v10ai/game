@@ -251,7 +251,7 @@ disable-model-invocation: true
    - [ ] 无同值抄写、无全相同 token 多档行、恒定值用单 token
    - [ ] 无 `special_bonus_facet_*`、无 `CalculateSpellDamageTooltip`
    - [ ] `npm run check:override-keys` 没有列出本次改动的技能
-   - [ ] 无参考中已不存在的键（含改名键如旧 `foo_tooltip` → 新 `foo`）
+   - [ ] 参考中已不存在的键都按 P1 处理（含改名键如旧 `foo_tooltip` → 新 `foo`），保留的已标注原因
    - [ ] MaxLevel 扩展已扫参考全文含差集（块顶 + 子块 + 顶层平铺）
    - [ ] 百分比键各档不超过 100，延伸会超过 100 时已改写差值封顶
    - [ ] 有注释的键：参考基数与当前版本一致，规则标记与 value 重算结果一致
