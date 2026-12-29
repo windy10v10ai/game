@@ -144,7 +144,8 @@ This project is based on the ModDota template and x-template.
 
 - [ModDota TypeScriptAddonTemplate](https://github.com/ModDota/TypeScriptAddonTemplate) (sample modifiers and abilities: [src/vscripts](https://github.com/ModDota/TypeScriptAddonTemplate/tree/master/src/vscripts))
 - [X-Template](https://github.com/XavierCHN/x-template)
-- [TypeScript for VScripts](https://typescripttolua.github.io/) and [TypeScript Introduction](https://moddota.com/scripting/Typescript/typescript-introduction)
+- [TypeScriptToLua](https://typescripttolua.github.io/): the compiler that turns TypeScript into Lua
+- [Using TypeScript for Dota 2 scripting](https://moddota.com/scripting/Typescript/typescript-introduction) (ModDota)
 - [TypeScript for Panorama](https://moddota.com/panorama/introduction-to-panorama-ui-with-typescript)
 - [React in Panorama tutorial](https://moddota.com/panorama/react)
 
