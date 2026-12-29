@@ -27,6 +27,7 @@ import {
   calculateMagicalEhp,
   calculatePhysicalEhp,
   formatAccountPropertyBonus,
+  resolveKvNumber,
 } from './debug-stats-calc';
 
 // Match the default hero in the engine's demo panel.
@@ -54,6 +55,7 @@ interface SavedInventoryItem {
   charges: number;
   secondaryCharges: number;
   combineLocked: boolean;
+  cooldownRemaining: number;
 }
 
 /**
@@ -393,7 +395,14 @@ export class HeroDebugPanel {
   ): void {
     const [ok, hero] = pcall(function (this: void) {
       const seat = PlayerResource.GetPlayer(seatId);
-      return seat ? CreateHeroForPlayer(heroName, seat) : undefined;
+      if (!seat) return undefined;
+      const created = CreateHeroForPlayer(heroName, seat);
+      if (created && !created.IsNull()) {
+        pcall(function (this: void) {
+          seat.SetAssignedHeroEntity(created);
+        });
+      }
+      return created;
     });
     if (!ok || !hero || hero.IsNull()) {
       print(`[DebugPanel] Could not add ${heroName} to seat ${seatId}`);
@@ -504,6 +513,8 @@ export class HeroDebugPanel {
 
   private maxLevelHero(hero: CDOTA_BaseNPC_Hero): void {
     hero.ModifyGold(99999, false, ModifyGoldReason.UNSPECIFIED);
+    // Refresh the TP scroll so the tester can leave the fountain right away.
+    hero.GetItemInSlot(InventorySlot.TP_SCROLL)?.EndCooldown();
     advanceLevels(
       () => hero.GetLevel(),
       GameRules.Option.maxLevel,
@@ -644,8 +655,9 @@ export class HeroDebugPanel {
     const maxHealth = unit.GetMaxHealth();
     const armor = unit.GetPhysicalArmorValue(false);
     const magicResist = unit.Script_GetMagicalArmorValue(undefined as unknown as object);
-    const ehpPhysical = calculatePhysicalEhp(maxHealth, armor);
-    const ehpMagical = calculateMagicalEhp(maxHealth, magicResist) ?? -1;
+    const incomingDamagePct = this.readIncomingDamagePct(unit);
+    const ehpPhysical = calculatePhysicalEhp(maxHealth, armor, incomingDamagePct) ?? -1;
+    const ehpMagical = calculateMagicalEhp(maxHealth, magicResist, incomingDamagePct) ?? -1;
     const attackInterval = calculateAttackInterval(
       unit.GetSecondsPerAttack(false),
       unit.GetAttacksPerSecond(false),
@@ -714,6 +726,27 @@ export class HeroDebugPanel {
     }
   }
 
+  // Sums static DataDriven MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE values readable from KV;
+  // C++ vanilla modifiers and event-conditional Lua callbacks do not expose an engine getter.
+  private readIncomingDamagePct(unit: CDOTA_BaseNPC): number {
+    let total = 0;
+    for (const modifier of unit.FindAllModifiers()) {
+      if (modifier.IsNull()) continue;
+      const ability = modifier.GetAbility();
+      if (!ability || ability.IsNull()) continue;
+      const kv = GetAbilityKeyValuesByName(ability.GetAbilityName()) as
+        | { Modifiers?: Record<string, { Properties?: Record<string, unknown> }> }
+        | undefined;
+      const raw =
+        kv?.Modifiers?.[modifier.GetName()]?.Properties
+          ?.MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE;
+      if (raw !== undefined) {
+        total += resolveKvNumber(raw, (key) => ability.GetSpecialValueFor(key));
+      }
+    }
+    return total;
+  }
+
   private snapshotInventory(hero: CDOTA_BaseNPC_Hero): SavedInventoryItem[] {
     const items: SavedInventoryItem[] = [];
     for (let slot = InventorySlot.SLOT_1; slot <= InventorySlot.NEUTRAL_PASSIVE_SLOT; slot++) {
@@ -725,6 +758,7 @@ export class HeroDebugPanel {
         charges: item.GetCurrentCharges(),
         secondaryCharges: item.GetSecondaryCharges(),
         combineLocked: item.IsCombineLocked(),
+        cooldownRemaining: item.GetCooldownTimeRemaining(),
       });
     }
     return items;
@@ -750,8 +784,12 @@ export class HeroDebugPanel {
         UTIL_RemoveImmediate(item);
         continue;
       }
-      if (entry.charges > 0) added.SetCurrentCharges(entry.charges);
-      if (entry.secondaryCharges > 0) added.SetSecondaryCharges(entry.secondaryCharges);
+      if (added.GetCurrentCharges() !== entry.charges) {
+        added.SetCurrentCharges(entry.charges);
+      }
+      if (added.GetSecondaryCharges() !== entry.secondaryCharges) {
+        added.SetSecondaryCharges(entry.secondaryCharges);
+      }
       created.push({ item: added, entry });
 
       if (entry.slot <= InventorySlot.STASH_6) {
@@ -763,10 +801,24 @@ export class HeroDebugPanel {
     }
 
     for (const { item, entry } of created) {
-      if (!item.IsNull()) {
-        item.SetCombineLocked(entry.combineLocked);
+      if (item.IsNull()) continue;
+      item.SetCombineLocked(entry.combineLocked);
+      if (entry.cooldownRemaining > 0) {
+        item.StartCooldown(entry.cooldownRemaining);
+      } else {
+        item.EndCooldown();
       }
     }
+
+    // Clear engine-applied post-spawn or slot-swap cooldowns (e.g. TP scroll) for ready items.
+    Timers.CreateTimer(0, () => {
+      for (const { item, entry } of created) {
+        if (item.IsNull()) continue;
+        if (entry.cooldownRemaining <= 0 && item.GetCooldownTimeRemaining() > 0) {
+          item.EndCooldown();
+        }
+      }
+    });
   }
 
   private findItemSlot(hero: CDOTA_BaseNPC_Hero, target: CDOTA_Item): InventorySlot | undefined {
@@ -854,6 +906,29 @@ export class HeroDebugPanel {
       this.spawnDebugHero(player, playerId, heroName, team, spawnLoc, savedItems);
       return;
     }
+
+    // Replacing on the fake client seat resets its PlayerResource scoreboard level to 1.
+    if (
+      seatId !== playerId &&
+      PlayerResource.IsValidPlayerID(seatId) &&
+      PlayerResource.IsFakeClient(seatId)
+    ) {
+      EventNpcSpawned.BeginDebugHeroReset(seatId);
+      const [ok] = pcall(function (this: void) {
+        PlayerResource.ReplaceHeroWithNoTransfer(seatId, heroName, 0, 0);
+      });
+      const replaced = PlayerResource.GetSelectedHeroEntity(seatId);
+      if (ok && replaced && !replaced.IsNull() && replaced !== hero) {
+        Timers.CreateTimer(0.2, () => {
+          EventNpcSpawned.EndDebugHeroReset(seatId);
+        });
+        this.cleanupHeroEntity(entIndex, hero);
+        this.setupManualHero(replaced, player, playerId, team, spawnLoc, seatId, savedItems);
+        return;
+      }
+      EventNpcSpawned.EndDebugHeroReset(seatId);
+    }
+
     this.cleanupHeroEntity(entIndex, hero);
     this.spawnManualHeroOnSeat(seatId, player, playerId, heroName, team, spawnLoc, savedItems);
   }
@@ -1148,6 +1223,9 @@ export class HeroDebugPanel {
       return;
     }
     const hero = unit as CDOTA_BaseNPC_Hero;
+    if (hero.GetUnitName() === 'npc_dota_hero_target_dummy') {
+      return;
+    }
     const isRealHero: boolean = hero.IsRealHero();
     const isClone: boolean = hero.IsClone();
     const isTempestDouble: boolean = hero.IsTempestDouble();

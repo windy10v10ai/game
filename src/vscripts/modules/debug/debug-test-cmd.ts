@@ -175,6 +175,10 @@ export function spawnTargetDummy(playerId: PlayerID, position: Vector): void {
       undefined,
       DotaTeam.NEUTRALS,
     );
+    FindClearSpaceForUnit(dummy, position, true);
+    if (dummy.IsHero()) {
+      dummy.SetRespawnPosition(position);
+    }
     dummy.SetControllableByPlayer(playerId, false);
     dummy.Hold();
     dummy.SetIdleAcquire(false);
@@ -182,6 +186,21 @@ export function spawnTargetDummy(playerId: PlayerID, position: Vector): void {
     dummies.push(dummy);
     log(`dummy ${unitLabel(dummy)}`);
     if (watching) addWatch(dummy);
+
+    // Ensure the dummy stays alive at the requested point if any post-spawn hook repositions it.
+    Timers.CreateTimer(0.15, () => {
+      if (dummy.IsNull() || !IsValidEntity(dummy)) return;
+      if (!dummy.IsAlive() && dummy.IsHero()) {
+        dummy.RespawnHero(false, false);
+      }
+      if (dummy.GetAbsOrigin().__sub(position).Length2D() > 100) {
+        FindClearSpaceForUnit(dummy, position, true);
+      }
+      if (dummy.IsAlive()) {
+        dummy.SetHealth(dummy.GetMaxHealth());
+        dummy.Hold();
+      }
+    });
   });
 }
 

@@ -135,4 +135,27 @@ describe('EventNpcSpawned roshan leveling', () => {
       }
     });
   });
+
+  it('skips hero spawn setup and base teleport for neutral target dummy', () => {
+    const dummy = {
+      GetName: () => 'npc_dota_hero_target_dummy',
+      GetUnitName: () => 'npc_dota_hero_target_dummy',
+      GetTeam: () => 4,
+      IsRealHero: () => true,
+      IsCreep: () => false,
+      IsCourier: () => false,
+      IsNull: () => false,
+      IsAlive: () => true,
+      SetAbsOrigin: jest.fn(),
+      AddNewModifier: jest.fn(),
+    };
+    const index = nextIndex++;
+    entities.set(index, dummy as any);
+
+    event.OnNpcSpawned({ entindex: index, is_respawn: 0 } as any);
+
+    expect(dummy.SetAbsOrigin).not.toHaveBeenCalled();
+    expect(dummy.AddNewModifier).not.toHaveBeenCalled();
+    expect(global.Timers.CreateTimer).not.toHaveBeenCalled();
+  });
 });

@@ -37,20 +37,49 @@ const PROPERTY_DISPLAY_SPECS: Record<string, PropertyDisplaySpec> = {
   property_skill_points_bonus: { valuePerLevel: 0.5, signed: true, skillPoints: true },
 };
 
-/** Effective HP against physical damage using Dota's armor formula. */
-export function calculatePhysicalEhp(maxHealth: number, armor: number): number {
-  if (!Number.isFinite(maxHealth) || maxHealth <= 0) return 0;
-  const multiplier = 1 - (armor * 0.06) / (1 + Math.abs(armor) * 0.06);
-  if (multiplier <= 0.0001) return Math.round(maxHealth);
-  return Math.round(maxHealth / multiplier);
+/** Resolves a KV property value that is either a numeric literal or a %ability_value reference. */
+export function resolveKvNumber(raw: unknown, getSpecialValue: (key: string) => number): number {
+  if (typeof raw === 'number') {
+    return Number.isFinite(raw) ? raw : 0;
+  }
+  if (typeof raw !== 'string') return 0;
+  const trimmed = raw.trim();
+  if (trimmed === '') return 0;
+  if (trimmed.startsWith('%')) {
+    const value = getSpecialValue(trimmed.slice(1));
+    return Number.isFinite(value) ? value : 0;
+  }
+  const parsed = Number(trimmed);
+  return Number.isFinite(parsed) ? parsed : 0;
 }
 
-/** Effective HP against magical damage; returns undefined when magic resistance reaches >= 100%. */
-export function calculateMagicalEhp(maxHealth: number, magicResist: number): number | undefined {
+/** Effective HP against physical damage using Dota's armor formula and incoming damage percentage. */
+export function calculatePhysicalEhp(
+  maxHealth: number,
+  armor: number,
+  incomingDamagePct = 0,
+): number | undefined {
   if (!Number.isFinite(maxHealth) || maxHealth <= 0) return 0;
-  const multiplier = 1 - magicResist;
-  if (multiplier <= 0.0001) return undefined;
-  return Math.round(maxHealth / multiplier);
+  const armorMultiplier = 1 - (armor * 0.06) / (1 + Math.abs(armor) * 0.06);
+  const incomingMultiplier = 1 + incomingDamagePct / 100;
+  const totalMultiplier = armorMultiplier * incomingMultiplier;
+  if (totalMultiplier <= 0.0001) return undefined;
+  return Math.round(maxHealth / totalMultiplier);
+}
+
+/** Effective HP against magical damage; returns undefined when total mitigation reaches >= 100%. */
+export function calculateMagicalEhp(
+  maxHealth: number,
+  magicResist: number,
+  incomingDamagePct = 0,
+): number | undefined {
+  if (!Number.isFinite(maxHealth) || maxHealth <= 0) return 0;
+  const magicMultiplier = 1 - magicResist;
+  const incomingMultiplier = 1 + incomingDamagePct / 100;
+  if (magicMultiplier <= 0.0001 || incomingMultiplier <= 0.0001) return undefined;
+  const totalMultiplier = magicMultiplier * incomingMultiplier;
+  if (totalMultiplier <= 0.0001) return undefined;
+  return Math.round(maxHealth / totalMultiplier);
 }
 
 /** Attack interval in seconds rounded to 2 decimal places. */

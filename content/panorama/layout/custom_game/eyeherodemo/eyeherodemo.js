@@ -386,12 +386,13 @@ function FormatStatsSnapshotForConsole(snapshot) {
   if (!snapshot || snapshot.valid !== 1) {
     return 'Detailed Stats Snapshot: (no valid unit)';
   }
+  var ehpPhys = snapshot.ehpPhysical < 0 ? 'INF' : String(snapshot.ehpPhysical);
   var ehpMag = snapshot.ehpMagical < 0 ? 'INF' : String(snapshot.ehpMagical);
   var props = ToSortedArray(snapshot.properties);
   var mods = ToSortedArray(snapshot.modifiers);
   var lines = [
     '=== Detailed Stats Snapshot: ' + snapshot.unitName + ' (#' + snapshot.entindex + ') ===',
-    'EHP (Physical / Magical): ' + snapshot.ehpPhysical + ' / ' + ehpMag,
+    'EHP (Physical / Magical): ' + ehpPhys + ' / ' + ehpMag,
     'Attack Interval: ' + Number(snapshot.attackInterval).toFixed(2) + 's',
     'Cooldown Reduction: ' + snapshot.cooldownReductionPct + '%',
     'Cast Range Bonus: ' + FormatSignedNumber(snapshot.castRangeBonus),
@@ -468,8 +469,9 @@ function RenderHeroStats(snapshot) {
     return;
   }
 
+  var ehpPhys = snapshot.ehpPhysical < 0 ? '∞' : String(snapshot.ehpPhysical);
   var ehpMag = snapshot.ehpMagical < 0 ? '∞' : String(snapshot.ehpMagical);
-  $('#StatsEhpValue').text = snapshot.ehpPhysical + ' / ' + ehpMag;
+  $('#StatsEhpValue').text = ehpPhys + ' / ' + ehpMag;
   $('#StatsAttackIntervalValue').text =
     Number(snapshot.attackInterval).toFixed(2) + ' ' + $.Localize('#HeroStats_UnitSeconds');
   $('#StatsCdrValue').text = snapshot.cooldownReductionPct + '%';

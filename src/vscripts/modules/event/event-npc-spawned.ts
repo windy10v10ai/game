@@ -144,7 +144,11 @@ export class EventNpcSpawned {
     }
 
     // 英雄出生
-    if (npc.IsRealHero() && keys.is_respawn === 0) {
+    if (
+      npc.IsRealHero() &&
+      keys.is_respawn === 0 &&
+      npc.GetUnitName() !== 'npc_dota_hero_target_dummy'
+    ) {
       const hero = npc as CDOTA_BaseNPC_Hero;
       this.OnRealHeroSpawned(hero);
     }
@@ -175,6 +179,11 @@ export class EventNpcSpawned {
 
     if (PlayerHelper.IsHumanPlayer(hero)) {
       //print(`[EventNpcSpawned] SetHeroSpawnPoint human player ${hero.GetName()}`);
+      return;
+    }
+
+    const team = hero.GetTeam();
+    if (team !== DotaTeam.GOODGUYS && team !== DotaTeam.BADGUYS) {
       return;
     }
 

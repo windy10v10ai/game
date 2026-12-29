@@ -4,14 +4,33 @@ import {
   calculateMagicalEhp,
   calculatePhysicalEhp,
   formatAccountPropertyBonus,
+  resolveKvNumber,
 } from './debug-stats-calc';
 
 describe('debug-stats-calc', () => {
+  describe('resolveKvNumber', () => {
+    it('resolves numeric literals, numeric strings, and %special references', () => {
+      const lookup = (key: string) => (key === 'damage_reduction' ? -15 : 0);
+      expect(resolveKvNumber(-4, lookup)).toBe(-4);
+      expect(resolveKvNumber('-8', lookup)).toBe(-8);
+      expect(resolveKvNumber('%damage_reduction', lookup)).toBe(-15);
+      expect(resolveKvNumber('not_a_number', lookup)).toBe(0);
+      expect(resolveKvNumber(undefined, lookup)).toBe(0);
+    });
+  });
+
   describe('calculatePhysicalEhp', () => {
     it('matches Dota armor EHP formula for zero, positive, and negative armor', () => {
       expect(calculatePhysicalEhp(1000, 0)).toBe(1000);
       expect(calculatePhysicalEhp(3000, 16.6667)).toBe(6000);
       expect(calculatePhysicalEhp(1000, -10)).toBe(727);
+    });
+
+    it('accounts for incoming damage percentage reduction and amplification', () => {
+      expect(calculatePhysicalEhp(1000, 0, -4)).toBe(1042);
+      expect(calculatePhysicalEhp(3000, 16.6667, -20)).toBe(7500);
+      expect(calculatePhysicalEhp(1000, 0, 25)).toBe(800);
+      expect(calculatePhysicalEhp(1000, 10, -100)).toBeUndefined();
     });
 
     it('returns 0 for non-positive health', () => {
@@ -26,6 +45,13 @@ describe('debug-stats-calc', () => {
       expect(calculateMagicalEhp(2000, -0.25)).toBe(1600);
       expect(calculateMagicalEhp(2000, 1)).toBeUndefined();
       expect(calculateMagicalEhp(2000, 1.2)).toBeUndefined();
+    });
+
+    it('multiplies magic resistance by incoming damage percentage (e.g. 0.651 * 0.96 = 0.625)', () => {
+      // 1 - 0.349 = 0.651; with -4% incoming damage reduction, 0.651 * 0.96 = 0.62496 -> 1000 / 0.62496 = 1600
+      expect(calculateMagicalEhp(1000, 0.349, 0)).toBe(1536);
+      expect(calculateMagicalEhp(1000, 0.349, -4)).toBe(1600);
+      expect(calculateMagicalEhp(1000, 0.25, -100)).toBeUndefined();
     });
   });
 
