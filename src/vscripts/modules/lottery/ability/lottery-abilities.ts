@@ -99,6 +99,7 @@ export const abilityTiersActive: Tier[] = [
       'batrider_flaming_lasso', // 燃烧枷锁
       'dazzle_bad_juju', // 邪能
       'omniknight_guardian_angel', // 守护天使
+      'chen_hand_of_god', // 上帝之手
 
       // 小技能
       // 'warlock_fatal_bonds', // 致命连接（计算量大可能导致游戏崩溃）
