@@ -91,6 +91,8 @@ Windy10v10AI 的一个 issue 怎样变成上线的更新。目标是尽量自动
 
 ## 开始之前
 
-1. 按 [README](README_ZH.md) 装好开发环境。
-2. 装 [Claude Code](https://claude.com/claude-code)，`.claude/` 里的规则与 skill 开箱即用。
-3. 装 [GitHub CLI](https://cli.github.com/) 并运行 `gh auth login`：PR、issue 与附件都靠它。
+1. 按 [README](README_ZH.md#搭建开发环境) 搭建开发环境。
+2. 安装 AI 工具：
+   - [Claude Code](https://claude.com/claude-code)：直接读取 `.claude/` 里的规则与 skill，不用配置。
+   - Codex 等其他工具：读取 `AGENTS.md`。克隆后在仓库根目录运行一次 `npm run skills:link`，之后就能用同一套 skill。
+3. 安装 [GitHub CLI](https://cli.github.com/) 并运行 `gh auth login`，PR、issue 和附件的操作都要用到它。

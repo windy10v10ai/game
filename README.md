@@ -1,61 +1,85 @@
 # Windy10v10AI
 
-English | [简体中文](docs/README_ZH.md)
+[<img src="docs/images/cover.jpg" width="100%" alt="Windy10v10AI, 10v10 Dota 2 custom game against bots">](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
 
-This is a PVE Dota2 custom game project.<br>
-Game is published on Steam workshop: [10v10 AI custom by windy](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+English | [简体中文](docs/README_ZH.md) | [日本語](docs/README_JA.md) | [Русский](docs/README_RU.md)
+
+Windy10v10AI is a Dota 2 custom game where players team up against AI bots in 10v10 matches. It supports solo play and selectable difficulty. This repository contains the source of the game itself: gameplay logic, bot AI, UI, balance data and localization.
+
+[![Play on Steam](https://img.shields.io/badge/Play_on_Steam-588a1b?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+
+Links: [Website](https://windy10v10ai.com), [Feedback](https://windy10v10ai.com/feedback), [Discord](https://discord.com/invite/MfawtDpxks)
 
 ## 📊 Project Status
 
-[![Build Status](https://github.com/windy10v10ai/game/actions/workflows/test.yml/badge.svg)](https://github.com/windy10v10ai/game/actions/workflows/test.yml)
-[![](https://img.shields.io/github/release/windy10v10ai/game)](https://github.com/windy10v10ai/game/releases)
-[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
+[![added on Steam](https://img.shields.io/steam/downloads/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=added%20on%20Steam&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![game updates: 660+](https://img.shields.io/badge/game%20updates-660%2B-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
+[![last update](https://img.shields.io/steam/update-date/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=last%20update)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 
-[![Last Commit](https://img.shields.io/github/last-commit/windybirth/windy10v10ai)](https://github.com/windybirth/windy10v10ai/commits)
-[![Commit Activity](https://img.shields.io/github/commit-activity/m/windybirth/windy10v10ai)](https://github.com/windybirth/windy10v10ai/graphs/commit-activity)
-[![GitHub issues](https://img.shields.io/github/issues/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/issues)
-[![GitHub pull requests](https://img.shields.io/github/issues-pr/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/pulls)
+[![Test](https://github.com/windy10v10ai/game/actions/workflows/test.yml/badge.svg)](https://github.com/windy10v10ai/game/actions/workflows/test.yml)
+[![Built with Claude Code](https://img.shields.io/badge/built%20with-Claude%20Code-d97757?logo=claude&logoColor=white)](docs/ai-workflow.md)
+[![Merged PRs](https://img.shields.io/github/issues-search/windy10v10ai/game?query=is%3Apr%20is%3Amerged&label=merged%20PRs&color=8250df)](https://github.com/windy10v10ai/game/pulls?q=is%3Apr+is%3Amerged)
+[![Commits per month](https://img.shields.io/github/commit-activity/m/windy10v10ai/game?label=commits&color=0969da)](https://github.com/windy10v10ai/game/pulse/monthly)
+[![Contributors](https://img.shields.io/github/contributors/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/graphs/contributors)
+[![Stars](https://img.shields.io/github/stars/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/stargazers)
 
-[![GitHub contributors](https://img.shields.io/github/contributors/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/graphs/contributors)
-[![GitHub stars](https://img.shields.io/github/stars/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/network)
+## Gameplay
 
-## Contributors
+- **Random abilities**: Each match starts with a random selection of abilities from other heroes. Pick the ones you want, so the same hero plays differently every game.
+- **Awakening**: Open treasure chests for a chance to find an Awakening Stone, which upgrades one of your abilities into a stronger awakened version for that match.
+- **Progression**: Earn points after every match. The more you have earned in total, the more attribute points you can assign, and you can also spend points to permanently awaken heroes. Daily tasks give extra rewards.
+- **Multiplayer**: Create a room in the launcher and invite friends to play together.
 
-[![Contributors](https://contrib.rocks/image?repo=windy10v10ai/game)](https://github.com/windy10v10ai/game)
+## Project Overview
 
-### Contributing
+The game is written in TypeScript: game logic compiles to Lua to run inside Dota 2, and the in-game UI uses React. Player profiles, points and match data live on Firebase, and both the website and the launcher connect to the same backend.
 
-Bug reports, ideas and pull requests are all welcome. See the [contributing guidelines](.github/CONTRIBUTING.md).
+<img src="docs/images/architecture-en.svg" width="100%" alt="Windy10v10AI system architecture">
+
+| Repository | Scope |
+|---|---|
+| [game](https://github.com/windy10v10ai/game) | The Dota 2 custom game: abilities, items, bot AI, in-game UI and localization |
+| [firebase](https://github.com/windy10v10ai/firebase) | Website (`web/`), backend API (`api/`) and launcher (`launcher/`) |
+| [anime](https://github.com/windy10v10ai/anime) | Anime edition, published as a separate Workshop map |
+
+See [Architecture and Repositories](docs/architecture.md) for the full repository guide, cross-repo changes and in-game data flow.
 
 ## AI-Driven Development
 
-This project is built to be developed by AI agents. People decide what to build, approve the design and play-test the result. AI writes the code, tests it live in Dota 2, opens the pull request and reviews it.
+People decide what to build, approve the design and play-test the result. AI writes the code, tests it live in Dota 2 and opens a pull request, which another AI then reviews. The repository ships with rules and skills for AI tools, ready to use out of the box in Claude Code. [Full workflow](docs/ai-workflow.md)
 
-[<img src="docs/images/ai-workflow-en.svg" width="600" alt="AI development pipeline">](docs/ai-workflow.md)
+[<img src="docs/images/ai-overview-en.svg" width="100%" alt="AI-assisted development workflow overview">](docs/ai-workflow.md)
 
-See [AI Development Workflow](docs/ai-workflow.md) for the full pipeline and the skills behind it.
+## Technical Highlights
+
+- **Team-fighting bots**: Bots play 45 heroes, handling hero picks, item builds, spell casting, and deciding when to push or defend. [Bot AI](src/vscripts/ai)
+- **TypeScript from game to website**: Game logic, in-game UI, backend API and website all share TypeScript, with game logic compiled to Lua. [Game source](src)
+- **Data-driven balance**: Match stats and item builds are written to BigQuery so buffs and nerfs follow real win rates and pick rates. [Data tables](https://github.com/windy10v10ai/firebase/tree/develop/bigquery)
+- **Custom launcher**: Hosts a local dedicated server to reduce late-game lag, connects friends directly when possible with relay fallback, and runs on Windows and macOS. [Launcher](https://github.com/windy10v10ai/firebase/tree/develop/launcher)
+
+## Contributing
+
+Tweaking an ability number, fixing a translation, or adding a test are all great first pull requests. You don't need to be an experienced coder either — the repository includes rules for AI tools that can help you make changes. See the [contributing guidelines](.github/CONTRIBUTING.md) for the process and more ideas.
+
+Contributors who make meaningful contributions may be gifted a 10v10 membership as a thank-you.
+
+[![Contributors](https://contrib.rocks/image?repo=windy10v10ai/game)](https://github.com/windy10v10ai/game/graphs/contributors)
 
 ## Get Started
 
-### OS Requirement
+**OS requirement**: `Windows 10/11`. Recommended tools: [GitHub Desktop](https://desktop.github.com/), [VS Code](https://code.visualstudio.com/), [Source 2 Viewer](https://valveresourceformat.github.io/).
 
-`Windows 10/11`
+### 1. Install Dota 2 and Workshop Tools
 
-### Develop Tool
+Install Dota 2 and [Dota 2 Workshop Tools](https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Installing_and_Launching_Tools).
 
-- [Github Desktop](https://desktop.github.com/)
-- [VS Code](https://code.visualstudio.com/)
-- [Source 2 Viewer](https://valveresourceformat.github.io/)
+**Expected result**: You can launch Dota 2 in Workshop Tools mode from Steam.
 
-### Setup
+### 2. Fork, clone, and install Node.js
 
-1. Install Dota2 and [Dota 2 Workshop Tools](https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Installing_and_Launching_Tools).
-2. Install [node.js](https://nodejs.org/). The required version is pinned in [`.nvmrc`](.nvmrc) (`v24`).
-   Recommend install node use [nvm](https://github.com/coreybutler/nvm-windows/releases)
+Fork this repository on GitHub and clone it locally. **It must be on the same hard drive partition as Dota 2.**
 
-   Run in PowerShell from the repository root. `nvm-windows` does not read `.nvmrc` directly,
-   so pipe its content in via `$(Get-Content .nvmrc)`:
+Install [Node.js](https://nodejs.org/). The required version is pinned in [`.nvmrc`](.nvmrc). We recommend installing Node with [nvm-windows](https://github.com/coreybutler/nvm-windows/releases). Run in PowerShell from the repository root (`nvm-windows` does not read `.nvmrc` directly, so pass its content in via `$(Get-Content .nvmrc)`):
 
 ```powershell
 # set/update node version
@@ -63,82 +87,40 @@ nvm install $(Get-Content .nvmrc)
 nvm use $(Get-Content .nvmrc)
 ```
 
-3. Clone this repository to local. **It must be on the same hard drive partition as Dota2.**
-4. Run `npm install` in the repository root directory. Content and game folder will be linked to dota2 dota_addons directory.
+**Expected result**: `node -v` prints the version in `.nvmrc`.
+
+### 3. Install dependencies
+
+> [!WARNING]
+> `npm install` moves this repository's `game` and `content` folders into Dota 2's `dota_addons` directory and replaces them here with directory links. If directories with the same name already exist there, the installer asks whether to delete them: entering `y` deletes the existing files in `dota_addons`, and entering `n` aborts the install. If you have set this up before, back up those two folders in Dota 2 first.
+
+Run in the repository root directory:
 
 ```bash
 npm install
 ```
 
-### AI Agents (Optional)
+**Expected result**: The output prints two `Linked` lines (or `Skipping` if the folders are already linked).
 
-The repo ships rules and skills for AI coding agents:
+### 4. Start dev tools and build
 
-| Agent | Setup |
-|---|---|
-| Claude Code | Reads `.claude/` (rules and skills) out of the box |
-| Codex and other agents | Read `AGENTS.md`; run `npm run skills:link` once to expose the skills under `.agents/skills` |
-
-Recommend installing the [GitHub CLI](https://cli.github.com/) and running `gh auth login`, so agents can create pull requests and manage issues for you.
-
-### Dota2 Reference Files (Optional)
-
-Some development tasks (editing ability/item KV, localization, AI tuning) reference the vanilla Dota 2 files under `docs/reference/<version>/`. This directory is git-ignored, so you need to build it yourself with [Source 2 Viewer](https://valveresourceformat.github.io/): open `dota 2 beta/game/dota/pak01_dir.vpk` and extract the `scripts/npc/` folder together with the two localization files `abilities_english.txt` and `abilities_schinese.txt` into `docs/reference/<version>/`.
-
-## Develop
-
-### Launch Dota2 devTools and build the project
-
-> Run in windows powershell/cmd
+Run in Windows PowerShell or cmd:
 
 ```bash
 npm run start
 ```
 
-### VConsole Command
+**Expected result**: Both Panorama and Lua builds finish with no errors, and Dota 2 opens directly into hero selection. If Dota 2 is already running, the script does not launch another instance; run `dota_launch_custom_game windy10v10ai dota` in VConsole to enter the map.
 
-> Run in Dota2 VConsole
+### Expected local behavior
 
-```bash
-# launch/relaunch custom game
-dota_launch_custom_game windy10v10ai dota
-dota_launch_custom_game windy10v10ai custom
-# show game end panel
-dota_custom_ui_debug_panel 7
-# reload lua
-script_reload
-# Speeds the game up to that number
-host_timescale <float>
-```
+Forks do not include backend API keys, but you can still launch and play a match normally. Player profiles cannot be loaded, so everyone starts as a new player without membership, attribute points or permanent awakenings, and match results are not saved. This is normal for local development.
 
-### How to compile png to vtex_c
+### Next steps
 
-If a PNG is referenced within an XML file, it will be compiled automatically. For standalone PNG files, use the following method to compile.
-
-1. Add png file to [`content/panorama/images`](content/panorama/images) folder.
-2. Add image to [`content/panorama/layout/custom_game/images.xml`](content/panorama/layout/custom_game/images.xml) file.
-
-png will be compiled to vtex_c automatically when you run `npm run start`.
-
-## Troubleshooting
-
-### Build or launch problems
-
-This code needs to be on the same hard drive partition as dota2.
-Reinstall solve most of the problems.
-
-```bash
-rm -r ./node_modules
-npm install
-```
-
-### Ability effects disappear
-
-If the console shows an error like the one below, the ability effects will disappear. Delete the file named in the error, then restart Dota2.
-
-```
-Failed loading resource "particles/units/heroes/hero_skywrath_mage/skywrath_mage_mystic_flare_ambient.vpcf_c" (ERROR_BADREQUEST: Code error - bad request)
-```
+- **Developing with AI**: set up Claude Code, Codex or another agent with the [AI Development Workflow](docs/ai-workflow.md#before-you-start)
+- **Editing abilities, items or text**: get a copy of the [vanilla Dota 2 files](docs/development.md#vanilla-dota-2-files) to compare against
+- **VConsole commands, PNG compilation and troubleshooting**: see [Development Reference and Troubleshooting](docs/development.md)
 
 ## Project Structure
 
@@ -151,14 +133,10 @@ Failed loading resource "particles/units/heroes/hero_skywrath_mage/skywrath_mage
 | `game/` | Synced with `dota 2 beta/game/dota_addons/<addon>`: NPC KV files (`game/scripts/npc/`), localization (`game/resource/`), and compiled Lua |
 | `content/` | Synced with `dota 2 beta/content/dota_addons/<addon>`: Panorama sources other than scripts (xml, less, images), maps, particles and sounds |
 | `assets/` | Editable art sources (psd, sai2) kept for reference |
-| `docs/` | Documentation: language READMEs, the data flow diagram (`drawio/`), and vanilla Dota 2 reference files you extract yourself (`reference/`, git-ignored) |
-| `.claude/` | Claude Code configuration and project skills (see [AI Agents](#ai-agents-optional)) |
+| `docs/` | Documentation: translated READMEs, architecture and data flow, AI workflow, development reference, and vanilla Dota 2 reference files you extract yourself (`reference/`, git-ignored) |
+| `.claude/` | Claude Code configuration and project skills (see [AI Development Workflow](docs/ai-workflow.md)) |
 
 Each of `src/vscripts/`, `src/panorama/`, `game/scripts/npc/` and `game/resource/` has its own `CLAUDE.md` with the rules for that layer.
-
-### Data Flow
-
-![Data Flow](docs/drawio/dataflow.png)
 
 ## References
 
@@ -170,16 +148,14 @@ This project is based on the ModDota template and x-template.
 - [TypeScript for Panorama](https://moddota.com/panorama/introduction-to-panorama-ui-with-typescript)
 - [React in Panorama tutorial](https://moddota.com/panorama/react)
 
-## Activity
-
-![Alt](https://repobeats.axiom.co/api/embed/9528af5cb8e8d8b5f560ac532a775439dcf11b57.svg "Repobeats analytics image")
-
-[![Star History Chart](https://api.star-history.com/svg?repos=windybirth/windy10v10ai&type=Date)](https://star-history.com/#windybirth/windy10v10ai&Date)
-
-![](https://api.moedog.org/count/@windybirth.readme)
-
 ## License
 
 Licensed under the **GNU GPL v3** ([`LICENSE`](LICENSE)), with a Steam/Workshop
 distribution exception and notes on prior MIT releases in
 [`LICENSE.EXCEPTIONS.md`](LICENSE.EXCEPTIONS.md).
+
+## Activity
+
+[<img src="https://api.star-history.com/svg?repos=windy10v10ai/game&type=Date" width="560" alt="Star History Chart">](https://star-history.com/#windy10v10ai/game&Date)
+
+![](https://api.moedog.org/count/@windybirth.readme)
