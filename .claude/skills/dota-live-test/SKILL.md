@@ -111,6 +111,8 @@ end)
 - `npm run dota:cmd` 加 `--all --settle <毫秒>` 才能看到脚本自己的 `print`
 - 跑完 Dota Tools 可能重新编译 `game/` 下的资源（如 `.vsndevts_c`），`git status` 出现无关改动时用 `git checkout -- <文件>` 还原
 
+出售物品用 `hero:SellItem(item)`，下 `DOTA_UNIT_ORDER_SELL_ITEM` 指令不生效。引擎会复用幻象单位，挂在单位上的脚本状态会带到下一个幻象。
+
 ## 派子代理跑
 
 下面的步骤是照本宣科的固定流程，判断日志算不算通过则要改动的上下文。分工：子代理跑流程并回报观察，主会话做判断。
