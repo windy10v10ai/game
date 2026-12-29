@@ -1,5 +1,6 @@
 // 需要与 particles/units/heroes/ 目录下的英雄名一致
 // 注释掉的英雄不整包预载粒子，首次施法现场加载，用于控制开局同时加载的资源数（引擎上限 32767）
+// Tools 不会现场加载，会显示红色 X，不代表玩家也缺特效
 export const heroNameListParticles = [
   'hero_abaddon', // 亚巴顿
   'heroes_underlord', // 孽主

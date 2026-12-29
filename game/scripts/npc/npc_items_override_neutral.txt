@@ -70,8 +70,6 @@
 	{
 		"AbilityValues"
 		{
-				"bonus_armor"			"15"	//5
-				"bonus_hp_regen"		"15"	//5
 				"damage_per_sec"		"88"	//22
 				"duration"				"5"		//3
 		}
@@ -185,10 +183,7 @@
 		"AbilityCooldown"		"25.0"  //25
 		"AbilityValues"
 		{
-			"status_resistance"	"40"	//40
-			"slow_resistance"	"40"	//40
 			"bonus_health"		"2000"	//250
-			"duration"		"5"			//5
 			"hp_regen"		"25"		//20
 		}
 	}
