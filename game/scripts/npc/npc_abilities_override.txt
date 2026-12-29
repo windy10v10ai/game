@@ -5422,7 +5422,7 @@
 			"radius"
 			{
 				"value"		"1200"	// 350
-				"special_bonus_unique_faceless_void_2" "+250"	// 原版不存在，本图特意保留，勿删
+				"special_bonus_unique_faceless_void_2" "+250"	// 原版不存在，手动修改，本图特意保留，勿删
 			}
 			"duration"
 			{
@@ -5435,7 +5435,7 @@
 			"bonus_attack_speed"
 			{
 				"value"									"120"	// 0
-				"special_bonus_unique_faceless_void"	"+180"	// 原版不存在，本图特意保留，勿删
+				"special_bonus_unique_faceless_void"	"+180"	// 原版不存在，手动修改，本图特意保留，勿删
 			}
 			"bonus_move_speed"
 			{
@@ -5653,7 +5653,7 @@
 			"blade_fury_damage"
 			{
 				"value"		"80 160 240 320 400"			// 80 110 140 170 差值+80
-				"special_bonus_unique_juggernaut"	"+180"	// 原版不存在，本图特意保留，勿删
+				"special_bonus_unique_juggernaut"	"+180"	// 原版不存在，手动修改，本图特意保留，勿删
 			}
 			"blade_fury_radius"
 			{
@@ -9061,7 +9061,7 @@
 			"AbilityCooldown"
 			{
 				"value"									"24 22 20 18 16"	// 24 22 20 18
-				"special_bonus_unique_disruptor_4"		"-12"	// 原版不存在，本图特意保留，勿删，绑冷却
+				"special_bonus_unique_disruptor_4"		"-12"	// 原版不存在，手动修改，本图特意保留，勿删，绑冷却
 			}
 			"max_damage"
 			{
