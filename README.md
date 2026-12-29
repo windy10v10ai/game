@@ -56,15 +56,13 @@ People decide what to build, approve the design and play-test the result. AI wri
 - **Data-driven balance**: Match stats and item builds are written to BigQuery so buffs and nerfs follow real win rates and pick rates. [Data tables](https://github.com/windy10v10ai/firebase/tree/develop/bigquery)
 - **Custom launcher**: Hosts a local dedicated server to reduce late-game lag, connects friends directly when possible with relay fallback, and runs on Windows and macOS. [Launcher](https://github.com/windy10v10ai/firebase/tree/develop/launcher)
 
-## Contributors
+## Contributing
+
+Tweaking an ability number, fixing a translation, or adding a test are all great first pull requests. You don't need to be an experienced coder either — the repository includes rules for AI tools that can help you make changes. See the [contributing guidelines](.github/CONTRIBUTING.md) for the process and more ideas.
+
+Contributors who make meaningful contributions may be gifted a 10v10 membership as a thank-you.
 
 [![Contributors](https://contrib.rocks/image?repo=windy10v10ai/game)](https://github.com/windy10v10ai/game/graphs/contributors)
-
-### Contributing
-
-Follow [Get Started](#get-started) to set up your environment. Tweaking an ability number, fixing a translation, or adding a test are all great first pull requests. You don't need to be an experienced coder either — the repository includes rules for AI tools that can help you make changes.
-
-Contributors who make meaningful contributions may be gifted a 10v10 membership as a thank-you. See the [contributing guidelines](.github/CONTRIBUTING.md) for details.
 
 ## Get Started
 

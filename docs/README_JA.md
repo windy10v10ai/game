@@ -56,15 +56,13 @@
 - **実戦データに基づくバランス調整**：試合の戦績やアイテムビルドを BigQuery に記録し、実際の勝率や採用率を見ながら上方・下方修正を判断しています。[データテーブル](https://github.com/windy10v10ai/firebase/tree/develop/bigquery)
 - **自作ランチャー**：ローカルで専用サーバーを立てることで試合終盤のラグを軽減し、フレンドとのマルチプレイでは直接接続を優先しつつ、つながらない場合はリレー経由に切り替えます。Windows と macOS に対応しています。[ランチャー](https://github.com/windy10v10ai/firebase/tree/develop/launcher)
 
-## コントリビューター
-
-[![Contributors](https://contrib.rocks/image?repo=windy10v10ai/game)](https://github.com/windy10v10ai/game/graphs/contributors)
-
-### コントリビュート方法
+## コントリビュート
 
 開発環境のセットアップ手順は英語 README の [Get Started](../README.md#get-started) を参照してください。スキルの数値調整、翻訳の修正、テストの追加などは最初の PR としても取り組みやすいテーマです。プログラミング経験が浅くても大丈夫です。リポジトリに含まれる AI 向けルールを使えば、変更作業を AI に手伝ってもらえます。
 
 プロジェクトに一定の貢献をいただいた方には、感謝の気持ちとしてメンテナーの判断により 10v10 メンバーシップを贈ることがあります。詳しくは[コントリビュートガイド](../.github/CONTRIBUTING.md)（英語）をご覧ください。
+
+[![Contributors](https://contrib.rocks/image?repo=windy10v10ai/game)](https://github.com/windy10v10ai/game/graphs/contributors)
 
 ## ライセンス
 

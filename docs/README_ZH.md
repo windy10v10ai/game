@@ -56,15 +56,13 @@
 - **用真实对局数据调平衡**：每局的战绩和出装写入 BigQuery，按胜率和使用率决定加强还是削弱。[数据表](https://github.com/windy10v10ai/firebase/tree/develop/bigquery)
 - **自制启动器**：在本机开专用服减轻后期卡顿，好友联机优先直连，连不通时走中转。支持 Windows 和 Mac。[启动器](https://github.com/windy10v10ai/firebase/tree/develop/launcher)
 
-## 贡献者
+## 参与贡献
+
+第一个 PR 可以从小改动开始，例如调整技能数值、修正翻译或补充测试。不熟悉编程也可以参与，仓库内置了 AI 工具的使用规则，可以借助 AI 完成修改。提交流程和更多适合入手的改动见[贡献指南](../.github/CONTRIBUTING_ZH.md)。
+
+对项目有一定贡献的朋友，维护者可能会送上 10v10 会员表示感谢。
 
 [![Contributors](https://contrib.rocks/image?repo=windy10v10ai/game)](https://github.com/windy10v10ai/game/graphs/contributors)
-
-### 如何贡献
-
-参与开发前，请先[搭建开发环境](#搭建开发环境)。第一个 PR 可以从小改动开始，例如调整技能数值、修正翻译或补充测试。不熟悉编程也可以参与，仓库内置了 AI 工具的使用规则，可以借助 AI 完成修改。
-
-对项目有一定贡献的朋友，维护者可能会送上 10v10 会员表示感谢，详见[贡献指南](../.github/CONTRIBUTING_ZH.md)。
 
 ## 搭建开发环境
 
