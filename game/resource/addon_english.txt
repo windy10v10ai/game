@@ -159,8 +159,6 @@
 		"loading_faq_illusions_summons_answer"			"Illusions and large numbers of summons can cause noticeable lag."
 		"loading_faq_launch_mode_question"			"Are points recorded in games started from the arcade?"
 		"loading_faq_launch_mode_answer"				"Yes. Points are recorded whether you start from the Arcade or the launcher. If the server can't be reached, the game starts in offline mode with earlier data."
-		"loading_faq_pause_question"				"Can pause time be extended?"
-		"loading_faq_pause_answer"				"Yes, when the game is launched from the Arcade. Games started with the launcher run on a dedicated server, where pauses cannot be extended. For long pauses, launch from the Arcade."
 		"loading_faq_attributes_question"			"When do attribute points take effect?"
 		"loading_faq_attributes_answer"				"Most attributes take effect progressively at hero levels 2, 4, 6, and beyond. See the attribute panel for details."
 		"loading_faq_hero_bounty_question"			"Does the displayed bounty match the gold I actually receive?"
