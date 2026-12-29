@@ -24,12 +24,21 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
 
   OnSpellStart(): void {
     const hero = this.GetCaster();
+    const bonusDamage = this.healthCost(hero);
     hero.Purge(false, true, false, false, false);
     const point = this.GetCursorPosition();
-    modifier_huskar_life_break_leap.apply(hero, hero, this, { x: point.x, y: point.y });
+    modifier_huskar_life_break_leap.apply(hero, hero, this, {
+      x: point.x,
+      y: point.y,
+      bonusDamage,
+    });
   }
 
-  land(center: Vector): void {
+  private healthCost(hero: CDOTA_BaseNPC): number {
+    return (hero.GetHealth() * this.GetSpecialValueFor('tooltip_health_cost_percent')) / 100;
+  }
+
+  land(center: Vector, bonusDamage: number): void {
     const hero = this.GetCaster();
     const native = hero.FindAbilityByName(NATIVE) ?? this;
     const scepter = hero.HasScepter();
@@ -59,10 +68,7 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
       attacker: hero,
       victim: hero,
       ability: this,
-      damage:
-        (hero.GetHealth() * this.GetSpecialValueFor('tooltip_health_cost_percent')) /
-        100 /
-        costTaken,
+      damage: this.healthCost(hero) / costTaken,
       damage_type: DamageTypes.MAGICAL,
       damage_flags:
         DamageFlag.HPLOSS |
@@ -88,7 +94,7 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
           attacker: hero,
           victim: target,
           ability: this,
-          damage,
+          damage: damage + bonusDamage,
           damage_type: this.GetAbilityDamageType(),
           damage_flags: DamageFlag.NO_SPELL_AMPLIFICATION | DamageFlag.NO_SPELL_LIFESTEAL,
         });
@@ -137,6 +143,7 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
 export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizontal {
   private center: Vector;
   private speed: number;
+  private bonusDamage: number;
   private landed = false;
 
   IsHidden(): boolean {
@@ -147,10 +154,11 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
     return false;
   }
 
-  OnCreated(params: { x: number; y: number }): void {
+  OnCreated(params: { x: number; y: number; bonusDamage: number }): void {
     if (!IsServer()) return;
     const hero = this.GetParent();
     this.center = GetGroundPosition(Vector(params.x, params.y, 0), hero);
+    this.bonusDamage = params.bonusDamage;
     this.speed = this.GetAbility()!.GetSpecialValueFor('charge_speed');
     if (!this.ApplyHorizontalMotionController()) {
       this.Destroy();
@@ -216,6 +224,6 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
     if (!hero.IsAlive()) return;
     FindClearSpaceForUnit(hero, hero.GetAbsOrigin(), true);
     const ability = this.GetAbility() as HuskarLifeBreakAwaken | undefined;
-    if (this.landed && ability && !ability.IsNull()) ability.land(this.center);
+    if (this.landed && ability && !ability.IsNull()) ability.land(this.center, this.bonusDamage);
   }
 }
