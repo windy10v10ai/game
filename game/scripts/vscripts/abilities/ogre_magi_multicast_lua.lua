@@ -362,7 +362,7 @@ function modifier_ogre_magi_multicast_lua:OnAbilityExecuted(keys)
 				target = units[RandomInt(1, #units)]
 				pos = target:GetAbsOrigin()
 			elseif not IsAbilityBehavior(ability:GetBehavior(), DOTA_ABILITY_BEHAVIOR_POINT) and IsMulticastTargetGone(target) then
-				-- 没有目标还放出去，风暴之拳这类弹道会飞往地图中央
+				-- 重放前原目标可能已经死亡或消失
 				ability.multicast = nil
 				return nil
 			end
