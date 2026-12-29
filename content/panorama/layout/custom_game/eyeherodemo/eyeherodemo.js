@@ -5,7 +5,6 @@ var DEFAULT_DAMAGE_AMOUNT = 500;
 var STATS_REFRESH_INTERVAL = 0.5;
 
 var bHeroPickerVisible = false;
-var bStatsVisible = false;
 var invulnerableSyncToken = 0;
 var bStatsFrozen = false;
 var statsPollToken = 0;
@@ -77,14 +76,13 @@ function Init() {
     $('#SelectHeroContainer'),
     SwitchToNewHero,
   );
+  RenderStatsModifiers([]);
   $.DispatchEvent('FireCustomGameEvent_Str', 'RequestInitialSpawnHeroID', null);
 }
 
 function CloseAllDrawers() {
-  var panel = $.GetContextPanel();
-  panel.RemoveClass('DetailsVisible');
-  panel.RemoveClass('ExtraVisible');
-  CloseHeroStats();
+  $.GetContextPanel().RemoveClass('DetailsVisible');
+  CloseHeroExtra();
 }
 
 function ToggleHeroPicker(bMainHero) {
@@ -302,8 +300,7 @@ function ToggleHeroExtra() {
   var panel = $.GetContextPanel();
   panel.RemoveClass('DetailsVisible');
   if (panel.BHasClass('ExtraVisible')) {
-    panel.RemoveClass('ExtraVisible');
-    CloseHeroStats();
+    CloseHeroExtra();
   } else {
     panel.AddClass('ExtraVisible');
     StartInvulnerableSync();
@@ -314,8 +311,7 @@ function ToggleDetails() {
   Game.EmitSound('UI.Button.Pressed');
   SetHeroPickerVisible(false);
   var panel = $.GetContextPanel();
-  panel.RemoveClass('ExtraVisible');
-  CloseHeroStats();
+  CloseHeroExtra();
   panel.ToggleClass('DetailsVisible');
 }
 
@@ -331,49 +327,62 @@ function RequestCurrentUnitStats() {
   });
 }
 
+function IsHeroStatsVisible() {
+  var panel = $.GetContextPanel();
+  return (
+    panel.BHasClass('ExtraVisible') &&
+    panel.BHasClass('StatsTabActive') &&
+    !panel.BHasClass('Minimized')
+  );
+}
+
 function StartStatsPolling() {
-  StopStatsPolling();
-  var token = statsPollToken;
+  var token = ++statsPollToken;
   function tick() {
-    if (token !== statsPollToken || !bStatsVisible || bStatsFrozen) return;
+    if (token !== statsPollToken || !IsHeroStatsVisible() || bStatsFrozen) return;
     RequestCurrentUnitStats();
     $.Schedule(STATS_REFRESH_INTERVAL, tick);
   }
   tick();
 }
 
-function CloseHeroStats() {
-  bStatsVisible = false;
-  bStatsFrozen = false;
-  StopStatsPolling();
+function SetStatsFrozen(frozen) {
+  bStatsFrozen = frozen;
+  $.GetContextPanel().SetHasClass('StatsFrozen', frozen);
+  $('#HeroStatsFreezeLabel').text = $.Localize(
+    frozen ? '#HeroStats_Unfreeze_Button' : '#HeroStats_Freeze_Button',
+  );
+}
+
+function SetHeroExtraTab(showStats) {
   var panel = $.GetContextPanel();
-  panel.RemoveClass('StatsVisible');
-  panel.RemoveClass('StatsFrozen');
-  var freezeLabel = $('#HeroStatsFreezeLabel');
-  if (freezeLabel) {
-    freezeLabel.text = $.Localize('#HeroStats_Freeze_Button');
+  if (panel.BHasClass('StatsTabActive') === showStats) return;
+  panel.SetHasClass('StatsTabActive', showStats);
+  $('#HeroActionsTab').SetHasClass('ActiveTab', !showStats);
+  $('#HeroStatsTab').SetHasClass('ActiveTab', showStats);
+  if (showStats) {
+    StartStatsPolling();
+  } else {
+    StopStatsPolling();
+    SetStatsFrozen(false);
   }
 }
 
-function ToggleHeroStats() {
-  Game.EmitSound('UI.Button.Pressed');
-  if (bStatsVisible) {
-    CloseHeroStats();
-    return;
-  }
+function CloseHeroExtra() {
+  $.GetContextPanel().RemoveClass('ExtraVisible');
+  SetHeroExtraTab(false);
+}
+
+function SelectHeroExtraTab(showStats) {
   var panel = $.GetContextPanel();
-  panel.RemoveClass('DetailsVisible');
-  panel.AddClass('ExtraVisible');
-  StartInvulnerableSync();
-  panel.AddClass('StatsVisible');
-  panel.RemoveClass('StatsFrozen');
-  bStatsVisible = true;
-  bStatsFrozen = false;
-  var freezeLabel = $('#HeroStatsFreezeLabel');
-  if (freezeLabel) {
-    freezeLabel.text = $.Localize('#HeroStats_Freeze_Button');
-  }
-  StartStatsPolling();
+  if (!panel.BHasClass('ExtraVisible') || panel.BHasClass('Minimized')) return;
+  Game.EmitSound('UI.Button.Pressed');
+  SetHeroExtraTab(showStats);
+}
+
+function ToggleStatsSection(id) {
+  Game.EmitSound('UI.Button.Pressed');
+  $('#' + id).ToggleClass('StatsSectionExpanded');
 }
 
 function FormatModifierMeta(mod) {
@@ -442,16 +451,24 @@ function FormatStatsSnapshotForConsole(snapshot) {
   return lines.join('\n');
 }
 
-function RenderModifierRows(modifiers) {
-  var list = $('#StatsModifiersList');
-  var emptyLabel = $('#StatsModifiersEmpty');
-  if (!list) return;
+function RenderStatsModifiers(modifiers) {
+  var active = [];
+  var permanent = [];
+  modifiers.forEach(function (mod) {
+    (mod.remaining > 0 || mod.stacks > 0 ? active : permanent).push(mod);
+  });
+  $('#StatsModifiersEmpty').style.visibility = modifiers.length ? 'collapse' : 'visible';
+  $('#StatsPermanentEmpty').style.visibility = permanent.length ? 'collapse' : 'visible';
+  $('#StatsPermanentLabel').text = $.Localize('#HeroStats_PermanentEffects').replace(
+    '{s:count}',
+    String(permanent.length),
+  );
+  RenderModifierRows($('#StatsModifiersList'), active);
+  RenderModifierRows($('#StatsPermanentList'), permanent);
+}
 
-  if (emptyLabel) {
-    emptyLabel.style.visibility = modifiers.length === 0 ? 'visible' : 'collapse';
-  }
-
-  // Reuse existing row panels by index so 0.5s refreshes do not reset scroll position.
+function RenderModifierRows(list, modifiers) {
+  // Reuse rows to preserve the scroll position during refreshes.
   var existingCount = list.GetChildCount();
   for (var i = 0; i < modifiers.length; i++) {
     var row;
@@ -488,7 +505,7 @@ function RenderHeroStats(snapshot) {
     $('#StatsDealtValue').text = '-';
     $('#StatsTakenValue').text = '-';
     $('#StatsAccountPropsValue').text = $.Localize('#HeroStats_None');
-    RenderModifierRows([]);
+    RenderStatsModifiers([]);
     return;
   }
 
@@ -505,36 +522,25 @@ function RenderHeroStats(snapshot) {
     snapshot.dealtPhysical + ' / ' + snapshot.dealtMagical + ' / ' + snapshot.dealtPure;
   $('#StatsTakenValue').text = String(snapshot.takenDamage);
   $('#StatsAccountPropsValue').text = FormatAccountProperties(ToSortedArray(snapshot.properties));
-  RenderModifierRows(ToSortedArray(snapshot.modifiers));
+  RenderStatsModifiers(ToSortedArray(snapshot.modifiers));
 }
 
 GameEvents.Subscribe('debug_panel_stats_update', function (event) {
-  if (!bStatsVisible || bStatsFrozen) return;
+  if (!IsHeroStatsVisible() || bStatsFrozen) return;
   lastStatsSnapshot = event;
   RenderHeroStats(event);
 });
 
 function ToggleHeroStatsFreeze() {
-  if (!bStatsVisible) return;
+  if (!IsHeroStatsVisible()) return;
   Game.EmitSound('UI.Button.Pressed');
-  var panel = $.GetContextPanel();
-  var freezeLabel = $('#HeroStatsFreezeLabel');
-  if (!bStatsFrozen) {
-    bStatsFrozen = true;
+  SetStatsFrozen(!bStatsFrozen);
+  if (bStatsFrozen) {
     StopStatsPolling();
-    panel.AddClass('StatsFrozen');
-    if (freezeLabel) {
-      freezeLabel.text = $.Localize('#HeroStats_Unfreeze_Button');
-    }
     var text = FormatStatsSnapshotForConsole(lastStatsSnapshot);
     $.Msg(text);
     GameEvents.SendCustomGameEventToServer('debug_panel_print_stats', { text: text });
   } else {
-    bStatsFrozen = false;
-    panel.RemoveClass('StatsFrozen');
-    if (freezeLabel) {
-      freezeLabel.text = $.Localize('#HeroStats_Freeze_Button');
-    }
     StartStatsPolling();
   }
 }

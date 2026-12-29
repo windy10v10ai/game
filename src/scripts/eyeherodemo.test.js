@@ -61,7 +61,8 @@ function loadDebugPanel({ selected, portrait, inputs = {} }) {
     if (type === 'FireCustomGameEvent_Str') dispatched.push({ eventName, str });
   };
   $.GetContextPanel = () => contextPanel;
-  $.Localize = (token) => token;
+  $.Localize = (token) =>
+    token === '#HeroStats_PermanentEffects' ? 'Permanent Effects ({s:count})' : token;
   // The 0.25s invulnerability switch sync is left out so tests can step the stats poll alone.
   $.Schedule = (delay, fn) => {
     if (delay !== 0.25) scheduled.push({ delay, fn });
@@ -162,24 +163,26 @@ test('plays cancel sound when neither selection nor portrait has a valid entity'
   expect(panel.sounds).toEqual(['General.Cancel']);
 });
 
-test('keeps HeroExtra and DebugDetails drawers mutually exclusive and closes Stats with HeroExtra', () => {
+test('opens on Actions without polling and keeps the two drawers mutually exclusive', () => {
   const panel = loadDebugPanel({ selected: { 0: 100 }, portrait: 100 });
-
+  panel.SelectHeroExtraTab(true);
   panel.ToggleHeroExtra();
   expect(panel.contextPanel.BHasClass('ExtraVisible')).toBe(true);
-  expect(panel.contextPanel.BHasClass('DetailsVisible')).toBe(false);
+  expect(panel.contextPanel.BHasClass('StatsTabActive')).toBe(false);
+  expect(panel.dispatched).toEqual([]);
 
-  panel.ToggleHeroStats();
-  expect(panel.contextPanel.BHasClass('StatsVisible')).toBe(true);
+  panel.SelectHeroExtraTab(true);
+  expect(panel.contextPanel.BHasClass('StatsTabActive')).toBe(true);
 
   panel.ToggleDetails();
   expect(panel.contextPanel.BHasClass('DetailsVisible')).toBe(true);
   expect(panel.contextPanel.BHasClass('ExtraVisible')).toBe(false);
-  expect(panel.contextPanel.BHasClass('StatsVisible')).toBe(false);
+  expect(panel.contextPanel.BHasClass('StatsTabActive')).toBe(false);
 
   panel.ToggleHeroExtra();
   expect(panel.contextPanel.BHasClass('ExtraVisible')).toBe(true);
   expect(panel.contextPanel.BHasClass('DetailsVisible')).toBe(false);
+  expect(panel.contextPanel.BHasClass('StatsTabActive')).toBe(false);
 });
 
 test('rejects invalid control duration and damage input with HUD error and cancel sound', () => {
@@ -200,15 +203,7 @@ test('rejects invalid control duration and damage input with HUD error and cance
   expect(panel.sounds).toEqual(['General.Cancel', 'General.Cancel']);
 });
 
-test('polls stats every 0.5s following target unit, freezes and prints snapshot, and stops when closed', () => {
-  const panel = loadDebugPanel({ selected: { 0: 100 }, portrait: 100 });
-
-  panel.ToggleHeroStats();
-  expect(panel.dispatched).toEqual([{ eventName: 'debug_panel_request_stats', payload: { entindex: 100 } }]);
-  expect(panel.scheduled).toHaveLength(1);
-  expect(panel.scheduled[0].delay).toBe(0.5);
-
-  panel.emitServerEvent('debug_panel_stats_update', {
+const statsSnapshot = {
     valid: 1,
     entindex: 100,
     unitName: 'npc_dota_hero_sven',
@@ -227,56 +222,122 @@ test('polls stats every 0.5s following target unit, freezes and prints snapshot,
     modifiers: {
       1: { name: 'modifier_item_moon_shard_datadriven_consumed', stacks: 2, remaining: -1 },
       2: { name: 'modifier_stunned', stacks: 0, remaining: 3.2 },
+      3: { name: 'modifier_permanent', stacks: 0, remaining: -1 },
     },
-  });
+};
 
+function openStats() {
+  const panel = loadDebugPanel({ selected: { 0: 100 }, portrait: 100 });
+  panel.ToggleHeroExtra();
+  panel.SelectHeroExtraTab(true);
+  return panel;
+}
+
+test('polls stats every 0.5s following target unit and freezes a complete snapshot', () => {
+  const panel = openStats();
+  expect(panel.dispatched).toEqual([{ eventName: 'debug_panel_request_stats', payload: { entindex: 100 } }]);
+  expect(panel.scheduled).toHaveLength(1);
+  expect(panel.scheduled[0].delay).toBe(0.5);
+
+  panel.emitServerEvent('debug_panel_stats_update', statsSnapshot);
   expect(panel.panels.get('#StatsEhpValue').text).toBe('5980 / 3950');
   expect(panel.panels.get('#StatsCdrValue').text).toBe('25%');
   expect(panel.panels.get('#StatsModifiersList').GetChildCount()).toBe(2);
 
-  // Switch selected unit and fire scheduled 0.5s poll.
   panel.setTarget({ 0: 200 }, 200);
   panel.scheduled.shift().fn();
   expect(panel.dispatched[1]).toEqual({ eventName: 'debug_panel_request_stats', payload: { entindex: 200 } });
 
-  // Freeze stops polling, ignores subsequent updates, and logs snapshot to client and server consoles.
   panel.ToggleHeroStatsFreeze();
   expect(panel.contextPanel.BHasClass('StatsFrozen')).toBe(true);
   expect(panel.messages).toHaveLength(1);
   expect(panel.messages[0]).toContain('npc_dota_hero_sven');
-  expect(panel.dispatched[2].eventName).toBe('debug_panel_print_stats');
+  expect(panel.messages[0]).toContain('modifier_stunned');
+  expect(panel.messages[0]).toContain('modifier_item_moon_shard_datadriven_consumed');
+  expect(panel.messages[0]).toContain('modifier_permanent');
+  expect(panel.messages[0]).toContain('Account Attributes: #profile_attr_property_stats_strength_bonus +20');
+  expect(panel.dispatched[2]).toEqual({
+    eventName: 'debug_panel_print_stats',
+    payload: { text: panel.messages[0] },
+  });
 
-  // Pending tick from before freeze must not request stats.
   panel.scheduled.shift().fn();
   expect(panel.dispatched).toHaveLength(3);
-
-  // Subsequent server update while frozen must not overwrite displayed values.
-  panel.emitServerEvent('debug_panel_stats_update', {
-    valid: 1,
-    entindex: 200,
-    unitName: 'npc_dota_hero_axe',
-    ehpPhysical: 9999,
-    ehpMagical: 9999,
-    attackInterval: 1.0,
-    cooldownReductionPct: 0,
-    castRangeBonus: 0,
-    attackLifesteal: 0,
-    spellLifesteal: 0,
-    dealtPhysical: 0,
-    dealtMagical: 0,
-    dealtPure: 0,
-    takenDamage: 0,
-    properties: {},
-    modifiers: {},
-  });
+  panel.emitServerEvent('debug_panel_stats_update', { ...statsSnapshot, ehpPhysical: 9999 });
   expect(panel.panels.get('#StatsEhpValue').text).toBe('5980 / 3950');
 
-  // Unfreeze resumes polling; closing stats stops it.
   panel.ToggleHeroStatsFreeze();
   expect(panel.contextPanel.BHasClass('StatsFrozen')).toBe(false);
   expect(panel.dispatched[3]).toEqual({ eventName: 'debug_panel_request_stats', payload: { entindex: 200 } });
+});
 
-  panel.ToggleHeroStats();
+test('defaults to collapsed permanent effects and account bonuses and preserves both states on refresh', () => {
+  const panel = openStats();
+  panel.emitServerEvent('debug_panel_stats_update', statsSnapshot);
+  const permanent = panel.$('#StatsPermanentSection');
+  const account = panel.$('#StatsAccountSection');
+  const activeList = panel.$('#StatsModifiersList');
+  const permanentList = panel.$('#StatsPermanentList');
+  const heading = panel.$('#StatsPermanentLabel');
+
+  expect(permanent.BHasClass('StatsSectionExpanded')).toBe(false);
+  expect(account.BHasClass('StatsSectionExpanded')).toBe(false);
+  expect(heading.text).toBe('Permanent Effects (1)');
+  expect(activeList.GetChild(0).GetChild(0).text).toBe('modifier_item_moon_shard_datadriven_consumed');
+  expect(activeList.GetChild(1).GetChild(0).text).toBe('modifier_stunned');
+  expect(permanentList.GetChild(0).GetChild(0).text).toBe('modifier_permanent');
+
+  panel.ToggleStatsSection('StatsPermanentSection');
+  panel.ToggleStatsSection('StatsAccountSection');
+  panel.emitServerEvent('debug_panel_stats_update', {
+    ...statsSnapshot,
+    properties: { 1: { name: 'property_stats_strength_bonus', value: '+30' } },
+    modifiers: {
+      ...statsSnapshot.modifiers,
+      4: { name: 'modifier_other_permanent', stacks: 0, remaining: 0 },
+    },
+  });
+  expect(permanent.BHasClass('StatsSectionExpanded')).toBe(true);
+  expect(account.BHasClass('StatsSectionExpanded')).toBe(true);
+  expect(heading.text).toBe('Permanent Effects (2)');
+  expect(panel.$('#StatsAccountPropsValue').text).toContain('+30');
+
+  panel.ToggleStatsSection('StatsPermanentSection');
+  panel.ToggleStatsSection('StatsAccountSection');
+  panel.emitServerEvent('debug_panel_stats_update', { valid: 0 });
+  expect(permanent.BHasClass('StatsSectionExpanded')).toBe(false);
+  expect(account.BHasClass('StatsSectionExpanded')).toBe(false);
+  expect(heading.text).toBe('Permanent Effects (0)');
+  expect(permanentList.GetChild(0).style.visibility).toBe('collapse');
+});
+
+test.each([
+  ['switching to Actions', (panel) => panel.SelectHeroExtraTab(false)],
+  ['closing the drawer', (panel) => panel.ToggleHeroExtra()],
+  ['minimizing the main panel', (panel) => panel.SlideThumbActivate()],
+  ['opening the items drawer', (panel) => panel.ToggleDetails()],
+])('stops stats polling and ignores late updates after %s', (_label, hideStats) => {
+  const panel = openStats();
+  panel.emitServerEvent('debug_panel_stats_update', statsSnapshot);
+  hideStats(panel);
   panel.scheduled.shift().fn();
-  expect(panel.dispatched).toHaveLength(4);
+  expect(panel.dispatched).toHaveLength(1);
+  expect(panel.scheduled).toHaveLength(0);
+  expect(panel.contextPanel.BHasClass('StatsTabActive')).toBe(false);
+  panel.emitServerEvent('debug_panel_stats_update', { ...statsSnapshot, ehpPhysical: 9999 });
+  expect(panel.$('#StatsEhpValue').text).toBe('5980 / 3950');
+});
+
+test('resumes one poll loop after switching from Stats to Actions and back', () => {
+  const panel = openStats();
+  panel.SelectHeroExtraTab(false);
+  panel.SelectHeroExtraTab(true);
+  panel.SelectHeroExtraTab(true);
+  expect(panel.dispatched).toHaveLength(2);
+  expect(panel.scheduled).toHaveLength(2);
+  panel.scheduled.shift().fn();
+  expect(panel.dispatched).toHaveLength(2);
+  panel.scheduled.shift().fn();
+  expect(panel.dispatched).toHaveLength(3);
+  expect(panel.scheduled).toHaveLength(1);
 });
