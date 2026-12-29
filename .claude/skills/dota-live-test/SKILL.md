@@ -84,6 +84,10 @@ end)
 - 别用 `Script_GetMagicalArmorValue` 读魔抗：Lua 里参数个数与类型都对不上。测魔法伤害时用 `npc_dota_neutral_kobold`，直接按扣血读数
 - 命令输出只有 `check.expect` 与 `DONE` 行，脚本自己 `print` 的诊断行要读 `console.log`，下一次启动会清空，连跑多个英雄时每跑完拷一份
 - 施法用 `ExecuteOrderFromTable`（如 `DOTA_UNIT_ORDER_CAST_POSITION`）即可。验护盾、减伤时 `ApplyDamage` 的来源用敌方单位，英雄打自己不代表外部伤害；原版 modifier 的 `GetModifierIncomingDamageConstant` 等在 Lua 里是 nil，护盾剩余值只能靠打伤害看血量
+- 判断某个 KV 键是否生效要量实际效果，不看 `GetSpecialValueFor`：技能已不使用的旧键照样读得到值。百分比伤害用最大生命差几倍的两个目标对比，装备的生命、魔法增量先用纯属性装标定每点力量、智力换多少再扣除
+- 测试点避开地图中心 `Vector(0, 0, 128)`，中路小兵会打到测试单位，用 `Vector(-2600, 1800, 128)` 这类离线位置
+- 天赋要用真正的该英雄测，一局里用 `DebugCreateUnit(player, 英雄名, team, false, 回调)` 刷出即可，不用重启。5v5 局天辉满 5 人后返回 `0`，改刷到夜魇，选目标前按双方实际队伍判断敌我。刚刷出的英雄先移除 `modifier_fountain_aura_buff` 再测回血，升级会重新挂上账号属性，升完再清一次
+- 测击杀叠层时用中立野怪当击杀者（`enemy:Kill(nil, kobold)`），避免测试英雄吃经验升级
 - 测伤害与闪避的目标用 `CreateUnitByName` 造在 `DOTA_TEAM_NEUTRALS` 的野怪（如 `npc_dota_neutral_kobold`）：造在天辉或夜魇的单位全图带泉水光环，护甲被加到约 102；造在中立队的英雄会被传到夜魇泉水并杀死，所以别用英雄做目标。例外是只追英雄的技能（如原版目标带 `NOT_CREEP_HERO` 的）：拿野怪测必然 0 伤害、结论无效，要把夜魇电脑英雄 `SetAbsOrigin` 拉到身边、`AddFOWViewer` 给视野，先关电脑思考，并给玩家英雄 `SetAttackCapability(DOTA_UNIT_CAP_NO_ATTACK)`，否则自动普攻会混进掉血读数
 - 玩家英雄身上有账号属性和防御塔光环给的加成，会混进读数：施法距离（`GetEffectiveCastRange` 含、`GetCastRange` 不含）、冷却缩减（先看 `GetCooldownReduction()`，塔光环会不断补上，读数期间每帧移除）、承伤百分比。读数与 KV 对不上时先列出英雄身上的 modifier 找来源
 - 读英雄的实际魔抗系数：用敌方单位打一次已知数值的魔法伤害，看实际掉血比例

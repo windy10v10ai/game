@@ -36,6 +36,7 @@ Windy10v10AI：PVE Dota 2 自定义游戏，10v10 对战、AI 对手、技能抽
 | `src/panorama/` | React UI、两类 entry、Panorama 陷阱 |
 | `src/panorama/react/hud_main/` | 中心化界面的页面拆分约定 |
 | `game/scripts/npc/` | NPC KV：`#base` 结构、ID 号段、格式、查原版技能 |
+| `game/itembuilds/` | 商店里的推荐出装：每行 4 个、新英雄要补文件 |
 | `game/resource/` | 中英俄本地化规约、图标 png |
 | `game/scripts/vscripts/` | TSTL 编译产物（自动生成，改 `src/vscripts/`）+ 少量遗留纯 Lua |
 | `docs/reference/<version>/` | Dota 2 原版 KV 与说明文本快照 |
