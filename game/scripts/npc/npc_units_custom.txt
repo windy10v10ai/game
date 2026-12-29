@@ -236,6 +236,17 @@
 		"BountyGoldMax"				"60"		// 20
 	}
 
+	// 原版只有 4 级，炮台按技能等级取单位名，本图第 5 级要自己定义
+	"npc_dota_tinker_turret5"
+	{
+		"include_keys_from" "npc_dota_tinker_turret4"
+
+		"Level"						"5"
+		"BountyXP"					"75"
+		"BountyGoldMin"				"75"
+		"BountyGoldMax"				"75"
+	}
+
 	// beastmaster_boar 兽王野猪
 	"npc_dota_beastmaster_boar"
 	{
