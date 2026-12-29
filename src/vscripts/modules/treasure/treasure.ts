@@ -223,13 +223,17 @@ export class Treasure {
       lastFlightSeq: ++this.flightSeq,
     });
     this.spawnCount++;
-    this.launchFlight(Treasure.FLIGHT_ORIGINS[originIndex], point);
+    if (!Treasure.SPAWN_POINTS_INITIAL.includes(point)) {
+      this.launchFlight(Treasure.FLIGHT_ORIGINS[originIndex], point);
+    }
     print(`[Treasure] #${this.spawnCount} spawned at (${point.x}, ${point.y}, ${point.z})`);
   }
 
   private repeatFlightForOldest(): void {
     let oldest: ActiveChest | undefined;
     for (const chest of this.activeChests.values()) {
+      // The base high ground is always in vision, so its minimap icon is already enough of a hint
+      if (Treasure.SPAWN_POINTS_INITIAL.includes(chest.point)) continue;
       if (!oldest || chest.lastFlightSeq < oldest.lastFlightSeq) {
         oldest = chest;
       }

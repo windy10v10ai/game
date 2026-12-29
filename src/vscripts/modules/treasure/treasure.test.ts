@@ -457,6 +457,24 @@ describe('Treasure', () => {
       expect(createdCouriers).toHaveLength(3);
     });
 
+    it('never flies the initial high ground chest, even when slots are full', () => {
+      treasure.spawnOne();
+      expect(createdCouriers).toHaveLength(0);
+
+      const other = Vector(4761, -4554, 128);
+      treasure.debugSpawnAt(other);
+      treasure.spawnOne();
+      treasure.spawnOne();
+      expect(createdUnits).toHaveLength(2);
+      expect(createdCouriers).toHaveLength(3);
+      for (const { unit, start } of createdCouriers) {
+        const forward = unit.SetForwardVector.mock.calls[0][0];
+        expect(forward.x * (other.x - start.x) + forward.y * (other.y - start.y)).toBeGreaterThan(
+          0,
+        );
+      }
+    });
+
     it('moves from the origin to the endpoint in 3 seconds and then removes the courier', () => {
       const target = Vector(3765, 7214, 262);
       treasure.debugSpawnAt(target);
@@ -480,9 +498,8 @@ describe('Treasure', () => {
 
     it('plays both flight and open sounds globally', () => {
       treasure.spawnOne();
-      expect(global.EmitGlobalSound).toHaveBeenCalledWith(Treasure.FLIGHT_SOUND);
-
       treasure.spawnOne();
+      expect(global.EmitGlobalSound).toHaveBeenCalledWith(Treasure.FLIGHT_SOUND);
       (global.EmitGlobalSound as jest.Mock).mockClear();
 
       // Repeat flight also plays the flight sound globally
