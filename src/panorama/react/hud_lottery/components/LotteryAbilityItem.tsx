@@ -1,6 +1,7 @@
 import React from 'react';
 import { colors } from '../colors';
 import { AbilityItemType } from '../../../../common/dto/lottery';
+import { abilityTooltipEvents } from '../../../utils/hovered-ability';
 interface LotteryAbilityItemProps {
   level: number;
   name: string;
@@ -55,7 +56,6 @@ const LotteryAbilityItem: React.FC<LotteryAbilityItemProps> = ({
     });
   };
 
-  const showtooltip = true;
   let className = 'BrightHover';
 
   if (pickedAbilityName === name) {
@@ -73,8 +73,8 @@ const LotteryAbilityItem: React.FC<LotteryAbilityItemProps> = ({
     <Panel style={itemStyle} onactivate={handleClick}>
       <DOTAAbilityImage
         abilityname={name}
+        {...abilityTooltipEvents(name)}
         style={imageStyle}
-        showtooltip={showtooltip}
         className={className}
       />
     </Panel>

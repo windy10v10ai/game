@@ -215,9 +215,8 @@ export class EventNpcSpawned {
 
   // 英雄出生
   private OnRealHeroSpawned(hero: CDOTA_BaseNPC_Hero): void {
-    if (PlayerHelper.IsHumanPlayer(hero)) {
-      publishNativeAbilities(hero);
-    }
+    // Bot allies can be inspected too, so record every hero
+    publishNativeAbilities(hero);
     this.SetHeroSpawnPoint(hero);
     // 近战buff，仅对玩家生效
     if (
