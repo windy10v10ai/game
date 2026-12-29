@@ -144,7 +144,8 @@ Fork 后的仓库不含后端密钥，但仍可正常开局。由于读不到玩
 
 - [ModDota TypeScriptAddonTemplate](https://github.com/ModDota/TypeScriptAddonTemplate)（示例 modifier 和技能：[src/vscripts](https://github.com/ModDota/TypeScriptAddonTemplate/tree/master/src/vscripts)）
 - [X-Template](https://github.com/XavierCHN/x-template)
-- [TypeScript for VScripts](https://typescripttolua.github.io/) 和 [TypeScript 入门](https://moddota.com/scripting/Typescript/typescript-introduction)
+- [TypeScriptToLua](https://typescripttolua.github.io/)：把 TypeScript 编译成 Lua 的工具
+- [用 TypeScript 编写 Dota 2 游戏脚本](https://moddota.com/scripting/Typescript/typescript-introduction)（ModDota 教程）
 - [TypeScript for Panorama](https://moddota.com/panorama/introduction-to-panorama-ui-with-typescript)
 - [React in Panorama 教程](https://moddota.com/panorama/react)
 
