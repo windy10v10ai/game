@@ -62,11 +62,11 @@
 
 ### 如何贡献
 
-先按[快速开始](#快速开始)装好环境。调一个技能的数值、修一句翻译、补一个测试，都可以是你的第一个 PR。不太会写代码也没关系，仓库里有给 AI 用的规则，可以让它帮你改。
+先[搭建开发环境](#搭建开发环境)。调一个技能的数值、修一句翻译、补一个测试，都可以是你的第一个 PR。不太会写代码也没关系，仓库里有给 AI 用的规则，可以让它帮你改。
 
 对项目有一定贡献的朋友，维护者可能会送上 10v10 会员表示感谢，详见[贡献指南](../.github/CONTRIBUTING_ZH.md)。
 
-## 快速开始
+## 搭建开发环境
 
 **系统要求**：`Windows 10/11`。推荐工具：[GitHub Desktop](https://desktop.github.com/)、[VS Code](https://code.visualstudio.com/)、[Source 2 Viewer](https://valveresourceformat.github.io/)。
 
