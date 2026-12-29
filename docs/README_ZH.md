@@ -12,15 +12,15 @@
 
 ## 📊 项目状态
 
-| 12 万+ | 660+ | 7 万+ | 800+ |
-| :---: | :---: | :---: | :---: |
-| 人在 Steam 添加了地图 | 次游戏更新，2020 年至今 | 行 TypeScript 代码 | 个自动测试 |
+[![Steam 添加人数](https://img.shields.io/steam/subscriptions/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=Steam%20%E6%B7%BB%E5%8A%A0%E4%BA%BA%E6%95%B0&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![游戏更新: 660+ 次](https://img.shields.io/badge/%E6%B8%B8%E6%88%8F%E6%9B%B4%E6%96%B0-660%2B%20%E6%AC%A1-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
+[![最近更新](https://img.shields.io/steam/update-date/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=%E6%9C%80%E8%BF%91%E6%9B%B4%E6%96%B0)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 
-[![Build Status](https://github.com/windy10v10ai/game/actions/workflows/test.yml/badge.svg)](https://github.com/windy10v10ai/game/actions/workflows/test.yml)
-[![Release](https://img.shields.io/github/release/windy10v10ai/game)](https://github.com/windy10v10ai/game/releases)
-[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](../LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/graphs/contributors)
-[![GitHub stars](https://img.shields.io/github/stars/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/stargazers)
+[![Test](https://github.com/windy10v10ai/game/actions/workflows/test.yml/badge.svg)](https://github.com/windy10v10ai/game/actions/workflows/test.yml)
+[![TypeScript](https://img.shields.io/github/languages/top/windy10v10ai/game?logo=typescript&logoColor=white&color=3178c6)](https://github.com/windy10v10ai/game/tree/develop/src)
+[![Commits](https://img.shields.io/github/commit-activity/t/windy10v10ai/game)](https://github.com/windy10v10ai/game/commits)
+[![Contributors](https://img.shields.io/github/contributors/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/graphs/contributors)
+[![Stars](https://img.shields.io/github/stars/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/stargazers)
 
 ## 玩法
 

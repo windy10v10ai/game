@@ -12,15 +12,15 @@
 
 ## 📊 プロジェクト状況
 
-| 12万+ | 660+ | 7万+ | 800+ |
-| :---: | :---: | :---: | :---: |
-| 人が Steam で追加 | 回のアップデート（2020 年〜） | 行の TypeScript コード | 件の自動テスト |
+[![Steam 追加人数](https://img.shields.io/steam/subscriptions/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=Steam%20%E8%BF%BD%E5%8A%A0%E4%BA%BA%E6%95%B0&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![アップデート: 660+ 回](https://img.shields.io/badge/%E3%82%A2%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%83%88-660%2B%20%E5%9B%9E-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
+[![最終更新](https://img.shields.io/steam/update-date/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=%E6%9C%80%E7%B5%82%E6%9B%B4%E6%96%B0)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 
-[![Build Status](https://github.com/windy10v10ai/game/actions/workflows/test.yml/badge.svg)](https://github.com/windy10v10ai/game/actions/workflows/test.yml)
-[![Release](https://img.shields.io/github/release/windy10v10ai/game)](https://github.com/windy10v10ai/game/releases)
-[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](../LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/graphs/contributors)
-[![GitHub stars](https://img.shields.io/github/stars/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/stargazers)
+[![Test](https://github.com/windy10v10ai/game/actions/workflows/test.yml/badge.svg)](https://github.com/windy10v10ai/game/actions/workflows/test.yml)
+[![TypeScript](https://img.shields.io/github/languages/top/windy10v10ai/game?logo=typescript&logoColor=white&color=3178c6)](https://github.com/windy10v10ai/game/tree/develop/src)
+[![Commits](https://img.shields.io/github/commit-activity/t/windy10v10ai/game)](https://github.com/windy10v10ai/game/commits)
+[![Contributors](https://img.shields.io/github/contributors/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/graphs/contributors)
+[![Stars](https://img.shields.io/github/stars/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/stargazers)
 
 ## ゲームの特徴
 

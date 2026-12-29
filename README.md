@@ -12,15 +12,15 @@ Links: [Website](https://windy10v10ai.com), [Feedback](https://windy10v10ai.com/
 
 ## 📊 Project Status
 
-| 120K+ | 660+ | 70K+ | 800+ |
-| :---: | :---: | :---: | :---: |
-| players added it on Steam | game updates since 2020 | lines of TypeScript | automated tests |
+[![added on Steam](https://img.shields.io/steam/subscriptions/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=added%20on%20Steam&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![game updates: 660+](https://img.shields.io/badge/game%20updates-660%2B-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
+[![last update](https://img.shields.io/steam/update-date/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=last%20update)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 
-[![Build Status](https://github.com/windy10v10ai/game/actions/workflows/test.yml/badge.svg)](https://github.com/windy10v10ai/game/actions/workflows/test.yml)
-[![Release](https://img.shields.io/github/release/windy10v10ai/game)](https://github.com/windy10v10ai/game/releases)
-[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/graphs/contributors)
-[![GitHub stars](https://img.shields.io/github/stars/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/stargazers)
+[![Test](https://github.com/windy10v10ai/game/actions/workflows/test.yml/badge.svg)](https://github.com/windy10v10ai/game/actions/workflows/test.yml)
+[![TypeScript](https://img.shields.io/github/languages/top/windy10v10ai/game?logo=typescript&logoColor=white&color=3178c6)](https://github.com/windy10v10ai/game/tree/develop/src)
+[![Commits](https://img.shields.io/github/commit-activity/t/windy10v10ai/game)](https://github.com/windy10v10ai/game/commits)
+[![Contributors](https://img.shields.io/github/contributors/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/graphs/contributors)
+[![Stars](https://img.shields.io/github/stars/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/stargazers)
 
 ## Gameplay
 
