@@ -17,8 +17,10 @@ export default function Precache(context: CScriptPrecacheContext) {
       // 'soundevents/game_sounds_heroes/game_sounds_queenofpain.vsndevts',
       // '***.vmdl',
       'models/props_gameplay/treasure_chest_gold.vmdl',
+      'models/courier/lockjaw/lockjaw_flying.vmdl',
       'models/props_gameplay/dummy/dummy_large.vmdl',
       'particles/items2_fx/hand_of_midas.vpcf',
+      'soundevents/game_sounds_treasure.vsndevts',
     ],
     context,
   );
