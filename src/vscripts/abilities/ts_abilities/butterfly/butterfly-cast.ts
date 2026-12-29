@@ -166,9 +166,9 @@ function resolveTarget(
     castKind,
     targetsEnemy: (team & UnitTargetTeam.ENEMY) !== 0,
     targetsFriendly: (team & UnitTargetTeam.FRIENDLY) !== 0,
-    allowsPoint:
-      HasAbilityBehavior(behavior, AbilityBehavior.POINT) ||
-      HasAbilityBehavior(behavior, AbilityBehavior.AOE),
+    // 单位目标技能带 AOE 只表示有作用范围，不能对地面放。没有目标也放出去时，
+    // 碎裂冲击会让游戏崩溃，风暴之拳的锤子会飞往地图中央
+    allowsPoint: HasAbilityBehavior(behavior, AbilityBehavior.POINT),
   };
   if (castKind === 'no_target' || (rules.targetsFriendly && !rules.targetsEnemy)) {
     return planTarget(rules, hero, []);
