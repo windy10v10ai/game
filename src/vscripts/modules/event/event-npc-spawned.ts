@@ -43,6 +43,17 @@ function publishNativeAbilities(hero: CDOTA_BaseNPC_Hero): void {
 }
 
 export class EventNpcSpawned {
+  private static readonly debugResettingPlayers = new Set<PlayerID>();
+
+  /** Marks a player as undergoing debug hero reset so spawn hooks keep position and level 1. */
+  public static BeginDebugHeroReset(playerId: PlayerID): void {
+    EventNpcSpawned.debugResettingPlayers.add(playerId);
+  }
+
+  public static EndDebugHeroReset(playerId: PlayerID): void {
+    EventNpcSpawned.debugResettingPlayers.delete(playerId);
+  }
+
   // 小兵出生到己方一塔的预设旅行时间(秒)，在 Dota Tools 中校准（仅一塔存活时生效）
   // 地图对角对称：Radiant 下路 ↔ Dire 上路为长线(一塔离基地远)，另一对较短，中路最短
   private static readonly CREEP_T1_TRAVEL_TIMES: Record<string, Record<string, number>> = {
@@ -150,7 +161,10 @@ export class EventNpcSpawned {
   // 设置英雄出生点，DebugCreateHeroWithVariant创造的 bot出生点在地图中央，需要移动到泉水
   private SetHeroSpawnPoint(hero: CDOTA_BaseNPC_Hero): void {
     // 调试面板生成的英雄应停留在用户指定位置，不能被自动拉回基地。
-    if (IsHeroDemoDebugHero(hero)) {
+    if (
+      IsHeroDemoDebugHero(hero) ||
+      EventNpcSpawned.debugResettingPlayers.has(hero.GetPlayerID())
+    ) {
       return;
     }
 
@@ -215,6 +229,7 @@ export class EventNpcSpawned {
 
   // 英雄出生
   private OnRealHeroSpawned(hero: CDOTA_BaseNPC_Hero): void {
+    const isDebugReset = EventNpcSpawned.debugResettingPlayers.has(hero.GetPlayerID());
     // Bot allies can be inspected too, so record every hero
     publishNativeAbilities(hero);
     this.SetHeroSpawnPoint(hero);
@@ -231,7 +246,7 @@ export class EventNpcSpawned {
 
     if (PlayerHelper.IsHumanPlayer(hero)) {
       // 中路乱斗模式：玩家出门 3 级，节奏更快
-      if (GameRules.Option.midOnlyMode) {
+      if (GameRules.Option.midOnlyMode && !isDebugReset) {
         while (hero.GetLevel() < 3) {
           hero.HeroLevelUp(false);
         }
@@ -252,10 +267,12 @@ export class EventNpcSpawned {
         BotAbility.AddBotAbility(hero);
       });
 
-      // bot在家待机一会在出门，防止出门在符点送人头
-      hero.AddNewModifier(hero, undefined, 'modifier_rooted', {
-        duration: this.rootTime,
-      });
+      if (!isDebugReset) {
+        // bot在家待机一会在出门，防止出门在符点送人头
+        hero.AddNewModifier(hero, undefined, 'modifier_rooted', {
+          duration: this.rootTime,
+        });
+      }
     }
   }
 

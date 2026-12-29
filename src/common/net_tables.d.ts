@@ -6,6 +6,9 @@ import { LotteryStatusDto } from './dto/lottery-status';
 
 declare global {
   interface CustomNetTableDeclarations {
+    player_tome_table: {
+      [key: string]: { str?: number; agi?: number; int?: number };
+    };
     difficulty_choice: {
       [playerId: string]: { difficulty: number };
     };

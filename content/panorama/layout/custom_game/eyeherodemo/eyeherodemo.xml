@@ -69,19 +69,17 @@
 							</Button>
 						</Panel>
 						<Panel class="Row">
-							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="InvulnerableOn()">
-								<Label text="#InvulnOn_Button" />
-							</Button>
-							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="InvulnerableOff()">
-								<Label text="#InvulnOff_Button" />
-							</Button>
-						</Panel>
-						<Panel class="Row">
-							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="LogModifiersOfSelected()">
-								<Label text="#LogModifiers_Button" />
+							<Button id="ResetSelectedHeroesButton" class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="ResetSelectedHeroes()">
+								<Label text="#ResetHero_Button" />
 							</Button>
 							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="RemoveSelectedHeroes()">
 								<Label text="#RemoveSpawns_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<Button id="HeroExtraButton" class="DemoButton" acceptsjoyfocus="true" onactivate="ToggleHeroExtra()">
+								<Label text="#HeroExtra_Button" />
+								<Panel class="DetailsArrow" hittest="false" />
 							</Button>
 						</Panel>
 						<Panel class="Row">
@@ -115,7 +113,128 @@
 					<Panel class="RightArrowButtonIcon" />
 				</Button>
 			</Panel>
-			<Panel id="DebugDetailsPanel" class="ControlPanelContainer" require-composition-layer="true">
+			<Panel id="HeroExtraPanel" class="ControlPanelContainer DrawerPanel" require-composition-layer="true">
+				<Panel class="Category">
+					<Panel class="CategoryButtonContainer">
+						<Panel class="Row">
+							<TextEntry id="ControlDurationInput" class="DemoTextEntry" placeholder="#ControlDuration_Placeholder" />
+						</Panel>
+						<Panel class="Row">
+							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="ApplyControlToSelected('stun')">
+								<Label text="#Stun_Button" />
+							</Button>
+							<Button class="DemoButton MiddleButton" acceptsjoyfocus="true" onactivate="ApplyControlToSelected('silence')">
+								<Label text="#Silence_Button" />
+							</Button>
+							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="ApplyControlToSelected('root')">
+								<Label text="#Root_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="DispatchHeroAction('hp_10')">
+								<Label text="#HpLoss10_Button" />
+							</Button>
+							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="DispatchHeroAction('mp_10')">
+								<Label text="#MpLoss10_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<TextEntry id="DamageAmountInput" class="DemoTextEntry DamageInput LeftButton" placeholder="#DamageAmount_Placeholder" />
+							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="DealDamageToSelected()">
+								<Label text="#DealDamage_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<Button class="DemoButton" acceptsjoyfocus="true" onactivate="DispatchHeroAction('kill')">
+								<Label text="#KillSelected_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="InvulnerableOn()">
+								<Label text="#InvulnOn_Button" />
+							</Button>
+							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="InvulnerableOff()">
+								<Label text="#InvulnOff_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="SpawnDummyAtSelected()">
+								<Label text="#SpawnDummy_Button" />
+							</Button>
+							<Button id="HeroStatsButton" class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="ToggleHeroStats()">
+								<Label text="#HeroStats_Button" />
+								<Panel class="DetailsArrow" hittest="false" />
+							</Button>
+						</Panel>
+					</Panel>
+				</Panel>
+			</Panel>
+			<Panel id="HeroStatsPanel" class="ControlPanelContainer DrawerPanel StatsPanel" require-composition-layer="true">
+				<Panel class="Category">
+					<Panel class="CategoryButtonContainer">
+						<Panel class="Row">
+							<Button id="HeroStatsFreezeButton" class="DemoButton" acceptsjoyfocus="true" onactivate="ToggleHeroStatsFreeze()">
+								<Label id="HeroStatsFreezeLabel" text="#HeroStats_Freeze_Button" />
+							</Button>
+						</Panel>
+					</Panel>
+				</Panel>
+				<Panel class="Category">
+					<Label class="CategoryHeader" text="#HeroStats_Derived_Category" />
+					<Panel class="CategoryButtonContainer">
+						<Panel class="StatsRow">
+							<Label class="StatsKey" text="#HeroStats_Ehp_Label" />
+							<Label id="StatsEhpValue" class="StatsValue" text="-" />
+						</Panel>
+						<Panel class="StatsRow">
+							<Label class="StatsKey" text="#HeroStats_AttackInterval_Label" />
+							<Label id="StatsAttackIntervalValue" class="StatsValue" text="-" />
+						</Panel>
+						<Panel class="StatsRow">
+							<Label class="StatsKey" text="#HeroStats_Cdr_Label" />
+							<Label id="StatsCdrValue" class="StatsValue" text="-" />
+						</Panel>
+						<Panel class="StatsRow">
+							<Label class="StatsKey" text="#HeroStats_CastRange_Label" />
+							<Label id="StatsCastRangeValue" class="StatsValue" text="-" />
+						</Panel>
+						<Panel class="StatsRow">
+							<Label class="StatsKey" text="#HeroStats_Lifesteal_Label" />
+							<Label id="StatsLifestealValue" class="StatsValue" text="-" />
+						</Panel>
+					</Panel>
+				</Panel>
+				<Panel class="Category">
+					<Label class="CategoryHeader" text="#HeroStats_Recent5s_Category" />
+					<Panel class="CategoryButtonContainer">
+						<Panel class="StatsRow">
+							<Label class="StatsKey" text="#HeroStats_DealtDamage_Label" />
+							<Label id="StatsDealtValue" class="StatsValue" text="-" />
+						</Panel>
+						<Panel class="StatsRow">
+							<Label class="StatsKey" text="#HeroStats_TakenDamage_Label" />
+							<Label id="StatsTakenValue" class="StatsValue" text="-" />
+						</Panel>
+					</Panel>
+				</Panel>
+				<Panel class="Category">
+					<Label class="CategoryHeader" text="#HeroStats_CustomBonus_Category" />
+					<Panel class="CategoryButtonContainer">
+						<Panel class="StatsColumnRow">
+							<Label class="StatsKey" text="#HeroStats_AccountProps_Label" />
+							<Label id="StatsAccountPropsValue" class="StatsValueWrap" text="#HeroStats_None" />
+						</Panel>
+					</Panel>
+				</Panel>
+				<Panel class="Category">
+					<Label class="CategoryHeader" text="#HeroStats_Modifiers_Category" />
+					<Panel class="CategoryButtonContainer">
+						<Label id="StatsModifiersEmpty" class="StatsEmptyLabel" text="#HeroStats_None" />
+						<Panel id="StatsModifiersList" class="StatsModifiersList" />
+					</Panel>
+				</Panel>
+			</Panel>
+			<Panel id="DebugDetailsPanel" class="ControlPanelContainer DrawerPanel" require-composition-layer="true">
 				<Panel class="Category">
 					<Panel class="CategoryButtonContainer">
 						<Panel class="Row">
