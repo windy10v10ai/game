@@ -9,6 +9,10 @@ description: 让 bot 会用或改用某个技能（AbilitySpec 施法规则）�
 
 路径：类型 `src/vscripts/ai/ability/ability-spec.ts`，注册表 `ability-registry.ts`，dispatcher `ability-dispatcher.ts`，条件 `src/vscripts/ai/action/cast-condition.ts`，spec 目录 `src/vscripts/ai/ability/specs/`。
 
+## 0. 先看电脑会不会拿到这个技能
+
+电脑只从 `abilityTiersPassive` 抽技能（`src/vscripts/modules/helper/bot-ability.ts`），抽不到 `abilityTiersActive` 里的主动技能。所以只进主动抽奖池、又不在任何电脑英雄技能栏里的技能，不写 spec，也不向用户提议补。
+
 ## 1. 定技能名
 
 按 `game/scripts/npc/CLAUDE.md`「查原版技能」得到 `abilityName`（如 `omniknight_purification`）。`specs/<abilityName>.ts` 已存在就是修正模式，否则新建。同一技能的不同目标场景写在同一文件的 `SPECS` 数组里。

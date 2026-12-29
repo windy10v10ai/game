@@ -151,6 +151,8 @@ disable-model-invocation: true
 2. 恒定单值（本图各级同数）→ **单 token**，禁止 `n n n`
 3. 随等级变化 → 档数 = 有效 MaxLevel，新档按相邻差延伸
 
+召唤类技能另查 `docs/reference/<版本>/npc_units.txt`：单位名按等级编号（如 `npc_dota_tinker_turret1`～`4`）时，在 `npc_units_custom.txt` 补上新等级的单位，并实机确认能召唤出来。
+
 #### 按注释类型重算
 
 处理已有 override 的技能时，**在 P1 删除之前**先逐一核对行尾注释里的参考基数是否等于当前参考值。**基数 = 当前官方值**说明官方没改，不重算，继续 P1–P3 的其余检查（同值删除、扩档、补 `延伸`）。基数不等时按下表处理，都**无需询问**：
