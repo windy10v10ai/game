@@ -5,8 +5,10 @@ import {
   modifier_damage_event_listener,
   modifier_modifier_added_event_listener,
 } from '../modules/modifier-event/modifier-event-listener';
+import { modifier_debug_invulnerable } from './debug/modifier_debug_invulnerable';
 import { modifier_debug_manual_control } from './debug/modifier_debug_manual_control';
 import { modifier_treasure_chest } from './global/modifier_treasure_chest';
+import { modifier_treasure_courier } from './global/modifier_treasure_courier';
 import {
   property_aoe_bonus_constant_stacking,
   property_attack_range_bonus,
@@ -28,7 +30,18 @@ export function RegisterModifiers() {
     'modifiers/global/modifier_treasure_chest',
     LuaModifierMotionType.NONE,
   );
+  LinkLuaModifier(
+    modifier_treasure_courier.name,
+    'modifiers/global/modifier_treasure_courier',
+    LuaModifierMotionType.NONE,
+  );
   LinkLuaModifier(tinker_ai_modifier.name, 'ai/hero/hero-tinker', LuaModifierMotionType.NONE);
+  // 客户端要认得它，调试面板的免伤开关才能读到单位身上的状态
+  LinkLuaModifier(
+    modifier_debug_invulnerable.name,
+    'modifiers/debug/modifier_debug_invulnerable',
+    LuaModifierMotionType.NONE,
+  );
   LinkLuaModifier(
     modifier_debug_manual_control.name,
     'modifiers/debug/modifier_debug_manual_control',

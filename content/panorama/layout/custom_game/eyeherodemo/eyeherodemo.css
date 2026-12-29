@@ -98,7 +98,9 @@
 #ControlPanelSlideThumbContainer {
   width: 40px;
   height: 200px;
-  vertical-align: middle;
+  /* Drawers are taller than the main panel; centering would drag the thumb down with them. */
+  vertical-align: top;
+  margin-top: 90px;
 }
 
 #ControlPanelSlideThumb {
@@ -681,16 +683,6 @@ ToggleButton.SpawnWithAi:hover Label {
   visibility: visible;
 }
 
-.StatsVisible #HeroStatsPanel {
-  visibility: visible;
-  margin-left: 4px;
-}
-
-.HUDFlipped .StatsVisible #HeroStatsPanel {
-  margin-left: 0px;
-  margin-right: 4px;
-}
-
 .DetailsVisible #DebugDetailsPanel {
   visibility: visible;
 }
@@ -700,14 +692,13 @@ ToggleButton.SpawnWithAi:hover Label {
 }
 
 .ExtraVisible #HeroExtraButton,
-.StatsVisible #HeroStatsButton,
+.HeroExtraTabs .DemoButton.ActiveTab,
 .DetailsVisible #DebugDetailsButton,
 .StatsFrozen #HeroStatsFreezeButton {
   background-color: #42705b;
 }
 
 #HeroExtraButton .DetailsArrow,
-#HeroStatsButton .DetailsArrow,
 #DebugDetailsButton .DetailsArrow {
   width: 10px;
   height: 10px;
@@ -721,13 +712,33 @@ ToggleButton.SpawnWithAi:hover Label {
 }
 
 .HUDFlipped #HeroExtraButton .DetailsArrow,
-.HUDFlipped #HeroStatsButton .DetailsArrow,
 .HUDFlipped #DebugDetailsButton .DetailsArrow {
   transform: rotateZ(0deg);
 }
 
-.StatsPanel {
-  width: 296px;
+#HeroExtraPanel {
+  width: 260px;
+  overflow: clip;
+}
+
+.HeroExtraTabs {
+  margin: 6px 6px 0px;
+}
+
+#HeroStatsPage {
+  width: 100%;
+  max-height: 460px;
+  flow-children: down;
+  overflow: squish scroll;
+  visibility: collapse;
+}
+
+.StatsTabActive #HeroStatsPage {
+  visibility: visible;
+}
+
+.StatsTabActive #HeroActionsPage {
+  visibility: collapse;
 }
 
 .StatsRow {
@@ -736,10 +747,46 @@ ToggleButton.SpawnWithAi:hover Label {
   margin: 2px 0px;
 }
 
-.StatsColumnRow {
+.StatsSection,
+.StatsSectionBody {
   flow-children: down;
   width: 100%;
+}
+
+.StatsSectionBody {
+  visibility: collapse;
+}
+
+.StatsSectionExpanded .StatsSectionBody {
+  visibility: visible;
+}
+
+.StatsSectionHeader {
+  flow-children: right;
+  width: 100%;
+  height: 22px;
   margin: 2px 0px;
+  padding: 0px 5px;
+  background-color: #0d355493;
+}
+
+.StatsSectionHeader Label {
+  font-size: 12px;
+}
+
+.StatsSectionArrow {
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  vertical-align: middle;
+  background-image: url("s2r://panorama/images/control_icons/single_arrow_left_png.vtex");
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform: rotateZ(180deg);
+}
+
+.StatsSectionExpanded .StatsSectionArrow {
+  transform: rotateZ(-90deg);
 }
 
 .StatsKey {
