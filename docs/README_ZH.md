@@ -19,6 +19,7 @@ Windy10v10AI 是一个 Dota 2 自定义游戏，玩家组队与电脑进行 10v1
 [![Test](https://github.com/windy10v10ai/game/actions/workflows/test.yml/badge.svg)](https://github.com/windy10v10ai/game/actions/workflows/test.yml)
 [![Built with Claude Code](https://img.shields.io/badge/built%20with-Claude%20Code-d97757?logo=claude&logoColor=white)](ai-workflow_ZH.md)
 [![Merged PRs](https://img.shields.io/github/issues-search/windy10v10ai/game?query=is%3Apr%20is%3Amerged&label=merged%20PRs&color=8250df)](https://github.com/windy10v10ai/game/pulls?q=is%3Apr+is%3Amerged)
+[![Commits per month](https://img.shields.io/github/commit-activity/m/windy10v10ai/game?label=commits&color=0969da)](https://github.com/windy10v10ai/game/pulse/monthly)
 [![Contributors](https://img.shields.io/github/contributors/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/graphs/contributors)
 [![Stars](https://img.shields.io/github/stars/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/stargazers)
 
