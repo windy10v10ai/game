@@ -388,8 +388,8 @@ describe('Treasure', () => {
     });
 
     it('repeats flight for the oldest-flown chest and switches origin when slots are full', () => {
-      // Both points are >= 3500 from both origins, with different initial origins
-      const pointA = Vector(-4000, -4000, 128); // closer to Radiant base -> initial origin 0
+      // Both points are far enough from both origins, with different initial origins
+      const pointA = Vector(-4500, -3000, 128); // closer to Radiant base -> initial origin 0
       const pointB = Vector(4761, -4554, 128); // closer to center -> initial origin 1
 
       treasure.debugSpawnAt(pointA);
@@ -427,7 +427,7 @@ describe('Treasure', () => {
       expect(forwardABack.y).toBeLessThan(0);
     });
 
-    it('keeps the original origin on repeat flight when the other origin is within 3500', () => {
+    it('keeps the original origin on repeat flight when the other origin is too close', () => {
       const nearRadiantBase = Vector(-7314, -5346, 256); // ~1132 from Radiant base
       const farPoint = Vector(4761, -4554, 128);
 
@@ -435,7 +435,7 @@ describe('Treasure', () => {
       treasure.debugSpawnAt(farPoint);
       expect(createdCouriers[0].start).toBe(Treasure.FLIGHT_ORIGINS[0]);
 
-      // Repeat picks nearRadiantBase (oldest), but origin 1 is < 3500 away so origin 0 is kept
+      // Repeat picks nearRadiantBase (oldest), but origin 1 is too close so origin 0 is kept
       treasure.spawnOne();
       expect(createdCouriers).toHaveLength(3);
       expect(createdCouriers[2].start).toBe(Treasure.FLIGHT_ORIGINS[0]);
@@ -455,6 +455,27 @@ describe('Treasure', () => {
       expect(treasure.getSpawnCount()).toBe(3);
       expect(createdUnits).toHaveLength(3);
       expect(createdCouriers).toHaveLength(3);
+    });
+
+    it('moves from the origin to the endpoint in 3 seconds and then removes the courier', () => {
+      const target = Vector(3765, 7214, 262);
+      treasure.debugSpawnAt(target);
+      const { unit, start } = createdCouriers[0];
+      const end = Treasure.computeFlightEndpoint(start, target);
+      const tick = (global.Timers.CreateTimer as jest.Mock).mock.calls[0][1];
+      const lastPosition = () => unit.SetAbsOrigin.mock.calls.at(-1)[0];
+
+      for (let i = 0; i < 45; i++) tick();
+      expect(lastPosition().x).toBeCloseTo((start.x + end.x) / 2);
+      expect(lastPosition().y).toBeCloseTo((start.y + end.y) / 2);
+      expect(global.UTIL_Remove).not.toHaveBeenCalled();
+
+      let ticks = 45;
+      while (tick() !== undefined && ticks < 200) ticks++;
+      expect(ticks / 30).toBeCloseTo(3, 1);
+      expect(lastPosition().x).toBeCloseTo(end.x);
+      expect(lastPosition().y).toBeCloseTo(end.y);
+      expect(global.UTIL_Remove).toHaveBeenCalledWith(unit);
     });
 
     it('plays both flight and open sounds globally', () => {

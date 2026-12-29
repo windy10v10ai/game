@@ -29,7 +29,10 @@ export class Treasure {
   static readonly FLIGHT_RETREAT_MAX_RATIO = 0.6;
   static readonly FLIGHT_OFFSET_MAX = 1200;
   static readonly FLIGHT_OFFSET_MIN_RATIO = 0.4;
-  static readonly FLIGHT_ALT_ORIGIN_MIN_DIST = 3500;
+  // Below this the retreat gets shortened, which would make a repeat flight more precise than the first
+  static readonly FLIGHT_ALT_ORIGIN_MIN_DIST =
+    Treasure.FLIGHT_RETREAT / Treasure.FLIGHT_RETREAT_MAX_RATIO;
+
   static readonly FLIGHT_ORIGINS: Vector[] = [Vector(0, 0, 0), Vector(-6900, -6400, 0)];
 
   // 开局点位：仅天辉高地附近，开局走两步就能看到

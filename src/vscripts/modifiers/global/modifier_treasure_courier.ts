@@ -28,6 +28,8 @@ export class modifier_treasure_courier extends BaseModifier {
       [ModifierState.MAGIC_IMMUNE]: true,
       [ModifierState.ATTACK_IMMUNE]: true,
       [ModifierState.FLYING]: true,
+      // Hooks and similar line searches include invulnerable units
+      [ModifierState.OUT_OF_GAME]: true,
       [ModifierState.COMMAND_RESTRICTED]: true,
     };
   }
