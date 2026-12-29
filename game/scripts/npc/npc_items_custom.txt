@@ -3209,10 +3209,10 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-				"bonus_damage"		        "120"
+				"bonus_damage"		        "100"
 				"bonus_agile"		   		"30"
 				"crit_chance"				"30"
-				"crit_multiplier"			"250"
+				"crit_multiplier"			"260"
 				"active_boost_duration"		"4"
 				"active_crit_chance"		"75"
 				"active_crit_multiplier"	"200"
@@ -3280,7 +3280,7 @@
 					"RunScript"
 					{
 						"ScriptFile"	"items/item_wasp"
-						"Function"		"WaspCritActiveOnDestroy"
+						"Function"		"WaspCritDespoticActiveOnDestroy"
 					}
 				}
 			}
@@ -3353,7 +3353,7 @@
 				"bonus_agile"		   		"40"
 				"attack_speed"		   		"30"
 				"crit_chance"				"30"
-				"crit_multiplier"			"180"
+				"crit_multiplier"			"200"
 				"active_boost_duration"		"4"
 				"active_dodge_chance"		"75"
 				"move_speed"				"20"
@@ -3483,7 +3483,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-				"bonus_damage"		        "200"
+				"bonus_damage"		        "180"
 				"dodge_chance"		   		"35"
 				"bonus_agile"		   		"70"
 				"attack_speed"		   		"30"
@@ -3493,7 +3493,7 @@
 				"active_dodge_chance"		"75"
 				"move_speed"				"30"
 				"active_crit_multiplier"	"300"
-				"active_crit_chance"		"75"
+				"active_crit_chance"		"70"
 		}
 		"OnSpellStart"
 		{
@@ -3566,12 +3566,106 @@
 					"RunScript"
 					{
 						"ScriptFile"	"items/item_wasp"
-						"Function"		"WaspCritActiveOnDestroy"
+						"Function"		"WaspCritGoldenActiveOnDestroy"
 					}
 				}
 			}
 		}
 	}
+
+	//=================================================================================================================
+	// Hidden crit value sources for the native critical strike modifier
+	//=================================================================================================================
+	"item_wasp_crit_src_30x200"
+	{
+		"ID"							"10501"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_greater_crit"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemDroppable"					"0"
+		"AbilityValues"
+		{
+			"bonus_damage"				"0"
+			"crit_chance"				"30"
+			"crit_multiplier"			"200"
+		}
+	}
+
+	"item_wasp_crit_src_30x260"
+	{
+		"ID"							"10502"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_greater_crit"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemDroppable"					"0"
+		"AbilityValues"
+		{
+			"bonus_damage"				"0"
+			"crit_chance"				"30"
+			"crit_multiplier"			"260"
+		}
+	}
+
+	"item_wasp_crit_src_30x300"
+	{
+		"ID"							"10503"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_greater_crit"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemDroppable"					"0"
+		"AbilityValues"
+		{
+			"bonus_damage"				"0"
+			"crit_chance"				"30"
+			"crit_multiplier"			"300"
+		}
+	}
+
+	"item_wasp_crit_src_75x200"
+	{
+		"ID"							"10504"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_greater_crit"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemDroppable"					"0"
+		"AbilityValues"
+		{
+			"bonus_damage"				"0"
+			"crit_chance"				"75"
+			"crit_multiplier"			"200"
+		}
+	}
+
+	"item_wasp_crit_src_70x300"
+	{
+		"ID"							"10505"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_greater_crit"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemDroppable"					"0"
+		"AbilityValues"
+		{
+			"bonus_damage"				"0"
+			"crit_chance"				"70"
+			"crit_multiplier"			"300"
+		}
+	}
+
 	//=================================================================================================================
 	// Recipe: Echo Sabre 2 音速战刃图纸，回音刃2
 	//=================================================================================================================
@@ -6194,20 +6288,20 @@
 			// 暴击参数（Lua 逻辑需要 - 动态暴击计算）
 			// 模式1:
 			"crit_chance_mode1"			"15"
-			"crit_multiplier_mode1"		"5"
+			"crit_multiplier_mode1"		"4"
 			"guaranteed_crit_multiplier_mode1"	"4"
 			"cooldown_mode1"			"4"
 
 			// 模式2:
 			"crit_chance_mode2"			"5"
-			"crit_multiplier_mode2"		"13"
-			"guaranteed_crit_multiplier_mode2"	"12"
+			"crit_multiplier_mode2"		"10"
+			"guaranteed_crit_multiplier_mode2"	"10"
 			"cooldown_mode2"			"12"
 
 			// 模式3:
 			"crit_chance_mode3"			"1"
-			"crit_multiplier_mode3"		"70"
-			"guaranteed_crit_multiplier_mode3"	"25"
+			"crit_multiplier_mode3"		"50"
+			"guaranteed_crit_multiplier_mode3"	"20"
 			"cooldown_mode3"			"30"
 		}
 	}
