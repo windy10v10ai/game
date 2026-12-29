@@ -15,7 +15,7 @@
     "skills:link": "node src/scripts/link-agent-skills.js",
     "skills:check": "node src/scripts/check-agent-skills.js",
     "build": "run-p build:*",
-    "build:panorama": "node --preserve-symlinks node_modules/webpack/bin/webpack.js --config src/panorama/webpack.prod.js",
+    "build:panorama": "node --preserve-symlinks node_modules/webpack/bin/webpack.js --config src/panorama/webpack.prod.js && node src/scripts/compile-panorama.js",
     "build:vscripts": "tstl --project src/vscripts/tsconfig.json",
     "dev": "run-p dev:*",
     "dev:panorama": "node --preserve-symlinks node_modules/webpack/bin/webpack.js --config src/panorama/webpack.dev.js --watch",
