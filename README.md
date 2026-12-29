@@ -13,7 +13,6 @@ Links: [Website](https://windy10v10ai.com), [Feedback](https://windy10v10ai.com/
 ## 📊 Project Status
 
 [![added on Steam](https://img.shields.io/steam/downloads/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=added%20on%20Steam&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
-[![first release: 2020](https://img.shields.io/badge/first%20release-2020-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
 [![game updates: 660+](https://img.shields.io/badge/game%20updates-660%2B-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 [![last update](https://img.shields.io/steam/update-date/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=last%20update)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 

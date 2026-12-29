@@ -13,7 +13,6 @@ Windy10v10AI は、プレイヤーがチームを組んでボットと 10v10 で
 ## 📊 プロジェクト状況
 
 [![Steam 累計追加人数](https://img.shields.io/steam/downloads/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=Steam%20%E7%B4%AF%E8%A8%88%E8%BF%BD%E5%8A%A0%E4%BA%BA%E6%95%B0&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
-[![初公開: 2020 年](https://img.shields.io/badge/%E5%88%9D%E5%85%AC%E9%96%8B-2020%20%E5%B9%B4-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
 [![アップデート: 660+ 回](https://img.shields.io/badge/%E3%82%A2%E3%83%83%E3%83%97%E3%83%87%E3%83%BC%E3%83%88-660%2B%20%E5%9B%9E-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 [![最終更新](https://img.shields.io/steam/update-date/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=%E6%9C%80%E7%B5%82%E6%9B%B4%E6%96%B0)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 
