@@ -31,8 +31,16 @@ local function GetState(caster)
 end
 
 -- Layers from the same source item do not stack on one unit, so each layer takes its own
--- hidden item; released sources stay cached on the hero and are reused.
+-- hidden item. Real heroes keep released sources cached for reuse; other units destroy them
+-- so illusions and temporary units do not leak entities.
 local function AcquireSource(caster, name)
+    local keep = caster:IsRealHero() and not caster:IsTempestDouble()
+    if not keep then
+        local item = CreateItem(name, caster, caster)
+        if not item then return nil end
+        return item, { item = item, busy = true, removeOnRelease = true }
+    end
+
     local state = GetState(caster)
     local pool = state.sources[name]
     if not pool then
@@ -56,9 +64,15 @@ local function AcquireSource(caster, name)
 end
 
 local function ReleaseSource(entry)
-    if entry then
-        entry.busy = false
+    if not entry then return end
+    if entry.removeOnRelease then
+        local item = entry.item
+        entry.item = nil
+        if item and not item:IsNull() then
+            UTIL_Remove(item)
+        end
     end
+    entry.busy = false
 end
 
 local function RemovePassive(ability)
@@ -73,9 +87,33 @@ local function RemovePassive(ability)
     ReleaseSource(entry)
 end
 
-local function MountPassive(caster, ability, config)
+local MountPassive
+
+-- AddNewModifier fails while the hero is dead, and the permanent item passive does not rerun
+-- OnCreated on respawn, so retry until the hero is alive again.
+local function SchedulePassiveRetry(caster, ability)
+    if ability.waspCritRetryPending then return end
+    ability.waspCritRetryPending = true
+    Timers:CreateTimer(0.2, function()
+        ability.waspCritRetryPending = false
+        if not ability or ability:IsNull() or not ability.waspCritEquipped then return end
+        if not caster or caster:IsNull() then return end
+        local config = ITEMS[ability:GetAbilityName()]
+        if config then
+            MountPassive(caster, ability, config)
+        end
+    end)
+end
+
+MountPassive = function(caster, ability, config)
     if not ability.waspCritEquipped then return end
     if ability.waspCritPassiveModifier and not ability.waspCritPassiveModifier:IsNull() then return end
+    if not caster:IsAlive() then
+        if caster:IsRealHero() then
+            SchedulePassiveRetry(caster, ability)
+        end
+        return
+    end
 
     local source, entry = AcquireSource(caster, config.passiveSource)
     if not source then return end
@@ -234,4 +272,36 @@ function WaspCritGoldenActiveOnDestroy(keys)
     if config then
         MountPassive(caster, owner, config)
     end
+end
+
+-- Restore layers after respawn; main-inventory slots always need one, while a backpack item
+-- keeps its layer only if its passive modifier stayed active (unlocked backpack slots).
+local function RestoreEquippedPassives(caster)
+    for slot = 0, 8 do
+        local item = caster:GetItemInSlot(slot)
+        if item and not item:IsNull() then
+            local config = ITEMS[item:GetAbilityName()]
+            if config and (slot <= 5 or item.waspCritEquipped) then
+                local active = config.activeType and GetState(caster).active[config.activeType]
+                if not (active and active.owner == item) then
+                    item.waspCritEquipped = true
+                    item.waspCritCaster = caster
+                    MountPassive(caster, item, config)
+                end
+            end
+        end
+    end
+end
+
+function WaspCritOnNpcSpawned(keys)
+    if not IsServer() then return end
+
+    local caster = EntIndexToHScript(keys.entindex)
+    if not caster or caster:IsNull() or not caster:IsRealHero() or not caster:IsAlive() then return end
+    RestoreEquippedPassives(caster)
+end
+
+if IsServer() and not _G.WaspCritSpawnListenerRegistered then
+    _G.WaspCritSpawnListenerRegistered = true
+    ListenToGameEvent("npc_spawned", WaspCritOnNpcSpawned, nil)
 end
