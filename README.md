@@ -111,26 +111,15 @@ npm run start
 
 **What success looks like**: Both Panorama and Lua builds finish with no errors, and Dota 2 opens directly into hero selection. If Dota 2 is already running, the script does not launch another instance; run `dota_launch_custom_game windy10v10ai dota` in VConsole to enter the map.
 
-For VConsole commands, PNG compilation and troubleshooting, see [Development Reference and Troubleshooting](docs/development.md).
-
 ### Expected local behavior
 
 Forks do not include backend API keys, and you can still launch and play a match normally. Player profiles cannot be loaded, so everyone starts as a new player without membership, attribute points or permanent awakenings, and match results are not saved. This is normal for local development.
 
-### AI Agents (Optional)
+### Next steps
 
-The repo ships rules and skills for AI coding agents:
-
-| Agent | Setup |
-|---|---|
-| Claude Code | Reads `.claude/` (rules and skills) out of the box |
-| Codex and other agents | Read `AGENTS.md`; run `npm run skills:link` once to expose the skills under `.agents/skills` |
-
-Recommend installing the [GitHub CLI](https://cli.github.com/) and running `gh auth login`, so agents can create pull requests and manage issues for you.
-
-### Dota2 Reference Files (Optional)
-
-Some development tasks (editing ability/item KV, localization, AI tuning) reference the vanilla Dota 2 files under `docs/reference/<version>/`. This directory is git-ignored, so you need to build it yourself with [Source 2 Viewer](https://valveresourceformat.github.io/): open `dota 2 beta/game/dota/pak01_dir.vpk` and extract the `scripts/npc/` folder together with the two localization files `abilities_english.txt` and `abilities_schinese.txt` into `docs/reference/<version>/`.
+- **Developing with AI**: set up Claude Code, Codex or another agent with the [AI Development Workflow](docs/ai-workflow.md#before-you-start)
+- **Editing abilities, items or text**: get a copy of the [vanilla Dota 2 files](docs/development.md#vanilla-dota-2-files) to compare against
+- **VConsole commands, PNG compilation and troubleshooting**: see [Development Reference and Troubleshooting](docs/development.md)
 
 ## Project Structure
 
@@ -144,7 +133,7 @@ Some development tasks (editing ability/item KV, localization, AI tuning) refere
 | `content/` | Synced with `dota 2 beta/content/dota_addons/<addon>`: Panorama sources other than scripts (xml, less, images), maps, particles and sounds |
 | `assets/` | Editable art sources (psd, sai2) kept for reference |
 | `docs/` | Documentation: translated READMEs, architecture and data flow, AI workflow, development reference, and vanilla Dota 2 reference files you extract yourself (`reference/`, git-ignored) |
-| `.claude/` | Claude Code configuration and project skills (see [AI Agents](#ai-agents-optional)) |
+| `.claude/` | Claude Code configuration and project skills (see [AI Development Workflow](docs/ai-workflow.md)) |
 
 Each of `src/vscripts/`, `src/panorama/`, `game/scripts/npc/` and `game/resource/` has its own `CLAUDE.md` with the rules for that layer.
 
@@ -158,16 +147,16 @@ This project is based on the ModDota template and x-template.
 - [TypeScript for Panorama](https://moddota.com/panorama/introduction-to-panorama-ui-with-typescript)
 - [React in Panorama tutorial](https://moddota.com/panorama/react)
 
-## Activity
-
-![Alt](https://repobeats.axiom.co/api/embed/9528af5cb8e8d8b5f560ac532a775439dcf11b57.svg "Repobeats analytics image")
-
-[![Star History Chart](https://api.star-history.com/svg?repos=windy10v10ai/game&type=Date)](https://star-history.com/#windy10v10ai/game&Date)
-
-![](https://api.moedog.org/count/@windybirth.readme)
-
 ## License
 
 Licensed under the **GNU GPL v3** ([`LICENSE`](LICENSE)), with a Steam/Workshop
 distribution exception and notes on prior MIT releases in
 [`LICENSE.EXCEPTIONS.md`](LICENSE.EXCEPTIONS.md).
+
+## Activity
+
+![Alt](https://repobeats.axiom.co/api/embed/9528af5cb8e8d8b5f560ac532a775439dcf11b57.svg "Repobeats analytics image")
+
+[<img src="https://api.star-history.com/svg?repos=windy10v10ai/game&type=Date" width="560" alt="Star History Chart">](https://star-history.com/#windy10v10ai/game&Date)
+
+![](https://api.moedog.org/count/@windybirth.readme)

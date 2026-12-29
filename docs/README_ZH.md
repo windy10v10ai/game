@@ -111,26 +111,15 @@ npm run start
 
 **成功的样子**：两路编译（Panorama 和 Lua）都没有报错，Dota 2 自动进到选人画面。如果 Dota 2 已经开着，脚本不会再启动它，可以在 VConsole 里运行 `dota_launch_custom_game windy10v10ai dota` 进入地图。
 
-VConsole 命令、图片编译方法和常见问题排查见[开发参考与常见问题](development_ZH.md)。
-
 ### 本地正常现象
 
 Fork 出来的仓库没有后端密钥，也能正常开局。因为读不到玩家档案，大家都按新玩家开局，没有会员、属性加点和永久觉醒，对局结果也不会保存。这是本地开发的正常现象，不是环境装坏了。
 
-### AI 编程工具（可选）
+### 接下来
 
-仓库自带给 AI 编程工具用的规则与 skill：
-
-| 工具 | 配置 |
-|---|---|
-| Claude Code | 直接读 `.claude/`（规则与 skill），开箱即用 |
-| Codex 等其他工具 | 读 `AGENTS.md`，克隆后跑一次 `npm run skills:link`，在 `.agents/skills` 下建立 skill 链接 |
-
-建议安装 [GitHub CLI](https://cli.github.com/) 并运行 `gh auth login`，以便 AI 帮你创建 PR、管理 issue。
-
-### Dota2 原版参考文件（可选）
-
-部分开发任务（编辑技能/物品 KV、本地化、AI 调参）需要参考 `docs/reference/<版本>/` 下的原版 Dota2 文件。该目录已被 git 忽略，需用 [Source 2 Viewer](https://valveresourceformat.github.io/) 自行解压：打开 `dota 2 beta/game/dota/pak01_dir.vpk`，将 `scripts/npc/` 目录以及 `abilities_english.txt`、`abilities_schinese.txt` 两个本地化文件解压到 `docs/reference/<版本>/` 下。
+- **用 AI 开发**：Claude Code、Codex 等工具的配置见 [AI 开发流程](ai-workflow_ZH.md#开始之前)
+- **改技能、物品或文案**：先准备一份 [Dota 2 原版文件](development_ZH.md#dota-2-原版文件)用来对照
+- **VConsole 命令、图片编译、常见问题**：见[开发参考与常见问题](development_ZH.md)
 
 ## 目录说明
 
@@ -144,7 +133,7 @@ Fork 出来的仓库没有后端密钥，也能正常开局。因为读不到玩
 | `content/` | 与 `dota 2 beta/content/dota_addons/<addon>` 同步：脚本以外的 Panorama 源文件（xml、less、图片）、地图、特效和音效 |
 | `assets/` | 可编辑的美术源文件（psd、sai2），仅作留存 |
 | `docs/` | 文档：各语言 README、架构与数据流、AI 开发流程、开发参考，以及需要自行解压的 Dota 2 原版参考文件（`reference/`，已被 git 忽略） |
-| `.claude/` | Claude Code 配置与项目 skill（见 [AI 编程工具](#ai-编程工具可选)） |
+| `.claude/` | Claude Code 配置与项目 skill（见 [AI 开发流程](ai-workflow_ZH.md)） |
 
 `src/vscripts/`、`src/panorama/`、`game/scripts/npc/`、`game/resource/` 下各有一个 `CLAUDE.md`，写明该层的规则。
 
@@ -158,15 +147,15 @@ Fork 出来的仓库没有后端密钥，也能正常开局。因为读不到玩
 - [TypeScript for Panorama](https://moddota.com/panorama/introduction-to-panorama-ui-with-typescript)
 - [React in Panorama 教程](https://moddota.com/panorama/react)
 
-## 项目活动
-
-![Alt](https://repobeats.axiom.co/api/embed/9528af5cb8e8d8b5f560ac532a775439dcf11b57.svg "Repobeats analytics image")
-
-[![Star History Chart](https://api.star-history.com/svg?repos=windy10v10ai/game&type=Date)](https://star-history.com/#windy10v10ai/game&Date)
-
-![](https://api.moedog.org/count/@windybirth.readme)
-
 ## 许可证
 
 本项目采用 **GNU GPL v3** 协议（见 [`LICENSE`](../LICENSE)），并附带 Steam/创意工坊
 分发例外，相关说明及此前 MIT 版本的处理见 [`LICENSE.EXCEPTIONS.md`](../LICENSE.EXCEPTIONS.md)。
+
+## 项目活动
+
+![Alt](https://repobeats.axiom.co/api/embed/9528af5cb8e8d8b5f560ac532a775439dcf11b57.svg "Repobeats analytics image")
+
+[<img src="https://api.star-history.com/svg?repos=windy10v10ai/game&type=Date" width="560" alt="Star History Chart">](https://star-history.com/#windy10v10ai/game&Date)
+
+![](https://api.moedog.org/count/@windybirth.readme)

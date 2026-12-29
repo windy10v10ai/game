@@ -18,6 +18,16 @@ script_reload
 host_timescale <float>
 ```
 
+## Dota 2 原版文件
+
+修改技能、物品的 KV，或者调整文案和电脑 AI 时，需要对照 Dota 2 原版的数值和文本。这些文件不在仓库里，用 [Source 2 Viewer](https://valveresourceformat.github.io/) 从本机的 Dota 2 解压：
+
+1. 打开 `dota 2 beta/game/dota/pak01_dir.vpk`。
+2. 找到 `scripts/npc/` 目录，以及 `abilities_english.txt` 和 `abilities_schinese.txt` 两个文本文件。
+3. 解压到仓库的 `docs/reference/<版本>/`，版本用 Dota 2 的版本号，例如 `docs/reference/7.42/`。
+
+这个目录不会被 git 提交。Dota 2 更新后，按新版本号再解压一份。
+
 ## 如何编译图片 png 为 vtex_c
 
 如果 png 在 xml 中被引用了，则会自动编译。对于独立的 png 文件，采用以下方式编译。
