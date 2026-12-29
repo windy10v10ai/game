@@ -159,6 +159,11 @@ function extractAbilitiesFromEntries(entries) {
   return abilities;
 }
 
+function getTalentEntries(entry) {
+  if (!Array.isArray(entry.value)) return [];
+  return entry.value.filter((child) => child.key.startsWith('special_bonus_unique_'));
+}
+
 function extractReferenceAbilities(kvTexts) {
   const texts = Array.isArray(kvTexts) ? kvTexts : [kvTexts];
   const map = new Map();
@@ -167,13 +172,14 @@ function extractReferenceAbilities(kvTexts) {
     for (const ability of extractAbilitiesFromEntries(entries)) {
       let info = map.get(ability.key);
       if (!info) {
-        info = { topKeys: new Set(), abilityValues: new Set() };
+        info = { topKeys: new Set(), abilityValues: new Set(), talents: new Set() };
         map.set(ability.key, info);
       }
       for (const prop of ability.value) {
         if (prop.key === 'AbilityValues' && Array.isArray(prop.value)) {
           for (const kv of prop.value) {
             info.abilityValues.add(kv.key);
+            for (const talent of getTalentEntries(kv)) info.talents.add(`${kv.key}/${talent.key}`);
           }
         } else {
           info.topKeys.add(prop.key);
@@ -218,7 +224,27 @@ function findInvalidOverrideKeys(overrideText, referenceVersions, file = '') {
       }
       if (prop.key !== 'AbilityValues' || !Array.isArray(prop.value)) continue;
       for (const entry of prop.value) {
-        if (ref.abilityValues.has(entry.key)) continue;
+        if (ref.abilityValues.has(entry.key)) {
+          // Only talents Valve once bound here are stale; never-seen ones are this map's own talents.
+          for (const talent of getTalentEntries(entry)) {
+            const id = `${entry.key}/${talent.key}`;
+            if (ref.talents.has(id)) continue;
+            if (hasExemptComment(commentsByLine, talent.line, talent.endLine)) continue;
+            const lastSeen = earlier.find((prev) =>
+              prev.abilities.get(ability.key)?.talents.has(id),
+            );
+            if (!lastSeen) continue;
+            issues.push({
+              file,
+              line: talent.line,
+              ability: ability.key,
+              key: id,
+              expectedLocation: null,
+              lastSeenVersion: lastSeen.version,
+            });
+          }
+          continue;
+        }
         if (hasExemptComment(commentsByLine, entry.line, entry.endLine)) continue;
 
         let lastSeenVersion = null;

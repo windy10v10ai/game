@@ -413,7 +413,7 @@
 		"ItemCost"						"6000"
 		"AbilityValues"
 		{
-			"bonus_all_stats"	"16"			// 7
+			"bonus_all_stats"	"16"			// 6
 			"bonus_spell_damage"		"300"	// 130
 		}
 	}
@@ -905,7 +905,7 @@
 		"AbilityValues"
 		{
 				"heal_increase_passive"	"20"	// 10
-				"max_charges"			"30"	// 20
+				"max_charges"			"30"	// 25
 				"bonus_all_stats"		"12"	// 7
 				"health_restore_per_charge"	"30"	// 17
 				"mana_restore_per_charge"	"25"	// 15

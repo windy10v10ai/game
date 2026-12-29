@@ -230,3 +230,24 @@ test('flags a top-level override of a key the reference moved into AbilityValues
     ['AbilityCooldown', 'AbilityValues'],
   ]);
 });
+
+test('flags talents the reference removed from a value block but not map-only talents', () => {
+  const kv = (talents) =>
+    `"DOTAAbilities" { "demo" { "AbilityValues" { "damage" { "value" "1" ${talents} } } } }`;
+  const earlier = extractReferenceAbilities(kv('"special_bonus_unique_old" "+30"'));
+  const latest = extractReferenceAbilities(kv('"special_bonus_unique_new" "+30"'));
+
+  const issues = findInvalidOverrideKeys(
+    kv(
+      '"special_bonus_unique_old" "+60" "special_bonus_unique_new" "+60" "special_bonus_unique_map" "+60"',
+    ),
+    [
+      { version: '7.41f', abilities: earlier },
+      { version: '7.42a', abilities: latest },
+    ],
+  );
+
+  expect(issues.map((issue) => [issue.key, issue.lastSeenVersion])).toEqual([
+    ['damage/special_bonus_unique_old', '7.41f'],
+  ]);
+});
