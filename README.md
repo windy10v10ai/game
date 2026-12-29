@@ -17,8 +17,8 @@ Links: [Website](https://windy10v10ai.com), [Feedback](https://windy10v10ai.com/
 [![last update](https://img.shields.io/steam/update-date/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=last%20update)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 
 [![Test](https://github.com/windy10v10ai/game/actions/workflows/test.yml/badge.svg)](https://github.com/windy10v10ai/game/actions/workflows/test.yml)
-[![TypeScript](https://img.shields.io/github/languages/top/windy10v10ai/game?logo=typescript&logoColor=white&color=3178c6)](https://github.com/windy10v10ai/game/tree/develop/src)
-[![Commits](https://img.shields.io/github/commit-activity/t/windy10v10ai/game)](https://github.com/windy10v10ai/game/commits)
+[![Built with Claude Code](https://img.shields.io/badge/built%20with-Claude%20Code-d97757?logo=claude&logoColor=white)](docs/ai-workflow.md)
+[![Merged PRs](https://img.shields.io/github/issues-search/windy10v10ai/game?query=is%3Apr%20is%3Amerged&label=merged%20PRs&color=8250df)](https://github.com/windy10v10ai/game/pulls?q=is%3Apr+is%3Amerged)
 [![Contributors](https://img.shields.io/github/contributors/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/graphs/contributors)
 [![Stars](https://img.shields.io/github/stars/windy10v10ai/game.svg)](https://github.com/windy10v10ai/game/stargazers)
 
