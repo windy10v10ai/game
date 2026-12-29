@@ -4,26 +4,40 @@ function GetLocalPlayerID() {
   return Game.GetLocalPlayerID();
 }
 
-function GetSelectedEntities() {
-  return Players.GetSelectedEntities(GetLocalPlayerID());
-}
+function GetTargetEntities() {
+  var entities = Players.GetSelectedEntities(GetLocalPlayerID()) || {};
+  var selected = [];
 
-// 对所有选中单位逐个派发同名按钮事件，payload 为 entindex。
-function DispatchForSelectedEntities(eventName) {
-  var entities = GetSelectedEntities();
-  var numEntities = Object.keys(entities).length;
-  var dispatched = false;
-
-  for (var i = 0; i < numEntities; i++) {
-    var entindex = entities[i];
-    if (entindex === -1) {
-      continue;
+  Object.keys(entities).forEach(function (key) {
+    var entindex = entities[key];
+    if (Number.isInteger(entindex) && entindex > 0) {
+      selected.push(entindex);
     }
-    dispatched = true;
-    $.DispatchEvent('FireCustomGameEvent_Str', eventName, String(entindex));
+  });
+
+  // Clicking an uncontrollable unit opens it in the portrait without changing selection.
+  var portrait = Players.GetLocalPlayerPortraitUnit();
+  if (Number.isInteger(portrait) && portrait > 0 && selected.indexOf(portrait) === -1) {
+    return [portrait];
   }
 
-  Game.EmitSound(dispatched ? 'UI.Button.Pressed' : 'General.Cancel');
+  return selected;
+}
+
+function ForEachSelectedEntity(action) {
+  var targets = GetTargetEntities();
+
+  targets.forEach(function (entindex) {
+    action(entindex);
+  });
+
+  Game.EmitSound(targets.length > 0 ? 'UI.Button.Pressed' : 'General.Cancel');
+}
+
+function DispatchForSelectedEntities(eventName) {
+  ForEachSelectedEntity(function (entindex) {
+    $.DispatchEvent('FireCustomGameEvent_Str', eventName, String(entindex));
+  });
 }
 
 function Init() {
@@ -40,6 +54,7 @@ var bHeroPickerVisible = false;
 function ToggleHeroPicker(bMainHero) {
   Game.EmitSound('UI.Button.Pressed');
   $('#SelectHeroContainer').SetHasClass('PickMainHero', bMainHero);
+  $.GetContextPanel().RemoveClass('DetailsVisible');
   SetHeroPickerVisible(!bHeroPickerVisible);
 }
 
@@ -88,8 +103,13 @@ function OnSetSpawnHeroID(event_data) {
 }
 GameEvents.Subscribe('set_spawn_hero_id', OnSetSpawnHeroID);
 
+GameEvents.Subscribe('display_custom_error', function (event) {
+  if (event.message && event.message.indexOf('#debug_panel_error_') === 0) {
+    GameUI.SendCustomHUDError(event.message.slice(1), 'General.CastFail_InvalidTarget');
+  }
+});
+
 function RemoveSelectedHeroes() {
-  // 是否为调试英雄、是否误删玩家主英雄，由服务端用 modifier 标记判断。
   DispatchForSelectedEntities('RemoveHeroButtonPressed');
 }
 
@@ -103,6 +123,10 @@ function InvulnerableOn() {
 
 function InvulnerableOff() {
   DispatchForSelectedEntities('InvulnOffHero');
+}
+
+function RefreshSelectedUnits() {
+  DispatchForSelectedEntities('RefreshHero');
 }
 
 function LevelUpSelectedHeroes() {
@@ -133,31 +157,14 @@ function BkbSelectedHeroes() {
   DispatchAddToSelectedEntitiesWithName('item', 'item_black_king_bar');
 }
 
-// 对所有选中单位添加物品/技能。kind: 'item' | 'ability'
 function DispatchAddToSelectedEntitiesWithName(kind, name) {
-  if (!name) {
-    Game.EmitSound('General.Cancel');
-    return;
-  }
-
-  var entities = GetSelectedEntities();
-  var numEntities = Object.keys(entities).length;
-  var dispatched = false;
-
-  for (var i = 0; i < numEntities; i++) {
-    var entindex = entities[i];
-    if (entindex === -1) {
-      continue;
-    }
-    dispatched = true;
+  ForEachSelectedEntity(function (entindex) {
     GameEvents.SendCustomGameEventToServer('debug_panel_add_to_unit', {
       entindex: entindex,
       kind: kind,
       name: name,
     });
-  }
-
-  Game.EmitSound(dispatched ? 'UI.Button.Pressed' : 'General.Cancel');
+  });
 }
 
 function AddItemToSelected() {
@@ -172,9 +179,14 @@ function LogModifiersOfSelected() {
   DispatchForSelectedEntities('LogModifiersButtonPressed');
 }
 
-function MoveHeroToCoord() {
-  var raw = $('#CoordInput').text;
-  $.DispatchEvent('FireCustomGameEvent_Str', 'MoveToCoordPressed', raw || '');
+function MoveSelectedUnitsToCoord() {
+  var raw = $('#CoordInput').text || '';
+  ForEachSelectedEntity(function (entindex) {
+    GameEvents.SendCustomGameEventToServer('MoveToCoordPressed', {
+      str: raw,
+      entindex: entindex,
+    });
+  });
 }
 
 function SpawnTreasureAtCoord() {
@@ -194,16 +206,28 @@ function MouseOutRune(strRuneID) {
   $.DispatchEvent('UIHideTextTooltip', runePanel);
 }
 
+function ToggleDetails() {
+  Game.EmitSound('UI.Button.Pressed');
+  SetHeroPickerVisible(false);
+  $.GetContextPanel().ToggleClass('DetailsVisible');
+}
+
 function SlideThumbActivate() {
-  var slideThumb = $.GetContextPanel();
-  Game.EmitSound(
-    slideThumb.BHasClass('Minimized') ? 'ui_settings_slide_out' : 'ui_settings_slide_in',
-  );
-  slideThumb.ToggleClass('Minimized');
+  var panel = $.GetContextPanel();
+  var wasMinimized = panel.BHasClass('Minimized');
+  Game.EmitSound(wasMinimized ? 'ui_settings_slide_out' : 'ui_settings_slide_in');
+  if (!wasMinimized) {
+    SetHeroPickerVisible(false);
+    panel.RemoveClass('DetailsVisible');
+  }
+  panel.ToggleClass('Minimized');
 }
 
 function SpawnToTeam(iTeamNumber) {
-  $.DispatchEvent('FireCustomGameEvent_Str', 'SpawnToTeamButtonPressed', String(iTeamNumber));
+  GameEvents.SendCustomGameEventToServer('SpawnToTeamButtonPressed', {
+    str: String(iTeamNumber),
+    with_ai: $('#SpawnWithAi').IsSelected() ? 1 : 0,
+  });
 }
 
 Init();

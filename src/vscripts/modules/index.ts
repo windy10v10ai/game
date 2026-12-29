@@ -29,6 +29,8 @@ import { VirtualGoldBank } from './bank/virtual-gold-bank';
 import { DailyTask } from './daily-task/daily-task';
 import { HeroDebugPanel } from './debug-panel/hero-debug-panel';
 import { Debug } from './debug/Debug';
+import { DEBUG_LAUNCH_CONFIG } from './debug/launch-config';
+import { PERF_CONFIG } from './debug/perf-config';
 import { Event } from './event/event';
 import { DragonWishFilter } from './filter/dragon-wish-filter';
 import { publishTreasuredShopRecipes } from './filter/treasured-shop';
@@ -63,6 +65,7 @@ export function ActivateModules() {
   CustomNetTables.SetTableValue('server_env', 'server_env', {
     is_local_host: ApiClient.IsLocalhost() ? 1 : 0,
     is_dedicated: IsDedicatedServer() ? 1 : 0,
+    is_script_test: PERF_CONFIG !== undefined || DEBUG_LAUNCH_CONFIG?.scriptTest === true ? 1 : 0,
   });
 
   // 初始化所有的GameRules模块

@@ -51,7 +51,7 @@ npm run perf -- --server tools --mode soak --soakMinutes 30 --soakTimescale 2 --
 npm run dota:check -- axe_ms --hero axe
 ```
 
-命令依次做：起 Dota Tools 自动载入地图 → 等日志出现 `S:Gamerules: entering state 'DOTA_GAMERULES_STATE_GAME_IN_PROGRESS'` → 发 `say -run checks.<名字>` → 收集 `[check]` 行 → 关掉 Dota。
+命令依次做：以 `--script-test` 启动 Dota Tools 并自动载入地图 → 等日志出现 `S:Gamerules: entering state 'DOTA_GAMERULES_STATE_GAME_IN_PROGRESS'` → 发 `say -run checks.<名字>` → 收集 `[check]` 行 → 关掉 Dota。技能抽选的开局显示规则见 `references/screenshots.md`「收起技能抽选面板」。
 
 | 退出码 | 含义 |
 |---|---|
@@ -159,6 +159,8 @@ $dota = "C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game\bin\win6
 `-condebug` 把输出写到 `<dota>/game/dota/console.log`，`-conclearlog` 每次启动清空该文件，避免跨会话累积。`-netconport` 打开远程控制台，供 `npm run dota:cmd` 发命令（`npm run launch` 已带上）。`+dota_launch_custom_game` 让地图自动加载，不需要点任何按钮。
 
 要以指定英雄测试时改用 `npm run launch -- --hero <英雄名>`（不带 `npc_dota_hero_` 前缀），开局直接为玩家选定该英雄；不带 `--hero` 启动会清掉上次的指定。没有中途换英雄的命令：替换英雄不预载资源，也不会重建各模块记录的英雄状态。
+
+普通 Tools 局默认 5v5、电脑随机选英雄；需要固定电脑阵容和默认 10v10 时用 `npm run perf`。左侧英雄测试面板每局收起，从侧边箭头展开。
 
 完成判据：`console.log` 出现且体积在涨。`-conclearlog` 要等引擎启动到一定阶段才清空，刚启动时文件里还是上一局的内容（含旧的 `GAME_IN_PROGRESS`），判断开局要核对行首时间戳晚于这次启动时间。
 

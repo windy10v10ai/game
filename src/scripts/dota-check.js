@@ -78,7 +78,8 @@ async function run(options) {
   if (isDotaRunning()) throw new Error('Dota 2 is already running, close it first');
 
   fs.rmSync(logFile, { force: true });
-  const launchArgs = options.hero ? ['--hero', options.hero] : [];
+  const launchArgs = ['--script-test'];
+  if (options.hero) launchArgs.push('--hero', options.hero);
   execFileSync(process.execPath, [path.join(__dirname, 'launch.js'), ...launchArgs], {
     stdio: 'inherit',
   });

@@ -58,7 +58,7 @@ declare global {
       [playerId: string]: { channels: number; backupChannels: number; country: string };
     };
     server_env: {
-      server_env: { is_local_host: number; is_dedicated: number };
+      server_env: { is_local_host: number; is_dedicated: number; is_script_test: 0 | 1 };
     };
     treasured_shop: {
       [itemId: string]: TreasuredShopComponent;
