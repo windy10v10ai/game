@@ -4,7 +4,7 @@
 
 [English](../README.md) | [简体中文](README_ZH.md) | [日本語](README_JA.md) | Русский
 
-Собирайте друзей и заходите в кастомку Dota 2 в формате 10 на 10 против ботов. Боты здесь собираются вместе пушить башни и возвращаются защищать базу, когда её атакуют. Сложность можно выбрать под себя, а при желании легко сыграть и в одиночку. Карта регулярно обновляется с 2020 года.
+Windy10v10AI — пользовательская игра для Dota 2, в которой команда игроков сражается против ботов в формате 10 на 10. Можно играть в одиночку и выбирать сложность. В этом репозитории находится исходный код самой игры: игровая логика, ИИ ботов, интерфейс, настройки баланса и локализация.
 
 [![Играть в Steam](https://img.shields.io/badge/%D0%98%D0%B3%D1%80%D0%B0%D1%82%D1%8C_%D0%B2_Steam-588a1b?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
 
@@ -12,7 +12,8 @@
 
 ## 📊 Состояние проекта
 
-[![добавили в Steam](https://img.shields.io/steam/subscriptions/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%B8%D0%BB%D0%B8%20%D0%B2%20Steam&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![добавили в Steam](https://img.shields.io/steam/downloads/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%B8%D0%BB%D0%B8%20%D0%B2%20Steam&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![релиз: 2020](https://img.shields.io/badge/%D1%80%D0%B5%D0%BB%D0%B8%D0%B7-2020-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
 [![обновлений: 660+](https://img.shields.io/badge/%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9-660%2B-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 [![обновлено](https://img.shields.io/steam/update-date/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=%D0%BE%D0%B1%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BE)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 

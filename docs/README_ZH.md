@@ -4,7 +4,7 @@
 
 [English](../README.md) | 简体中文 | [日本語](README_JA.md) | [Русский](README_RU.md)
 
-叫上朋友，来一局 10 对 10 打电脑的 Dota 2。这里的电脑会抱团推塔，家里被打了也知道回来守，难度可以自己选，一个人开局也能玩。从 2020 年一直更新到现在。
+Windy10v10AI 是一个 Dota 2 自定义游戏，玩家组队与电脑进行 10v10 对战，支持单人游玩和难度选择。本仓库是游戏本体的源码，包括游戏逻辑、电脑 AI、界面、数值配置和多语言文案。
 
 [![在 Steam 上游玩](https://img.shields.io/badge/%E5%9C%A8_Steam_%E4%B8%8A%E6%B8%B8%E7%8E%A9-588a1b?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
 
@@ -12,7 +12,8 @@
 
 ## 📊 项目状态
 
-[![Steam 添加人数](https://img.shields.io/steam/subscriptions/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=Steam%20%E6%B7%BB%E5%8A%A0%E4%BA%BA%E6%95%B0&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![Steam 累计添加人数](https://img.shields.io/steam/downloads/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=Steam%20%E7%B4%AF%E8%AE%A1%E6%B7%BB%E5%8A%A0%E4%BA%BA%E6%95%B0&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![首次发布: 2020 年](https://img.shields.io/badge/%E9%A6%96%E6%AC%A1%E5%8F%91%E5%B8%83-2020%20%E5%B9%B4-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
 [![游戏更新: 660+ 次](https://img.shields.io/badge/%E6%B8%B8%E6%88%8F%E6%9B%B4%E6%96%B0-660%2B%20%E6%AC%A1-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 [![最近更新](https://img.shields.io/steam/update-date/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=%E6%9C%80%E8%BF%91%E6%9B%B4%E6%96%B0)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 

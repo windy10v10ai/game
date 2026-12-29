@@ -4,7 +4,7 @@
 
 English | [简体中文](docs/README_ZH.md) | [日本語](docs/README_JA.md) | [Русский](docs/README_RU.md)
 
-Grab your friends for a 10v10 Dota 2 custom game against bots. The bots group up to push towers and fall back to defend when their base is under attack. Pick your own difficulty, or jump in solo. Actively updated since 2020.
+Windy10v10AI is a Dota 2 custom game where players team up against AI bots in 10v10 matches. It supports solo play and selectable difficulty. This repository contains the source of the game itself: gameplay logic, bot AI, UI, balance data and localization.
 
 [![Play on Steam](https://img.shields.io/badge/Play_on_Steam-588a1b?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
 
@@ -12,7 +12,8 @@ Links: [Website](https://windy10v10ai.com), [Feedback](https://windy10v10ai.com/
 
 ## 📊 Project Status
 
-[![added on Steam](https://img.shields.io/steam/subscriptions/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=added%20on%20Steam&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![added on Steam](https://img.shields.io/steam/downloads/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=added%20on%20Steam&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![first release: 2020](https://img.shields.io/badge/first%20release-2020-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
 [![game updates: 660+](https://img.shields.io/badge/game%20updates-660%2B-588a1b?style=for-the-badge&labelColor=1b2838)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 [![last update](https://img.shields.io/steam/update-date/2307479570?style=for-the-badge&labelColor=1b2838&color=588a1b&label=last%20update)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2307479570)
 
