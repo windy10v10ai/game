@@ -141,8 +141,8 @@
 		"ItemPurchasable"				"0"
 		"ItemSellable"					"0"
 		"ItemStackable"					"1"
-		"ItemStackableMax"				"6"
-		"ItemInitialCharges"			"1"
+		"ItemStackableMax"				"30"
+		"ItemInitialCharges"			"5"
 		"ItemPermanent"					"0"
 		"IsTempestDoubleClonable"		"0"
 		"SpeciallyBannedFromNeutralSlot"	"1"
@@ -150,7 +150,7 @@
 
 		"AbilityValues"
 		{
-			"hp_regen"					"37.6"
+			"hp_regen"					"10"
 			"replenish_amount"			"80000"
 		}
 	}

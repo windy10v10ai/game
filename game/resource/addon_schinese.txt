@@ -159,8 +159,6 @@
 		"loading_faq_illusions_summons_answer"			"幻象和大量召唤单位会明显增加卡顿，因此相关技能已削弱或移除。"
 		"loading_faq_launch_mode_question"			"从游廊启动能记录积分吗？"
 		"loading_faq_launch_mode_answer"				"可以。两种启动方式都能正常记录积分。偶尔连不上服务器时会进入离线模式，沿用之前的数据。"
-		"loading_faq_pause_question"				"暂停时间可以延长吗？"
-		"loading_faq_pause_answer"				"从游廊启动可以。用启动器启动时游戏跑在服务器主机上，暂停时间无法延长，需要长时间暂停请从游廊启动。"
 		"loading_faq_attributes_question"			"加的属性点什么时候生效？"
 		"loading_faq_attributes_answer"				"大多数属性会在英雄达到 2、4、6 级等时逐级生效，详情请查看属性面板说明。"
 		"loading_faq_hero_bounty_question"			"击杀英雄提示的金币，和实际到账一致吗？"
@@ -503,6 +501,10 @@
 		"member_points_amount_fmt"		"{n} 积分"
 		"member_points_save_fmt"		"省¥{n}"
 		"member_points_save_usd_fmt"	"省${n}"
+
+		// 痛苦魔方倒计时
+		"tormentor_timer_waiting"			"痛苦魔方将在 {s:time} 后刷新"
+		"tormentor_timer_alive"				"痛苦魔方已刷新"
 
 		// 每日任务
 		"profile_tab_dailytask"			"每日任务"

@@ -9,6 +9,7 @@ import LotteryRefreshButton, {
   MAX_PAID_REFRESH_COUNT,
   getPaidRefreshCost,
 } from './components/LotteryRefreshButton';
+import { abilityTooltipEvents } from '../../utils/hovered-ability';
 
 const EXPIRE_SECONDS = 12;
 const TICK_INTERVAL_MS = 100;
@@ -193,7 +194,7 @@ function PassiveTomeLottery() {
           <DOTAAbilityImage
             key={`passive-tome-lottery-${i}-${c.name}`}
             abilityname={c.name}
-            showtooltip={true}
+            {...abilityTooltipEvents(c.name)}
             onactivate={() => pickAbility(c)}
             className={c.level === 5 ? 'BrightHover rainbow-glow' : 'BrightHover'}
             style={{

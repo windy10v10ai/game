@@ -48,7 +48,6 @@ export function CheckInCell({ cell, concealed, onToday }: CheckInCellProps) {
           style={vis(kind === 'season' || kind === 'member')}
         />
       </Panel>
-      <Label className="checkin-cell-check" text="✓" style={vis(kind === 'prizeDone')} />
       <Label
         className="checkin-cell-today-label"
         text={$.Localize('#check_in_today')}

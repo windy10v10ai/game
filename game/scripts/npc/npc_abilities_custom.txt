@@ -61,10 +61,10 @@
 		"AbilityValues"
 		{
 			// 攻击
-			"bonus_damage"				"5 10 15 20 25 30 35 40 45 50"
+			"bonus_damage"				"7.5 15 22.5 30 37.5 45 52.5 60 67.5 75"
 			// 技能
-			"bonus_spell_amplify"		"2 4 6 8 10 12 14 16 18 20"
-			"bonus_cooldown"			"1 2 3 4 5 6 7 8 9 10"
+			"bonus_spell_amplify"		"3 6 9 12 15 18 21 24 27 30"
+			"bonus_cooldown"			"1.5 3 4.5 6 7.5 9 10.5 12 13.5 15"
 			// 防御
 			"bonus_move_speed"			"10 20 30 40 50 60 70 80 90 100"
 			"bonus_armor"				"2 4 6 8 10 12 14 16 18 20"
@@ -479,15 +479,14 @@
 		// Special
 		//-------------------------------------------------------------------------------------------------------------
 		// 电脑现在会在低等级时打肉山 削弱1级肉山buff和收益
-		// 2级之后，实际生效的数值是2倍
 		// 收益预期 https://docs.google.com/spreadsheets/d/1FiBGurpuD74qQgmX8maBof-tkHmbBhai6jm9HcL5ymY/edit#gid=116224814
 		"AbilityValues"
 		{
-				"bonus_damage"			"0 100 150 200 250 300 350 400"
-				"bonus_armor"			"0 10 20 30 40 50 60 70 80"
-				"bonus_magic_resistance"	"0 20 24 28 32 36 40 44 48"
-				"bonus_attack_speed"	"0 30 45 60 100 150 200 250 300"
-				"damage_reduction"		"0 -15 -20 -25 -30 -35 -40 -43 -45"	// no damage when -50
+				"bonus_damage"			"0 100 250 350 450 550 650 750 800"
+				"bonus_armor"			"0 10 30 50 70 90 110 130 150"
+				"bonus_magic_resistance"	"0 20 39.2 45.28 51.04 56.48 61.6 66.4 70.88"
+				"bonus_attack_speed"	"0 30 75 105 160 250 350 450 550"
+				"damage_reduction"		"0 -15 -35 -45 -55 -65 -75 -83 -88"	// no damage when -100
 		}
 		"Modifiers"
 		{
@@ -495,7 +494,6 @@
 			{
 				"Passive"			"1"
 				"IsHidden"			"1"
-				"Attributes" 		"MODIFIER_ATTRIBUTE_MULTIPLE"
 
 				"Properties"
 				{
@@ -2955,13 +2953,13 @@
 		{
 			"AbilityChannelTime"
 			{
-				"value"						"3.5 2.5 1.5"
+				"value"						"3.0 2.25 1.5"
 				"special_bonus_unique_tinker_rearm_lua"	"-0.5"
 			}
 			"AbilityManaCost"
 			{
-				"value"						"200 350 500"
-				"special_bonus_unique_tinker_rearm_lua"	"-200"
+				"value"						"200 250 300"
+				"special_bonus_unique_tinker_rearm_lua"	"-100"
 			}
 		}
 	}

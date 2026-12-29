@@ -335,4 +335,14 @@
 			"bonus_cdr"			"10 13 16 20"	// 10 11 12 14
 		}
 	}
+
+	// 痛苦魔方 刚强巨盾：等级按本局第几只递增
+	"miniboss_unyielding_shield"
+	{
+		"MaxLevel"						"5"
+		"AbilityValues"
+		{
+			"damage_absorb"			"4000 8000 12000 16000 20000"		// 4000
+		}
+	}
 }

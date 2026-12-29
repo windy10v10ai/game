@@ -58,7 +58,7 @@ declare global {
       [playerId: string]: { channels: number; backupChannels: number; country: string };
     };
     server_env: {
-      server_env: { is_local_host: number };
+      server_env: { is_local_host: number; is_dedicated: number };
     };
     treasured_shop: {
       [itemId: string]: TreasuredShopComponent;
@@ -131,7 +131,7 @@ declare global {
     awaken_random: {
       [steamAccountID: string]: { candidates?: string[] };
     };
-    // 玩家英雄出生时自带的技能名（值为 1），key = 英雄实体索引，不含之后抽选、觉醒加上的技能
+    // 英雄出生时自带的技能名（值为 1），key = 英雄实体索引，不含之后抽选、觉醒加上的技能
     hero_native_abilities: {
       [heroEntityIndex: string]: { [abilityName: string]: 1 };
     };
@@ -143,6 +143,10 @@ declare global {
     // 这里只推每秒会变的当前值；taskId 不用于展示，只用于对齐数值归属，防止改选任务瞬间数字串号
     daily_task_progress: {
       [playerId: string]: { taskId: string; value: number };
+    };
+    // 痛苦魔方倒计时，nextSpawnTime 为下次刷新的游戏时间，0 表示在场
+    tormentor_timer: {
+      status: { nextSpawnTime: number; duration: number };
     };
     // 游戏内签到板：读取状态、本次签到状态与签到板内容，key = playerId，只在玩家打开签到界面后才有
     check_in_board: {

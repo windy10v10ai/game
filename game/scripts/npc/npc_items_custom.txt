@@ -939,7 +939,7 @@
 
 		"AbilityValues"
 		{
-			"bonus_damage"			"400"
+			"bonus_damage"			"350"
 			"bonus_spell_amp"		"50"
 			"bonus_damage_percent"	"100"
 		}
@@ -2329,7 +2329,7 @@
 		{
 			"bonus_strength"		"60"
 			"bonus_damage"			"100"
-			"duration"				"12 11 10 9"
+			"duration"				"11 10 9 8"
 			"max_level"				"4"
 			"model_scale"			"50"     // Percentage over model scale
 			"spell_reduce"			"100"
@@ -2448,10 +2448,10 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"bonus_damage"			"260"
+			"bonus_damage"			"240"
 			"corruption_armor"
 			{
-				"value"		"-25"
+				"value"		"-20"
 				"apply_effectiveness"	"1"
 			}
 			"corruption_duration"	"7.0"
@@ -2513,9 +2513,9 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"bonus_strength"		"36"
-			"bonus_agility"			"36"
-			"bonus_intellect"		"36"
+			"bonus_strength"		"30"
+			"bonus_agility"			"30"
+			"bonus_intellect"		"30"
 			"status_resistance"		"25"
 			"bonus_attack_speed"	"33"
 			"movement_speed_percent_bonus"				"12"
@@ -2577,16 +2577,16 @@
 		"AbilityValues"
 		{
 			// 由原生 modifier_item_trident 提供，它不属于散华/夜叉/慧光家族，多件之间正常叠加
-			"bonus_strength"				"160"
-			"bonus_agility"					"160"
-			"bonus_intellect"				"160"
+			"bonus_strength"				"130"
+			"bonus_agility"					"130"
+			"bonus_intellect"				"130"
 			"bonus_attack_speed"			"100"
 			"movement_speed_percent_bonus"	"40"
 			"status_resistance"				"46"
 			"hp_regen_amp"					"80"
 			"mana_regen_multiplier"			"100"
 			"spell_amp"						"50"
-			"magic_damage_attack"			"100"
+			"magic_damage_attack"			"50"
 
 			// KV 属性表写不了蓝耗降低，由中立强化「神秘」的原生 modifier 读取
 			"manacost_reduction"			"40"
@@ -5514,7 +5514,7 @@
 		"AbilityTextureName"			"item_kaya_and_sange_1"
 		"AbilityValues"
 		{
-				"bonus_strength"		"60"
+				"bonus_strength"		"40"
 				"bonus_intellect"			"60"
 				"slow_resistance"			"50"	// 25
 				"mana_regen_multiplier"		"50"	// 25
@@ -5551,7 +5551,7 @@
 		"AbilityValues"
 		{
 				"bonus_strength"		"60"	// 16
-				"bonus_agility"			"60"	// 16
+				"bonus_agility"			"40"	// 16
 				"status_resistance"		"30"	// 15
 				"bonus_attack_speed"	"40"	// 20
 				"movement_speed_percent_bonus"	"25"	// 10
@@ -5587,7 +5587,7 @@
 		"AbilityValues"
 		{
 				"bonus_agility"			"60"
-				"bonus_intellect"		"60"
+				"bonus_intellect"		"40"
 				"bonus_attack_speed"	"40" // 20
 				"mana_regen_multiplier"	"50"	// 25
 				"movement_speed_percent_bonus"	"25"	// 10
@@ -5893,7 +5893,7 @@
 
 			// Desolator 参数（从 item_infernal_desolator 继承）
 			"bonus_damage"				"300"	// 攻击力
-			"corruption_armor"			"-45"	// 护甲降低
+			"corruption_armor"			"-40"	// 护甲降低
 			"corruption_duration"		"7.0"	// 护甲降低持续时间
 			"bonus_damage_per_kill"		"10"	// 每次击杀增加的攻击力
 			"bonus_damage_per_assist"	"2"		// 每次助攻增加的攻击力
@@ -6185,10 +6185,10 @@
 		"AbilityValues"
 		{
 			// 被动属性（已迁移到 item_apply_modifiers 的 DataDriven，仅用于 tooltip 显示）
-			"bonus_damage"				"600"	// tooltip only - 攻击力
+			"bonus_damage"				"500"	// tooltip only - 攻击力
 			"bonus_spell_amp"			"50"	// tooltip only - 法术增强
 			"bonus_damage_percent"		"100"	// tooltip only - 基础伤害加成
-			"bonus_agility"				"100"	// tooltip only - 敏捷
+			"bonus_agility"				"80"	// tooltip only - 敏捷
 			"bonus_evasion"				"35"	// tooltip only - 闪避
 
 			// 暴击参数（Lua 逻辑需要 - 动态暴击计算）
@@ -6609,7 +6609,7 @@
 
 		"AbilityCooldown"			"0"
 		"AbilityCharges"			"2"
-		"AbilityChargeRestoreTime"	"90"
+		"AbilityChargeRestoreTime"	"120"
 		"ItemInitialCharges"		"1"
 		"ItemRequiresCharges"		"1"
 		"ItemDisplayCharges"		"1"
@@ -6623,7 +6623,7 @@
 		"AbilityValues"
 		{
 			// 被动属性
-			"bonus_strength"			"200"	// 力量（光暗臂章切换部分折算）
+			"bonus_strength"			"150"	// 力量（光暗臂章切换部分折算）
 			"bonus_attack_speed"		"240"	// 攻击速度（取材料常驻较大值）
 			"bonus_damage"				"400"	// 攻击力（神雷锤/光暗臂章）
 			"bonus_armor"				"60"	// 护甲（光暗臂章）
@@ -6636,8 +6636,9 @@
 			"group_range"		"1800"
 			"group_xp"			"0.5"
 			"group_gold"		"120"
+			// Half of all lives, like the Thanos snap: balance the glove elsewhere, not here
 			"hero_kill_chance"	"50"
-			"chain_chance"		"35"
+			"chain_chance"		"30"
 			"chain_damage"		"500"
 			"chain_strikes"		"12"
 			"chain_radius"		"900"
@@ -6755,7 +6756,7 @@
 		"AbilityValues"
 		{
 			// 被动属性（已迁移到 item_apply_modifiers 的 DataDriven，仅用于 tooltip 显示）
-			"bonus_all_stats"			"80"	// tooltip only - 全属性
+			"bonus_all_stats"			"70"	// tooltip only - 全属性
 			"bonus_health"				"1500"	// tooltip only - 生命值
 			"bonus_mana"				"1500"	// tooltip only - 魔法值
 			"bonus_health_regen"		"20.0"	// tooltip only - 生命恢复
@@ -6764,9 +6765,9 @@
 			// Lua 逻辑需要的参数
 			"manacost_reduction"		"45"	// 新增:减魔耗百分比
 			"cast_speed_pct"			"50"	// 新增:施法速度加成百分比
-			"bonus_cooldown"			"45"
-			"bonus_cooldown_stack"		"17"	// activates to correctly interact
-			"cast_range_bonus"			"350"
+			"bonus_cooldown"			"40"
+			"bonus_cooldown_stack"		"9"	// activates to correctly interact
+			"cast_range_bonus"			"300"
 		}
 	}
 
@@ -6811,11 +6812,11 @@
 			"spell_reduce"					"100"
 
 			// 被动属性
-			"passive_bonus_strength"			"80"
-			"passive_bonus_health"				"1400"
+			"passive_bonus_strength"			"60"
+			"passive_bonus_health"				"1000"
 			"passive_bonus_armor"				"40"
 			"passive_bonus_spell_resist"		"40"
-			"passive_bonus_health_regen"		"40"
+			"passive_bonus_health_regen"		"30"
 			"passive_bonus_attack_speed"		"40"
 			"passive_bonus_damage"				"100"
 
@@ -7214,7 +7215,7 @@
 			"convert_pct"				"30"	// 物理转纯粹伤害百分比
 
 			// 被动属性
-			"bonus_damage_passive"		"460"	// 攻击力
+			"bonus_damage_passive"		"400"	// 攻击力
 			"bonus_all_stats"			"80"	// 全属性
 
 			// 狂战斧属性（modifier_item_battlefury）
@@ -7228,7 +7229,7 @@
 			"cleave_distance"				"1000"	// 溅射距离
 
 			// Desolator 参数（从 item_infernal_desolator 继承）
-			"corruption_armor"			"-45"	// 护甲降低
+			"corruption_armor"			"-40"	// 护甲降低
 			"corruption_duration"		"7.0"	// 护甲降低持续时间
 			"bonus_damage_per_kill"		"0"		// 每次击杀增加的攻击力
 			"bonus_damage_per_assist"	"0"		// 每次助攻增加的攻击力

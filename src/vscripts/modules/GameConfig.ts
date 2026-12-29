@@ -3,7 +3,7 @@ import { IS_DEBUG_RUN } from './debug/perf-config';
 import { IsLauncherRoom } from './launcher-room';
 
 export class GameConfig {
-  public static readonly GAME_VERSION = 'v6.06';
+  public static readonly GAME_VERSION = 'v6.07';
   public static readonly MEMBER_BUYBACK_CD = 120;
   public static readonly PRE_GAME_TIME = 60;
   // 英雄击杀经验系数
@@ -16,9 +16,19 @@ export class GameConfig {
   constructor() {
     SendToServerConsole('dota_max_physical_items_purchase_limit 9999'); // 用来解决物品数量限制问题
     SendToServerConsole('dota_pause_cooldown_time 0'); // 暂停冷却时间
+    if (IsDedicatedServer()) {
+      GameRules.GetGameModeEntity().SetPauseEnabled(false);
+      CustomGameEventManager.RegisterListener('toggle_custom_pause', () => {
+        const next = !GameRules.IsGamePaused();
+        print(`[CustomPause] PauseGame(${next})`);
+        PauseGame(next);
+      });
+    }
     // 设置bot模式
     Convars.SetBool('dota_bot_mode', true);
     Convars.SetBool('dota_bot_disable', false);
+    // 启动器开局时服务器和客户端抢同一台电脑的资源，短暂卡顿会超出引擎的消息处理时限，玩家被踢（溢出错误）
+    SendToServerConsole('net_limit_sv_message_process_time_ms_drop_burst 5000');
 
     GameRules.SetCustomGameTeamMaxPlayers(DotaTeam.GOODGUYS, 10); // 设置天辉队伍人数上限
     GameRules.SetCustomGameTeamMaxPlayers(DotaTeam.BADGUYS, 10); // 设置夜魇队伍人数上限
@@ -54,6 +64,8 @@ export class GameConfig {
     game.SetFreeCourierModeEnabled(true); // 是否启用免费信使模式
     game.SetSelectionGoldPenaltyEnabled(true); // 是否启用选择英雄时的金钱惩罚（超时每秒扣钱）
     game.SetLoseGoldOnDeath(false); // 是否在英雄死亡时扣除金钱
+    // 引擎给高等级英雄算的复活时间可能极大，固定默认值覆盖没有触发 entity_killed 的死亡
+    game.SetFixedRespawnTime(60);
     game.SetCustomBuybackCostEnabled(true); // 是否启用自定义买活价格
     game.SetCustomGlyphCooldown(180); // 防御符文冷却时间
 

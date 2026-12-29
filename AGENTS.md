@@ -59,6 +59,7 @@ Claude Code 直接读 `.claude/skills`；Codex 与 DSH 读仓库下的 `.agents/
 | bot 战斗物品使用规则 | `bot-item-usage` |
 | 电脑 AI 决策与移动异常 | `bot-ai-tuning` |
 | 电脑英雄技能加点（Bot.Build） | `update-bot-hero-build` |
+| 按线上数据加强、削弱英雄、物品、抽奖奖励与电脑 | `balance-tuning` |
 | Dota 2 官方发版后的本图同步总流程（英雄改动等） | `dota-patch-sync` |
 | 官方更新了地形，同步本图地图（vmap、编译三张图、不朽庭院特效） | `dota-map-update` |
 

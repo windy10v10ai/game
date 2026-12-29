@@ -1,4 +1,5 @@
 import { PrimaryButton } from '../../../../shared/components';
+import { abilityTooltipEvents } from '../../../../../utils/hovered-ability';
 
 interface AwakenUnlockConfirmDialogProps {
   heroName: string;
@@ -36,7 +37,7 @@ export function AwakenUnlockConfirmDialog({
         <DOTAAbilityImage
           className="awaken-confirm-ability-icon"
           abilityname={abilityName}
-          showtooltip={true}
+          {...abilityTooltipEvents(abilityName)}
         />
         <Label className="awaken-confirm-hero-name" text={$.Localize('#' + heroName)} />
         <Label className="awaken-confirm-desc" html={true} text={$.Localize(descKey)} />

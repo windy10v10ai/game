@@ -85,6 +85,7 @@ jest.mock('../../../api/player-member-point', () => ({
 }));
 
 import { ItemLottery } from './item-lottery';
+import { ItemLotteryPool } from './item-lottery-helper';
 
 describe('ItemLottery', () => {
   let lottery: ItemLottery;
@@ -134,6 +135,54 @@ describe('ItemLottery', () => {
     it('opener 为 undefined 直接 noop', () => {
       lottery.onTriggered(undefined);
       expect(netTable['lottery_item']).toBeUndefined();
+    });
+
+    describe('珍藏规则', () => {
+      const names = () =>
+        (activeRound().candidates as { name: string }[]).map((candidate) => candidate.name);
+      const isTreasure = (name: string) => name.endsWith('_copy') || name.endsWith('_bundle');
+      const treasures = () => names().filter(isTreasure);
+      const pickName = (match: (name: string) => boolean) => {
+        const round = activeRound();
+        const candidate = round.candidates.find((c: { name: string }) => match(c.name));
+        expect(candidate).toBeDefined();
+        lottery.pickItem(3 as PlayerID, { ...candidate, roundId: round.roundId });
+        expect(activeRoundId()).not.toBe(round.roundId);
+      };
+      // 落在 T1 和 T2，档内取最后一件
+      const useLowTiers = () => {
+        global.RandomInt = jest.fn((min: number, max: number) => max);
+      };
+
+      it('首次选择全是珍藏，刷新后仍是', () => {
+        useLowTiers();
+        mockGetMemberLevel.mockReturnValue(2);
+        lottery.onTriggered(humanOpener);
+        expect(treasures()).toHaveLength(4);
+        const firstRoundId = activeRoundId();
+        lottery.refreshItem(3 as PlayerID, firstRoundId);
+        expect(activeRoundId()).not.toBe(firstRoundId);
+        expect(treasures()).toHaveLength(4);
+      });
+
+      it('选过 1 次后可以出非珍藏，用 INITIAL 池也一样', () => {
+        useLowTiers();
+        lottery.onTriggered(humanOpener);
+        pick();
+        lottery.onTriggered(humanOpener, ItemLotteryPool.INITIAL);
+        expect(treasures().length).toBeLessThan(4);
+      });
+
+      it('排队的轮次也算上排队期间选的，选满 2 件后不再出珍藏', () => {
+        lottery.onTriggered(humanOpener);
+        lottery.onTriggered(humanOpener);
+        lottery.onTriggered(humanOpener);
+        global.RandomInt = jest.fn((min: number, max: number) => (min === 0 ? 0 : max));
+        pick();
+        pickName(isTreasure);
+        expect(names()).toHaveLength(4);
+        expect(treasures()).toHaveLength(0);
+      });
     });
 
     it('候选无重复', () => {

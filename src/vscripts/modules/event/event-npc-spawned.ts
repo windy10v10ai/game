@@ -62,8 +62,9 @@ export class EventNpcSpawned {
     { creep: CDOTA_BaseNPC; travelTime: number; spawnPos: Vector }
   >();
 
-  private roshanLevelBase = 1;
+  private roshanLevelBase = 2;
   private isFirstRoshan = true;
+  private tormentorSpawnCount = 0;
   private heroSpawnRetryCount = 0;
   private readonly MAX_SPAWN_RETRY = 100;
   // abiliti name list of roshan
@@ -214,9 +215,8 @@ export class EventNpcSpawned {
 
   // 英雄出生
   private OnRealHeroSpawned(hero: CDOTA_BaseNPC_Hero): void {
-    if (PlayerHelper.IsHumanPlayer(hero)) {
-      publishNativeAbilities(hero);
-    }
+    // Bot allies can be inspected too, so record every hero
+    publishNativeAbilities(hero);
     this.SetHeroSpawnPoint(hero);
     // 近战buff，仅对玩家生效
     if (
@@ -298,23 +298,37 @@ export class EventNpcSpawned {
         this.isFirstRoshan = false;
         return;
       }
-      for (const abilityName of this.roshanLevelupBaseAbilities) {
-        const ability = creep.FindAbilityByName(abilityName);
-        if (ability) {
-          ability.SetLevel(this.roshanLevelBase);
+      const baseLevel = this.roshanLevelBase;
+      const extraLevel = this.getExtraRoshanLevel();
+      // 引擎在 npc_spawned 之后才给技能升初始等级，当场设置会被多升一级
+      Timers.CreateTimer(0.1, () => {
+        if (creep.IsNull() || !creep.IsAlive()) {
+          return;
         }
-      }
-      for (const abilityName of this.roshanLevelupExtraAbilities) {
-        const ability = creep.FindAbilityByName(abilityName);
-        const level = this.getExtraRoshanLevel();
-        if (ability) {
-          ability.SetLevel(level);
+        for (const abilityName of this.roshanLevelupBaseAbilities) {
+          creep.FindAbilityByName(abilityName)?.SetLevel(baseLevel);
         }
-      }
+        for (const abilityName of this.roshanLevelupExtraAbilities) {
+          creep.FindAbilityByName(abilityName)?.SetLevel(extraLevel);
+        }
+      });
 
-      if (this.roshanLevelBase < 5 - 1) {
+      if (this.roshanLevelBase < 5) {
         this.roshanLevelBase++;
       }
+      return;
+    }
+
+    if (creepName === 'npc_dota_miniboss') {
+      const spawnCount = ++this.tormentorSpawnCount;
+      // 引擎在 npc_spawned 之后才给技能升初始等级，当场设置会被多升一级
+      Timers.CreateTimer(0.1, () => {
+        if (creep.IsNull()) {
+          return;
+        }
+        const shield = creep.FindAbilityByName('miniboss_unyielding_shield');
+        shield?.SetLevel(Math.min(spawnCount, shield.GetMaxLevel()));
+      });
       return;
     }
 
