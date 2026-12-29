@@ -288,11 +288,14 @@
 		"MaxLevel"						"5"
 		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"		// SPELL_IMMUNITY_ENEMIES_NO 无视魔免
 		"AbilityCastRange"				"500 550 600 650 700" // 与镖同步
-		"AbilityCooldown"				"30"
 		"AbilityManaCost"				"60 90 120 150 180"
 
 		"AbilityValues"
 		{
+				"AbilityCooldown"
+				{
+					"value"		"30"	// 50 42 34 26
+				}
 				"radius"
 				{
 					"value"		"325 400 475 550 625"
@@ -1359,10 +1362,13 @@
 	"dragon_knight_breathe_fire"
 	{
 		"MaxLevel"						"5"
-		"AbilityCooldown"				"14 13 12 11 10"
 		"AbilityManaCost"				"90 95 100 105 110"
 		"AbilityValues"
 		{
+			"AbilityCooldown"
+			{
+				"value"			"14 13 12 11 10"
+			}
 			"damage"
 			{
 				"value"			"80 160 240 320 400"
@@ -6229,6 +6235,7 @@
 			"damage"
 			{
 				"value"			"150 300 450 600 750"	// 75 150 225 300 x2
+				"special_bonus_unique_mirana_7"	"+300"	// +150 x2
 			}
 			"starfall_radius"
 			{
@@ -8957,7 +8964,8 @@
 		{
 			"damage"
 			{
-				"value"													"250 400 550 700 850"	// 100 175 250 325x2.5
+				"value"													"200 350 500 650 800"	// 100 175 250 325 x2
+				"special_bonus_unique_death_prophet_crypt_swarm_damage"	"+220"	// +110 x2
 			}
 			"AbilityCooldown"
 			{
@@ -8997,16 +9005,14 @@
 			"damage"
 			{
 				"value"				"50 100 150 200 250"	// 25 50 75 100 x2
-				"special_bonus_unique_death_prophet_3"	"+60"	// +30x2
 			}
-			"damage_pct"				"1 2 3 4 5"	// 0
+			"max_health_damage_pct"
+			{
+				"value"				"1 2 3 4 5"	// 原版不存在，手动修改 保留官方旧版的最大生命百分比伤害，勿删
+			}
 			"AbilityChargeRestoreTime"
 			{
-				"value"					"32"// 40
-			}
-			"shard_fear_duration"
-			{
-				"special_bonus_shard"		"1.5"	// 1.0
+				"value"					"32"	// 35
 			}
 		}
 	}
@@ -9719,6 +9725,7 @@
 			"damage_per_second"
 			{
 				"value"				"60 72 84 96 108 120 132 144 156 168"	// 30 36 42 48 54 60 66 72 78 84 x2
+				"special_bonus_unique_invoker_ice_wall_dps"	"+80"	// +40 x2
 			}
 		}
 	}
@@ -11793,16 +11800,27 @@
 	// 部署炮台
 	"tinker_deploy_turrets"
 	{
+		"MaxLevel"						"5"
 		"AbilityCastRange"				"900"	// 600
+		"AbilityManaCost"				"100 120 140 160 180"	// 100 120 140 160 延伸
 		"AbilityValues"
 		{
+			"AbilityCooldown"
+			{
+				"value"			"24 22 20 18 16"
+			}
+			"drop_damage"
+			{
+				"value"			"40 80 120 160 200"	// 40 80 120 160 延伸
+			}
 			"missile_damage"
 			{
-				"value"			"60 120 180 240"	// 20 40 60 80 x3
+				"value"			"40 80 120 160 200"	// 20 40 60 80 x2
+				"special_bonus_unique_tinker_deploy_turrets_missile_damage"	"+90"	// +45 x2
 			}
 			"turret_hp"
 			{
-				"value"			"80 160 240 320"	// 40 80 120 160 x2
+				"value"			"80 160 240 320 400"	// 40 80 120 160 x2
 			}
 
 			"missile_target_range"
@@ -12628,11 +12646,6 @@
 		"AbilityValues"
 		{
 			"spell_amp_per_stack"		"2.0"	// 1.0 x2
-			"max_stacks_tooltip"
-			{
-				"value"					"10"	// 5 x2
-				"hero_levelup"			"+2"	// 1 x2
-			}
 		}
 	}
 	//=================================================================================================================
@@ -12660,10 +12673,12 @@
 			"damage_min"
 			{
 				"value"		"100 150 200 250 300"	// 50 75 100 125 x2
+				"special_bonus_unique_ringmaster_whip_damage"	"+150"	// +75 x2
 			}
 			"damage_max"
 			{
 				"value"		"400 600 800 1000 1200" // Real max damage is 4x damage min. Adjusting this only affects tooltips.
+				"special_bonus_unique_ringmaster_whip_damage"	"+600"	// +300 x2
 			}
 			"fear_duration_min"				"0.2 0.4 0.6 0.8 1.0"	// 0.1 0.2 0.3 0.4 x2
 			"fear_duration_max"				"1.2 1.6 2.0 2.4 2.8"	// 0.6 0.8 1.0 1.2 x2

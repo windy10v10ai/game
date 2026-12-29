@@ -468,6 +468,7 @@
 				"28"		"special_bonus_unique_tinker_deploy_turrets_knockback"
 				"29"		"special_bonus_unique_tinker_deploy_turrets_missile_damage"
 				"30"		"special_bonus_unique_tinker_rearm_lua"
+				"31"		"tinker_deploy_turrets"
 			}
 			"HeroType"		"DOTA_BOT_GANKER | DOTA_BOT_HARD_CARRY"
 			"LaningInfo"
