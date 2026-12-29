@@ -2,7 +2,7 @@
 
 ## 模式 1「DataDriven 主体」
 
-数值与触发在同一个 KV 块内。范例 `item_wasp_despotic`（零脚本：`Random` / `ApplyModifier` / `RemoveModifier` / `FireSound` 串出概率暴击 + 主动增益）：
+数值与触发在同一个 KV 块内。概率触发串 `Random` / `ApplyModifier` / `RemoveModifier` / `FireSound` 事件块；暴击不这样写，直接挂原版 modifier（`.claude/references/vanilla-modifiers.md`）：
 
 ```kv
 "item_my_new_item"
