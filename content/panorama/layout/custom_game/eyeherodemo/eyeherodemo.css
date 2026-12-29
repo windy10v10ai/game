@@ -377,8 +377,17 @@
   margin-right: 2px;
 }
 
+.MiddleButton {
+  margin-left: 2px;
+  margin-right: 2px;
+}
+
 .RightButton {
   margin-left: 2px;
+}
+
+.DamageInput {
+  width: fill-parent-flow(1);
 }
 
 #SpawnToTeamButton {
@@ -663,23 +672,42 @@ ToggleButton.SpawnWithAi:hover Label {
   color: #fff;
 }
 
-#DebugDetailsPanel {
+.DrawerPanel {
   visibility: collapse;
   vertical-align: top;
+}
+
+.ExtraVisible #HeroExtraPanel {
+  visibility: visible;
+}
+
+.StatsVisible #HeroStatsPanel {
+  visibility: visible;
+  margin-left: 4px;
+}
+
+.HUDFlipped .StatsVisible #HeroStatsPanel {
+  margin-left: 0px;
+  margin-right: 4px;
 }
 
 .DetailsVisible #DebugDetailsPanel {
   visibility: visible;
 }
 
-.Minimized #DebugDetailsPanel {
+.Minimized .DrawerPanel {
   visibility: collapse;
 }
 
-.DetailsVisible #DebugDetailsButton {
+.ExtraVisible #HeroExtraButton,
+.StatsVisible #HeroStatsButton,
+.DetailsVisible #DebugDetailsButton,
+.StatsFrozen #HeroStatsFreezeButton {
   background-color: #42705b;
 }
 
+#HeroExtraButton .DetailsArrow,
+#HeroStatsButton .DetailsArrow,
 #DebugDetailsButton .DetailsArrow {
   width: 10px;
   height: 10px;
@@ -692,6 +720,83 @@ ToggleButton.SpawnWithAi:hover Label {
   transform: rotateZ(180deg);
 }
 
+.HUDFlipped #HeroExtraButton .DetailsArrow,
+.HUDFlipped #HeroStatsButton .DetailsArrow,
 .HUDFlipped #DebugDetailsButton .DetailsArrow {
   transform: rotateZ(0deg);
+}
+
+.StatsPanel {
+  width: 296px;
+}
+
+.StatsRow {
+  flow-children: right;
+  width: 100%;
+  margin: 2px 0px;
+}
+
+.StatsColumnRow {
+  flow-children: down;
+  width: 100%;
+  margin: 2px 0px;
+}
+
+.StatsKey {
+  width: fill-parent-flow(1);
+  font-size: 12px;
+  color: #b9d7e8;
+  vertical-align: middle;
+  text-overflow: shrink;
+}
+
+.StatsValue {
+  width: fit-children;
+  horizontal-align: right;
+  text-align: right;
+  font-size: 12px;
+  color: #eefaff;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+.StatsValueWrap {
+  width: 100%;
+  font-size: 12px;
+  color: #eefaff;
+  margin-top: 2px;
+}
+
+.StatsModifiersList {
+  flow-children: down;
+  width: 100%;
+}
+
+.StatsModifierRow {
+  flow-children: right;
+  width: 100%;
+  margin: 1px 0px;
+}
+
+.StatsModifierName {
+  width: fill-parent-flow(1);
+  font-size: 11px;
+  color: #d6ecf8;
+  text-overflow: shrink;
+  vertical-align: middle;
+}
+
+.StatsModifierMeta {
+  width: fit-children;
+  horizontal-align: right;
+  text-align: right;
+  font-size: 11px;
+  color: #9ed4ee;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.StatsEmptyLabel {
+  font-size: 12px;
+  color: #8fb1c4;
 }

@@ -117,6 +117,8 @@ export class ModifierEventHub {
     acceptDamage,
   );
 
+  private static readonly globalDamageTaps = new Map<object, Handler<ModifierInstanceEvent>>();
+
   private static readonly attackLandedByAttacker = new EventChannel<ModifierAttackEvent>(
     attackLandedListener,
     (event) => event.attacker,
@@ -163,9 +165,37 @@ export class ModifierEventHub {
     this.damageByVictim.UnregisterByIndex(victim, owner);
   }
 
+  /** Registers a match-wide damage tap sharing the damage listener; only used by debug tools. */
+  static RegisterGlobalDamageTap(owner: object, handler: Handler<ModifierInstanceEvent>): void {
+    const wasEmpty = this.globalDamageTaps.size === 0;
+    this.globalDamageTaps.set(owner, handler);
+    if (wasEmpty) {
+      damageListener.Acquire();
+    } else {
+      damageListener.Ensure();
+    }
+  }
+
+  static UnregisterGlobalDamageTap(owner: object): void {
+    const wasEmpty = this.globalDamageTaps.size === 0;
+    this.globalDamageTaps.delete(owner);
+    if (!wasEmpty && this.globalDamageTaps.size === 0) {
+      damageListener.Release();
+    }
+  }
+
   static DispatchDamage(event: ModifierInstanceEvent): void {
     this.damageByAttacker.Dispatch(event);
     this.damageByVictim.Dispatch(event);
+    if (this.globalDamageTaps.size > 0 && acceptDamage(event)) {
+      const owners = Array.from(this.globalDamageTaps.keys());
+      for (const owner of owners) {
+        const handler = this.globalDamageTaps.get(owner);
+        if (handler !== undefined) {
+          handler(event);
+        }
+      }
+    }
   }
 
   /** 登记攻击者普攻命中时的处理 */

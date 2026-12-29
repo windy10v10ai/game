@@ -60,6 +60,20 @@ export class PassiveTomeLottery {
     return (this.ownedAbilities.get(playerId) ?? []).length > 0;
   }
 
+  /** Clears passive tome usage, owned records, queues, and UI state for a player. */
+  resetForPlayer(playerId: PlayerID): void {
+    this.usageCount.delete(playerId);
+    this.ownedAbilities.delete(playerId);
+    this.queuedCount.delete(playerId);
+    this.pendingForgetItem.delete(playerId);
+    this.publish(playerId, {
+      candidates: [],
+      isRefreshed: false,
+      paidRefreshCount: 0,
+      forgetting: false,
+    });
+  }
+
   onTriggered(hero: CDOTA_BaseNPC_Hero): void {
     const playerId = hero.GetPlayerOwnerID();
     if (playerId < 0) return;

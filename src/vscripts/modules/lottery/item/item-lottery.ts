@@ -79,6 +79,17 @@ export class ItemLottery {
     return Object.values(active?.candidates ?? {}).length > 0;
   }
 
+  /** Clears queued rounds, pick history, and open item lottery UI for a player. */
+  resetForPlayer(playerId: PlayerID): void {
+    this.queuedRounds.delete(playerId);
+    this.pickedNames.delete(playerId);
+    this.publish(playerId, {
+      candidates: [],
+      poolType: ItemLotteryPool.DEFAULT,
+      isAttributeTome: 0,
+    });
+  }
+
   /** 窗口空出来后显示排队中的下一轮，没有排队则返回 false */
   showQueued(playerId: PlayerID): boolean {
     const queue = this.queuedRounds.get(playerId);

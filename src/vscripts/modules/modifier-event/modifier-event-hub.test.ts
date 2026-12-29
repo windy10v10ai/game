@@ -95,6 +95,23 @@ describe('ModifierEventHub damage by victim', () => {
     hub.UnregisterDamageByVictim(centaur, victimOwner);
     expect(removedListeners).toBe(1);
   });
+
+  it('dispatches global damage taps, skips small damage, and shares the damage listener', () => {
+    const tapOwner = {};
+    const received: ModifierInstanceEvent[] = [];
+    hub.RegisterGlobalDamageTap(tapOwner, (event) => received.push(event));
+    expect(spawnedListeners).toBe(1);
+
+    hub.DispatchDamage(damageEvent(enemy, centaur, 19));
+    hub.DispatchDamage(damageEvent(enemy, centaur, 40));
+    expect(received).toHaveLength(1);
+
+    hub.UnregisterGlobalDamageTap(tapOwner);
+    expect(removedListeners).toBe(1);
+
+    hub.DispatchDamage(damageEvent(enemy, centaur, 40));
+    expect(received).toHaveLength(1);
+  });
 });
 
 describe('ModifierEventHub attack landed', () => {
