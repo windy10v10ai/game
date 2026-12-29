@@ -19,7 +19,7 @@ npm run perf -- --server tools --scenes <场景> --conditions <条件,...> --swa
 - 物品开销用 `--swapItems <物品>` 的 `swap_<物品>` 减 `swap_empty`（空格对照），`swap_empty` 的逐轮波动就是这一轮的噪声
 - 要分清开销算在出手方还是挨打方时加 `--benchSide attacker`（只换给不被选为目标的 18 人）或 `--benchSide victim`（只换给两队 1 号，各挨对面 10 人打），对 `--swapItems` 与 `--itemModifiers` 都生效。伤害基准里只有这 2 个挨打方，单件比较要按件数折算
 - 改动前后对比：每个版本一条测试分支，用同一套测试工具与参数各跑一局
-- 默认固定跑 3 局，脚本不自动加局。读报告每个条件括号里的逐局值自行判断：各局同向、量级远大于 `swap_empty` 的波动即可下结论，单局离群就点出来；方向来回且量级与 `swap_empty` 相当，就是「≈0 / 测不出」，量级介于两者之间才用 `--appendTo runs/<时间>` 带同样参数追加局
+- 默认固定跑 3 局，脚本不自动加局。读报告每个条件括号里的逐局值自行判断：各局同向、量级远大于 `swap_empty` 的波动即可下结论，单局离群就点出来；方向来回且量级与 `swap_empty` 相当，就是「≈0 / 测不出」，量级介于两者之间才用 `--appendTo docs/superpowers/specs/late-game-lag/runs/<时间>`（相对仓库根目录解析） 带同样参数追加局
 - 放大某个 modifier 的开销时分散挂到不同单位各 1 份（参考 `bld_` 条件，全场建筑各挂 1 个），不在同一单位叠多份同名 modifier：叠挂测出的单个开销偏高一个数量级，只能看随层数增长的趋势
 - 已知结论（计在伤害结算 `CDOTA_BaseNPC::DamageImpact` 里，20 个实例）：Lua modifier 空壳 +0.3～1.6；只返回常量技能增强的 Lua modifier 在 `spellbench` +3.5～4.3（写成 KV +0.7），技能增强只在带技能来源的伤害里查、普攻不查；带全图受伤监听的约为空壳的 5 倍。测新机制时空壳与监听两档可用 `bld_empty` / `bld_takedamage`，或 `--itemModifiers <物品>:modifier_perf_empty:modules/debug/perf-building-modifier` 挂到英雄上作参照。原版物品 modifier 不一定便宜：`modifier_item_eternal_shroud`、`modifier_item_devastator` 单个比空 Lua modifier 贵十倍以上，同样计在伤害结算里；KV 光环（`Aura` + `Properties`）很便宜。永恒护符 20 件（issue #2697）：`item_lua` 版（Lua 被动挂原版永恒之盘、滋补，登记全局监听）+2.25 / +3.52 / +3.16（dmg / atk / spell），同效果的 `item_datadriven` 版 ≈0，只开全局监听 ≈0，开销在持有者挨打时的 `DamageImpact`
 
@@ -40,6 +40,10 @@ npm run perf -- --server tools --scenes <场景> --conditions <条件,...> --swa
 - Dota 崩溃后 `perf.js` 发现不了，只等 `FINISHED` / `BROKEN` 行，会干等满 `timeoutMinutes`。判据：`dota2` 进程消失、日志末行是 `ResetBreakpadAppId`、`game/bin/win64/` 出现新 `.mdmp`，此时手动结束 node 进程
 - 给英雄加技能没有现成条件，要在 `perf-auto.ts` 临时加（`AddAbility` + `SetLevel`，teardown 先删该技能来源的 modifier 再移除技能），测完还原
 - `--itemModifiers` 第一段的物品名只作 modifier 来源，随便取（如 `item_branches`）。在 `--conditions` 里引用这类条件写 `mod_<modifier 名>`
+
+## 依赖出手事件的物品
+
+瞬间攻击（`PerformAttack`）不触发 KV 物品的 `OnAttackStart`。比较靠这类事件掷骰的物品时，用真实普攻场景（下攻击指令互打），否则旧实现会被量得几乎免费。
 
 ## 结果可信前先核对场景
 
