@@ -20,7 +20,7 @@
 
 ## 声明式触发（不写脚本也能做的逻辑）
 
-`Modifiers` 内的事件块（`OnAttackStart` / `OnAttackLanded` / `OnSpellStart` / `OnIntervalThink` …）配合 Actions 可以表达一整条概率触发链，无需任何脚本。范例 `item_wasp_despotic`：`OnAttackStart` 里 `RemoveModifier` 清上次结果 → `Random` 掷 `%crit_chance` → `OnSuccess` `ApplyModifier` 挂暴击 modifier → 命中后 `OnAttackLanded` 再 `RemoveModifier` 清掉。
+`Modifiers` 内的事件块（`OnAttackStart` / `OnAttackLanded` / `OnSpellStart` / `OnIntervalThink` …）配合 Actions 可以表达一整条概率触发链，无需任何脚本。例如 `OnAttackLanded` 里 `Random` 掷概率 → `OnSuccess` 造成伤害、播音效。`OnAttackStart` 在技能触发的瞬间攻击上不触发，暴击因此不走事件块，直接挂原版 modifier（`.claude/references/vanilla-modifiers.md`）。
 
 判断「这条逻辑能不能纯 KV」时，先看它是不是能拆成「掷骰 → 挂/摘 modifier → 播音效/特效 → 造成伤害」这几步的组合。
 
