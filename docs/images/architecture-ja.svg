@@ -11,7 +11,7 @@
 <text class="a-t" x="86" y="116">ゲームロジック</text>
 <text class="a-d" x="54" y="142">VScripts: TypeScript → Lua</text>
 <text class="a-d" x="54" y="174">スキル・アイテム・Modifier</text>
-<text class="a-d" x="54" y="196">ボットAI：選出・装備・集団戦</text>
+<text class="a-d" x="54" y="196">ボット AI：選出・装備・集団戦</text>
 <text class="a-d" x="54" y="218">抽選・覚醒・デイリータスク</text>
 <text class="a-d" x="54" y="240">NPC KV：数値と設定</text>
 <rect class="a-gb" x="364" y="86" width="208" height="198" rx="12"/>
@@ -19,7 +19,7 @@
 <text class="a-t" x="410" y="116">ゲーム UI</text>
 <text class="a-d" x="378" y="142">Panorama: React + TypeScript</text>
 <text class="a-d" x="378" y="174">スキル・アイテム抽選</text>
-<text class="a-d" x="378" y="196">戦績・ショップ・毎日報酬</text>
+<text class="a-d" x="378" y="196">戦績・ショップ・デイリー報酬</text>
 <text class="a-d" x="378" y="218">ロード画面とリザルト画面</text>
 <path class="a-w" d="M364 160H250" marker-end="url(#ar-ja)"/>
 <text class="a-d" x="307" y="152" text-anchor="middle">カスタムイベント</text>
@@ -37,7 +37,7 @@
 <g transform="translate(828 98) scale(1)"><rect class="a-is" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M8 1.5A6.5 6.5 0 1 0 8 14.5A6.5 6.5 0 1 0 8 1.5M1.5 8H14.5M8 1.5C4.8 5 4.8 11 8 14.5M8 1.5C11.2 5 11.2 11 8 14.5"/></g>
 <text class="a-t" x="862" y="116">ブラウザ</text>
 <text class="a-d" x="830" y="142">公式サイト</text>
-<text class="a-d" x="830" y="164">戦績・ポイント</text>
+<text class="a-d" x="830" y="164">戦績・ステータス</text>
 <rect class="a-c" x="8" y="382" width="944" height="186" rx="16"/>
 <text class="a-ct a-b" x="158" y="406">クラウド：Firebase / Google Cloud</text>
 <text class="a-ct a-m" x="480" y="406">windy10v10ai/firebase</text>
@@ -76,7 +76,7 @@
 <path class="a-pw" d="M144 332V287" marker-end="url(#ar-ja-p)"/>
 <rect class="a-p" x="40" y="332" width="208" height="34" rx="17"/>
 <g transform="translate(50 339) scale(0.769)"><rect class="a-ia" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M8 1.5L9.7 6.3L14.5 8L9.7 9.7L8 14.5L6.3 9.7L1.5 8L6.3 6.3Z"/></g>
-<text class="a-d" x="78" y="354">人とAIでバランス調整</text>
+<text class="a-d" x="78" y="354">人と AI でバランス調整</text>
 <text class="a-d a-b" x="24" y="641">外部サービス</text>
 <rect class="a-box" x="364" y="606" width="236" height="58" rx="12"/>
 <g transform="translate(376 622) scale(1)"><rect class="a-ix" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M1.5 3.5H14.5V12.5H1.5ZM1.5 6.5H14.5M4 10H7"/></g>

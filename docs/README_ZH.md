@@ -25,10 +25,10 @@ Windy10v10AI 是一个 Dota 2 自定义游戏，玩家组队与电脑进行 10v1
 
 ## 玩法
 
-- **抽技能**：开局先抽几个别的英雄的技能，挑喜欢的带上，同一个英雄每局都能玩出新花样。
-- **觉醒**：多开宝箱，运气好能拿到觉醒石，让一个技能在这局里变成更强的觉醒版。
-- **成长**：每局打完都能攒积分，攒多了可以给英雄加属性，也能让喜欢的英雄永久觉醒。每天还有小任务可以做。
-- **联机**：用启动器开个房间，把朋友叫进来就能开打。
+- **抽技能**：每局开始时随机抽取其他英雄的技能，从中挑选搭配，同一个英雄每局的玩法都不同。
+- **觉醒**：开启宝箱有机会获得觉醒石，在本局内把一个技能升级为更强的觉醒版本。
+- **成长**：每局结束后获得积分。累计积分越多，可分配的属性点越多，积分还可以用来永久觉醒英雄。每日任务提供额外奖励。
+- **联机**：用启动器创建房间，邀请好友一起对战。
 
 ## 项目组成
 
@@ -46,7 +46,7 @@ Windy10v10AI 是一个 Dota 2 自定义游戏，玩家组队与电脑进行 10v1
 
 ## AI 驱动开发
 
-人决定做什么、拍板设计、进游戏试玩。AI 写代码、在 Dota 2 里实机测试、开 PR 并互相审查。仓库自带给 AI 用的规则和技能，用 Claude Code 打开就能开始。[完整流程](ai-workflow_ZH.md)
+开发者决定做什么、确认设计并进游戏试玩。AI 编写代码、在 Dota 2 里实机测试、提交 PR，再由另一个 AI 审查。仓库自带 AI 工具的规则和技能，用 Claude Code 打开即可使用。[完整流程](ai-workflow_ZH.md)
 
 [<img src="images/ai-overview-zh.svg" width="100%" alt="AI 协作开发流程概览">](ai-workflow_ZH.md)
 
@@ -73,13 +73,13 @@ Windy10v10AI 是一个 Dota 2 自定义游戏，玩家组队与电脑进行 10v1
 
 在 Steam 安装 Dota 2，再安装 [Dota 2 Workshop Tools](https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Installing_and_Launching_Tools)。
 
-**成功的样子**：Steam 里能用工具模式启动 Dota 2。
+**预期结果**：Steam 里能用工具模式启动 Dota 2。
 
 ### 2. Fork、克隆仓库并安装 Node.js
 
-先在 GitHub 上 Fork 本仓库，再 clone 到本地。**仓库必须和 Dota2 在同一块硬盘分区上。**
+先在 GitHub 上 Fork 本仓库，再 clone 到本地。**仓库必须和 Dota 2 在同一块硬盘分区上。**
 
-安装 [Node.js](https://nodejs.org/)，所需版本固定在 [`.nvmrc`](../.nvmrc)（`v24`）中。推荐使用 [nvm-windows](https://github.com/coreybutler/nvm-windows/releases) 安装。在仓库根目录的 PowerShell 中运行（`nvm-windows` 不会直接读取 `.nvmrc`，需要通过 `$(Get-Content .nvmrc)` 传入内容）：
+安装 [Node.js](https://nodejs.org/)，所需版本固定在 [`.nvmrc`](../.nvmrc) 中。推荐使用 [nvm-windows](https://github.com/coreybutler/nvm-windows/releases) 安装。在仓库根目录的 PowerShell 中运行（`nvm-windows` 不会直接读取 `.nvmrc`，需要通过 `$(Get-Content .nvmrc)` 传入版本号）：
 
 ```powershell
 # 安装/更新 node 版本
@@ -87,12 +87,12 @@ nvm install $(Get-Content .nvmrc)
 nvm use $(Get-Content .nvmrc)
 ```
 
-**成功的样子**：运行 `node -v` 显示 `v24`（具体版本见 `.nvmrc`）。
-
-> [!WARNING]
-> `npm install` 会把仓库里的 `game` 和 `content` 移到 Dota 2 的 `dota_addons` 目录，原位置换成链接。遇到同名目录时会问要不要删除，选 `y` 会删掉那里原有的文件，选 `n` 会中止安装。以前装过的，先备份 Dota 2 目录里的两个同名文件夹。
+**预期结果**：运行 `node -v` 显示的版本与 `.nvmrc` 一致。
 
 ### 3. 安装依赖
+
+> [!WARNING]
+> `npm install` 会把仓库里的 `game` 和 `content` 移到 Dota 2 的 `dota_addons` 目录，并在原位置创建链接。遇到同名目录时会询问是否删除，输入 `y` 会删除那里原有的文件，输入 `n` 会中止安装。以前配置过环境的，请先备份 Dota 2 目录里的这两个同名文件夹。
 
 在仓库根目录运行：
 
@@ -100,7 +100,7 @@ nvm use $(Get-Content .nvmrc)
 npm install
 ```
 
-**成功的样子**：出现两条 `Linked`（之前已经链接好时会显示 `Skipping`）。
+**预期结果**：输出两条 `Linked`（之前已经链接过时显示 `Skipping`）。
 
 ### 4. 启动开发工具并编译
 
@@ -110,11 +110,11 @@ npm install
 npm run start
 ```
 
-**成功的样子**：两路编译（Panorama 和 Lua）都没有报错，Dota 2 自动进到选人画面。如果 Dota 2 已经开着，脚本不会再启动它，可以在 VConsole 里运行 `dota_launch_custom_game windy10v10ai dota` 进入地图。
+**预期结果**：Panorama 和 Lua 两路编译都没有报错，Dota 2 自动进入选人画面。如果 Dota 2 已经在运行，脚本不会重复启动，可以在 VConsole 里运行 `dota_launch_custom_game windy10v10ai dota` 进入地图。
 
 ### 本地正常现象
 
-Fork 出来的仓库没有后端密钥，也能正常开局。因为读不到玩家档案，大家都按新玩家开局，没有会员、属性加点和永久觉醒，对局结果也不会保存。这是本地开发的正常现象，不是环境装坏了。
+Fork 后的仓库不含后端密钥，但仍可正常开局。由于读不到玩家档案，所有玩家都按新玩家开局，没有会员、属性加点和永久觉醒，对局结果也不会保存。这是本地开发的正常现象。
 
 ### 接下来
 

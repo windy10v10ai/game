@@ -24,7 +24,7 @@
 <g transform="translate(504 58) scale(1)"><rect class="a-ic" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M3 8.5L6.5 12L13 4.5"/></g>
 <text class="a-t" x="538" y="76">Ревью</text>
 <text class="a-d" x="505" y="110">Другой ИИ:</text>
-<text class="a-d" x="505" y="130">код и скрины</text>
+<text class="a-d" x="505" y="130">код, скриншоты</text>
 <rect class="a-g" x="648" y="8" width="304" height="196" rx="16"/>
 <text class="a-gt a-b" x="662" y="33">Люди проверяют</text>
 <rect class="a-gb" x="660" y="46" width="128" height="106" rx="12"/>
@@ -45,5 +45,5 @@
 <path class="a-w" stroke-dasharray="5 4" d="M556 152V170H404V155" marker-end="url(#ai-ru)"/>
 <text class="a-d" x="480" y="191" text-anchor="middle">возврат на доработку</text>
 <text class="a-d" x="160" y="183" text-anchor="middle">Обсуждение через /issue-spec</text>
-<text class="a-d" x="800" y="183" text-anchor="middle">Слияние и релиз за людьми</text>
+<text class="a-d" x="800" y="183" text-anchor="middle">О слиянии и релизе решают люди</text>
 </svg>

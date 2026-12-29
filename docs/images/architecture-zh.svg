@@ -66,8 +66,8 @@
 <text class="a-d" x="307" y="513" text-anchor="middle">读写</text>
 <path class="a-w" d="M816 521H782" marker-end="url(#ar-zh)"/>
 <path class="a-w" d="M468 300V418" marker-end="url(#ar-zh)"/>
-<text class="a-d" x="480" y="342">开局读档案</text>
-<text class="a-d" x="480" y="360">结束交结算</text>
+<text class="a-d" x="480" y="342">开局读取档案</text>
+<text class="a-d" x="480" y="360">赛后保存结果</text>
 <path class="a-w" d="M732 212V418" marker-end="url(#ar-zh)"/>
 <text class="a-d" x="742" y="342">房间、</text>
 <text class="a-d" x="742" y="360">更新</text>

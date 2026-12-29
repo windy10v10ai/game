@@ -4,7 +4,7 @@
 
 ## VConsole 命令
 
-> 在 Dota2 VConsole 中运行
+> 在 Dota 2 VConsole 中运行
 
 ```bash
 # 启动/重新启动自定义游戏
@@ -23,8 +23,8 @@ host_timescale <float>
 修改技能、物品的 KV，或者调整文案和电脑 AI 时，需要对照 Dota 2 原版的数值和文本。这些文件不在仓库里，用 [Source 2 Viewer](https://valveresourceformat.github.io/) 从本机的 Dota 2 解压：
 
 1. 打开 `dota 2 beta/game/dota/pak01_dir.vpk`。
-2. 找到 `scripts/npc/` 目录，以及 `abilities_english.txt` 和 `abilities_schinese.txt` 两个文本文件。
-3. 解压到仓库的 `docs/reference/<版本>/`，版本用 Dota 2 的版本号，例如 `docs/reference/7.42/`。
+2. 按 Dota 2 的版本号新建目录，例如 `docs/reference/7.42/`，把 `scripts/npc/` 里面的内容解压进去。`items.txt` 和 `heroes/` 应直接位于版本目录下。
+3. 再从 `resource/localization/` 解压 `abilities_english.txt`、`abilities_schinese.txt` 和 `abilities_russian.txt`，放到同一个目录。
 
 这个目录不会被 git 提交。Dota 2 更新后，按新版本号再解压一份。
 
@@ -39,17 +39,17 @@ host_timescale <float>
 
 ## 构建或启动出错
 
-代码需要和 dota2 在同一块硬盘分区上。
-重新安装可以解决大部分问题。
+仓库必须和 Dota 2 在同一块硬盘分区上。
+重新安装依赖可以解决大部分问题。在仓库根目录的 PowerShell 中运行：
 
-```bash
-rm -r ./node_modules
+```powershell
+Remove-Item -Recurse -Force ./node_modules
 npm install
 ```
 
 ## 技能特效消失
 
-console 中出现如下报错时，技能特效会消失。删除报错中对应的文件，然后重新启动 Dota2 即可。
+控制台出现如下报错时，技能特效会消失。删除 `game/` 下对应的文件，然后重启 Dota 2 即可。
 
 ```
 Failed loading resource "particles/units/heroes/hero_skywrath_mage/skywrath_mage_mystic_flare_ambient.vpcf_c" (ERROR_BADREQUEST: Code error - bad request)

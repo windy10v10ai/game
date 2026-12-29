@@ -25,10 +25,10 @@ Links: [Website](https://windy10v10ai.com), [Feedback](https://windy10v10ai.com/
 
 ## Gameplay
 
-- **Ability Draft**: At the start of each match, roll abilities from other heroes and pick your favorites. The same hero plays differently every game.
-- **Awakening**: Open treasure chests for a chance to find an Awakening Stone, upgrading one of your abilities into a stronger awakened version for the match.
-- **Progression**: Earn points after every match to upgrade hero attributes or permanently awaken your favorite heroes. Daily tasks give extra rewards along the way.
-- **Multiplayer**: Host a room with the launcher and invite friends to play together.
+- **Random abilities**: Each match starts with a random selection of abilities from other heroes. Pick the ones you want, so the same hero plays differently every game.
+- **Awakening**: Open treasure chests for a chance to find an Awakening Stone, which upgrades one of your abilities into a stronger awakened version for that match.
+- **Progression**: Earn points after every match. The more you have earned in total, the more attribute points you can assign, and you can also spend points to permanently awaken heroes. Daily tasks give extra rewards.
+- **Multiplayer**: Create a room in the launcher and invite friends to play together.
 
 ## Project Overview
 
@@ -46,7 +46,7 @@ See [Architecture and Repositories](docs/architecture.md) for the full repositor
 
 ## AI-Driven Development
 
-People decide what to build, approve the design and play-test the result. AI writes the code, tests it live in Dota 2, opens pull requests and reviews each other's work. The repository ships with rules and skills for AI tools, ready to use out of the box in Claude Code. [Full workflow](docs/ai-workflow.md)
+People decide what to build, approve the design and play-test the result. AI writes the code, tests it live in Dota 2 and opens a pull request, which another AI then reviews. The repository ships with rules and skills for AI tools, ready to use out of the box in Claude Code. [Full workflow](docs/ai-workflow.md)
 
 [<img src="docs/images/ai-overview-en.svg" width="100%" alt="AI-assisted development workflow overview">](docs/ai-workflow.md)
 
@@ -73,13 +73,13 @@ Contributors who make meaningful contributions may be gifted a 10v10 membership 
 
 Install Dota 2 and [Dota 2 Workshop Tools](https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Installing_and_Launching_Tools).
 
-**What success looks like**: You can launch Dota 2 in Workshop Tools mode from Steam.
+**Expected result**: You can launch Dota 2 in Workshop Tools mode from Steam.
 
 ### 2. Fork, clone, and install Node.js
 
-Fork this repository on GitHub and clone it locally. **It must be on the same hard drive partition as Dota2.**
+Fork this repository on GitHub and clone it locally. **It must be on the same hard drive partition as Dota 2.**
 
-Install [Node.js](https://nodejs.org/). The required version is pinned in [`.nvmrc`](.nvmrc) (`v24`). We recommend installing Node with [nvm-windows](https://github.com/coreybutler/nvm-windows/releases). Run in PowerShell from the repository root (`nvm-windows` does not read `.nvmrc` directly, so pipe its content in via `$(Get-Content .nvmrc)`):
+Install [Node.js](https://nodejs.org/). The required version is pinned in [`.nvmrc`](.nvmrc). We recommend installing Node with [nvm-windows](https://github.com/coreybutler/nvm-windows/releases). Run in PowerShell from the repository root (`nvm-windows` does not read `.nvmrc` directly, so pass its content in via `$(Get-Content .nvmrc)`):
 
 ```powershell
 # set/update node version
@@ -87,12 +87,12 @@ nvm install $(Get-Content .nvmrc)
 nvm use $(Get-Content .nvmrc)
 ```
 
-**What success looks like**: `node -v` prints `v24` (the exact version in `.nvmrc`).
+**Expected result**: `node -v` prints the version in `.nvmrc`.
+
+### 3. Install dependencies
 
 > [!WARNING]
 > `npm install` moves this repository's `game` and `content` folders into Dota 2's `dota_addons` directory and replaces them here with directory links. If directories with the same name already exist there, the installer asks whether to delete them: entering `y` deletes the existing files in `dota_addons`, and entering `n` aborts the install. If you have set this up before, back up those two folders in Dota 2 first.
-
-### 3. Install dependencies
 
 Run in the repository root directory:
 
@@ -100,7 +100,7 @@ Run in the repository root directory:
 npm install
 ```
 
-**What success looks like**: The output prints two `Linked` lines (or `Skipping` if the folders are already linked).
+**Expected result**: The output prints two `Linked` lines (or `Skipping` if the folders are already linked).
 
 ### 4. Start dev tools and build
 
@@ -110,11 +110,11 @@ Run in Windows PowerShell or cmd:
 npm run start
 ```
 
-**What success looks like**: Both Panorama and Lua builds finish with no errors, and Dota 2 opens directly into hero selection. If Dota 2 is already running, the script does not launch another instance; run `dota_launch_custom_game windy10v10ai dota` in VConsole to enter the map.
+**Expected result**: Both Panorama and Lua builds finish with no errors, and Dota 2 opens directly into hero selection. If Dota 2 is already running, the script does not launch another instance; run `dota_launch_custom_game windy10v10ai dota` in VConsole to enter the map.
 
 ### Expected local behavior
 
-Forks do not include backend API keys, and you can still launch and play a match normally. Player profiles cannot be loaded, so everyone starts as a new player without membership, attribute points or permanent awakenings, and match results are not saved. This is normal for local development.
+Forks do not include backend API keys, but you can still launch and play a match normally. Player profiles cannot be loaded, so everyone starts as a new player without membership, attribute points or permanent awakenings, and match results are not saved. This is normal for local development.
 
 ### Next steps
 

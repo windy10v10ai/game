@@ -37,7 +37,7 @@
 <g transform="translate(828 98) scale(1)"><rect class="a-is" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M8 1.5A6.5 6.5 0 1 0 8 14.5A6.5 6.5 0 1 0 8 1.5M1.5 8H14.5M8 1.5C4.8 5 4.8 11 8 14.5M8 1.5C11.2 5 11.2 11 8 14.5"/></g>
 <text class="a-t" x="862" y="116">Браузер</text>
 <text class="a-d" x="830" y="142">Открыть сайт</text>
-<text class="a-d" x="830" y="164">Статы, очки</text>
+<text class="a-d" x="830" y="164">Матчи, атрибуты</text>
 <rect class="a-c" x="8" y="382" width="944" height="186" rx="16"/>
 <text class="a-ct a-b" x="158" y="406">Облако: Firebase / Google Cloud</text>
 <text class="a-ct a-m" x="480" y="406">windy10v10ai/firebase</text>
@@ -89,5 +89,5 @@
 <path class="a-w" d="M468 606V552" marker-end="url(#ar-ru)"/>
 <text class="a-d" x="480" y="591">вебхуки</text>
 <path class="a-w" d="M876 552V604" marker-end="url(#ar-ru)" marker-start="url(#ar-ru)"/>
-<text class="a-d" x="866" y="591" text-anchor="end">переход на вход</text>
+<text class="a-d" x="866" y="591" text-anchor="end">переход для входа</text>
 </svg>
