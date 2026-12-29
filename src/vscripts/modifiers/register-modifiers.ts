@@ -7,6 +7,7 @@ import {
 } from '../modules/modifier-event/modifier-event-listener';
 import { modifier_debug_manual_control } from './debug/modifier_debug_manual_control';
 import { modifier_treasure_chest } from './global/modifier_treasure_chest';
+import { modifier_treasure_courier } from './global/modifier_treasure_courier';
 import {
   property_aoe_bonus_constant_stacking,
   property_attack_range_bonus,
@@ -26,6 +27,11 @@ export function RegisterModifiers() {
   LinkLuaModifier(
     modifier_treasure_chest.name,
     'modifiers/global/modifier_treasure_chest',
+    LuaModifierMotionType.NONE,
+  );
+  LinkLuaModifier(
+    modifier_treasure_courier.name,
+    'modifiers/global/modifier_treasure_courier',
     LuaModifierMotionType.NONE,
   );
   LinkLuaModifier(tinker_ai_modifier.name, 'ai/hero/hero-tinker', LuaModifierMotionType.NONE);

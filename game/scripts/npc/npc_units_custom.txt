@@ -793,8 +793,81 @@
 
 		// Minimap
 		//----------------------------------------------------------------
-		"MinimapIcon"				"minimap_miscbuilding"
-		"MinimapIconSize"			"400"
+		"MinimapIcon"				"minimap_treasure_chest"
+		"MinimapIconSize"			"500"
+		"MinimapDisableTint"		"1"
+
+		// Bots
+		//----------------------------------------------------------------
+		"WakesNeutrals"				"0"
+	}
+
+	"npc_treasure_courier"
+	{
+		// General
+		//----------------------------------------------------------------
+		"BaseClass"					"npc_dota_base"
+		"Model"						"models/courier/lockjaw/lockjaw_flying.vmdl"
+		"SoundSet"					""
+		"Level"						"1"
+		"ModelScale"				"1.0"
+		"CanBeDominated"			"0"
+
+		// Armor
+		//----------------------------------------------------------------
+		"ArmorPhysical"				"0"
+		"MagicalResistance"			"0"
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackCapabilities"		"DOTA_UNIT_CAP_NO_ATTACK"
+		"AttackDamageMin"			"0"
+		"AttackDamageMax"			"0"
+		"AttackAcquisitionRange"	"0"
+		"AttackRange"				"0"
+
+		// Bounds
+		//----------------------------------------------------------------
+		"BoundsHullName"			"DOTA_HULL_SIZE_SMALL"
+		"HealthBarOffset"			"160"
+		"RingRadius"				"70"
+
+		// Bounty
+		//----------------------------------------------------------------
+		"BountyXP"					"0"
+		"BountyGoldMin"				"0"
+		"BountyGoldMax"				"0"
+
+		// Movement
+		//----------------------------------------------------------------
+		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_FLY"
+		"MovementSpeed"				"0"
+		"MovementTurnRate"			"0.5"
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"5000"
+		"StatusHealthRegen"			"0"
+		"StatusMana"				"0"
+		"StatusManaRegen"			"0"
+
+		// Team
+		//----------------------------------------------------------------
+		"TeamName"					"DOTA_TEAM_GOODGUYS"
+		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_BASIC"
+		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+
+		// Vision
+		//----------------------------------------------------------------
+		"VisionDaytimeRange"		"0"
+		"VisionNighttimeRange"		"0"
+
+		// Minimap
+		//----------------------------------------------------------------
+		"MinimapIcon"				"minimap_treasure_chest_winged"
+		"MinimapIconSize"			"900"
+		"MinimapDisableTint"		"1"
 
 		// Bots
 		//----------------------------------------------------------------
