@@ -395,14 +395,7 @@ export class HeroDebugPanel {
   ): void {
     const [ok, hero] = pcall(function (this: void) {
       const seat = PlayerResource.GetPlayer(seatId);
-      if (!seat) return undefined;
-      const created = CreateHeroForPlayer(heroName, seat);
-      if (created && !created.IsNull()) {
-        pcall(function (this: void) {
-          seat.SetAssignedHeroEntity(created);
-        });
-      }
-      return created;
+      return seat ? CreateHeroForPlayer(heroName, seat) : undefined;
     });
     if (!ok || !hero || hero.IsNull()) {
       print(`[DebugPanel] Could not add ${heroName} to seat ${seatId}`);
@@ -907,28 +900,8 @@ export class HeroDebugPanel {
       return;
     }
 
-    // Replacing on the fake client seat resets its PlayerResource scoreboard level to 1.
-    if (
-      seatId !== playerId &&
-      PlayerResource.IsValidPlayerID(seatId) &&
-      PlayerResource.IsFakeClient(seatId)
-    ) {
-      EventNpcSpawned.BeginDebugHeroReset(seatId);
-      const [ok] = pcall(function (this: void) {
-        PlayerResource.ReplaceHeroWithNoTransfer(seatId, heroName, 0, 0);
-      });
-      const replaced = PlayerResource.GetSelectedHeroEntity(seatId);
-      if (ok && replaced && !replaced.IsNull() && replaced !== hero) {
-        Timers.CreateTimer(0.2, () => {
-          EventNpcSpawned.EndDebugHeroReset(seatId);
-        });
-        this.cleanupHeroEntity(entIndex, hero);
-        this.setupManualHero(replaced, player, playerId, team, spawnLoc, seatId, savedItems);
-        return;
-      }
-      EventNpcSpawned.EndDebugHeroReset(seatId);
-    }
-
+    // Replacing the hero on the seat would reset the scoreboard level, but it also clears the
+    // operator's assigned hero and leaves them unable to control units.
     this.cleanupHeroEntity(entIndex, hero);
     this.spawnManualHeroOnSeat(seatId, player, playerId, heroName, team, spawnLoc, savedItems);
   }
