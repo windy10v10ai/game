@@ -6,7 +6,7 @@
 
 Собирайте друзей и заходите в кастомку Dota 2 в формате 10 на 10 против ботов. Боты здесь собираются вместе пушить башни и возвращаются защищать базу, когда её атакуют. Сложность можно выбрать под себя, а при желании легко сыграть и в одиночку. Карта регулярно обновляется с 2020 года.
 
-[![Играть в Steam](https://img.shields.io/badge/%D0%98%D0%B3%D1%80%D0%B0%D1%82%D1%8C_%D0%B2_Steam-6a45e8?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![Играть в Steam](https://img.shields.io/badge/%D0%98%D0%B3%D1%80%D0%B0%D1%82%D1%8C_%D0%B2_Steam-588a1b?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
 
 Ссылки: [Официальный сайт](https://windy10v10ai.com), [Отзыв и баг-репорт](https://windy10v10ai.com/feedback), [Discord](https://discord.com/invite/MfawtDpxks)
 

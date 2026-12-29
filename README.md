@@ -6,7 +6,7 @@ English | [简体中文](docs/README_ZH.md) | [日本語](docs/README_JA.md) | [
 
 Grab your friends for a 10v10 Dota 2 custom game against bots. The bots group up to push towers and fall back to defend when their base is under attack. Pick your own difficulty, or jump in solo. Actively updated since 2020.
 
-[![Play on Steam](https://img.shields.io/badge/Play_on_Steam-6a45e8?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![Play on Steam](https://img.shields.io/badge/Play_on_Steam-588a1b?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
 
 Links: [Website](https://windy10v10ai.com), [Feedback](https://windy10v10ai.com/feedback), [Discord](https://discord.com/invite/MfawtDpxks)
 

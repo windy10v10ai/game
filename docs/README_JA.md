@@ -6,7 +6,7 @@
 
 フレンドと一緒に楽しめる、10v10 の対ボット Dota 2 カスタムゲームです。ボットは集団でタワーを押し込み、自陣が攻められればしっかり防衛に戻ってきます。難易度は自由に選べて、ソロでも気軽に遊べます。2020 年から継続的にアップデートしています。
 
-[![Steam でプレイ](https://img.shields.io/badge/Steam_%E3%81%A7%E3%83%97%E3%83%AC%E3%82%A4-6a45e8?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![Steam でプレイ](https://img.shields.io/badge/Steam_%E3%81%A7%E3%83%97%E3%83%AC%E3%82%A4-588a1b?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
 
 リンク：[公式サイト](https://windy10v10ai.com) / [フィードバック](https://windy10v10ai.com/feedback) / [Discord](https://discord.com/invite/MfawtDpxks)
 

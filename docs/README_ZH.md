@@ -6,7 +6,7 @@
 
 叫上朋友，来一局 10 对 10 打电脑的 Dota 2。这里的电脑会抱团推塔，家里被打了也知道回来守，难度可以自己选，一个人开局也能玩。从 2020 年一直更新到现在。
 
-[![在 Steam 上游玩](https://img.shields.io/badge/%E5%9C%A8_Steam_%E4%B8%8A%E6%B8%B8%E7%8E%A9-6a45e8?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
+[![在 Steam 上游玩](https://img.shields.io/badge/%E5%9C%A8_Steam_%E4%B8%8A%E6%B8%B8%E7%8E%A9-588a1b?style=for-the-badge&logo=steam&logoColor=white)](https://steamcommunity.com/sharedfiles/filedetails/?id=2307479570)
 
 其他链接：[官网](https://windy10v10ai.com)，[反馈问题](https://windy10v10ai.com/feedback)，[Discord](https://discord.com/invite/MfawtDpxks)，[QQ 群](https://qm.qq.com/q/BPUhaLiec2)
 
