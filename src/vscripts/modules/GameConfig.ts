@@ -1,4 +1,5 @@
 import { ApiClient } from '../api/api-client';
+import { DEBUG_LAUNCH_CONFIG } from './debug/launch-config';
 import { IS_DEBUG_RUN } from './debug/perf-config';
 import { IsLauncherRoom } from './launcher-room';
 
@@ -112,14 +113,9 @@ export class GameConfig {
     }
   }
 
-  // 由 `npm run launch -- --hero <英雄名>` 写入，仅工具模式读取
-  // 工具模式下 SetCustomGameForceHero 会让进程在选英雄阶段退出，只能在选英雄阶段代玩家选定
+  // Forcing a hero before hero selection exits the Tools process.
   private PickDebugLaunchHero() {
-    if (!IsInToolsMode()) return;
-    const requireFn = (_G as unknown as { require: (this: void, name: string) => unknown }).require;
-    const [ok, config] = pcall(requireFn, 'debug_launch_config');
-    if (!ok) return;
-    const hero = (config as { hero?: string }).hero;
+    const hero = DEBUG_LAUNCH_CONFIG?.hero;
     if (hero === undefined) return;
     ListenToGameEvent(
       'game_rules_state_change',

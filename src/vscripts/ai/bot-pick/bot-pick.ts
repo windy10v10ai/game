@@ -1,4 +1,4 @@
-import { IS_DEBUG_RUN } from '../../modules/debug/perf-config';
+import { PERF_CONFIG } from '../../modules/debug/perf-config';
 import { PlayerHelper } from '../../modules/helper/player-helper';
 import { BotHeroEntry, GetRoleCaps, HeroRole, PickBalancedHeroIndex } from './balanced-pick';
 import { BOT_HERO_POOL } from './bot-hero-pool';
@@ -73,10 +73,11 @@ export class BotPick {
       print('[ERROR] bot hero candidates is empty');
       return { name: 'npc_dota_hero_nevermore', roles: [] };
     }
-    // 开发模式按名单顺序取，性能测试靠它固定出场英雄
-    const index = IS_DEBUG_RUN
-      ? 0
-      : PickBalancedHeroIndex(candidates, teamRoles, caps, (max) => RandomInt(0, max - 1));
+    // Keep benchmark lineups repeatable across runs.
+    const index =
+      PERF_CONFIG !== undefined
+        ? 0
+        : PickBalancedHeroIndex(candidates, teamRoles, caps, (max) => RandomInt(0, max - 1));
     return candidates.splice(index, 1)[0];
   }
 }

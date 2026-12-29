@@ -6,23 +6,25 @@
 	<scripts>
 		<include src="s2r://panorama/layout/custom_game/eyeherodemo/eyeherodemo.vjs_c" />
 	</scripts>
-	<Panel hittest="false" class="CustomHudRoot">
+	<Panel hittest="false" class="CustomHudRoot Minimized">
 		<Panel id="SelectHeroContainer" acceptsfocus="true" oncancel="EscapeHeroPickerSearch()">
 			<DOTAUIHeroPicker id="HeroPicker" />
 			<Button id="CancelButton" class="CloseButton" acceptsjoyfocus="true" onactivate="CloseHeroPicker()" />
 		</Panel>
-		<Panel class="ControlPanel">
+		<Panel class="ControlPanel" hittest="false">
 			<Panel class="ControlPanelContainer" require-composition-layer="true">
 				<!-- Decorative glass layers stay outside input handling so existing controls retain behavior. -->
 				<Panel id="ControlPanelGlassFog" hittest="false" />
 				<Panel id="ControlPanelGlassLens" hittest="false" />
 				<Panel id="SpawnUnitsCategory" class="Category">
-					<Label class="CategoryHeader" text="#SpawnUnits_ButtonCategory" />
 					<Panel class="CategoryButtonContainer">
-						<Panel id="SpawnHeroButton" class="Row DemoButton" onactivate="ToggleHeroPicker( false )" acceptsjoyfocus="true">
-							<DOTAHeroImage id="HeroPickerImage" class="HeroImage" heroimagestyle="landscape" />
-							<Label id="SpawnHeroName" text="{s:hero_name}" />
-							<Panel class="HeroPickerArrow" />
+						<Panel class="Row">
+							<Panel id="SpawnHeroButton" class="Row DemoButton" onactivate="ToggleHeroPicker( false )" acceptsjoyfocus="true">
+								<DOTAHeroImage id="HeroPickerImage" class="HeroImage" heroimagestyle="landscape" />
+								<Label id="SpawnHeroName" text="{s:hero_name}" />
+								<Panel class="HeroPickerArrow" />
+							</Panel>
+							<ToggleButton id="SpawnWithAi" class="SpawnWithAi" text="#SpawnWithAI_Checkbox" acceptsjoyfocus="true" />
 						</Panel>
 						<Panel class="Row">
 							<Button id="SpawnToTeamButton2" class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="SpawnToTeam(2)">
@@ -32,37 +34,16 @@
 								<Label text="#AHD_SpawnToTeam_3" />
 							</Button>
 						</Panel>
-						<Panel class="HorizontalRule" />
-						<Panel class="Row">
-							<Button class="RuneButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( SpawnRuneDoubleDamagePressed )" onmouseover="MouseOverRune( &apos;RuneEmoticonDoubleDamage&apos;, &apos;#DOTA_HUD_Rune_DoubleDamage&apos; )" onmouseout="MouseOutRune( &apos;RuneEmoticonDoubleDamage&apos; )">
-								<DOTAEmoticon id="RuneEmoticonDoubleDamage" alias="doubledamage" animating="false" />
-							</Button>
-							<Panel class="FillWidth" />
-							<Button class="RuneButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( SpawnRuneHastePressed )" onmouseover="MouseOverRune( &apos;RuneEmoticonHaste&apos;, &apos;#DOTA_HUD_Rune_Haste&apos; )" onmouseout="MouseOutRune( &apos;RuneEmoticonHaste&apos; )">
-								<DOTAEmoticon id="RuneEmoticonHaste" alias="haste" animating="false" />
-							</Button>
-							<Panel class="FillWidth" />
-							<Button class="RuneButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( SpawnRuneIllusionPressed )" onmouseover="MouseOverRune( &apos;RuneEmoticonIllusion&apos;, &apos;#DOTA_HUD_Rune_Illusion&apos; )" onmouseout="MouseOutRune( &apos;RuneEmoticonIllusion&apos; )">
-								<DOTAEmoticon id="RuneEmoticonIllusion" alias="illusion" animating="false" />
-							</Button>
-							<Panel class="FillWidth" />
-							<Button class="RuneButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( SpawnRuneInvisibilityPressed )" onmouseover="MouseOverRune( &apos;RuneEmoticonInvisibility&apos;, &apos;#DOTA_HUD_Rune_Invisibility&apos; )" onmouseout="MouseOutRune( &apos;RuneEmoticonInvisibility&apos; )">
-								<DOTAEmoticon id="RuneEmoticonInvisibility" alias="invisibility" animating="false" />
-							</Button>
-							<Panel class="FillWidth" />
-							<Button class="RuneButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( SpawnRuneRegenerationPressed )" onmouseover="MouseOverRune( &apos;RuneEmoticonRegeneration&apos;, &apos;#DOTA_HUD_Rune_Regeneration&apos; )" onmouseout="MouseOutRune( &apos;RuneEmoticonRegeneration&apos; )">
-								<DOTAEmoticon id="RuneEmoticonRegeneration" alias="regeneration" animating="false" />
-							</Button>
-							<Panel class="FillWidth" />
-							<Button class="RuneButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( SpawnRuneArcanePressed )" onmouseover="MouseOverRune( &apos;RuneEmoticonArcane&apos;, &apos;#DOTA_HUD_Rune_Arcane&apos; )" onmouseout="MouseOutRune( &apos;RuneEmoticonArcane&apos; )">
-								<DOTAEmoticon id="RuneEmoticonArcane" alias="arcane_rune" animating="false" />
-							</Button>
-						</Panel>
 					</Panel>
 				</Panel>
 				<Panel id="EditUnitsCategory" class="Category">
 					<Label class="CategoryHeader" text="#EditUnits_ButtonCategory" />
 					<Panel class="CategoryButtonContainer">
+						<Panel class="Row">
+							<Button class="DemoButton" acceptsjoyfocus="true" onactivate="RefreshSelectedUnits()">
+								<Label text="#RefreshSelectedUnits_Button" />
+							</Button>
+						</Panel>
 						<Panel class="Row">
 							<Button id="LevelUpSelectedHeroesButton" class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="LevelUpSelectedHeroes()">
 								<Label text="#LevelUpSelectedHeroes_Button" />
@@ -104,6 +85,40 @@
 							</Button>
 						</Panel>
 						<Panel class="Row">
+							<Button id="DebugDetailsButton" class="DemoButton" acceptsjoyfocus="true" onactivate="ToggleDetails()">
+								<Label text="#DebugDetails_Button" />
+								<Panel class="DetailsArrow" hittest="false" />
+							</Button>
+						</Panel>
+					</Panel>
+				</Panel>
+				<Panel id="GlobalCategory" class="Category">
+					<Label class="CategoryHeader" text="#Global_ButtonCategory" />
+					<Panel class="CategoryButtonContainer">
+						<Panel class="Row">
+							<ToggleButton id="FreeSpellsButton" class="DemoToggleButton LeftButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( FreeSpellsButtonPressed )">
+								<!-- The visual switch mirrors ToggleButton state while the parent remains the only interactive control. -->
+								<Panel class="GlobalToggleSwitch" hittest="false">
+									<Panel class="GlobalToggleKnob" hittest="false" />
+								</Panel>
+								<Label text="#FreeSpells_Button" />
+							</ToggleButton>
+							<Button id="ToggleDayNight" class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( ToggleDayNight )">
+								<Label text="#ToggleDayNight_Button" />
+							</Button>
+						</Panel>
+					</Panel>
+				</Panel>
+			</Panel>
+			<Panel id="ControlPanelSlideThumbContainer" require-composition-layer="true">
+				<Button id="ControlPanelSlideThumb" acceptsjoyfocus="true" onactivate="SlideThumbActivate()">
+					<Panel class="RightArrowButtonIcon" />
+				</Button>
+			</Panel>
+			<Panel id="DebugDetailsPanel" class="ControlPanelContainer" require-composition-layer="true">
+				<Panel class="Category">
+					<Panel class="CategoryButtonContainer">
+						<Panel class="Row">
 							<TextEntry id="AddToUnitInput" class="DemoTextEntry" placeholder="#AddToUnit_Placeholder" />
 						</Panel>
 						<Panel class="Row">
@@ -114,11 +129,16 @@
 								<Label text="#AddAbility_Button" />
 							</Button>
 						</Panel>
+					</Panel>
+				</Panel>
+				<Panel class="Category">
+					<Label class="CategoryHeader" text="#Coord_ButtonCategory" />
+					<Panel class="CategoryButtonContainer">
 						<Panel class="Row">
-							<TextEntry id="CoordInput" class="DemoTextEntry" placeholder="Vector(x, y, z)" />
+							<TextEntry id="CoordInput" class="DemoTextEntry" placeholder="x, y, z" />
 						</Panel>
 						<Panel class="Row">
-							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="MoveHeroToCoord()">
+							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="MoveSelectedUnitsToCoord()">
 								<Label text="#MoveToCoord_Button" />
 							</Button>
 							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="SpawnTreasureAtCoord()">
@@ -127,37 +147,36 @@
 						</Panel>
 					</Panel>
 				</Panel>
-				<Panel id="GlobalCategory" class="Category">
-					<Label class="CategoryHeader" text="#Global_ButtonCategory" />
+				<Panel class="Category">
+					<Label class="CategoryHeader" text="#Runes_ButtonCategory" />
 					<Panel class="CategoryButtonContainer">
 						<Panel class="Row">
-							<ToggleButton id="FreeSpellsButton" class="DemoToggleButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( FreeSpellsButtonPressed )">
-								<!-- The visual switch mirrors ToggleButton state while the parent remains the only interactive control. -->
-								<Panel class="GlobalToggleSwitch" hittest="false">
-									<Panel class="GlobalToggleKnob" hittest="false" />
-								</Panel>
-								<Label text="#FreeSpells_Button" />
-							</ToggleButton>
-						</Panel>
-						<Panel class="Row">
-							<ToggleButton id="ToggleDayNight" class="DemoToggleButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( ToggleDayNight )">
-								<Panel class="GlobalToggleSwitch" hittest="false">
-									<Panel class="GlobalToggleKnob" hittest="false" />
-								</Panel>
-								<Label text="#ToggleDayNight_Button" />
-							</ToggleButton>
+							<Button class="RuneButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( SpawnRuneDoubleDamagePressed )" onmouseover="MouseOverRune( &apos;RuneEmoticonDoubleDamage&apos;, &apos;#DOTA_HUD_Rune_DoubleDamage&apos; )" onmouseout="MouseOutRune( &apos;RuneEmoticonDoubleDamage&apos; )">
+								<DOTAEmoticon id="RuneEmoticonDoubleDamage" alias="doubledamage" animating="false" />
+							</Button>
+							<Panel class="FillWidth" />
+							<Button class="RuneButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( SpawnRuneHastePressed )" onmouseover="MouseOverRune( &apos;RuneEmoticonHaste&apos;, &apos;#DOTA_HUD_Rune_Haste&apos; )" onmouseout="MouseOutRune( &apos;RuneEmoticonHaste&apos; )">
+								<DOTAEmoticon id="RuneEmoticonHaste" alias="haste" animating="false" />
+							</Button>
+							<Panel class="FillWidth" />
+							<Button class="RuneButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( SpawnRuneIllusionPressed )" onmouseover="MouseOverRune( &apos;RuneEmoticonIllusion&apos;, &apos;#DOTA_HUD_Rune_Illusion&apos; )" onmouseout="MouseOutRune( &apos;RuneEmoticonIllusion&apos; )">
+								<DOTAEmoticon id="RuneEmoticonIllusion" alias="illusion" animating="false" />
+							</Button>
+							<Panel class="FillWidth" />
+							<Button class="RuneButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( SpawnRuneInvisibilityPressed )" onmouseover="MouseOverRune( &apos;RuneEmoticonInvisibility&apos;, &apos;#DOTA_HUD_Rune_Invisibility&apos; )" onmouseout="MouseOutRune( &apos;RuneEmoticonInvisibility&apos; )">
+								<DOTAEmoticon id="RuneEmoticonInvisibility" alias="invisibility" animating="false" />
+							</Button>
+							<Panel class="FillWidth" />
+							<Button class="RuneButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( SpawnRuneRegenerationPressed )" onmouseover="MouseOverRune( &apos;RuneEmoticonRegeneration&apos;, &apos;#DOTA_HUD_Rune_Regeneration&apos; )" onmouseout="MouseOutRune( &apos;RuneEmoticonRegeneration&apos; )">
+								<DOTAEmoticon id="RuneEmoticonRegeneration" alias="regeneration" animating="false" />
+							</Button>
+							<Panel class="FillWidth" />
+							<Button class="RuneButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( SpawnRuneArcanePressed )" onmouseover="MouseOverRune( &apos;RuneEmoticonArcane&apos;, &apos;#DOTA_HUD_Rune_Arcane&apos; )" onmouseout="MouseOutRune( &apos;RuneEmoticonArcane&apos; )">
+								<DOTAEmoticon id="RuneEmoticonArcane" alias="arcane_rune" animating="false" />
+							</Button>
 						</Panel>
 					</Panel>
 				</Panel>
-				<Panel id="Footer">
-					<TextButton class="DemoButton LeftButton PauseButton" acceptsjoyfocus="true" text="#PauseDemo_Button" onactivate="FireCustomGameEvent_Str( PauseButtonPressed )" />
-					<TextButton class="DemoButton RightButton QuitButton" acceptsjoyfocus="true" text="#QuitDemo_Button" onactivate="FireCustomGameEvent_Str( LeaveButtonPressed )" />
-				</Panel>
-			</Panel>
-			<Panel id="ControlPanelSlideThumbContainer" require-composition-layer="true">
-				<Button id="ControlPanelSlideThumb" acceptsjoyfocus="true" onactivate="SlideThumbActivate()">
-					<Panel class="RightArrowButtonIcon" />
-				</Button>
 			</Panel>
 		</Panel>
 	</Panel>

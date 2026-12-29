@@ -181,7 +181,7 @@ export class EventNpcSpawned {
 
     Timers.CreateTimer(0.1, () => {
       // DebugCreateUnit 回调可能晚于 npc_spawned，因此重试基地落点前需要再次检查调试标记。
-      if (IsHeroDemoDebugHero(hero)) {
+      if (hero.IsNull() || IsMarkedForDeletion(hero) || IsHeroDemoDebugHero(hero)) {
         return;
       }
 
@@ -242,8 +242,8 @@ export class EventNpcSpawned {
       // 机器人
       // delay 1s 后启用AI
       Timers.CreateTimer(1, () => {
-        // 调试面板英雄的标记在出生之后才打上，必须延迟判断
-        if (IsHeroDemoDebugHero(hero)) {
+        // Manual control may be established after the spawn event.
+        if (hero.IsNull() || IsMarkedForDeletion(hero) || IsHeroDemoDebugHero(hero)) {
           return;
         }
         // 设置bot难度 0~4

@@ -45,7 +45,7 @@ npm run dota:cmd -- "say -give item_blink" "say -stat"
 - **不用假人**：训练假人是英雄类型单位，会被本模式的电脑 AI 接管跑走，还会被泉水和电脑英雄持续攻击、回满，伤害数据全乱，对它施法也不稳定。验伤害一律用 `-spawnunits` 的小兵和真实的塔
 - **防御符文**：电脑团队看到塔挨打会开防御符文，塔无敌约 7 秒，燃烧跳字会被吞掉。符文冷却 5 分钟，第二次再打
 - **截图是旧画面**：窗口失去焦点后不重绘，截图里的血量、时钟可能停在几分钟前，状态以日志为准，要看画面先点一下窗口
-- **看画面前折叠技能抽选面板**：开局的选技能面板盖在屏幕中间，英雄和落点都被挡住，确认动画、特效前先把它折叠
+- **看画面前确认技能抽选面板已收起**：若挡住英雄或落点，按 `references/screenshots.md`「收起技能抽选面板」处理
 - **模块加载失败后要重启 Dota**：`script_reload` 清不掉 `require` 失败留下的状态，修好后仍报 `loop or previous error`
 - **夜魇测试英雄当施法者**：会被拉回泉水并带 `modifier_fountain_invulnerability`，每回合移回原位、移除这个 modifier，先 `SetControllableByPlayer(0, true)` 再下令。用 `CreateUnitByName` 新建夜魇英雄可能崩溃，优先用开局已有的英雄
 - **测控制状态前先排除魔免**：施法者带着剑刃风暴这类减益免疫时，沉默、眩晕、变羊都加不上。禁用物品用 `modifier_muted`，`modifier_item_nullifier_mute` 离开自己的物品加不上

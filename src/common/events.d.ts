@@ -50,6 +50,9 @@ interface CustomGameEventDeclarations {
   player_stats_radar_result: PlayerStatsRadarResultEventData;
 
   debug_panel_add_to_unit: DebugPanelAddToUnitEventData;
+  SpawnToTeamButtonPressed: DebugPanelSpawnEventData;
+  MoveToCoordPressed: DebugPanelMoveEventData;
+  display_custom_error: { message: string };
 
   dailytask_select_candidate: DailyTaskSelectCandidateEventData;
   dailytask_refresh_candidates: Record<string, never>;
@@ -196,7 +199,15 @@ interface PlayerConductEventData {
   type: string; // 'commend' | 'report'
 }
 
-// 调试面板「添加物品/技能」：对指定单位添加物品或技能。kind 预留 'modifier' 扩展。
+interface DebugPanelSpawnEventData {
+  str: string;
+  with_ai: 0 | 1;
+}
+
+interface DebugPanelMoveEventData {
+  str: string;
+  entindex: number;
+}
 interface DebugPanelAddToUnitEventData {
   entindex: number;
   kind: string; // 'item' | 'ability'
