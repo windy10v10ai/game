@@ -108,6 +108,8 @@ end)
 - Lua 脚本里调编译产物模块的方法用冒号，如 `require("modules.awaken.awaken-replacer"):applyAwakenByHero(h)`
 - 对英雄 `SetBaseMaxHealth` 会被后续的 `CalculateStatBonus` 冲掉，改最大生命后要重新读数核对
 - `npm run dota:check` 被转到后台时 Dota 可能成为孤儿进程，结束后用 `tasklist` 核对，按进程号关掉自己起的那个
+- timer 回调 `return 0` 每帧会执行两次，逐帧移动单位要用 `GameRules:GetGameTime()` 的差值算位移，不用 `FrameTime()`，否则实际速度翻倍
+- 要不可见的目标用隐身符并核对施法时 `CanEntityBeSeenByMyTeam` 为 false，`modifier_invisible` 仍对对方可见
 - timer 回调里不要 `return Timers:CreateTimer(...)`：返回值被当成下次间隔，报 `timers.lua` 的 `nextCall` 错误，之后整条 Timers 链停掉
 - 检查脚本里 `LinkLuaModifier` 不要指向检查脚本自己，引擎创建 modifier 时会重新执行这个文件。临时 modifier 放单独文件
 - `AddAbility` 英雄 KV 里不存在的天赋再 `SetLevel`，Dota 客户端直接崩溃
@@ -181,7 +183,7 @@ $dota = "C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game\bin\win6
 需要再跑一遍时有两种重开方式：
 
 - **重启进程**，参数同上。慢一两分钟，任何环境都能用。
-- **VConsole 命令框**输入 `dota_launch_custom_game windy10v10ai dota`，几秒钟重新加载。需要能操作窗口，即桌面应用的 computer-use MCP；Claude Code CLI 里没有这套工具。经远程控制台（`dota:cmd`）发这条命令曾让开了一个多小时的 Tools 进程挂死：日志停在 `[VConComm] Connection in progress...`，`Get-Process dota2` 的 `Responding` 持续为 False，`dota:cmd` 只是超时、不报错。发之前先确认进程有响应，发完 30 秒仍无新日志且不响应就按挂死处理，按进程号关掉重启（见「测试用的 Dota 归测试方完全控制」）
+- **VConsole 命令框**输入 `dota_launch_custom_game windy10v10ai dota`，几秒钟重新加载。需要能操作窗口，即桌面应用的 computer-use MCP；Claude Code CLI 里没有这套工具。经远程控制台（`dota:cmd`）发这条命令可能让 Dota 直接崩溃退出（`game/bin/win64/` 下多出 `accessviolation.mdmp`），用户自己开的 Dota 不发，先问能不能重启。也曾让开了一个多小时的 Tools 进程挂死：日志停在 `[VConComm] Connection in progress...`，`Get-Process dota2` 的 `Responding` 持续为 False，`dota:cmd` 只是超时、不报错。发之前先确认进程有响应，发完 30 秒仍无新日志且不响应就按挂死处理，按进程号关掉重启（见「测试用的 Dota 归测试方完全控制」）
 
 重开前记下当前行数（`wc -l < console.log`），之后用 `awk 'NR>N'` 只看新增部分。
 

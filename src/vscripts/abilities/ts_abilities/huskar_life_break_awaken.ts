@@ -11,6 +11,8 @@ import { applyAwakenMagicImmunity } from './shared/awaken-magic-immunity';
 const NATIVE = 'huskar_life_break';
 // Matches the native ability: a target displaced further than this in one tick is lost.
 const TARGET_LOST_DISTANCE = 1400;
+// Ends the chase before the immunity does, leaving no gap for a stun to cancel the leap.
+const CHASE_END_MARGIN = 0.1;
 
 @registerAbility('huskar_life_break_awaken')
 export class HuskarLifeBreakAwaken extends BaseAbility {
@@ -189,15 +191,11 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
       this.Destroy();
       return;
     }
-    const ability = this.GetAbility()!;
-    const flightTime = this.center.__sub(hero.GetAbsOrigin()).Length2D() / this.speed;
-    // Outlasts the flight so an interrupted leap is still protected.
-    const immunityDuration = flightTime + ability.GetSpecialValueFor('immunity_duration');
-    applyAwakenMagicImmunity(hero, ability, immunityDuration);
+    const immunityDuration = this.protectFlight(true);
     if (params.target !== undefined) {
       this.target = EntIndexToHScript(params.target) as CDOTA_BaseNPC | undefined;
       // A target faster than the leap must not keep Huskar flying forever.
-      this.chaseEndTime = GameRules.GetGameTime() + immunityDuration;
+      this.chaseEndTime = GameRules.GetGameTime() + immunityDuration - CHASE_END_MARGIN;
     }
     hero.EmitSound('Hero_Huskar.Life_Break');
   }
@@ -241,16 +239,30 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
     hero.SetAbsOrigin(GetGroundPosition(position.__add(delta.__mul(step / distance)), hero));
   }
 
+  /** Immunity for the remaining flight; outlasts it so an interrupted leap is still protected. */
+  private protectFlight(playSound: boolean): number {
+    const hero = this.GetParent();
+    const ability = this.GetAbility()!;
+    const flightTime = this.center.__sub(hero.GetAbsOrigin()).Length2D() / this.speed;
+    const duration = flightTime + ability.GetSpecialValueFor('immunity_duration');
+    applyAwakenMagicImmunity(hero, ability, duration, playSound);
+    return duration;
+  }
+
   private followTarget(): void {
     const target = this.target;
     if (!target) return;
     if (
       target.IsNull() ||
       !target.IsAlive() ||
-      GameRules.GetGameTime() > this.chaseEndTime ||
       target.GetAbsOrigin().__sub(this.center).Length2D() > TARGET_LOST_DISTANCE
     ) {
       this.target = undefined;
+      return;
+    }
+    if (GameRules.GetGameTime() >= this.chaseEndTime) {
+      this.target = undefined;
+      this.protectFlight(false);
       return;
     }
     this.center = GetGroundPosition(target.GetAbsOrigin(), this.GetParent());
