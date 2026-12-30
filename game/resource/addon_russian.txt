@@ -3725,6 +3725,23 @@
 		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_mana"		"+$mana"
 		"DOTA_Tooltip_ability_item_dagon_ultra_copy_cast_range_bonus"		"+$cast_range"
 
+		// item_aether_lens_copy 珍藏·以太透镜
+		"DOTA_Tooltip_Ability_item_aether_lens_copy"						"<font color='#B87333'>Драгоценный Aether Lens</font>"
+		"DOTA_Tooltip_ability_item_aether_lens_copy_Description"			"<h1>Пассивное: Эфирный фокус</h1>Увеличивает дальность применения направленных способностей и предметов."
+		"DOTA_Tooltip_ability_item_aether_lens_copy_Note0"					"Пассивный эффект не складывается."
+		"DOTA_Tooltip_ability_item_aether_lens_copy_bonus_mana"				"+$mana"
+		"DOTA_Tooltip_ability_item_aether_lens_copy_bonus_mana_regen"		"+$mana_regen"
+		"DOTA_Tooltip_ability_item_aether_lens_copy_cast_range_bonus"		"+$cast_range"
+
+		// item_guardian_greaves_copy 珍藏·卫士胫甲
+		"DOTA_Tooltip_Ability_item_guardian_greaves_copy"						"<font color='#B87333'>Драгоценный Guardian Greaves</font>"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_Description"			"<h1>Активное: Mend</h1>Восстанавливает союзникам вокруг %replenish_health% здоровья и %replenish_mana% маны, а также снимает с владельца большинство отрицательных эффектов.<br><br>Радиус: %replenish_radius%<br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">обычное</span>\n\n<h1>Пассивное: Guardian Aura</h1> Даёт союзникам вокруг %aura_health_regen% восстановления здоровья и %aura_mana_regen% восстановления маны в секунду.<br><br>Радиус: %aura_radius%\nБонусы к скорости передвижения от нескольких пар ботинок не складываются."
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_Note0"					"Mend не действует на существ, на которых уже сработали Mend или Restore от Mekansm, пока длится перезарядка Guardian Greaves."
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_bonus_movement"		"+$move_speed"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_bonus_armor"			"+$armor"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_bonus_mana"			"+$mana"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_mana_regen"			"+$mana_regen"
+
 		// 神器 一瞬千击
 		"DOTA_Tooltip_Ability_item_dagon_ultra"										"<font color='#e03e2e'>Артефакт: Тысяча ударов</font>"
 		"DOTA_Tooltip_ability_item_dagon_ultra_Description"							"<h1>Активное: Смотри на мою скорость рук</h1> Выпускает всплеск энергии, наносящий магический урон выбранному вражескому существу.<br><br>Урон: %damage%<br>Расход маны: %mana_cost_tooltip%"

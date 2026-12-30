@@ -10,6 +10,7 @@
 			<Image id="aeon_amulet" class="SeqImg" src="file://{images}/items/aeon_amulet.png" />
 			<Image id="aeon_pendant" class="SeqImg" src="file://{images}/items/aeon_pendant.png" />
 			<Image id="aether_lens_2" class="SeqImg" src="file://{images}/items/aether_lens_2.png" />
+			<Image id="aether_lens_copy" class="SeqImg" src="file://{images}/items/aether_lens_copy.png" />
 			<Image id="aghanim_bundle" class="SeqImg" src="file://{images}/items/aghanim_bundle.png" />
 			<Image id="arcane_blink_2" class="SeqImg" src="file://{images}/items/arcane_blink_2.png" />
 			<Image id="arcane_octarine_core" class="SeqImg" src="file://{images}/items/arcane_octarine_core.png" />
@@ -74,6 +75,7 @@
 			<Image id="fusion_magic" class="SeqImg" src="file://{images}/items/fusion_magic.png" />
 			<Image id="fusion_shadow" class="SeqImg" src="file://{images}/items/fusion_shadow.png" />
 			<Image id="guardian_greaves_artifact" class="SeqImg" src="file://{images}/items/guardian_greaves_artifact.png" />
+			<Image id="guardian_greaves_copy" class="SeqImg" src="file://{images}/items/guardian_greaves_copy.png" />
 			<Image id="guihaiyidao" class="SeqImg" src="file://{images}/items/guihaiyidao.png" />
 			<Image id="gungir_2" class="SeqImg" src="file://{images}/items/gungir_2.png" />
 			<Image id="hallowed_scepter" class="SeqImg" src="file://{images}/items/hallowed_scepter.png" />

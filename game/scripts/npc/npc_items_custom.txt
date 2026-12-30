@@ -1616,6 +1616,7 @@
 		"ItemRequirements"
 		{
 			"01"						"item_octarine_core;item_aether_lens_2"
+			"02"						"item_octarine_core;item_aether_lens_copy"
 		}
 	}
 
@@ -8340,6 +8341,73 @@
 			"damage_delay"				"0"	// 原版 0
 			"mana_cost_tooltip"			"600"	// 原版 1600
 			"cast_range_bonus"			"100"	// 原版 360
+		}
+	}
+
+	//=================================================================================================================
+	// 珍藏·以太透镜：属性同以太透镜，只能由宝箱开出，可合成奥术之心
+	//=================================================================================================================
+	"item_aether_lens_copy"
+	{
+		"BaseClass"						"item_aether_lens"
+		"AbilityTextureName"			"aether_lens_copy"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"ItemCost"						"1000"	// 原版造价 2100
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+
+		"AbilityValues"
+		{
+			"bonus_mana"					"350"
+			"bonus_mana_regen"				"3"
+			"cast_range_bonus"				"225"
+		}
+	}
+
+	//=================================================================================================================
+	// 珍藏·卫士胫甲：属性同卫士胫甲，只能由宝箱开出，可合成神器·卫士胫甲
+	//=================================================================================================================
+	"item_guardian_greaves_copy"
+	{
+		"BaseClass"						"item_guardian_greaves"
+		"AbilityTextureName"			"guardian_greaves_copy"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityCooldown"				"45"
+		"AbilityManaCost"				"0"
+		"ItemCost"						"1000"	// 原版造价 4350
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+		"ItemAlertable"					"1"
+		"FightRecapLevel"				"1"
+
+		"AbilityValues"
+		{
+			"bonus_movement"				"55"
+			"bonus_armor"					"5"
+			"bonus_mana"					"150"
+			"mana_regen"					"1.0"
+			"aura_health_regen"				"2.5"
+			"aura_mana_regen"				"1.5"
+			"aura_radius"
+			{
+				"value"						"1200"
+				"affected_by_aoe_increase"	"1"
+			}
+			"replenish_health"				"325"
+			"replenish_mana"				"200"
+			"replenish_radius"
+			{
+				"value"						"1200"
+				"affected_by_aoe_increase"	"1"
+			}
+			"max_health_pct_heal_amount"	"0"
+			"add_nostack_debuff"	"1"
 		}
 	}
 

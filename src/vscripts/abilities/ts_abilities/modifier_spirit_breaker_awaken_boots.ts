@@ -25,6 +25,7 @@ const shoes: Record<string, Shoe | undefined> = {
   item_arcane_boots: { speed: 'bonus_movement' },
   item_guardian_greaves: { speed: 'bonus_movement' },
   item_guardian_greaves_artifact: { speed: 'bonus_movement' },
+  item_guardian_greaves_copy: { speed: 'bonus_movement' },
   item_boots_of_bearing: {},
   item_boots_of_bearing_2: {},
   item_force_boots: {},
