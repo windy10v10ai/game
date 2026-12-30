@@ -1048,11 +1048,9 @@
 
 		//普通一拳
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2"						"Обычный удар"
-		"DOTA_Tooltip_ability_dark_seer_normal_punch2_Description"			"Пассивно: следующая атака наносит урон и оглушает цель, а также выбивает из неё иллюзию."
+		"DOTA_Tooltip_ability_dark_seer_normal_punch2_Description"			"Пассивно: следующая атака наносит дополнительный <font color='#05CAFF'>магический урон</font> и <font color='#2DD5E4'>оглушает</font> цель."
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2_Note0"				"Не усиливается усилением способностей и вампиризмом от способностей."
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2_max_stun"			"Длительность оглушения:"
-		"DOTA_Tooltip_ability_dark_seer_normal_punch2_knockback_distance"	"Максимальная дальность отбрасывания:"
-		"DOTA_Tooltip_ability_dark_seer_normal_punch2_illusion_duration"	"Длительность иллюзии:"
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2_max_damage"			"Базовый урон:"
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2_ad"					"Множитель урона от атаки:"
 		//妙手空空
