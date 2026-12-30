@@ -4,6 +4,7 @@ const BOTTLE = 'item_treasure_bottle';
 const BOTTLE_REGEN = 'modifier_bottle_regeneration';
 const SUPPLEMENTAL_REGEN = 'modifier_item_treasure_bottle_regen';
 const REGEN_CHECK_INTERVAL = 1 / 30;
+const RUNE_ABSORB = 'modifier_item_treasure_bottle_rune_absorb';
 
 export class EventTreasureBottle {
   constructor() {
@@ -17,6 +18,47 @@ export class EventTreasureBottle {
       },
       this,
     );
+    ListenToGameEvent(
+      'dota_rune_activated_server',
+      (event) => this.AbsorbRune(event.PlayerID, event.rune),
+      this,
+    );
+  }
+
+  private AbsorbRune(playerId: PlayerID, rune: RuneType): void {
+    const powerRunes = [
+      RuneType.DOUBLEDAMAGE,
+      RuneType.HASTE,
+      RuneType.ILLUSION,
+      RuneType.INVISIBILITY,
+      RuneType.REGENERATION,
+      RuneType.ARCANE,
+      RuneType.SHIELD,
+    ];
+    if (!powerRunes.includes(rune)) return;
+
+    const hero = PlayerResource.GetSelectedHeroEntity(playerId);
+    if (!hero) return;
+    const bottle = this.FindCarriedBottle(hero);
+    if (!bottle) return;
+
+    const bonus = bottle.GetSpecialValueFor('permanent_all_stats');
+    hero.ModifyStrength(bonus);
+    hero.ModifyAgility(bonus);
+    hero.ModifyIntellect(bonus);
+
+    if (!hero.HasModifier(RUNE_ABSORB)) {
+      ModifierHelper.applyItemDataDrivenModifier(hero, hero, RUNE_ABSORB, {});
+    }
+    hero.FindModifierByName(RUNE_ABSORB)?.IncrementStackCount();
+  }
+
+  private FindCarriedBottle(hero: CDOTA_BaseNPC_Hero): CDOTA_Item | undefined {
+    for (let slot = InventorySlot.SLOT_1; slot <= InventorySlot.SLOT_6; slot++) {
+      const item = hero.GetItemInSlot(slot);
+      if (item?.GetAbilityName() === BOTTLE) return item;
+    }
+    return undefined;
   }
 
   private ApplyMissingRegeneration(): void {
