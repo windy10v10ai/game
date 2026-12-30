@@ -3261,7 +3261,7 @@
 		"DOTA_Tooltip_Ability_item_treasure_mango"						"<font color='#818CFF'>Божественное зачарованное манго</font>"
 		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>Применение: Съесть манго</h1>Мгновенно восстанавливает %replenish_amount% маны.\n<h1>Пассивно: Насыщение</h1>Каждое съеденное манго навсегда увеличивает восстановление маны на %permanent_mana_regen% в секунду. Складывается."
 		"DOTA_Tooltip_ability_item_treasure_mango_Note0"				"Удерживайте Ctrl, чтобы применить на ближайшего союзного героя."
-		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+$hp_regen"
+		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+к восстановлению здоровья (за каждое манго)"
 		"DOTA_Tooltip_modifier_item_treasure_mango_nourish"					"Насыщение: <font color='#818CFF'>Божественное зачарованное манго</font>"
 		"DOTA_Tooltip_modifier_item_treasure_mango_nourish_Description"		"+1 к восстановлению маны в секунду за каждый заряд."
 
