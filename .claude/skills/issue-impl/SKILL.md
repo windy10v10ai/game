@@ -147,7 +147,7 @@ PR 正文是用户判断的唯一入口，不靠对话补充：只看正文就�
 
 1. 不论 Release Note 写不写，先按 `release-note` 第 1 步「同步 `GAME_VERSION`」核对，不一致就改成目标版本，提交进该 PR 并等 CI 重跑；已一致就跳过。聚合 release PR 还没创建、且 issue 正文 Release Note 要写时，再调用 `release-note`（来源：该 PR，写回：「仅写入功能 PR」），要点以该节为准，不另拟
 2. 按「合入 develop」的命令等 CI 并合并
-3. 合并后读一次 release PR 正文，一次改完两节：「Release Note」节（要写且还没写入的，调用 `release-note`，写回：该节定的写回方式；版本号已在第 1 步处理，这里不再改代码）和「Checklist」节（按 `release-note`「同步 `GAME_VERSION`」勾上「更新游戏版本号」；「发版前」各条留在功能 PR，不追加到这里）。要写的按 `release-note` 第 2 步把整个版本块重排压缩，不只追加一行。用户当场调整了改动内容时，同步判断日志要不要增删条目，不靠「PR 描述里写了」当作已处理
+3. 设好自动合并（`gh pr merge --auto`）就写日志，不等合并完成，也不等用户提醒，release PR 只有审批与合并才等用户。读一次 release PR 正文，一次改完两节：「Release Note」节（要写且还没写入的，调用 `release-note`，写回：该节定的写回方式；版本号已在第 1 步处理，这里不再改代码）和「Checklist」节（按 `release-note`「同步 `GAME_VERSION`」勾上「更新游戏版本号」；「发版前」各条留在功能 PR，不追加到这里）。要写的按 `release-note` 第 2 步把整个版本块重排压缩，不只追加一行。用户当场调整了改动内容时，同步判断日志要不要增删条目，不靠「PR 描述里写了」当作已处理
 4. 按 `.claude/references/git-workflow.md`「合并与清理」删本地分支，主目录回到 `develop`；在 worktree 里做的，先 `cmd //c rmdir <path>/node_modules` 拆掉链接再删 worktree
 
 完成条件：PR 已合并、release PR 的「更新游戏版本号」已按 `develop` 上的 `GAME_VERSION` 勾选、主目录在 `develop` 且干净；或 PR 开着且「等你处理」写明了不合并的原因。
