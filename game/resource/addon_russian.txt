@@ -3243,27 +3243,27 @@
 
 		// item_treasure_salve 神·治疗药膏
 		"DOTA_Tooltip_Ability_item_treasure_salve"						"<font color='#818CFF'>Божественная лечебная мазь</font>"
-		"DOTA_Tooltip_ability_item_treasure_salve_Description"			"<h1>Применение: Лечение</h1>Цель восстанавливает %health_regen% здоровья в секунду в течение %buff_duration% сек.<br><br>Эффект сохраняется при получении урона и защищён от развеивания.\n<h1>Пассивно: Насыщение</h1>Каждое применение навсегда увеличивает максимум здоровья на %permanent_health%. Складывается."
+		"DOTA_Tooltip_ability_item_treasure_salve_Description"			"<h1>Применение: Лечение</h1>Цель восстанавливает %health_regen% здоровья в секунду в течение %buff_duration% сек.<br><br>Эффект сохраняется при получении урона и защищён от развеивания.\n<h1><font color='#818CFF'>Пассивно: Насыщение</font></h1>Каждое применение <font color='#FFFFFF'><b>навсегда</b></font> увеличивает максимум здоровья на %permanent_health%. Складывается."
 		"DOTA_Tooltip_modifier_item_treasure_salve"						"<font color='#818CFF'>Божественная лечебная мазь</font>"
 		"DOTA_Tooltip_modifier_item_treasure_salve_Description"			"Восстанавливает %dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT% здоровья в секунду."
-		"DOTA_Tooltip_modifier_item_treasure_salve_nourish"					"Насыщение: <font color='#818CFF'>Божественная лечебная мазь</font>"
-		"DOTA_Tooltip_modifier_item_treasure_salve_nourish_Description"		"+100 к максимуму здоровья за каждый заряд."
+		"DOTA_Tooltip_modifier_item_treasure_salve_nourish"					"<font color='#818CFF'>Насыщение: Божественная лечебная мазь</font>"
+		"DOTA_Tooltip_modifier_item_treasure_salve_nourish_Description"		"+%dMODIFIER_PROPERTY_HEALTH_BONUS% к максимуму здоровья."
 
 		// item_treasure_clarity 神·净化药水
 		"DOTA_Tooltip_Ability_item_treasure_clarity"					"<font color='#818CFF'>Божественное зелье ясности</font>"
-		"DOTA_Tooltip_ability_item_treasure_clarity_Description"		"<h1>Применение: Восстановление маны</h1>Цель восстанавливает %mana_regen% маны в секунду в течение %buff_duration% сек.<br><br>Эффект сохраняется при получении урона.\n<h1>Пассивно: Насыщение</h1>Каждое применение навсегда увеличивает максимум маны на %permanent_mana%. Складывается."
+		"DOTA_Tooltip_ability_item_treasure_clarity_Description"		"<h1>Применение: Восстановление маны</h1>Цель восстанавливает %mana_regen% маны в секунду в течение %buff_duration% сек.<br><br>Эффект сохраняется при получении урона.\n<h1><font color='#818CFF'>Пассивно: Насыщение</font></h1>Каждое применение <font color='#FFFFFF'><b>навсегда</b></font> увеличивает максимум маны на %permanent_mana%. Складывается."
 		"DOTA_Tooltip_modifier_item_treasure_clarity"					"<font color='#818CFF'>Божественное зелье ясности</font>"
 		"DOTA_Tooltip_modifier_item_treasure_clarity_Description"		"Восстанавливает %dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT% маны в секунду."
-		"DOTA_Tooltip_modifier_item_treasure_clarity_nourish"				"Насыщение: <font color='#818CFF'>Божественное зелье ясности</font>"
-		"DOTA_Tooltip_modifier_item_treasure_clarity_nourish_Description"	"+80 к максимуму маны за каждый заряд."
+		"DOTA_Tooltip_modifier_item_treasure_clarity_nourish"				"<font color='#818CFF'>Насыщение: Божественное зелье ясности</font>"
+		"DOTA_Tooltip_modifier_item_treasure_clarity_nourish_Description"	"+%dMODIFIER_PROPERTY_MANA_BONUS% к максимуму маны."
 
 		// item_treasure_mango 神·魔法芒果
 		"DOTA_Tooltip_Ability_item_treasure_mango"						"<font color='#818CFF'>Божественное зачарованное манго</font>"
-		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>Применение: Съесть манго</h1>Мгновенно восстанавливает %replenish_amount% маны.\n<h1>Пассивно: Насыщение</h1>Каждое съеденное манго навсегда увеличивает восстановление маны на %permanent_mana_regen% в секунду. Складывается."
+		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>Применение: Съесть манго</h1>Мгновенно восстанавливает %replenish_amount% маны.\n<h1><font color='#818CFF'>Пассивно: Насыщение</font></h1>Каждое съеденное манго <font color='#FFFFFF'><b>навсегда</b></font> увеличивает восстановление маны на %permanent_mana_regen% в секунду. Складывается."
 		"DOTA_Tooltip_ability_item_treasure_mango_Note0"				"Удерживайте Ctrl, чтобы применить на ближайшего союзного героя."
 		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+к восстановлению здоровья (за каждое манго)"
-		"DOTA_Tooltip_modifier_item_treasure_mango_nourish"					"Насыщение: <font color='#818CFF'>Божественное зачарованное манго</font>"
-		"DOTA_Tooltip_modifier_item_treasure_mango_nourish_Description"		"+1 к восстановлению маны в секунду за каждый заряд."
+		"DOTA_Tooltip_modifier_item_treasure_mango_nourish"					"<font color='#818CFF'>Насыщение: Божественное зачарованное манго</font>"
+		"DOTA_Tooltip_modifier_item_treasure_mango_nourish_Description"		"+%dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT% к восстановлению маны в секунду."
 
 		// item_treasure_raindrop 神·凝魂之露
 		"DOTA_Tooltip_Ability_item_treasure_raindrop"					"<font color='#818CFF'>Божественные зачарованные капли</font>"
@@ -3272,15 +3272,15 @@
 
 		// item_treasure_bottle 神·魔瓶
 		"DOTA_Tooltip_Ability_item_treasure_bottle"						"<font color='#818CFF'>Божественная бутылка</font>"
-		"DOTA_Tooltip_ability_item_treasure_bottle_Description"			"<h1>Применение: Восстановление</h1>Расходует заряд и за %restore_time% сек. восстанавливает %health_restore% здоровья и %mana_restore% маны. Каждую секунду дополнительно восстанавливает %health_regen_pct_tooltip%%% от максимального здоровья и %mana_regen_pct_tooltip%%% от максимальной маны. Получение урона не прерывает восстановление.<br><br>У союзного фонтана пополняется до %max_charges% зарядов.<br><br>Удерживайте Ctrl, чтобы применить на союзного героя.\n\n<h1>Пассивно: Хранение руны</h1>Нажмите на руну правой кнопкой мыши, чтобы сохранить её. Хранящаяся руна активируется автоматически через %rune_expire_time% сек.\n<h1>Пассивно: Поглощение руны</h1>Пока бутылка с вами, каждая активированная руна усиления навсегда даёт %permanent_all_stats% ко всем атрибутам. Складывается."
-		"DOTA_Tooltip_modifier_item_treasure_bottle_rune_absorb"			"Поглощение руны"
+		"DOTA_Tooltip_ability_item_treasure_bottle_Description"			"<h1>Применение: Восстановление</h1>Расходует заряд и за %restore_time% сек. восстанавливает %health_restore% здоровья и %mana_restore% маны. Каждую секунду дополнительно восстанавливает %health_regen_pct_tooltip%%% от максимального здоровья и %mana_regen_pct_tooltip%%% от максимальной маны. Получение урона не прерывает восстановление.<br><br>У союзного фонтана пополняется до %max_charges% зарядов.<br><br>Удерживайте Ctrl, чтобы применить на союзного героя.\n\n<h1>Пассивно: Хранение руны</h1>Нажмите на руну правой кнопкой мыши, чтобы сохранить её. Хранящаяся руна активируется автоматически через %rune_expire_time% сек.\n<h1><font color='#818CFF'>Пассивно: Поглощение руны</font></h1>Пока бутылка с вами, каждая активированная руна усиления <font color='#FFFFFF'><b>навсегда</b></font> даёт %permanent_all_stats% ко всем атрибутам. Складывается."
+		"DOTA_Tooltip_modifier_item_treasure_bottle_rune_absorb"			"<font color='#818CFF'>Поглощение руны</font>"
 		"DOTA_Tooltip_modifier_item_treasure_bottle_rune_absorb_Description"	"+3 ко всем атрибутам за каждый заряд."
 
 		// item_treasure_cheese 神·奶酪
 		"DOTA_Tooltip_Ability_item_treasure_cheese"						"<font color='#818CFF'>Божественный сыр</font>"
-		"DOTA_Tooltip_ability_item_treasure_cheese_Description"			"<h1>Применение: Фондю</h1>Мгновенно восстанавливает %health_restore% здоровья и %mana_restore% маны.<br><br>Можно использовать 5 раз и передавать союзникам.\n<h1>Пассивно: Насыщение</h1>Каждый кусочек навсегда увеличивает максимум здоровья на %permanent_health% и максимум маны на %permanent_mana%. Складывается."
-		"DOTA_Tooltip_modifier_item_treasure_cheese_nourish"				"Насыщение: <font color='#818CFF'>Божественный сыр</font>"
-		"DOTA_Tooltip_modifier_item_treasure_cheese_nourish_Description"	"+300 к максимуму здоровья и +150 к максимуму маны за каждый заряд."
+		"DOTA_Tooltip_ability_item_treasure_cheese_Description"			"<h1>Применение: Фондю</h1>Мгновенно восстанавливает %health_restore% здоровья и %mana_restore% маны.<br><br>Можно использовать 5 раз и передавать союзникам.\n<h1><font color='#818CFF'>Пассивно: Насыщение</font></h1>Каждый кусочек <font color='#FFFFFF'><b>навсегда</b></font> увеличивает максимум здоровья на %permanent_health% и максимум маны на %permanent_mana%. Складывается."
+		"DOTA_Tooltip_modifier_item_treasure_cheese_nourish"				"<font color='#818CFF'>Насыщение: Божественный сыр</font>"
+		"DOTA_Tooltip_modifier_item_treasure_cheese_nourish_Description"	"+%dMODIFIER_PROPERTY_HEALTH_BONUS% к максимуму здоровья и +%dMODIFIER_PROPERTY_MANA_BONUS% к максимуму маны."
 
 		// 圣女白莲
 		"DOTA_Tooltip_Ability_item_saint_orb"							"Белый лотос святой"
