@@ -1,4 +1,4 @@
-/** Point-target Life Break: one landing cost, hits every enemy in range. */
+/** Life Break that chases an enemy or leaps to a point: one landing cost, hits every enemy in range. */
 import { calculateStatusResistedDuration } from '../../utils/damage-calculation';
 import {
   BaseAbility,
@@ -9,6 +9,8 @@ import {
 import { applyAwakenMagicImmunity } from './shared/awaken-magic-immunity';
 
 const NATIVE = 'huskar_life_break';
+// Matches the native ability: a target displaced further than this in one tick is lost.
+const TARGET_LOST_DISTANCE = 1400;
 
 @registerAbility('huskar_life_break_awaken')
 export class HuskarLifeBreakAwaken extends BaseAbility {
@@ -26,10 +28,33 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
     const hero = this.GetCaster();
     hero.Purge(false, true, false, false, false);
     const point = this.GetCursorPosition();
-    modifier_huskar_life_break_leap.apply(hero, hero, this, { x: point.x, y: point.y });
+    const target = this.GetCursorTarget() ?? this.findHeroNear(point);
+    const center = target?.GetAbsOrigin() ?? point;
+    modifier_huskar_life_break_leap.apply(hero, hero, this, {
+      x: center.x,
+      y: center.y,
+      target: target?.entindex(),
+    });
   }
 
-  land(center: Vector): void {
+  /** Moving heroes are easy to misclick, so a ground cast locks onto the closest one it would cover. */
+  private findHeroNear(point: Vector): CDOTA_BaseNPC | undefined {
+    const radius = this.GetAOERadius();
+    return FindUnitsInRadius(
+      this.GetCaster().GetTeamNumber(),
+      point,
+      undefined,
+      radius,
+      this.GetAbilityTargetTeam(),
+      UnitTargetType.HERO,
+      // Locking onto an unseen hero would reveal its position.
+      this.GetAbilityTargetFlags() + UnitTargetFlags.FOW_VISIBLE + UnitTargetFlags.NO_INVIS,
+      FindOrder.CLOSEST,
+      false,
+    ).find((unit) => unit.GetAbsOrigin().__sub(point).Length2D() <= radius);
+  }
+
+  land(center: Vector, target?: CDOTA_BaseNPC): void {
     const hero = this.GetCaster();
     const native = hero.FindAbilityByName(NATIVE) ?? this;
     const scepter = hero.HasScepter();
@@ -107,10 +132,15 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
       }
     }
     // The leap still restricts commands while its modifier is being destroyed.
-    Timers.CreateTimer(FrameTime(), () => this.attackNearest(hits.map((hit) => hit.target)));
+    Timers.CreateTimer(FrameTime(), () =>
+      this.attackAfterLanding(
+        hits.map((hit) => hit.target),
+        target,
+      ),
+    );
   }
 
-  private attackNearest(targets: CDOTA_BaseNPC[]): void {
+  private attackAfterLanding(targets: CDOTA_BaseNPC[], preferred?: CDOTA_BaseNPC): void {
     const hero = this.GetCaster();
     if (hero.IsNull() || !hero.IsAlive()) return;
     const origin = hero.GetAbsOrigin();
@@ -128,7 +158,8 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
         distance: target.GetAbsOrigin().__sub(origin).Length2D(),
       }))
       .sort((a, b) => (a.isHero === b.isHero ? a.distance - b.distance : a.isHero ? -1 : 1));
-    if (attackable.length > 0) hero.MoveToTargetToAttack(attackable[0].target);
+    const chosen = attackable.find(({ target }) => target === preferred) ?? attackable[0];
+    if (chosen) hero.MoveToTargetToAttack(chosen.target);
   }
 }
 
@@ -137,6 +168,8 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
 export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizontal {
   private center: Vector;
   private speed: number;
+  private target?: CDOTA_BaseNPC;
+  private chaseEndTime = 0;
   private landed = false;
 
   IsHidden(): boolean {
@@ -147,7 +180,7 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
     return false;
   }
 
-  OnCreated(params: { x: number; y: number }): void {
+  OnCreated(params: { x: number; y: number; target?: EntityIndex }): void {
     if (!IsServer()) return;
     const hero = this.GetParent();
     this.center = GetGroundPosition(Vector(params.x, params.y, 0), hero);
@@ -159,11 +192,13 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
     const ability = this.GetAbility()!;
     const flightTime = this.center.__sub(hero.GetAbsOrigin()).Length2D() / this.speed;
     // Outlasts the flight so an interrupted leap is still protected.
-    applyAwakenMagicImmunity(
-      hero,
-      ability,
-      flightTime + ability.GetSpecialValueFor('immunity_duration'),
-    );
+    const immunityDuration = flightTime + ability.GetSpecialValueFor('immunity_duration');
+    applyAwakenMagicImmunity(hero, ability, immunityDuration);
+    if (params.target !== undefined) {
+      this.target = EntIndexToHScript(params.target) as CDOTA_BaseNPC | undefined;
+      // A target faster than the leap must not keep Huskar flying forever.
+      this.chaseEndTime = GameRules.GetGameTime() + immunityDuration;
+    }
     hero.EmitSound('Hero_Huskar.Life_Break');
   }
 
@@ -192,6 +227,7 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
       this.Destroy();
       return;
     }
+    this.followTarget();
     const position = hero.GetAbsOrigin();
     const delta = this.center.__sub(position);
     const distance = delta.Length2D();
@@ -205,6 +241,21 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
     hero.SetAbsOrigin(GetGroundPosition(position.__add(delta.__mul(step / distance)), hero));
   }
 
+  private followTarget(): void {
+    const target = this.target;
+    if (!target) return;
+    if (
+      target.IsNull() ||
+      !target.IsAlive() ||
+      GameRules.GetGameTime() > this.chaseEndTime ||
+      target.GetAbsOrigin().__sub(this.center).Length2D() > TARGET_LOST_DISTANCE
+    ) {
+      this.target = undefined;
+      return;
+    }
+    this.center = GetGroundPosition(target.GetAbsOrigin(), this.GetParent());
+  }
+
   OnHorizontalMotionInterrupted(): void {
     this.Destroy();
   }
@@ -216,6 +267,8 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
     if (!hero.IsAlive()) return;
     FindClearSpaceForUnit(hero, hero.GetAbsOrigin(), true);
     const ability = this.GetAbility() as HuskarLifeBreakAwaken | undefined;
-    if (this.landed && ability && !ability.IsNull()) ability.land(this.center);
+    if (this.landed && ability && !ability.IsNull()) {
+      ability.land(this.center, this.target);
+    }
   }
 }
