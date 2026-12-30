@@ -77,6 +77,8 @@ comm -12 /tmp/ours.txt /tmp/valve.txt   # 有输出即冲突
 
 原版主动效果还需要在珍藏物品块中声明 `AbilityBehavior` 和适用的目标字段。
 
+`DOTA_ABILITY_BEHAVIOR_OPTIONAL_UNIT_TARGET`（按住 Ctrl 给队友）只有原版物品类认：`item_datadriven` / `item_lua` 物品收到带目标的指令会被引擎以 `invalid order (102)` 拒绝（实测）。改用 `item_lua`，只在服务端的 `GetBehavior` 加上 `UNIT_TARGET`，范例 `item_treasure_mango`。
+
 祈求者的原生神杖选择框按物品名识别神杖。馈赠给祈求者发放 `item_ultimate_scepter`，并关闭这件赠品的出售。
 
 自制物品（`BaseClass` 是 `item_datadriven` / `item_lua`）的 `Modifiers` 块和 `OnSpellStart` 脚本属于它自己的块，做它的复制品时按自己的块重写，不靠 `BaseClass` 继承。只想要它的永久吞噬加成时不必复制，参考 `item_haste_moon_bundle`：用对应物品当 ability 直接施加吞噬 modifier，不走施放指令（移动或控制会打断施放）。原版银月在本图已移除，只作真·银月的合成材料，它吃完的 `modifier_item_moon_shard_consumed` 没有状态栏图标，要图标的永久加成吃真·银月。
