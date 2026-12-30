@@ -58,7 +58,6 @@
 	"phantom_lancer_phantom_edge"
 	{
 		"MaxLevel"						"5"
-		"AbilityCooldown"				"16 13 10 7 4"
 		"AbilityValues"
 		{
 				"max_distance"
@@ -82,10 +81,13 @@
 	"brewmaster_thunder_clap"
 	{
 		"MaxLevel"						"5"
-		"AbilityCooldown"				"16 15 14 13 12"
 		"AbilityManaCost"				"90 100 110 120 130"
 		"AbilityValues"
 		{
+			"AbilityCooldown"
+			{
+				"value"					"18 16 14 12 10"
+			}
 				"radius"
 				{
 					"value"		"325 350 375 400 425"
@@ -116,14 +118,30 @@
 		"MaxLevel"						"5"
 		"AbilityValues"
 		{
-			"dodge_chance"		"15 20 25 30 35"
-			"crit_multiplier"			"120 140 160 180 200"
-			"attack_speed"	"10 15 20 25 30"
-			"magic_resist"	"5 10 15 20 25"
-			"armor"		"1 3 5 7 9"
-			"movespeed"				"10 15 20 25 30"
-			"bonus_move_speed"		"5 7 9 11 13"
-			"bonus_status_resist"	"5 10 15 20 25"
+			"dodge_chance"
+			{
+				"value"					"15 20 25 30 35"
+			}
+			"crit_multiplier"
+			{
+				"value"					"120 140 160 180 200"
+			}
+			"attack_speed"
+			{
+				"value"					"10 15 20 25 30"
+			}
+			"magic_resist"
+			{
+				"value"					"5 10 15 20 25"
+			}
+			"bonus_armor"
+			{
+				"value"					"6 10 14 18 22"	// 3 5 7 9 x2
+			}
+			"bonus_move_speed"
+			{
+				"value"					"5 7 9 11 13"
+			}
 		}
 	}
 	// 永久献祭
@@ -171,10 +189,13 @@
 	"chen_hand_of_god"
 	{
 		"MaxLevel" "4"
-		"AbilityCooldown"				"90 80 70 60"				// 150 130 110
 		"AbilityManaCost"				"200 300 400 500"
 		"AbilityValues"
 		{
+			"AbilityCooldown"
+			{
+				"value"					"90 80 70 60"	// 150 130 110 特意加强
+			}
 			"heal_amount"
 			{
 				"value"							"300 500 700 900"	// +100
@@ -288,11 +309,14 @@
 		"MaxLevel"						"5"
 		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"		// SPELL_IMMUNITY_ENEMIES_NO 无视魔免
 		"AbilityCastRange"				"500 550 600 650 700" // 与镖同步
-		"AbilityCooldown"				"30"
 		"AbilityManaCost"				"60 90 120 150 180"
 
 		"AbilityValues"
 		{
+				"AbilityCooldown"
+				{
+					"value"		"30"	// 50 42 34 26
+				}
 				"radius"
 				{
 					"value"		"325 400 475 550 625"
@@ -1359,10 +1383,13 @@
 	"dragon_knight_breathe_fire"
 	{
 		"MaxLevel"						"5"
-		"AbilityCooldown"				"14 13 12 11 10"
 		"AbilityManaCost"				"90 95 100 105 110"
 		"AbilityValues"
 		{
+			"AbilityCooldown"
+			{
+				"value"			"14 13 12 11 10"
+			}
 			"damage"
 			{
 				"value"			"80 160 240 320 400"
@@ -3335,16 +3362,8 @@
 			{
 				"value"			"-60 -80 -100 -120"		// -30 -40 -50 x2
 			}
-			"scepter_explosion_radius_pct"
-			{
-				"special_bonus_scepter"		"+25"		// +35
-			}
 			"shard_interval"				"1.5"	// 3.0
 			"linger_duration"		"4.0"	// 3.0
-			"spine_damage_pct"
-			{
-				"special_bonus_scepter"		"=60"	// =40
-			}
 		}
 	}
 	// 腐尸毒 先天技能
@@ -5416,7 +5435,7 @@
 			"radius"
 			{
 				"value"		"1200"	// 350
-				"special_bonus_unique_faceless_void_2" "+250"	// +125 x2
+				"special_bonus_unique_faceless_void_2" "+250"	// 原版不存在，手动修改，本图特意保留，勿删
 			}
 			"duration"
 			{
@@ -5429,7 +5448,7 @@
 			"bonus_attack_speed"
 			{
 				"value"									"120"	// 0
-				"special_bonus_unique_faceless_void"	"+180"	// +100
+				"special_bonus_unique_faceless_void"	"+180"	// 原版不存在，手动修改，本图特意保留，勿删
 			}
 			"bonus_move_speed"
 			{
@@ -5480,7 +5499,7 @@
 		"AbilityValues"
 		{
 			"hits_to_kill_tooltip"		"6"				// 3
-			"tower_hits_to_kill_tooltip"		"12"	// 6
+			"hits_to_kill"				"6"				// 3
 			"stun_duration"
 			{
 				"value"			"1.3 1.7 2.1 2.5 2.9"
@@ -5647,7 +5666,7 @@
 			"blade_fury_damage"
 			{
 				"value"		"80 160 240 320 400"			// 80 110 140 170 差值+80
-				"special_bonus_unique_juggernaut"	"+180"	// +120 x1.5
+				"special_bonus_unique_juggernaut"	"+180"	// 原版不存在，手动修改，本图特意保留，勿删
 			}
 			"blade_fury_radius"
 			{
@@ -6229,6 +6248,7 @@
 			"damage"
 			{
 				"value"			"150 300 450 600 750"	// 75 150 225 300 x2
+				"special_bonus_unique_mirana_7"	"+300"	// +150 x2
 			}
 			"starfall_radius"
 			{
@@ -8028,8 +8048,7 @@
 	"venomancer_plague_ward"
 	{
 		"MaxLevel"						"5"
-		"AbilityManaCost"				"24 26 28 30 32"
-		"LevelsBetweenUpgrades"			"4"	// 额外添加
+		"AbilityManaCost"				"72 78 84 90 96"	// 24 26 28 30 x3 延伸
 		"AbilityValues"
 		{
 			"AbilityCooldown"
@@ -8040,14 +8059,16 @@
 			{
 				"value"			"60.0"	// 40 手动修改，防止卡顿
 			}
-			"ward_hp_tooltip"
+			"ward_base_damage"
 			{
-				"value"							"300 450 600 750 900"	// 150 250 350 450，改动需同步 npc_units_custom.txt StatusHealth
+				"value"			"48 72 96 120 144"	// 16 24 32 40 x3 延伸
 			}
-			"ward_damage_tooltip"
+			"ward_max_health"
 			{
-				"value"							"30 50 70 90 110"	// 16 24 32 40，改动需同步 npc_units_custom.txt AttackDamageMin/Max
+				"value"			"300 500 700 900 1100"	// 150 250 350 450 x2 延伸
 			}
+			"ward_gold_bounty_min"		"10 14 18 22 26"	// 10 14 18 22 延伸
+			"ward_gold_bounty_max"		"10 14 18 22 26"	// 10 14 18 22 延伸
 		}
 	}
 	// 恶性瘟疫
@@ -8956,7 +8977,8 @@
 		{
 			"damage"
 			{
-				"value"													"250 400 550 700 850"	// 100 175 250 325x2.5
+				"value"													"200 350 500 650 800"	// 100 175 250 325 x2
+				"special_bonus_unique_death_prophet_crypt_swarm_damage"	"+220"	// +110 x2
 			}
 			"AbilityCooldown"
 			{
@@ -8996,16 +9018,14 @@
 			"damage"
 			{
 				"value"				"50 100 150 200 250"	// 25 50 75 100 x2
-				"special_bonus_unique_death_prophet_3"	"+60"	// +30x2
 			}
-			"damage_pct"				"1 2 3 4 5"	// 0
+			"max_health_damage_pct"
+			{
+				"value"				"1 2 3 4 5"	// 原版不存在，手动修改 原版只有神杖 +2，本图保留旧版的基础百分比伤害，勿删
+			}
 			"AbilityChargeRestoreTime"
 			{
-				"value"					"32"// 40
-			}
-			"shard_fear_duration"
-			{
-				"special_bonus_shard"		"1.5"	// 1.0
+				"value"					"32"	// 35
 			}
 		}
 	}
@@ -9054,7 +9074,7 @@
 			"AbilityCooldown"
 			{
 				"value"									"24 22 20 18 16"	// 24 22 20 18
-				"special_bonus_unique_disruptor_4"		"-12"	// +2 本图绑冷却
+				"special_bonus_unique_disruptor_4"		"-12"	// 原版不存在，手动修改，本图特意保留，勿删，绑冷却
 			}
 			"max_damage"
 			{
@@ -9717,7 +9737,8 @@
 		{
 			"damage_per_second"
 			{
-				"value"				"60 72 84 96 108 120 132 144 156 168"	// 30 36 42 48 54 60 66 72 78 84 x2
+				"value"				"60 72 84 96 108 120 132 144 156 168"	// 30 36 42 48 54 60 66 72 78 x2 延伸
+				"special_bonus_unique_invoker_ice_wall_dps"	"+80"	// +40 x2
 			}
 		}
 	}
@@ -10248,7 +10269,6 @@
 			{
 				"value"							"60"	// 120
 			}
-			"initial_cooldown"					"60"	// 120
 		}
 	}
 	//=================================================================================================================
@@ -10459,7 +10479,8 @@
 		{
 				"heal"
 				{
-					"value"		"210 330 450 570 690"			// 70 90 110 130 差值40 x3
+					"value"		"210 270 330 390 450"			// 70 90 110 130 x3 延伸
+					"special_bonus_unique_necrophos_4"	"+180"	// +60 x3
 				}
 				"AbilityCooldown"
 				{
@@ -11791,16 +11812,27 @@
 	// 部署炮台
 	"tinker_deploy_turrets"
 	{
+		"MaxLevel"						"5"
 		"AbilityCastRange"				"900"	// 600
+		"AbilityManaCost"				"100 120 140 160 180"	// 100 120 140 160 延伸
 		"AbilityValues"
 		{
+			"AbilityCooldown"
+			{
+				"value"			"24 22 20 18 16"
+			}
+			"drop_damage"
+			{
+				"value"			"40 80 120 160 200"	// 40 80 120 160 延伸
+			}
 			"missile_damage"
 			{
-				"value"			"60 120 180 240"	// 20 40 60 80 x3
+				"value"			"40 80 120 160 200"	// 20 40 60 80 x2
+				"special_bonus_unique_tinker_deploy_turrets_missile_damage"	"+90"	// +45 x2
 			}
 			"turret_hp"
 			{
-				"value"			"80 160 240 320"	// 40 80 120 160 x2
+				"value"			"80 160 240 320 400"	// 40 80 120 160 x2
 			}
 
 			"missile_target_range"
@@ -11831,12 +11863,10 @@
 			"damage_absorb"
 			{
 				"value"							"160 320 480 640 800"	// 240 差值160
-				"special_bonus_unique_tinker_7"	"+400"	// 60
 			}
 			"status_resistance"
 			{
 				"value"															"30 40 50 60 70"	// 30
-				"special_bonus_unique_tinker_defense_matrix_status_resistance"	"+20"	// 10
 			}
 			"barrier_duration"
 			{
@@ -12626,11 +12656,6 @@
 		"AbilityValues"
 		{
 			"spell_amp_per_stack"		"2.0"	// 1.0 x2
-			"max_stacks_tooltip"
-			{
-				"value"					"10"	// 5 x2
-				"hero_levelup"			"+2"	// 1 x2
-			}
 		}
 	}
 	//=================================================================================================================
@@ -12658,10 +12683,12 @@
 			"damage_min"
 			{
 				"value"		"100 150 200 250 300"	// 50 75 100 125 x2
+				"special_bonus_unique_ringmaster_whip_damage"	"+150"	// +75 x2
 			}
 			"damage_max"
 			{
 				"value"		"400 600 800 1000 1200" // Real max damage is 4x damage min. Adjusting this only affects tooltips.
+				"special_bonus_unique_ringmaster_whip_damage"	"+600"	// +300 x2
 			}
 			"fear_duration_min"				"0.2 0.4 0.6 0.8 1.0"	// 0.1 0.2 0.3 0.4 x2
 			"fear_duration_max"				"1.2 1.6 2.0 2.4 2.8"	// 0.6 0.8 1.0 1.2 x2

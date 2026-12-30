@@ -81,6 +81,15 @@ export class AbilityLottery {
     );
   }
 
+  /** Clears tracked lottery ability handles and re-rolls fresh opening candidates for a player. */
+  resetForPlayer(playerId: PlayerID): void {
+    const steamAccountID = PlayerResource.GetSteamAccountID(playerId).toString();
+    this.addedAbilities.delete(this.getAddedAbilityKey(steamAccountID, AbilityItemTypes.Active));
+    this.addedAbilities.delete(this.getAddedAbilityKey(steamAccountID, AbilityItemTypes.Passive));
+    this.addedAbilities.delete(this.getAddedAbilityKey(steamAccountID, AbilityItemTypes.Passive2));
+    this.initLottery(playerId);
+  }
+
   /**
    * 获取技能表名称
    */

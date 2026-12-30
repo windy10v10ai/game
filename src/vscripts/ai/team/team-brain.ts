@@ -1666,7 +1666,7 @@ function UnitStats(unit: CDOTA_BaseNPC): CombatStats {
   };
 }
 
-/** 肉山加成被动按等级大幅减伤，面板读不出来；加成会叠加多层，按实际层数算。 */
+/** 肉山加成被动按等级大幅减伤，面板读不出来。 */
 function RoshanDamageTaken(unit: CDOTA_BaseNPC): number | undefined {
   if (unit.GetUnitName() !== 'npc_dota_roshan') {
     return undefined;
@@ -1675,8 +1675,7 @@ function RoshanDamageTaken(unit: CDOTA_BaseNPC): number | undefined {
   if (!buff || buff.GetLevel() < 1) {
     return undefined;
   }
-  const stacks = unit.FindAllModifiersByName('modifier_roshan_buff').length;
-  return 1 + (buff.GetSpecialValueFor('damage_reduction') * stacks) / 100;
+  return 1 + buff.GetSpecialValueFor('damage_reduction') / 100;
 }
 
 /** 已学的主动技能与身上的主动物品里，现在能放的比例；不区分技能强弱。 */

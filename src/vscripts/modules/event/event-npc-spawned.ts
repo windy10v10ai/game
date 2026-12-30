@@ -43,6 +43,17 @@ function publishNativeAbilities(hero: CDOTA_BaseNPC_Hero): void {
 }
 
 export class EventNpcSpawned {
+  private static readonly debugResettingPlayers = new Set<PlayerID>();
+
+  /** Marks a player as undergoing debug hero reset so spawn hooks keep position and level 1. */
+  public static BeginDebugHeroReset(playerId: PlayerID): void {
+    EventNpcSpawned.debugResettingPlayers.add(playerId);
+  }
+
+  public static EndDebugHeroReset(playerId: PlayerID): void {
+    EventNpcSpawned.debugResettingPlayers.delete(playerId);
+  }
+
   // 小兵出生到己方一塔的预设旅行时间(秒)，在 Dota Tools 中校准（仅一塔存活时生效）
   // 地图对角对称：Radiant 下路 ↔ Dire 上路为长线(一塔离基地远)，另一对较短，中路最短
   private static readonly CREEP_T1_TRAVEL_TIMES: Record<string, Record<string, number>> = {
@@ -62,7 +73,7 @@ export class EventNpcSpawned {
     { creep: CDOTA_BaseNPC; travelTime: number; spawnPos: Vector }
   >();
 
-  private roshanLevelBase = 1;
+  private roshanLevelBase = 2;
   private isFirstRoshan = true;
   private tormentorSpawnCount = 0;
   private heroSpawnRetryCount = 0;
@@ -133,7 +144,11 @@ export class EventNpcSpawned {
     }
 
     // 英雄出生
-    if (npc.IsRealHero() && keys.is_respawn === 0) {
+    if (
+      npc.IsRealHero() &&
+      keys.is_respawn === 0 &&
+      npc.GetUnitName() !== 'npc_dota_hero_target_dummy'
+    ) {
       const hero = npc as CDOTA_BaseNPC_Hero;
       this.OnRealHeroSpawned(hero);
     }
@@ -150,7 +165,10 @@ export class EventNpcSpawned {
   // 设置英雄出生点，DebugCreateHeroWithVariant创造的 bot出生点在地图中央，需要移动到泉水
   private SetHeroSpawnPoint(hero: CDOTA_BaseNPC_Hero): void {
     // 调试面板生成的英雄应停留在用户指定位置，不能被自动拉回基地。
-    if (IsHeroDemoDebugHero(hero)) {
+    if (
+      IsHeroDemoDebugHero(hero) ||
+      EventNpcSpawned.debugResettingPlayers.has(hero.GetPlayerID())
+    ) {
       return;
     }
 
@@ -161,6 +179,11 @@ export class EventNpcSpawned {
 
     if (PlayerHelper.IsHumanPlayer(hero)) {
       //print(`[EventNpcSpawned] SetHeroSpawnPoint human player ${hero.GetName()}`);
+      return;
+    }
+
+    const team = hero.GetTeam();
+    if (team !== DotaTeam.GOODGUYS && team !== DotaTeam.BADGUYS) {
       return;
     }
 
@@ -181,7 +204,7 @@ export class EventNpcSpawned {
 
     Timers.CreateTimer(0.1, () => {
       // DebugCreateUnit 回调可能晚于 npc_spawned，因此重试基地落点前需要再次检查调试标记。
-      if (IsHeroDemoDebugHero(hero)) {
+      if (hero.IsNull() || IsMarkedForDeletion(hero) || IsHeroDemoDebugHero(hero)) {
         return;
       }
 
@@ -215,9 +238,9 @@ export class EventNpcSpawned {
 
   // 英雄出生
   private OnRealHeroSpawned(hero: CDOTA_BaseNPC_Hero): void {
-    if (PlayerHelper.IsHumanPlayer(hero)) {
-      publishNativeAbilities(hero);
-    }
+    const isDebugReset = EventNpcSpawned.debugResettingPlayers.has(hero.GetPlayerID());
+    // Bot allies can be inspected too, so record every hero
+    publishNativeAbilities(hero);
     this.SetHeroSpawnPoint(hero);
     // 近战buff，仅对玩家生效
     if (
@@ -232,7 +255,7 @@ export class EventNpcSpawned {
 
     if (PlayerHelper.IsHumanPlayer(hero)) {
       // 中路乱斗模式：玩家出门 3 级，节奏更快
-      if (GameRules.Option.midOnlyMode) {
+      if (GameRules.Option.midOnlyMode && !isDebugReset) {
         while (hero.GetLevel() < 3) {
           hero.HeroLevelUp(false);
         }
@@ -243,8 +266,8 @@ export class EventNpcSpawned {
       // 机器人
       // delay 1s 后启用AI
       Timers.CreateTimer(1, () => {
-        // 调试面板英雄的标记在出生之后才打上，必须延迟判断
-        if (IsHeroDemoDebugHero(hero)) {
+        // Manual control may be established after the spawn event.
+        if (hero.IsNull() || IsMarkedForDeletion(hero) || IsHeroDemoDebugHero(hero)) {
           return;
         }
         // 设置bot难度 0~4
@@ -253,10 +276,12 @@ export class EventNpcSpawned {
         BotAbility.AddBotAbility(hero);
       });
 
-      // bot在家待机一会在出门，防止出门在符点送人头
-      hero.AddNewModifier(hero, undefined, 'modifier_rooted', {
-        duration: this.rootTime,
-      });
+      if (!isDebugReset) {
+        // bot在家待机一会在出门，防止出门在符点送人头
+        hero.AddNewModifier(hero, undefined, 'modifier_rooted', {
+          duration: this.rootTime,
+        });
+      }
     }
   }
 
@@ -299,21 +324,22 @@ export class EventNpcSpawned {
         this.isFirstRoshan = false;
         return;
       }
-      for (const abilityName of this.roshanLevelupBaseAbilities) {
-        const ability = creep.FindAbilityByName(abilityName);
-        if (ability) {
-          ability.SetLevel(this.roshanLevelBase);
+      const baseLevel = this.roshanLevelBase;
+      const extraLevel = this.getExtraRoshanLevel();
+      // 引擎在 npc_spawned 之后才给技能升初始等级，当场设置会被多升一级
+      Timers.CreateTimer(0.1, () => {
+        if (creep.IsNull() || !creep.IsAlive()) {
+          return;
         }
-      }
-      for (const abilityName of this.roshanLevelupExtraAbilities) {
-        const ability = creep.FindAbilityByName(abilityName);
-        const level = this.getExtraRoshanLevel();
-        if (ability) {
-          ability.SetLevel(level);
+        for (const abilityName of this.roshanLevelupBaseAbilities) {
+          creep.FindAbilityByName(abilityName)?.SetLevel(baseLevel);
         }
-      }
+        for (const abilityName of this.roshanLevelupExtraAbilities) {
+          creep.FindAbilityByName(abilityName)?.SetLevel(extraLevel);
+        }
+      });
 
-      if (this.roshanLevelBase < 5 - 1) {
+      if (this.roshanLevelBase < 5) {
         this.roshanLevelBase++;
       }
       return;

@@ -28,7 +28,6 @@ var LOADING_FAQ_GROUPS = [
       'loading_faq_players_instant_revive',
       'loading_faq_illusions_summons',
       'loading_faq_launch_mode',
-      'loading_faq_pause',
       'loading_faq_attributes',
       'loading_faq_treasure_rewards',
     ],
@@ -159,14 +158,19 @@ function ShowChatTeamActivate() {
 
 // -------- Game Setting --------
 
+function InitPlayerNumberSettings() {
+  var tools = Game.IsInToolsMode();
+  $('#radiant_player_number_dropdown').SetSelected(tools ? '5' : '1');
+  $('#dire_player_number_dropdown').SetSelected(tools ? '5' : '10');
+}
+
 function InitCustomSetting() {
   $('#force_random_hero').checked = false; // 默认不强制随机
   $('#enable_player_attribute').checked = true;
   $('#mid_only_mode').checked = false;
   $('#player_gold_xp_multiplier_dropdown').SetSelected('1.5');
   $('#bot_gold_xp_multiplier_dropdown').SetSelected('10');
-  $('#radiant_player_number_dropdown').SetSelected('1');
-  $('#dire_player_number_dropdown').SetSelected('10');
+  InitPlayerNumberSettings();
 
   $('#respawn_time_percentage_dropdown').SetSelected('50');
   $('#max_level_dropdown').SetSelected('200');
@@ -181,8 +185,6 @@ function InitCustomSetting() {
     // 天辉 bot 也要出齐 T5 才能复现真实后期的负载
     SelectToolsOnlyOption('player_gold_xp_multiplier_dropdown', '10', '10');
     $('#bot_gold_xp_multiplier_dropdown').SetSelected('10');
-    $('#radiant_player_number_dropdown').SetSelected('10');
-    $('#dire_player_number_dropdown').SetSelected('10');
     $('#starting_gold_bot_dropdown').SetSelected('5000');
     // 高倍经济下 500% 防御塔仍会在测完前被推平
     SelectToolsOnlyOption('tower_power_dropdown', '700', '700%');
@@ -240,8 +242,7 @@ function UnLockOptionAll() {
 
 // N1-N8 通用设置
 function InitDifficultyCommonSetting() {
-  $('#radiant_player_number_dropdown').SetSelected('1');
-  $('#dire_player_number_dropdown').SetSelected('10');
+  InitPlayerNumberSettings();
 
   $('#respawn_time_percentage_dropdown').SetSelected('100');
   $('#max_level_dropdown').SetSelected('50');
@@ -569,6 +570,7 @@ function SendPlayerLanguage() {
     return;
   }
   LockOption();
+  if (Game.IsInToolsMode()) InitPlayerNumberSettings();
   ShowLoadingFAQ();
   // 游戏选择项目table监听
   CustomNetTables.SubscribeNetTableListener('game_options', ShowGameOptionsChange);

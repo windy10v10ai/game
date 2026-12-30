@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="676" viewBox="0 0 960 676" role="img" aria-label="整体架构：玩家电脑上的自定义游戏和启动器，经 HTTPS 连到 Firebase 上的 API、官网和数据库">
+<style>.a-t{font:600 14.5px 'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif}.a-d{font:12.5px 'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif}.a-b{font:700 13px 'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif}.a-m{font:12px ui-monospace,'Cascadia Mono',Consolas,monospace}.a-w{fill:none;stroke-width:1.6}.a-pw{fill:none;stroke-width:2;stroke-dasharray:6 5}.a-ig{fill:#7c5cff}.a-ic{fill:#12a594}.a-ix{fill:#8b8aa3}.a-ia{fill:#eaa81c}.a-i{fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.a-bg{fill:#ffffff}.a-band{fill:#f6f6fb}.a-t{fill:#1d1b2e}.a-d{fill:#5d5b73}.a-w{stroke:#8f8da8}.a-h{fill:#8f8da8}.a-box{fill:#ffffff;stroke:#dcdbe8}.a-g{fill:#f1edff;stroke:#cdbfff}.a-gt{fill:#6a45e8}.a-gb{fill:#ffffff;stroke:#cdbfff}.a-c{fill:#e3f8f4;stroke:#9be0d5}.a-ct{fill:#077f73}.a-cb{fill:#ffffff;stroke:#9be0d5}.a-p{fill:#fff5d6;stroke:#f3c64f}.a-pw{stroke:#f3c64f}.a-ph{fill:#f3c64f}.a-s{fill:#e4f4fe;stroke:#9fd3f3}.a-is{fill:#2b9fe0}@media (prefers-color-scheme:dark){.a-bg{fill:#16151f}.a-band{fill:#1f1e2b}.a-t{fill:#f0eefa}.a-d{fill:#b1aec6}.a-w{stroke:#8a87a3}.a-h{fill:#8a87a3}.a-box{fill:#23222f;stroke:#3d3b4f}.a-g{fill:#29233f;stroke:#5d4d9e}.a-gt{fill:#b9a5ff}.a-gb{fill:#23222f;stroke:#5d4d9e}.a-c{fill:#15302e;stroke:#2b7269}.a-ct{fill:#5fe0cf}.a-cb{fill:#23222f;stroke:#2b7269}.a-p{fill:#372e17;stroke:#a07f2c}.a-pw{stroke:#a07f2c}.a-ph{fill:#a07f2c}.a-s{fill:#173340;stroke:#3a86a8}}</style>
+<defs><marker id="ar-zh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="a-h" d="M0 0L10 5L0 10z"/></marker><marker id="ar-zh-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="a-ph" d="M0 0L10 5L0 10z"/></marker></defs><rect class="a-bg" x="0" y="0" width="960" height="676" rx="14"/>
+<rect class="a-band" x="8" y="8" width="944" height="306" rx="16"/>
+<text class="a-d a-b" x="24" y="32">玩家的电脑</text>
+<rect class="a-g" x="24" y="46" width="564" height="254" rx="14"/>
+<text class="a-gt a-b" x="40" y="71">Dota 2 自定义游戏</text>
+<text class="a-gt a-m" x="572" y="71" text-anchor="end">windy10v10ai/game</text>
+<rect class="a-gb" x="40" y="86" width="208" height="198" rx="12"/>
+<g transform="translate(52 98) scale(1)"><rect class="a-ig" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M5 4L1.5 8L5 12M11 4L14.5 8L11 12"/></g>
+<text class="a-t" x="86" y="116">游戏逻辑</text>
+<text class="a-d" x="54" y="142">VScripts：TypeScript → Lua</text>
+<text class="a-d" x="54" y="174">技能、物品、modifier</text>
+<text class="a-d" x="54" y="196">电脑 AI：选人、出装、团战</text>
+<text class="a-d" x="54" y="218">抽奖、觉醒、每日任务</text>
+<text class="a-d" x="54" y="240">NPC KV：数值与配置</text>
+<rect class="a-gb" x="364" y="86" width="208" height="198" rx="12"/>
+<g transform="translate(376 98) scale(1)"><rect class="a-ig" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M1.5 3H14.5V13H1.5ZM1.5 6.5H14.5"/></g>
+<text class="a-t" x="410" y="116">游戏界面</text>
+<text class="a-d" x="378" y="142">Panorama：React + TypeScript</text>
+<text class="a-d" x="378" y="174">技能和物品抽奖</text>
+<text class="a-d" x="378" y="196">个人资料、商店、签到</text>
+<text class="a-d" x="378" y="218">加载与结算画面</text>
+<path class="a-w" d="M364 160H250" marker-end="url(#ar-zh)"/>
+<text class="a-d" x="307" y="152" text-anchor="middle">自定义事件</text>
+<path class="a-w" d="M248 218H362" marker-end="url(#ar-zh)"/>
+<text class="a-d" x="307" y="210" text-anchor="middle">Net Table</text>
+<rect class="a-c" x="664" y="86" width="136" height="126" rx="12"/>
+<g transform="translate(676 98) scale(1)"><rect class="a-ic" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M4.5 3L13 8L4.5 13Z"/></g>
+<text class="a-t" x="710" y="116">启动器</text>
+<text class="a-d" x="678" y="142">Windows / macOS</text>
+<text class="a-d" x="678" y="164">开本地专用服</text>
+<text class="a-d" x="678" y="186">好友联机房间</text>
+<path class="a-w" d="M664 160H590" marker-end="url(#ar-zh)"/>
+<text class="a-d" x="627" y="152" text-anchor="middle">启动游戏</text>
+<rect class="a-s" x="816" y="86" width="120" height="126" rx="12"/>
+<g transform="translate(828 98) scale(1)"><rect class="a-is" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M8 1.5A6.5 6.5 0 1 0 8 14.5A6.5 6.5 0 1 0 8 1.5M1.5 8H14.5M8 1.5C4.8 5 4.8 11 8 14.5M8 1.5C11.2 5 11.2 11 8 14.5"/></g>
+<text class="a-t" x="862" y="116">浏览器</text>
+<text class="a-d" x="830" y="142">打开官网</text>
+<text class="a-d" x="830" y="164">看战绩、加点</text>
+<rect class="a-c" x="8" y="382" width="944" height="186" rx="16"/>
+<text class="a-ct a-b" x="158" y="406">云端：Firebase / Google Cloud</text>
+<text class="a-ct a-m" x="480" y="406">windy10v10ai/firebase</text>
+<rect class="a-cb" x="40" y="420" width="208" height="58" rx="12"/>
+<g transform="translate(52 436) scale(1)"><rect class="a-ic" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M3 13.5V9M8 13.5V3M13 13.5V6.5"/></g>
+<text class="a-t" x="88" y="444">BigQuery</text>
+<text class="a-d" x="88" y="464">对局与出装明细</text>
+<rect class="a-cb" x="40" y="492" width="208" height="58" rx="12"/>
+<g transform="translate(52 508) scale(1)"><rect class="a-ic" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M2.5 4C2.5 1.5 13.5 1.5 13.5 4C13.5 6.5 2.5 6.5 2.5 4V12C2.5 14.5 13.5 14.5 13.5 12V4M2.5 8C2.5 10.5 13.5 10.5 13.5 8"/></g>
+<text class="a-t" x="88" y="516">Firestore</text>
+<text class="a-d" x="88" y="536">玩家数据</text>
+<rect class="a-cb" x="364" y="420" width="416" height="130" rx="12"/>
+<g transform="translate(376 432) scale(1)"><rect class="a-ic" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M9 1.5L3 9H8L7 14.5L13 7H8Z"/></g>
+<text class="a-t" x="410" y="450">后端 API</text>
+<text class="a-d" x="378" y="476">NestJS，Cloud Functions</text>
+<text class="a-d" x="378" y="506">玩家档案、积分、会员、每日任务</text>
+<text class="a-d" x="378" y="528">对局结算、排行榜、联机房间、反馈</text>
+<rect class="a-cb" x="816" y="420" width="120" height="130" rx="12"/>
+<g transform="translate(828 432) scale(1)"><rect class="a-ic" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M1.5 3H14.5V13H1.5ZM1.5 6.5H14.5"/></g>
+<text class="a-t" x="862" y="450">官网</text>
+<text class="a-d" x="830" y="476">Next.js</text>
+<text class="a-d" x="830" y="498">App Hosting</text>
+<path class="a-w" d="M364 449H250" marker-end="url(#ar-zh)"/>
+<text class="a-d" x="307" y="441" text-anchor="middle">写入</text>
+<path class="a-w" d="M362 521H250" marker-end="url(#ar-zh)" marker-start="url(#ar-zh)"/>
+<text class="a-d" x="307" y="513" text-anchor="middle">读写</text>
+<path class="a-w" d="M816 521H782" marker-end="url(#ar-zh)"/>
+<path class="a-w" d="M468 300V418" marker-end="url(#ar-zh)"/>
+<text class="a-d" x="480" y="342">开局读取档案</text>
+<text class="a-d" x="480" y="360">赛后保存结果</text>
+<path class="a-w" d="M732 212V418" marker-end="url(#ar-zh)"/>
+<text class="a-d" x="742" y="342">房间、</text>
+<text class="a-d" x="742" y="360">更新</text>
+<path class="a-w" d="M876 212V418" marker-end="url(#ar-zh)"/>
+<path class="a-pw" d="M144 420V366"/>
+<path class="a-pw" d="M144 332V287" marker-end="url(#ar-zh-p)"/>
+<rect class="a-p" x="40" y="332" width="208" height="34" rx="17"/>
+<g transform="translate(50 339) scale(0.769)"><rect class="a-ia" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M8 1.5L9.7 6.3L14.5 8L9.7 9.7L8 14.5L6.3 9.7L1.5 8L6.3 6.3Z"/></g>
+<text class="a-d" x="78" y="354">开发者和 AI 看数据调平衡</text>
+<text class="a-d a-b" x="24" y="641">第三方服务</text>
+<rect class="a-box" x="364" y="606" width="236" height="58" rx="12"/>
+<g transform="translate(376 622) scale(1)"><rect class="a-ix" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M1.5 3.5H14.5V12.5H1.5ZM1.5 6.5H14.5M4 10H7"/></g>
+<text class="a-t" x="412" y="630">支付平台</text>
+<text class="a-d" x="412" y="650">Stripe、支付宝、爱发电、Ko-fi</text>
+<rect class="a-box" x="776" y="606" width="160" height="58" rx="12"/>
+<g transform="translate(788 622) scale(1)"><rect class="a-ix" width="26" height="26" rx="8"/><path class="a-i" transform="translate(5 5)" d="M8 8A3 3 0 1 0 8 2A3 3 0 1 0 8 8M2.5 14.5C2.5 9.5 13.5 9.5 13.5 14.5"/></g>
+<text class="a-t" x="824" y="630">Steam</text>
+<text class="a-d" x="824" y="650">玩家账号登录</text>
+<path class="a-w" d="M468 606V552" marker-end="url(#ar-zh)"/>
+<text class="a-d" x="480" y="591">付款通知</text>
+<path class="a-w" d="M876 552V604" marker-end="url(#ar-zh)" marker-start="url(#ar-zh)"/>
+<text class="a-d" x="866" y="591" text-anchor="end">跳转登录</text>
+</svg>

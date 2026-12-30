@@ -61,9 +61,9 @@ cd <firebase>/api && npm run export:snapshot -- <本仓库绝对路径>/game/scr
 
 1. **目标**：用 `AskUserQuestion` 问测试服（`2636824668`，第一个选项）还是正式服（`2307479570`）。选正式服时按 `deploy` skill 第 1 步复述日志全文并列出 release PR 没勾的 Checklist，等用户确认。
 2. **版本号**：按 `.claude/references/release-version.md` 取 Steam 最新版本与 release PR 版本，目标是下一个补丁字母版本（`v5.68` → `v5.68a` → `v5.68b`）。
-3. **更新日志**：中英文各一块，条目为 release PR 的 `## Release Note` 大版本块里 Steam 最新日志还没有的条目（用户写进 release PR 的新内容），末尾固定加一条「更新离线数据」/ `Updated offline data`。release PR 没有新条目时只有这一条。写法遵守 `release-note` skill 第 2 步的格式，不写具体数字。
+3. **更新日志**：测试服按 `deploy` skill 只填 `test`。正式服中英文各一块，条目为 release PR 的 `## Release Note` 大版本块里 Steam 最新日志还没有的条目（用户写进 release PR 的新内容），末尾固定加一条「更新离线数据」/ `Updated offline data`。release PR 没有新条目时只有这一条。写法遵守 `release-note` skill 第 2 步的格式，不写具体数字。
 4. **启动 Dota Tools**：`dota2.exe` 已在运行就不动它，否则运行 `game/bin/win64/dota2.exe -novid -tools -addon windy10v10ai`。
-5. **提示用户**：把目标（名称与编号）、版本号、中英文日志全文发给用户，提醒按 `deploy` skill 第 4、5 步自己上传并补中文日志。
+5. **提示用户**：把目标（名称与编号）、版本号、日志全文发给用户，提醒按 `deploy` skill 第 4 步自己上传，正式服再按第 5 步补中文日志。
 
 ## 发布须知
 

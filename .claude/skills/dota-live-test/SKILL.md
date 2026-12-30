@@ -39,6 +39,8 @@ npm run perf -- --server tools --mode soak --soakMinutes 30 --soakTimescale 2 --
 
 验被动属性、主动效果、状态何时上何时掉、对单位和建筑的伤害时，不点界面：启动时带远程控制台端口（第 3 步），之后用 `npm run dota:cmd` 发 `-give` 发物品、`-cast` 代码施法、`-watch` 监视变化，直接读命令返回的日志。备用施法（Ctrl）代码触发不了，要用 computer-use 真实按键。命令清单与标准流程 → `references/remote-commands.md`。
 
+验玩家看不看得到特效时用专用服 + 普通客户端，Tools 的结果不算数 → `references/dedicated-server.md`。
+
 只有说明文字排版、真实键鼠手感这类必须看画面的，才截图。只要画面、不需要点击时，用引擎截图命令截图，不用 computer-use，也不要用 PowerShell 截屏：切前台、截图、裁剪、清理原图、收起技能抽选面板、同一局反复截结算面板 → `references/screenshots.md`。要点击、按键、悬停时用 computer-use 操作，图仍用引擎命令截，窗口先最大化。
 
 加载或选队画面需要截图时，要同时临时改 `GameConfig` 的三处才留得住选队界面：`SetCustomGameSetupRemainingTime(3)` 改 600（它才是实际时限，只改 `SetCustomGameSetupAutoLaunchDelay` 留不住），`EnableCustomGameSetupAutoLaunch(...)` 改 `false`，`IS_DEBUG_RUN` 分支里的 `SetCustomGameSetupAutoLaunchDelay(3)` 改 600，编译并重新载入后取图。没起后端时「离线」状态条要等 `/game/start` 超时重试用完才出现，一到四分钟不等，日志出现 `[PlayerSnapshot] matched` 后再截，更早截到的是「加载中」。截图结束后恢复源码与本地编译产物，临时改动不提交。
@@ -51,7 +53,7 @@ npm run perf -- --server tools --mode soak --soakMinutes 30 --soakTimescale 2 --
 npm run dota:check -- axe_ms --hero axe
 ```
 
-命令依次做：起 Dota Tools 自动载入地图 → 等日志出现 `S:Gamerules: entering state 'DOTA_GAMERULES_STATE_GAME_IN_PROGRESS'` → 发 `say -run checks.<名字>` → 收集 `[check]` 行 → 关掉 Dota。
+命令依次做：以 `--script-test` 启动 Dota Tools 并自动载入地图 → 等日志出现 `S:Gamerules: entering state 'DOTA_GAMERULES_STATE_GAME_IN_PROGRESS'` → 发 `say -run checks.<名字>` → 收集 `[check]` 行 → 关掉 Dota。技能抽选的开局显示规则见 `references/screenshots.md`「收起技能抽选面板」。
 
 | 退出码 | 含义 |
 |---|---|
@@ -84,6 +86,10 @@ end)
 - 别用 `Script_GetMagicalArmorValue` 读魔抗：Lua 里参数个数与类型都对不上。测魔法伤害时用 `npc_dota_neutral_kobold`，直接按扣血读数
 - 命令输出只有 `check.expect` 与 `DONE` 行，脚本自己 `print` 的诊断行要读 `console.log`，下一次启动会清空，连跑多个英雄时每跑完拷一份
 - 施法用 `ExecuteOrderFromTable`（如 `DOTA_UNIT_ORDER_CAST_POSITION`）即可。验护盾、减伤时 `ApplyDamage` 的来源用敌方单位，英雄打自己不代表外部伤害；原版 modifier 的 `GetModifierIncomingDamageConstant` 等在 Lua 里是 nil，护盾剩余值只能靠打伤害看血量
+- 判断某个 KV 键是否生效要量实际效果，不看 `GetSpecialValueFor`：技能已不使用的旧键照样读得到值。百分比伤害用最大生命差几倍的两个目标对比，装备的生命、魔法增量先用纯属性装标定每点力量、智力换多少再扣除
+- 测试点避开地图中心 `Vector(0, 0, 128)`，中路小兵会打到测试单位，用 `Vector(-2600, 1800, 128)` 这类离线位置
+- 天赋要用真正的该英雄测，一局里用 `DebugCreateUnit(player, 英雄名, team, false, 回调)` 刷出即可，不用重启。5v5 局天辉满 5 人后返回 `0`，改刷到夜魇，选目标前按双方实际队伍判断敌我。刚刷出的英雄先移除 `modifier_fountain_aura_buff` 再测回血，升级会重新挂上账号属性，升完再清一次
+- 测击杀叠层时用中立野怪当击杀者（`enemy:Kill(nil, kobold)`），避免测试英雄吃经验升级
 - 测伤害与闪避的目标用 `CreateUnitByName` 造在 `DOTA_TEAM_NEUTRALS` 的野怪（如 `npc_dota_neutral_kobold`）：造在天辉或夜魇的单位全图带泉水光环，护甲被加到约 102；造在中立队的英雄会被传到夜魇泉水并杀死，所以别用英雄做目标。例外是只追英雄的技能（如原版目标带 `NOT_CREEP_HERO` 的）：拿野怪测必然 0 伤害、结论无效，要把夜魇电脑英雄 `SetAbsOrigin` 拉到身边、`AddFOWViewer` 给视野，先关电脑思考，并给玩家英雄 `SetAttackCapability(DOTA_UNIT_CAP_NO_ATTACK)`，否则自动普攻会混进掉血读数
 - 玩家英雄身上有账号属性和防御塔光环给的加成，会混进读数：施法距离（`GetEffectiveCastRange` 含、`GetCastRange` 不含）、冷却缩减（先看 `GetCooldownReduction()`，塔光环会不断补上，读数期间每帧移除）、承伤百分比。读数与 KV 对不上时先列出英雄身上的 modifier 找来源
 - 读英雄的实际魔抗系数：用敌方单位打一次已知数值的魔法伤害，看实际掉血比例
@@ -111,6 +117,8 @@ end)
 - `npm run dota:cmd` 加 `--all --settle <毫秒>` 才能看到脚本自己的 `print`
 - 跑完 Dota Tools 可能重新编译 `game/` 下的资源（如 `.vsndevts_c`），`git status` 出现无关改动时用 `git checkout -- <文件>` 还原
 
+出售物品用 `hero:SellItem(item)`，下 `DOTA_UNIT_ORDER_SELL_ITEM` 指令不生效。引擎会复用幻象单位，挂在单位上的脚本状态会带到下一个幻象。
+
 ## 派子代理跑
 
 下面的步骤是照本宣科的固定流程，判断日志算不算通过则要改动的上下文。分工：子代理跑流程并回报观察，主会话做判断。
@@ -119,8 +127,10 @@ end)
 
 - **Tools 里服务端发不出 HTTP**：`CreateHTTPRequestScriptVM` 在 Tools 里返回 `nil`（实测，`IsInToolsMode()` 为真也一样），所有 `ApiClient` 请求都走客户端网页控件代发，开局日志里是 `routing /game/start through client proxy`。`api-client.local.ts` 的 `GetForceProxy()` 因此不用改，保持 `false`
 - **客户端代发链路在 Tools 里连不上本地 API**：网页控件请求 `http://localhost`、`http://127.0.0.1`、本机局域网 IP 与主机名，http 与 https 都一样，请求根本到不了本机（本机监听端口收不到任何连接），开局请求因此转成离线模式。验代发链路用真实域名：`api-client.local.ts` 的 `GetApiTarget()` 改返回 `'direct'`，网页控件就能请求到 `api.windy10v10ai.com`。用户已授权往开发者自己的账户写数据，结算类写入也可以验，账户冷却内回包是 `{"recorded":false}`，仍算代发成功。测完还原（文件带 skip-worktree，按内容确认）。结算流程用 `npm run dota:check -- <空检查脚本> --keep-open` 开局后，`npm run dota:cmd -- "say -end"` 触发。要验的接口只在本地后端有、或不能往线上写时，按 `references/local-backend.md`「游戏连本地后端」用临时 Lua 与 Node 桥换掉传输层，业务代码照常跑
+- 远程控制台发带引号或方括号的 `script ...` Lua 会解析出错，写成 `checks/` 脚本用 `say -run` 执行；看计分板发 `+showscores` / `-showscores`
 - **验结算后上报的统计（出装、抽奖轮次）**：按上一条连真实域名开局，用临时 Lua 脚本（`game/scripts/vscripts/checks/` 下，`say -run checks.<名字>` 执行，测完删掉）造出要统计的行为，再 `say -end`，统计约 1 秒内发完，直接到 BigQuery 对应表查。`recorded_at` 是 UTC。物品抽奖可在脚本里调 `GameRules.Lottery.Item:onTriggered(hero)`、`:pickItem(0, {roundId=, name=, level=})`、`:refreshItem(0, roundId)`：每次展示、刷新、关窗都让 `roundId` 加 1，选和刷新前先从 `CustomNetTables.GetTableValue('lottery_item', '0')` 取当前 `roundId`
 - **computer-use 授权一次要齐**：`request_access` 同时申请「Dota 2」「Steam」和 `dota2.exe`。只写开始菜单里的「Dota 2」只授权到 Steam 启动链接，实际窗口仍被遮成色块。`dota2.exe` 必须进程已在运行才能申请，否则请求不会弹给用户，所以先把 Dota 起起来再申请。授权弹窗只有用户本人能点，所以在开工第一步就起 Dota 申请，不等用户说要离开，也不等到实测那一步。授权在本会话内一直有效，拿到后可以关掉 Dota，改完再重启加载改动（`npm run dota:check` 要求 Dota 没在运行）。被拒或没得到答复时，主会话按用户的派活约定改交能无人值守操作界面的执行者，不等用户
+- Dota 刚启动时申请 `dota2.exe` 可能返回 `notInstalled`、授权卡不弹给用户，等半分钟重发
 - **后台操作与全屏操作分开授权**：桌面应用的 computer-use 默认后台操作，`app_*` 工具（`app_list_windows`、`app_screenshot` 等）不抢前台。`dota2.exe` 有「Asset Browser」和「Dota 2」两个窗口，`app_screenshot` 要传「Dota 2」那个的 `window_id`，被别的窗口挡住也截得到。整屏工具（`screenshot`、`left_click`、`key`）另要 `request_full_control` 批准，同样只有用户本人能点。验证里有要点游戏画面或按键的步骤时，`request_access` 之后接着把 `request_full_control` 也问掉，全屏步骤全做完再 `release_full_control`，中途释放会让用户重新批准
 - **窗口焦点**：系统常驻的「Windows 输入体验」（`TextInputHost.exe`，承载表情面板、剪贴板历史、输入法候选框）偶尔挂着不可见窗口抢走前台，computer-use 因前台不是已授权应用而拒绝操作。不是用户开了什么，也关不掉（系统常驻，结束后自动重启）。被挡时 computer-use 在点击前就拒绝，点 Dota 窗口、`WScript.Shell.AppActivate` 都抢不回来。`textinputhost.exe` 被策略永久拒绝，无法授权，不要申请。被挡时点击走不通，改走 `references/screenshots.md`「不点击出界面」，或请用户本人点一下 Dota 窗口
 - **computer-use 一条消息只发一个动作**：同一条消息里的连续点击、按键或整批 `computer_batch` 常被以「user interrupt」拒绝，单个动作能过。快捷键（如 F4）按不出来时改用点界面或控制台命令
@@ -159,6 +169,8 @@ $dota = "C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game\bin\win6
 `-condebug` 把输出写到 `<dota>/game/dota/console.log`，`-conclearlog` 每次启动清空该文件，避免跨会话累积。`-netconport` 打开远程控制台，供 `npm run dota:cmd` 发命令（`npm run launch` 已带上）。`+dota_launch_custom_game` 让地图自动加载，不需要点任何按钮。
 
 要以指定英雄测试时改用 `npm run launch -- --hero <英雄名>`（不带 `npc_dota_hero_` 前缀），开局直接为玩家选定该英雄；不带 `--hero` 启动会清掉上次的指定。没有中途换英雄的命令：替换英雄不预载资源，也不会重建各模块记录的英雄状态。
+
+普通 Tools 局默认 5v5、电脑随机选英雄；需要固定电脑阵容和默认 10v10 时用 `npm run perf`。左侧英雄测试面板每局收起，从侧边箭头展开。
 
 完成判据：`console.log` 出现且体积在涨。`-conclearlog` 要等引擎启动到一定阶段才清空，刚启动时文件里还是上一局的内容（含旧的 `GAME_IN_PROGRESS`），判断开局要核对行首时间戳晚于这次启动时间。
 

@@ -6,6 +6,9 @@ import { LotteryStatusDto } from './dto/lottery-status';
 
 declare global {
   interface CustomNetTableDeclarations {
+    player_tome_table: {
+      [key: string]: { str?: number; agi?: number; int?: number };
+    };
     difficulty_choice: {
       [playerId: string]: { difficulty: number };
     };
@@ -58,7 +61,7 @@ declare global {
       [playerId: string]: { channels: number; backupChannels: number; country: string };
     };
     server_env: {
-      server_env: { is_local_host: number };
+      server_env: { is_local_host: number; is_dedicated: number; is_script_test: 0 | 1 };
     };
     treasured_shop: {
       [itemId: string]: TreasuredShopComponent;
@@ -131,7 +134,7 @@ declare global {
     awaken_random: {
       [steamAccountID: string]: { candidates?: string[] };
     };
-    // 玩家英雄出生时自带的技能名（值为 1），key = 英雄实体索引，不含之后抽选、觉醒加上的技能
+    // 英雄出生时自带的技能名（值为 1），key = 英雄实体索引，不含之后抽选、觉醒加上的技能
     hero_native_abilities: {
       [heroEntityIndex: string]: { [abilityName: string]: 1 };
     };

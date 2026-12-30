@@ -7,6 +7,7 @@ import LotteryContainer from './components/LotteryContainer';
 import { LotteryStatusDto } from '../../../common/dto/lottery-status';
 import { GetLotteryStatus, SubscribeLotteryStatus } from '@utils/net-table';
 import { GetLocalPlayerSteamAccountID } from '@utils/utils';
+import { useNetTable } from '../shared/hooks/useNetTable';
 
 const containerStyleBase: Partial<VCSSStyleDeclaration> = {
   horizontalAlign: 'center',
@@ -40,9 +41,11 @@ const containerStyleShow: Partial<VCSSStyleDeclaration> = {
 function Lottery() {
   const steamAccountId = GetLocalPlayerSteamAccountID();
 
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const serverEnv = useNetTable('server_env', 'server_env');
+  const [collapseOverride, setCollapseOverride] = useState<boolean>();
+  const isCollapsed = collapseOverride ?? serverEnv?.is_script_test === 1;
   const toggleCollapse = () => {
-    setIsCollapsed(!isCollapsed);
+    setCollapseOverride(!isCollapsed);
   };
 
   const getIsVisible = (lotteryStatus: LotteryStatusDto | null) => {
@@ -101,7 +104,7 @@ function Lottery() {
           toggleCollapse={toggleCollapse}
         />
       </Panel>
-      <LotteryContainer isCollapsed={isCollapsed} onOpenMember={() => setIsCollapsed(true)} />
+      <LotteryContainer isCollapsed={isCollapsed} onOpenMember={() => setCollapseOverride(true)} />
     </Panel>
   );
 }

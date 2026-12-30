@@ -155,5 +155,5 @@ PR 正文是用户判断的唯一入口，不靠对话补充：只看正文就�
 ## 已知陷阱
 
 - **本地 `npm test` 扫到别的 worktree**：jest 会扫进 `.agents/worktrees/` 下其他 PR 的代码，那里的失败与本分支无关，以 CI 为准
-- **换英雄后特效显示红色 X**：克隆原版技能装到别的英雄上时，原版只随本英雄预加载的特效不会加载。要在抽选 KV 的技能块加 `precache`，特效路径在原版 KV 里查不到时，到 `game/dota/pak01_dir.vpk` 的目录里按名字找
+- **换英雄后特效显示红色 X**：判断与处理见 `dota-live-test` 的 `references/screenshots.md`「判读」
 - **删 worktree 前先查 `node_modules` 是不是指向主目录的链接**：`git worktree remove` 可能顺着链接把主目录依赖一并清空

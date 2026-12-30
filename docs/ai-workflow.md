@@ -85,5 +85,7 @@ Higher in a column means done sooner.
 ## Before you start
 
 1. Set up the development environment as described in the [README](../README.md#get-started).
-2. Install [Claude Code](https://claude.com/claude-code). The rules and skills in `.claude/` work out of the box.
+2. Install an AI tool:
+   - [Claude Code](https://claude.com/claude-code) reads the rules and skills in `.claude/` with no extra setup.
+   - Codex and other agents read `AGENTS.md`. Run `npm run skills:link` once in the repository root after cloning to give them the same skills.
 3. Install the [GitHub CLI](https://cli.github.com/) and run `gh auth login`. Pull requests, issues and artifacts all go through it.

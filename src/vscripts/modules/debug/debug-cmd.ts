@@ -2,6 +2,7 @@
 
 export enum CMD {
   // ---- 常用命令 ----
+  HELP = '-help', // Print grouped debug commands: -help [group|all]
   V = '-v', // 获取当前vector
   M = '-m', // 获取当前modifier
   A = '-a', // 获取当前ability

@@ -413,9 +413,7 @@
 		"ItemCost"						"6000"
 		"AbilityValues"
 		{
-			"bonus_health"		"400"			// 200
-			"bonus_mana"		"400"			// 200
-			"bonus_all_stats"	"16"			// 7
+			"bonus_all_stats"	"16"			// 6
 			"bonus_spell_damage"		"300"	// 130
 		}
 	}
@@ -906,10 +904,11 @@
 
 		"AbilityValues"
 		{
-				"heal_increase"			"25"	// 15
-				"max_charges"			"30"	// 20
+				"heal_increase_passive"	"20"	// 10
+				"max_charges"			"30"	// 25
 				"bonus_all_stats"		"12"	// 7
-				"restore_per_charge"	"30"	// 17
+				"health_restore_per_charge"	"30"	// 17
+				"mana_restore_per_charge"	"25"	// 15
 				"charge_gain_timer"		"5"		// 10
 				"use_cooldown"			"10"	// 13
 		}

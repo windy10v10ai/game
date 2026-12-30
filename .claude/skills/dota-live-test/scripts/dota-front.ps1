@@ -27,7 +27,12 @@ public class DotaFront {
   }
 }
 "@
-$h = [DotaFront]::Find([uint32](Get-Process dota2).Id)
+# A dedicated server runs as a second dota2 process without the game window.
+$h = [IntPtr]::Zero
+foreach ($p in Get-Process dota2) {
+  $h = [DotaFront]::Find([uint32]$p.Id)
+  if ($h -ne [IntPtr]::Zero) { break }
+}
 if ($h -eq [IntPtr]::Zero) { "Dota 2 window not found"; exit 1 }
 $fg = [DotaFront]::GetWindowThreadProcessId([DotaFront]::GetForegroundWindow(), [IntPtr]::Zero)
 $me = [DotaFront]::GetCurrentThreadId()

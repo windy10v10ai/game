@@ -44,16 +44,21 @@ const DEBUG_LAUNCH_CONFIG = path.resolve(
   'debug_launch_config.lua',
 );
 
-// 中途替换英雄会漏掉资源预载与各模块记录的英雄状态，测试指定英雄须在开局选定
 function writeDebugLaunchConfig() {
-  const heroIndex = process.argv.indexOf('--hero');
-  const hero = heroIndex >= 0 ? process.argv[heroIndex + 1] : undefined;
-  if (!hero) {
+  const argv = process.argv.slice(2);
+  const heroIndex = argv.indexOf('--hero');
+  const hero = heroIndex >= 0 ? argv[heroIndex + 1] : undefined;
+  const fields = [];
+  if (hero && !hero.startsWith('--')) {
+    fields.push(`hero = "npc_dota_hero_${hero}"`);
+    console.log(`[launch] player hero: npc_dota_hero_${hero}`);
+  }
+  if (argv.includes('--script-test')) fields.push('scriptTest = true');
+  if (fields.length === 0) {
     fs.rmSync(DEBUG_LAUNCH_CONFIG, { force: true });
     return;
   }
-  fs.writeFileSync(DEBUG_LAUNCH_CONFIG, `return { hero = "npc_dota_hero_${hero}" }\n`);
-  console.log(`[launch] player hero: npc_dota_hero_${hero}`);
+  fs.writeFileSync(DEBUG_LAUNCH_CONFIG, `return { ${fields.join(', ')} }\n`);
 }
 
 (async () => {

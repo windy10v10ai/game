@@ -6,23 +6,25 @@
 	<scripts>
 		<include src="s2r://panorama/layout/custom_game/eyeherodemo/eyeherodemo.vjs_c" />
 	</scripts>
-	<Panel hittest="false" class="CustomHudRoot">
+	<Panel hittest="false" class="CustomHudRoot Minimized">
 		<Panel id="SelectHeroContainer" acceptsfocus="true" oncancel="EscapeHeroPickerSearch()">
 			<DOTAUIHeroPicker id="HeroPicker" />
 			<Button id="CancelButton" class="CloseButton" acceptsjoyfocus="true" onactivate="CloseHeroPicker()" />
 		</Panel>
-		<Panel class="ControlPanel">
+		<Panel class="ControlPanel" hittest="false">
 			<Panel class="ControlPanelContainer" require-composition-layer="true">
 				<!-- Decorative glass layers stay outside input handling so existing controls retain behavior. -->
 				<Panel id="ControlPanelGlassFog" hittest="false" />
 				<Panel id="ControlPanelGlassLens" hittest="false" />
 				<Panel id="SpawnUnitsCategory" class="Category">
-					<Label class="CategoryHeader" text="#SpawnUnits_ButtonCategory" />
 					<Panel class="CategoryButtonContainer">
-						<Panel id="SpawnHeroButton" class="Row DemoButton" onactivate="ToggleHeroPicker( false )" acceptsjoyfocus="true">
-							<DOTAHeroImage id="HeroPickerImage" class="HeroImage" heroimagestyle="landscape" />
-							<Label id="SpawnHeroName" text="{s:hero_name}" />
-							<Panel class="HeroPickerArrow" />
+						<Panel class="Row">
+							<Panel id="SpawnHeroButton" class="Row DemoButton" onactivate="ToggleHeroPicker( false )" acceptsjoyfocus="true">
+								<DOTAHeroImage id="HeroPickerImage" class="HeroImage" heroimagestyle="landscape" />
+								<Label id="SpawnHeroName" text="{s:hero_name}" />
+								<Panel class="HeroPickerArrow" />
+							</Panel>
+							<ToggleButton id="SpawnWithAi" class="SpawnWithAi" text="#SpawnWithAI_Checkbox" acceptsjoyfocus="true" />
 						</Panel>
 						<Panel class="Row">
 							<Button id="SpawnToTeamButton2" class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="SpawnToTeam(2)">
@@ -32,7 +34,255 @@
 								<Label text="#AHD_SpawnToTeam_3" />
 							</Button>
 						</Panel>
-						<Panel class="HorizontalRule" />
+					</Panel>
+				</Panel>
+				<Panel id="EditUnitsCategory" class="Category">
+					<Label class="CategoryHeader" text="#EditUnits_ButtonCategory" />
+					<Panel class="CategoryButtonContainer">
+						<Panel class="Row">
+							<Button class="DemoButton" acceptsjoyfocus="true" onactivate="RefreshSelectedUnits()">
+								<Label text="#RefreshSelectedUnits_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<Button id="LevelUpSelectedHeroesButton" class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="LevelUpSelectedHeroes()">
+								<Label text="#LevelUpSelectedHeroes_Button" />
+							</Button>
+							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="MaxLevelUpSelectedHeroes()">
+								<Label text="#MaxLevelUpSelectedHeroes_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="ScepterSelectedHeroes()">
+								<Label text="#ScepterSelectedHeroes_Button" />
+							</Button>
+							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="ShardSelectedHeroes()">
+								<Label text="#ShardSelectedHeroes_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<Button id="AwakenStoneSelectedHeroesButton" class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="AwakenStoneSelectedHeroes()">
+								<Label text="#AwakenStoneSelectedHeroes_Button" />
+							</Button>
+							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="BkbSelectedHeroes()">
+								<Label text="#BkbSelectedHeroes_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<Button id="ResetSelectedHeroesButton" class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="ResetSelectedHeroes()">
+								<Label text="#ResetHero_Button" />
+							</Button>
+							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="RemoveSelectedHeroes()">
+								<Label text="#RemoveSpawns_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<Button id="HeroExtraButton" class="DemoButton" acceptsjoyfocus="true" onactivate="ToggleHeroExtra()">
+								<Label text="#HeroExtra_Button" />
+								<Panel class="DetailsArrow" hittest="false" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<Button id="DebugDetailsButton" class="DemoButton" acceptsjoyfocus="true" onactivate="ToggleDetails()">
+								<Label text="#DebugDetails_Button" />
+								<Panel class="DetailsArrow" hittest="false" />
+							</Button>
+						</Panel>
+					</Panel>
+				</Panel>
+				<Panel id="GlobalCategory" class="Category">
+					<Label class="CategoryHeader" text="#Global_ButtonCategory" />
+					<Panel class="CategoryButtonContainer">
+						<Panel class="Row">
+							<ToggleButton id="FreeSpellsButton" class="DemoToggleButton LeftButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( FreeSpellsButtonPressed )">
+								<!-- The visual switch mirrors ToggleButton state while the parent remains the only interactive control. -->
+								<Panel class="GlobalToggleSwitch" hittest="false">
+									<Panel class="GlobalToggleKnob" hittest="false" />
+								</Panel>
+								<Label text="#FreeSpells_Button" />
+							</ToggleButton>
+							<Button id="ToggleDayNight" class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( ToggleDayNight )">
+								<Label text="#ToggleDayNight_Button" />
+							</Button>
+						</Panel>
+					</Panel>
+				</Panel>
+			</Panel>
+			<Panel id="ControlPanelSlideThumbContainer" require-composition-layer="true">
+				<Button id="ControlPanelSlideThumb" acceptsjoyfocus="true" onactivate="SlideThumbActivate()">
+					<Panel class="RightArrowButtonIcon" />
+				</Button>
+			</Panel>
+			<Panel id="HeroExtraPanel" class="ControlPanelContainer DrawerPanel" require-composition-layer="true">
+				<Panel class="HeroExtraTabs Row">
+					<Button id="HeroActionsTab" class="DemoButton LeftButton ActiveTab" acceptsjoyfocus="true" onactivate="SelectHeroExtraTab(false)">
+						<Label text="#HeroExtra_Actions_Tab" />
+					</Button>
+					<Button id="HeroStatsTab" class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="SelectHeroExtraTab(true)">
+						<Label text="#HeroExtra_Stats_Tab" />
+					</Button>
+				</Panel>
+				<Panel id="HeroActionsPage" class="Category">
+					<Panel class="CategoryButtonContainer">
+						<Panel class="Row">
+							<TextEntry id="ControlDurationInput" class="DemoTextEntry" placeholder="#ControlDuration_Placeholder" />
+						</Panel>
+						<Panel class="Row">
+							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="ApplyControlToSelected('stun')">
+								<Label text="#Stun_Button" />
+							</Button>
+							<Button class="DemoButton MiddleButton" acceptsjoyfocus="true" onactivate="ApplyControlToSelected('silence')">
+								<Label text="#Silence_Button" />
+							</Button>
+							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="ApplyControlToSelected('root')">
+								<Label text="#Root_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="DispatchHeroAction('hp_10')">
+								<Label text="#HpLoss10_Button" />
+							</Button>
+							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="DispatchHeroAction('mp_10')">
+								<Label text="#MpLoss10_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<TextEntry id="DamageAmountInput" class="DemoTextEntry DamageInput LeftButton" placeholder="#DamageAmount_Placeholder" />
+							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="DealDamageToSelected()">
+								<Label text="#DealDamage_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<Button class="DemoButton" acceptsjoyfocus="true" onactivate="DispatchHeroAction('kill')">
+								<Label text="#KillSelected_Button" />
+							</Button>
+						</Panel>
+						<Panel class="Row">
+							<ToggleButton id="InvulnerableButton" class="DemoToggleButton" acceptsjoyfocus="true" onactivate="ToggleSelectedInvulnerable()">
+								<Panel class="GlobalToggleSwitch" hittest="false">
+									<Panel class="GlobalToggleKnob" hittest="false" />
+								</Panel>
+								<Label text="#Invulnerable_Toggle" />
+							</ToggleButton>
+						</Panel>
+						<Panel class="Row">
+							<Button class="DemoButton" acceptsjoyfocus="true" onactivate="SpawnDummyAtSelected()">
+								<Label text="#SpawnDummy_Button" />
+							</Button>
+						</Panel>
+					</Panel>
+				</Panel>
+				<Panel id="HeroStatsPage">
+					<Panel class="Category">
+						<Panel class="CategoryButtonContainer">
+							<Panel class="Row">
+								<Button id="HeroStatsFreezeButton" class="DemoButton" acceptsjoyfocus="true" onactivate="ToggleHeroStatsFreeze()">
+									<Label id="HeroStatsFreezeLabel" text="#HeroStats_Freeze_Button" />
+								</Button>
+							</Panel>
+						</Panel>
+					</Panel>
+					<Panel class="Category">
+						<Label class="CategoryHeader" text="#HeroStats_Derived_Category" />
+						<Panel class="CategoryButtonContainer">
+							<Panel class="StatsRow">
+								<Label class="StatsKey" text="#HeroStats_Ehp_Label" />
+								<Label id="StatsEhpValue" class="StatsValue" text="-" />
+							</Panel>
+							<Panel class="StatsRow">
+								<Label class="StatsKey" text="#HeroStats_AttackInterval_Label" />
+								<Label id="StatsAttackIntervalValue" class="StatsValue" text="-" />
+							</Panel>
+							<Panel class="StatsRow">
+								<Label class="StatsKey" text="#HeroStats_Cdr_Label" />
+								<Label id="StatsCdrValue" class="StatsValue" text="-" />
+							</Panel>
+							<Panel class="StatsRow">
+								<Label class="StatsKey" text="#HeroStats_CastRange_Label" />
+								<Label id="StatsCastRangeValue" class="StatsValue" text="-" />
+							</Panel>
+							<Panel class="StatsRow">
+								<Label class="StatsKey" text="#HeroStats_Lifesteal_Label" />
+								<Label id="StatsLifestealValue" class="StatsValue" text="-" />
+							</Panel>
+						</Panel>
+					</Panel>
+					<Panel class="Category">
+						<Label class="CategoryHeader" text="#HeroStats_Recent5s_Category" />
+						<Panel class="CategoryButtonContainer">
+							<Panel class="StatsRow">
+								<Label class="StatsKey" text="#HeroStats_DealtDamage_Label" />
+								<Label id="StatsDealtValue" class="StatsValue" text="-" />
+							</Panel>
+							<Panel class="StatsRow">
+								<Label class="StatsKey" text="#HeroStats_TakenDamage_Label" />
+								<Label id="StatsTakenValue" class="StatsValue" text="-" />
+							</Panel>
+						</Panel>
+					</Panel>
+					<Panel class="Category">
+						<Label class="CategoryHeader" text="#HeroStats_Modifiers_Category" />
+						<Panel class="CategoryButtonContainer">
+							<Label id="StatsModifiersEmpty" class="StatsEmptyLabel" text="#HeroStats_None" />
+							<Panel id="StatsModifiersList" class="StatsModifiersList" />
+							<Panel id="StatsPermanentSection" class="StatsSection">
+								<Button class="DemoButton StatsSectionHeader" acceptsjoyfocus="true" onactivate="ToggleStatsSection('StatsPermanentSection')">
+									<Panel class="StatsSectionArrow" hittest="false" />
+									<Label id="StatsPermanentLabel" />
+								</Button>
+								<Panel class="StatsSectionBody">
+									<Label id="StatsPermanentEmpty" class="StatsEmptyLabel" text="#HeroStats_None" />
+									<Panel id="StatsPermanentList" class="StatsModifiersList" />
+								</Panel>
+							</Panel>
+						</Panel>
+					</Panel>
+					<Panel id="StatsAccountSection" class="Category StatsSection">
+						<Panel class="CategoryButtonContainer">
+							<Button class="DemoButton StatsSectionHeader" acceptsjoyfocus="true" onactivate="ToggleStatsSection('StatsAccountSection')">
+								<Panel class="StatsSectionArrow" hittest="false" />
+								<Label text="#HeroStats_AccountProps_Label" />
+							</Button>
+							<Label id="StatsAccountPropsValue" class="StatsSectionBody StatsValueWrap" text="#HeroStats_None" />
+						</Panel>
+					</Panel>
+				</Panel>
+			</Panel>
+			<Panel id="DebugDetailsPanel" class="ControlPanelContainer DrawerPanel" require-composition-layer="true">
+				<Panel class="Category">
+					<Panel class="CategoryButtonContainer">
+						<Panel class="Row">
+							<TextEntry id="AddToUnitInput" class="DemoTextEntry" placeholder="#AddToUnit_Placeholder" />
+						</Panel>
+						<Panel class="Row">
+							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="AddItemToSelected()">
+								<Label text="#AddItem_Button" />
+							</Button>
+							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="AddAbilityToSelected()">
+								<Label text="#AddAbility_Button" />
+							</Button>
+						</Panel>
+					</Panel>
+				</Panel>
+				<Panel class="Category">
+					<Label class="CategoryHeader" text="#Coord_ButtonCategory" />
+					<Panel class="CategoryButtonContainer">
+						<Panel class="Row">
+							<TextEntry id="CoordInput" class="DemoTextEntry" placeholder="x, y, z" />
+						</Panel>
+						<Panel class="Row">
+							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="MoveSelectedUnitsToCoord()">
+								<Label text="#MoveToCoord_Button" />
+							</Button>
+							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="SpawnTreasureAtCoord()">
+								<Label text="#SpawnTreasure_Button" />
+							</Button>
+						</Panel>
+					</Panel>
+				</Panel>
+				<Panel class="Category">
+					<Label class="CategoryHeader" text="#Runes_ButtonCategory" />
+					<Panel class="CategoryButtonContainer">
 						<Panel class="Row">
 							<Button class="RuneButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( SpawnRuneDoubleDamagePressed )" onmouseover="MouseOverRune( &apos;RuneEmoticonDoubleDamage&apos;, &apos;#DOTA_HUD_Rune_DoubleDamage&apos; )" onmouseout="MouseOutRune( &apos;RuneEmoticonDoubleDamage&apos; )">
 								<DOTAEmoticon id="RuneEmoticonDoubleDamage" alias="doubledamage" animating="false" />
@@ -60,104 +310,6 @@
 						</Panel>
 					</Panel>
 				</Panel>
-				<Panel id="EditUnitsCategory" class="Category">
-					<Label class="CategoryHeader" text="#EditUnits_ButtonCategory" />
-					<Panel class="CategoryButtonContainer">
-						<Panel class="Row">
-							<Button id="LevelUpSelectedHeroesButton" class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="LevelUpSelectedHeroes()">
-								<Label text="#LevelUpSelectedHeroes_Button" />
-							</Button>
-							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="MaxLevelUpSelectedHeroes()">
-								<Label text="#MaxLevelUpSelectedHeroes_Button" />
-							</Button>
-						</Panel>
-						<Panel class="Row">
-							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="ScepterSelectedHeroes()">
-								<Label text="#ScepterSelectedHeroes_Button" />
-							</Button>
-							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="ShardSelectedHeroes()">
-								<Label text="#ShardSelectedHeroes_Button" />
-							</Button>
-						</Panel>
-						<Panel class="Row">
-							<Button id="AwakenStoneSelectedHeroesButton" class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="AwakenStoneSelectedHeroes()">
-								<Label text="#AwakenStoneSelectedHeroes_Button" />
-							</Button>
-							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="BkbSelectedHeroes()">
-								<Label text="#BkbSelectedHeroes_Button" />
-							</Button>
-						</Panel>
-						<Panel class="Row">
-							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="InvulnerableOn()">
-								<Label text="#InvulnOn_Button" />
-							</Button>
-							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="InvulnerableOff()">
-								<Label text="#InvulnOff_Button" />
-							</Button>
-						</Panel>
-						<Panel class="Row">
-							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="LogModifiersOfSelected()">
-								<Label text="#LogModifiers_Button" />
-							</Button>
-							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="RemoveSelectedHeroes()">
-								<Label text="#RemoveSpawns_Button" />
-							</Button>
-						</Panel>
-						<Panel class="Row">
-							<TextEntry id="AddToUnitInput" class="DemoTextEntry" placeholder="#AddToUnit_Placeholder" />
-						</Panel>
-						<Panel class="Row">
-							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="AddItemToSelected()">
-								<Label text="#AddItem_Button" />
-							</Button>
-							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="AddAbilityToSelected()">
-								<Label text="#AddAbility_Button" />
-							</Button>
-						</Panel>
-						<Panel class="Row">
-							<TextEntry id="CoordInput" class="DemoTextEntry" placeholder="Vector(x, y, z)" />
-						</Panel>
-						<Panel class="Row">
-							<Button class="DemoButton LeftButton" acceptsjoyfocus="true" onactivate="MoveHeroToCoord()">
-								<Label text="#MoveToCoord_Button" />
-							</Button>
-							<Button class="DemoButton RightButton" acceptsjoyfocus="true" onactivate="SpawnTreasureAtCoord()">
-								<Label text="#SpawnTreasure_Button" />
-							</Button>
-						</Panel>
-					</Panel>
-				</Panel>
-				<Panel id="GlobalCategory" class="Category">
-					<Label class="CategoryHeader" text="#Global_ButtonCategory" />
-					<Panel class="CategoryButtonContainer">
-						<Panel class="Row">
-							<ToggleButton id="FreeSpellsButton" class="DemoToggleButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( FreeSpellsButtonPressed )">
-								<!-- The visual switch mirrors ToggleButton state while the parent remains the only interactive control. -->
-								<Panel class="GlobalToggleSwitch" hittest="false">
-									<Panel class="GlobalToggleKnob" hittest="false" />
-								</Panel>
-								<Label text="#FreeSpells_Button" />
-							</ToggleButton>
-						</Panel>
-						<Panel class="Row">
-							<ToggleButton id="ToggleDayNight" class="DemoToggleButton" acceptsjoyfocus="true" onactivate="FireCustomGameEvent_Str( ToggleDayNight )">
-								<Panel class="GlobalToggleSwitch" hittest="false">
-									<Panel class="GlobalToggleKnob" hittest="false" />
-								</Panel>
-								<Label text="#ToggleDayNight_Button" />
-							</ToggleButton>
-						</Panel>
-					</Panel>
-				</Panel>
-				<Panel id="Footer">
-					<TextButton class="DemoButton LeftButton PauseButton" acceptsjoyfocus="true" text="#PauseDemo_Button" onactivate="FireCustomGameEvent_Str( PauseButtonPressed )" />
-					<TextButton class="DemoButton RightButton QuitButton" acceptsjoyfocus="true" text="#QuitDemo_Button" onactivate="FireCustomGameEvent_Str( LeaveButtonPressed )" />
-				</Panel>
-			</Panel>
-			<Panel id="ControlPanelSlideThumbContainer" require-composition-layer="true">
-				<Button id="ControlPanelSlideThumb" acceptsjoyfocus="true" onactivate="SlideThumbActivate()">
-					<Panel class="RightArrowButtonIcon" />
-				</Button>
 			</Panel>
 		</Panel>
 	</Panel>

@@ -242,6 +242,11 @@ no_support_substrings = {
 	"phoenix",
 }
 
+local function IsMulticastTargetGone(target)
+	if target == nil or target:IsNull() then return true end
+	return target:IsBaseNPC() and not target:IsAlive()
+end
+
 function modifier_ogre_magi_multicast_lua:OnAbilityExecuted(keys)
 	if keys.unit ~= self:GetParent() then
 		-- 不是自己施法
@@ -345,14 +350,6 @@ function modifier_ogre_magi_multicast_lua:OnAbilityExecuted(keys)
 			return nil
 		end
 
-		-- 充能技能
-		if ability:GetMaxAbilityCharges(ability:GetLevel()) > 0 then
-			if ability:IsItem() then
-				ability:SetCurrentCharges(ability:GetCurrentCharges() + 1)
-			else
-				ability:SetCurrentAbilityCharges(ability:GetCurrentAbilityCharges() + 1)
-			end
-		end
 		--设置目标
 
 		-- 指向性技能 向周围随机目标施法
@@ -364,9 +361,21 @@ function modifier_ogre_magi_multicast_lua:OnAbilityExecuted(keys)
 			if #units > 0 then
 				target = units[RandomInt(1, #units)]
 				pos = target:GetAbsOrigin()
+			elseif not IsAbilityBehavior(ability:GetBehavior(), DOTA_ABILITY_BEHAVIOR_POINT) and IsMulticastTargetGone(target) then
+				-- 重放前原目标可能已经死亡或消失
+				ability.multicast = nil
+				return nil
 			end
 		end
 
+		-- 充能技能
+		if ability:GetMaxAbilityCharges(ability:GetLevel()) > 0 then
+			if ability:IsItem() then
+				ability:SetCurrentCharges(ability:GetCurrentCharges() + 1)
+			else
+				ability:SetCurrentAbilityCharges(ability:GetCurrentAbilityCharges() + 1)
+			end
+		end
 		-- 施法
 		ability:EndCooldown()
 		keys.unit:SetCursorCastTarget(target)

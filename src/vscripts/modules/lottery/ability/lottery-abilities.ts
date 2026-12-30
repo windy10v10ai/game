@@ -99,6 +99,7 @@ export const abilityTiersActive: Tier[] = [
       'batrider_flaming_lasso', // 燃烧枷锁
       'dazzle_bad_juju', // 邪能
       'omniknight_guardian_angel', // 守护天使
+      'chen_hand_of_god', // 上帝之手
 
       // 小技能
       // 'warlock_fatal_bonds', // 致命连接（计算量大可能导致游戏崩溃）
@@ -106,6 +107,7 @@ export const abilityTiersActive: Tier[] = [
       'sven_storm_bolt', // 风暴之拳 斯温
       'omniknight_repel', // 咸鱼恩赐
       'templar_assassin_refraction', // 圣堂刺客 折光
+      'tinker_defense_matrix', // 防御矩阵
       'centaur_double_edge', // 双刃剑
       'axe_berserkers_call', // 狂战士之吼
       'faceless_void_chronosphere', // 时间结界

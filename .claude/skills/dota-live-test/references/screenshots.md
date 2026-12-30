@@ -45,7 +45,7 @@ computer-use 授权被拒或点不了时（`dota2.exe` 用户拒绝，`textinput
 
 ## 收起技能抽选面板
 
-开局的技能抽选面板盖在屏幕中间，会挡住结算面板等界面。它只在三个技能都选了、且没有重选次数时自动隐藏，点不了「折叠」按钮时用临时 Lua 脚本直接写这个状态。在 `game/scripts/vscripts/` 下建一个临时文件（如 `tmp_hide_lottery.lua`，steamId 换成玩家自己的），发 `npm run dota:cmd -- "say -run tmp_hide_lottery"`，用完删掉，不提交：
+`npm run start` 与普通 `npm run launch` 默认展开技能抽选。自动化截图可用 `npm run launch -- --script-test` 默认收起，`dota:check` 和 `perf` 也默认收起，玩家手动切换优先。已开局且点不了折叠按钮时，如需完全隐藏面板而不仅仅是收起，可用临时 Lua 脚本模拟技能已选完且没有重选次数。在 `game/scripts/vscripts/` 下建一个临时文件（如 `tmp_hide_lottery.lua`，steamId 换成玩家自己的），发 `npm run dota:cmd -- "say -run tmp_hide_lottery"`，用完删掉，不提交：
 
 ```lua
 local key = "<steamId>"
@@ -69,10 +69,10 @@ CustomNetTables:SetTableValue("ending_status", "ending_data", { winner_team_id =
 
 ## 判读
 
-画面里技能特效位置出现红色 X，是特效资源没加载（多见于克隆技能装到别的英雄），不是效果没触发。日志里不会有对应报错，只能看画面。
+画面里技能特效位置出现红色 X，是特效资源没加载（多见于技能装到别的英雄），不是效果没触发。日志里不会有对应报错，只能看画面。Tools 里的红色 X 不代表玩家也会看到，先按 `dedicated-server.md` 在专用服复核，专用服也缺才补预载。
 
 - 确认是缺预加载：运行时用临时 Lua 调 `PrecacheUnitByNameAsync("<原英雄单位名>", 回调)`，回调打印后再触发特效，红 X 消失即是。再把特效路径写进该技能 KV 的 `precache` 块，重开一局确认（预加载只在开局时做）
 - 特效路径在原版 KV 里查不到时，到 `game/dota/pak01_dir.vpk` 的目录里按技能名找
 - 截图前让镜头对准英雄、目标位置不被树木或界面遮挡；看不清目标位置的截图不能用来下结论，重拍
-- 个人中心、属性页的半透明背景会透出 Tools 自带的左侧调试面板文字（SCEPTER、ADD ITEM 之类），不是我们的界面，裁图时尽量避开，放进 PR 时注明
+- 如果展开过左侧英雄测试面板，拍个人中心或属性页前用侧边箭头收起，避免按钮文字透过半透明背景
 - 结算界面顶部条高度固定，离线提示超过两行会被裁掉第三行，玩家看不到。改这类文案后要拍英、俄文确认，它们比中文长

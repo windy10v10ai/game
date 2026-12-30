@@ -6,6 +6,14 @@ import { GameEnd } from '../event/game-end/game-end';
 import { ModifierHelper } from '../helper/modifier-helper';
 import { PlayerHelper } from '../helper/player-helper';
 import { CMD } from './debug-cmd';
+import { formatDebugHelp, matchModifierCommand } from './debug-cmd-help';
+import {
+  applyDebugControl,
+  applyDebugPureDamage,
+  killDebugUnit,
+  setUnitHealthFraction,
+  setUnitManaFraction,
+} from './debug-hero-actions';
 import { handleGlobalItemDebugCommand } from './debug-item-helper';
 import { handleTestDebugCommand } from './debug-test-cmd';
 import { handlePerfDebugCommand } from './perf-cmd';
@@ -47,6 +55,20 @@ export class Debug {
     if (!this.DebugEnabled) return;
 
     // ---- 常用命令 ----
+
+    if (cmd === CMD.HELP) {
+      for (const line of formatDebugHelp(args[0])) {
+        print(`[Debug] ${line}`);
+      }
+      if (args[0] === undefined || args[0] === '') {
+        Say(
+          HeroList.GetHero(0),
+          'Use -help <group> (general/hero/item/modifier/game/ai/perf/test/all); see console',
+          false,
+        );
+      }
+      return;
+    }
 
     if (cmd === CMD.S) {
       const playerId = keys.playerid;
@@ -305,76 +327,65 @@ export class Debug {
       const hero = PlayerResource.GetSelectedHeroEntity(keys.playerid);
       if (!hero) return;
 
-      hero.Kill(undefined, hero);
+      killDebugUnit(hero);
     }
 
     if (cmd === CMD.KILL_ALL) {
       PlayerHelper.ForEachPlayer((playerId) => {
         const hero = PlayerResource.GetSelectedHeroEntity(playerId);
         if (!hero) return;
-        hero.Kill(undefined, hero);
+        killDebugUnit(hero);
       });
     }
 
-    if (cmd.startsWith(CMD.GET_KEY_V3)) {
+    if (cmd === CMD.GET_KEY_V3) {
       const version = args[0];
       const key = GetDedicatedServerKeyV3(version);
       this.log(`${version}: ${key}`);
     }
 
-    // add modifier 卡顿测试
-    if (cmd.startsWith(CMD.MODIFIER_ADD)) {
+    const modifierAction = matchModifierCommand(cmd);
+    if (modifierAction !== undefined) {
       const modifierName = args[0];
-      const hero = PlayerResource.GetSelectedHeroEntity(keys.playerid);
-      if (hero) {
-        hero.AddNewModifier(hero, undefined, modifierName, {});
+      const modiferCount = 50;
+      if (modifierAction === 'add') {
+        const hero = PlayerResource.GetSelectedHeroEntity(keys.playerid);
+        if (hero) {
+          hero.AddNewModifier(hero, undefined, modifierName, {});
+        }
+      } else if (modifierAction === 'remove') {
+        const hero = PlayerResource.GetSelectedHeroEntity(keys.playerid);
+        if (hero) {
+          hero.RemoveModifierByName(modifierName);
+        }
+      } else if (modifierAction === 'add_all') {
+        PlayerHelper.ForEachPlayer((playerId) => {
+          const hero = PlayerResource.GetSelectedHeroEntity(playerId);
+          if (hero) {
+            for (let i = 0; i < modiferCount; i++) {
+              hero.AddNewModifier(hero, undefined, modifierName, {});
+            }
+          }
+        });
+      } else if (modifierAction === 'add_datadriven_all') {
+        PlayerHelper.ForEachPlayer((playerId) => {
+          const hero = PlayerResource.GetSelectedHeroEntity(playerId);
+          if (hero) {
+            for (let i = 0; i < modiferCount; i++) {
+              ModifierHelper.applyItemDataDrivenModifier(hero, hero, modifierName);
+            }
+          }
+        });
+      } else if (modifierAction === 'remove_all') {
+        PlayerHelper.ForEachPlayer((playerId) => {
+          const hero = PlayerResource.GetSelectedHeroEntity(playerId);
+          if (hero) {
+            for (let i = 0; i < modiferCount; i++) {
+              hero.RemoveModifierByName(modifierName);
+            }
+          }
+        });
       }
-    }
-    if (cmd.startsWith(CMD.MODIFIER_REMOVE)) {
-      const modifierName = args[0];
-      const hero = PlayerResource.GetSelectedHeroEntity(keys.playerid);
-      if (hero) {
-        hero.RemoveModifierByName(modifierName);
-      }
-    }
-
-    const modiferCount = 50;
-    if (cmd.startsWith(CMD.MODIFIER_ADD_All)) {
-      const modifierName = args[0];
-      PlayerHelper.ForEachPlayer((playerId) => {
-        // add modifier
-        const hero = PlayerResource.GetSelectedHeroEntity(playerId);
-        if (hero) {
-          for (let i = 0; i < modiferCount; i++) {
-            hero.AddNewModifier(hero, undefined, modifierName, {});
-          }
-        }
-      });
-    }
-    if (cmd.startsWith(CMD.MODIFIER_ADD_DATADRIVE_All)) {
-      const modifierName = args[0];
-      PlayerHelper.ForEachPlayer((playerId) => {
-        // add modifier
-        const hero = PlayerResource.GetSelectedHeroEntity(playerId);
-        if (hero) {
-          for (let i = 0; i < modiferCount; i++) {
-            ModifierHelper.applyItemDataDrivenModifier(hero, hero, modifierName);
-          }
-        }
-      });
-    }
-    if (cmd.startsWith(CMD.MODIFIER_REMOVE_All)) {
-      const modifierName = args[0];
-      PlayerHelper.ForEachPlayer((playerId) => {
-        // add modifier
-        const hero = PlayerResource.GetSelectedHeroEntity(playerId);
-        if (hero) {
-          // remove all modifier
-          for (let i = 0; i < modiferCount; i++) {
-            hero.RemoveModifierByName(modifierName);
-          }
-        }
-      });
     }
 
     // ---- 当前英雄相关 ----
@@ -393,52 +404,39 @@ export class Debug {
       if (!hero) return;
       hero.SetBuybackCooldownTime(0);
     }
-    // 造成存粹伤害
     if (cmd === CMD.DAMAGE_PURE) {
       const hero = PlayerResource.GetSelectedHeroEntity(keys.playerid);
       if (!hero) return;
       const damage = Number(args[0]);
-      ApplyDamage({
-        attacker: hero,
-        victim: hero,
-        damage: damage,
-        damage_type: DamageTypes.PURE,
-        ability: undefined,
-        damage_flags: DamageFlag.NONE,
-      });
+      applyDebugPureDamage(hero, damage, false);
     }
-    // 减少生命值
     if (cmd === CMD.HP_LOSS) {
       const hero = PlayerResource.GetSelectedHeroEntity(keys.playerid);
       if (!hero) return;
-      hero.SetHealth(hero.GetHealth() * 0.1);
+      setUnitHealthFraction(hero, 0.1, false);
     }
-    // 减少魔法值
     if (cmd === CMD.MP_LOSS) {
       const hero = PlayerResource.GetSelectedHeroEntity(keys.playerid);
       if (!hero) return;
-      hero.SetMana(hero.GetMana() * 0.1);
+      setUnitManaFraction(hero, 0.1, false);
     }
-    // 晕眩
     if (cmd === CMD.STUN) {
       const hero = PlayerResource.GetSelectedHeroEntity(keys.playerid);
       if (!hero) return;
       const duration = Number(args[0] || 5);
-      hero.AddNewModifier(hero, undefined, 'modifier_stunned', { duration });
+      applyDebugControl(hero, 'stun', duration);
     }
-    // 沉默
     if (cmd === CMD.SILENCE) {
       const hero = PlayerResource.GetSelectedHeroEntity(keys.playerid);
       if (!hero) return;
       const duration = Number(args[0] || 5);
-      hero.AddNewModifier(hero, undefined, 'modifier_silence', { duration });
+      applyDebugControl(hero, 'silence', duration);
     }
-    // 缠绕
     if (cmd === CMD.ROOT) {
       const hero = PlayerResource.GetSelectedHeroEntity(keys.playerid);
       if (!hero) return;
       const duration = Number(args[0] || 5);
-      hero.AddNewModifier(hero, undefined, 'modifier_rooted', { duration });
+      applyDebugControl(hero, 'root', duration);
     }
   }
 

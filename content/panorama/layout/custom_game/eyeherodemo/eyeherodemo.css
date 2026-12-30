@@ -48,6 +48,7 @@
     fill #00071370 -1px -1px 3px 1px,
     #00050bb0 7px 11px 30px 0px;
   overflow: squish scroll;
+  padding-bottom: 6px;
 }
 
 /* Separate tint and edge-light layers keep the controls crisp above the glass surface. */
@@ -97,7 +98,9 @@
 #ControlPanelSlideThumbContainer {
   width: 40px;
   height: 200px;
-  vertical-align: middle;
+  /* Drawers are taller than the main panel; centering would drag the thumb down with them. */
+  vertical-align: top;
+  margin-top: 90px;
 }
 
 #ControlPanelSlideThumb {
@@ -174,16 +177,12 @@
   wash-color: white;
 }
 
-.ControlPanel. #ControlPanelSlideThumb:hover .RightArrowButtonIcon {
-  transform: translateX(3px) rotateZ(180deg);
-  wash-color: white;
-}
-
 .Minimized .ControlPanel {
   transform: translateX(-244px) translateY(-100px);
 }
 
-.HUDFlipped .Minimized .ControlPanel {
+.HUDFlipped .Minimized .ControlPanel,
+.HUDFlipped.Minimized .ControlPanel {
   transform: translateX(244px) translateY(-100px);
 }
 
@@ -193,12 +192,14 @@
 }
 
 .HeroPickerArrow {
-  height: 100%;
-  width: 24px;
-  background-image: url("s2r://");
+  height: 12px;
+  width: 14px;
+  background-image: url("s2r://panorama/images/control_icons/single_arrow_left_png.vtex");
   background-size: 14px 20px;
   background-repeat: no-repeat;
   background-position: center;
+  vertical-align: middle;
+  transform: rotateZ(-90deg);
 }
 
 .ChangeLoadoutButton {
@@ -219,7 +220,7 @@
 }
 
 #HeroPickerImage {
-  height: 30px;
+  height: 24px;
   width: height-percentage(177.77%);
   border: 1px solid #9ee2ff55;
   border-radius: 7px;
@@ -228,11 +229,12 @@
 
 #SpawnHeroButton {
   flow-children: right;
+  margin-right: 4px;
 }
 
 #SpawnHeroButton .HeroPickerArrow {
-  background-size: 12px 18px;
-  background-position: right center;
+  background-size: contain;
+  background-position: center;
   wash-color: #c8edfa;
 }
 
@@ -240,25 +242,11 @@
   width: fill-parent-flow(1);
   padding: 0px;
   vertical-align: middle;
-  margin: 0px 6px;
-  font-size: 16px;
+  margin: 0px 4px;
+  font-size: 14px;
   color: #eefaff;
   text-shadow: 0px 1px 2px #000a12c0;
   text-overflow: shrink;
-}
-
-.HorizontalRule {
-  width: 100%;
-  height: 1px;
-  background-color: gradient(
-    linear,
-    0% 0%,
-    100% 0%,
-    from(#8edcff00),
-    color-stop(0.5, #8edcff70),
-    to(#8edcff00)
-  );
-  margin: 6px 0px;
 }
 
 .Category {
@@ -278,30 +266,28 @@
     fill #d9f4ff18 1px 1px 2px 0px,
     fill #00071338 -1px -1px 3px 1px,
     #0007132c 2px 4px 12px 0px;
-  margin: 12px 12px 0px;
+  margin: 6px 6px 0px;
 }
 
 .CategoryHeader {
   width: 100%;
-  font-size: 15px;
+  font-size: 13px;
   color: #eefaff;
-  text-transform: uppercase;
-  letter-spacing: 1px;
   font-weight: semi-bold;
   text-shadow: 0px 1px 2px #000a0fc0;
-  padding: 6px 6px 0px;
+  padding: 3px 5px 0px;
 }
 
 .CategoryButtonContainer {
   flow-children: down;
   width: 100%;
-  padding: 3px 6px;
+  padding: 2px 5px;
 }
 
 .Row {
   flow-children: right;
   width: 100%;
-  margin: 3px 0px;
+  margin: 2px 0px;
 }
 
 .SpawnToTeamPanel {
@@ -309,10 +295,10 @@
 }
 
 .DemoButton {
-  height: 30px;
+  height: 26px;
   background-color: #667b8ce8;
   border: 1px solid #9ee2ff4d;
-  border-radius: 8px;
+  border-radius: 5px;
   box-shadow:
     fill #e5f8ff29 1px 1px 1px 0px,
     fill #00101c70 -1px -1px 2px 1px,
@@ -327,17 +313,15 @@
   horizontal-align: center;
   vertical-align: middle;
   color: #eefaff;
-  font-size: 16px;
-  text-transform: uppercase;
+  font-size: 14px;
   font-family: defaultFont;
   font-weight: normal;
   text-shadow: 0px 1px 2px #000a12c0;
   text-overflow: shrink;
-  letter-spacing: 1px;
 }
 
 .DemoTextEntry {
-  height: 30px;
+  height: 26px;
   width: 100%;
   background-color: gradient(linear, 0% 0%, 0% 100%, from(#06182aba), to(#0b2e4bb0));
   border: 1px solid #8ddcff45;
@@ -346,7 +330,7 @@
     fill #00050b88 0px 1px 4px 1px,
     fill #c8edff24 1px -1px 1px 0px;
   color: #eefaff;
-  font-size: 18px;
+  font-size: 15px;
   font-weight: semi-bold;
   padding: 1px 9px 0px;
 }
@@ -370,7 +354,7 @@
   vertical-align: middle;
   horizontal-align: center;
   wash-color: #d8dade;
-  background-image: url("s2r://");
+  background-image: none;
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -392,11 +376,20 @@
 }
 
 .LeftButton {
-  margin-right: 3px;
+  margin-right: 2px;
+}
+
+.MiddleButton {
+  margin-left: 2px;
+  margin-right: 2px;
 }
 
 .RightButton {
-  margin-left: 3px;
+  margin-left: 2px;
+}
+
+.DamageInput {
+  width: fill-parent-flow(1);
 }
 
 #SpawnToTeamButton {
@@ -439,9 +432,8 @@
 }
 
 .RuneButton {
-  margin-top: 2px;
-  height: 28px;
-  width: 28px;
+  height: 24px;
+  width: 24px;
   background-color: gradient(
     radial,
     50% 35%,
@@ -534,6 +526,7 @@
   transform: translateX(-60px) translateY(-100px);
   transition-property: opacity, transform;
   transition-duration: 0.2s;
+  visibility: collapse;
 }
 
 .HUDFlipped #SelectHeroContainer {
@@ -546,6 +539,7 @@
 #SelectHeroContainer.HeroPickerVisible {
   opacity: 1;
   transform: translateX(0px) translateY(-100px);
+  visibility: visible;
 }
 
 #ChooseHeroContainer {
@@ -561,18 +555,20 @@
 .DemoToggleButton {
   width: fill-parent-flow(1);
   flow-children: right;
+  height: 26px;
 }
 
 .DemoToggleButton Label {
   width: fill-parent-flow(1);
   horizontal-align: left;
   vertical-align: middle;
-  text-align: right;
+  text-align: left;
   margin: 0px;
   padding: 0px;
-  letter-spacing: 1px;
   color: #eefaff;
   text-shadow: 0px 1px 2px #000a12c0;
+  font-size: 14px;
+  text-overflow: shrink;
 }
 
 ToggleButton.DemoToggleButton Label,
@@ -588,14 +584,14 @@ ToggleButton.DemoToggleButton:selected Label {
 
 /* The track is decorative; ToggleButton remains the single source of interaction state. */
 .GlobalToggleSwitch {
-  width: 40px;
-  height: 22px;
+  width: 28px;
+  height: 16px;
   vertical-align: middle;
-  margin-right: 8px;
+  margin-right: 4px;
   overflow: clip;
   background-color: gradient(linear, 0% 0%, 0% 100%, from(#5f7686c7), to(#2b4659d6));
   border: 1px solid #c7e8f075;
-  border-radius: 11px;
+  border-radius: 8px;
   box-shadow:
     fill #00101c99 0px 1px 3px 1px,
     fill #d8f5ff24 1px -1px 1px 0px;
@@ -605,13 +601,13 @@ ToggleButton.DemoToggleButton:selected Label {
 }
 
 .GlobalToggleKnob {
-  width: 18px;
-  height: 18px;
+  width: 12px;
+  height: 12px;
   vertical-align: middle;
   transform: translateX(2px);
   background-color: gradient(linear, 0% 0%, 0% 100%, from(#f5fbfd), to(#afc0c8));
   border: 1px solid #e9fbffc0;
-  border-radius: 9px;
+  border-radius: 6px;
   box-shadow:
     #00101ca8 1px 2px 4px 0px,
     fill #ffffff70 1px 1px 1px 0px;
@@ -629,7 +625,7 @@ ToggleButton.DemoToggleButton:selected Label {
 }
 
 .DemoToggleButton:selected .GlobalToggleKnob {
-  transform: translateX(20px);
+  transform: translateX(14px);
   background-color: gradient(linear, 0% 0%, 0% 100%, from(#dff8ff), to(#82c9df));
   border: 1px solid #effcffd8;
 }
@@ -640,65 +636,6 @@ ToggleButton.DemoToggleButton:selected Label {
 
 .DemoToggleButton:active .GlobalToggleSwitch {
   brightness: 0.9;
-}
-
-#Footer {
-  flow-children: right;
-  height: 30px;
-  width: 100%;
-  margin: 12px;
-}
-
-#Footer .DemoButton {
-  height: 100%;
-  width: fill-parent-flow(1);
-}
-
-#Footer .DemoButton.LeftButton {
-  margin-right: 6px;
-}
-
-#Footer .DemoButton.RightButton {
-  margin-left: 6px;
-}
-
-.DemoButton.QuitButton {
-  background-color: gradient(
-    linear,
-    0% 0%,
-    100% 100%,
-    from(#8a3658b8),
-    color-stop(0.48, #5d1d3bbf),
-    to(#28091cd0)
-  );
-  border: 1px solid #ff9dbb66;
-  box-shadow:
-    fill #ffe8f029 1px 1px 1px 0px,
-    #14020ca0 1px 4px 11px 0px;
-}
-
-.DemoButton.QuitButton Label {
-  color: #ffe6ee;
-}
-
-.DemoButton.QuitButton:hover {
-  background-color: gradient(
-    linear,
-    0% 0%,
-    100% 100%,
-    from(#b84a72cf),
-    color-stop(0.48, #832d50d4),
-    to(#3d0d28dc)
-  );
-  border: 1px solid #ffc3d588;
-  box-shadow:
-    fill #fff0f53d 1px 1px 2px 0px,
-    #e04b7a66 1px 4px 13px 0px;
-}
-
-.DemoButton.QuitButton:active {
-  background-color: gradient(linear, 0% 0%, 0% 100%, from(#6d2446d8), to(#2b0a20e0));
-  pre-transform-scale2d: 0.98;
 }
 
 .ControlPanelContainer VerticalScrollBar {
@@ -714,4 +651,199 @@ ToggleButton.DemoToggleButton:selected Label {
 
 .ControlPanelContainer VerticalScrollBar .ScrollThumb:hover {
   background-color: gradient(linear, 0% 0%, 100% 0%, from(#73c7e8d0), to(#26779bd0));
+}
+
+.SpawnWithAi {
+  width: fit-children;
+  height: 26px;
+  margin: 0px;
+  vertical-align: middle;
+}
+
+.SpawnWithAi Label,
+ToggleButton.SpawnWithAi Label,
+ToggleButton.SpawnWithAi:selected Label {
+  font-size: 14px;
+  vertical-align: middle;
+  color: #eefaff;
+  opacity: 1;
+  text-shadow: 0px 1px 2px #000a12c0;
+}
+
+ToggleButton.SpawnWithAi:hover Label {
+  color: #fff;
+}
+
+.DrawerPanel {
+  visibility: collapse;
+  vertical-align: top;
+}
+
+.ExtraVisible #HeroExtraPanel {
+  visibility: visible;
+}
+
+.DetailsVisible #DebugDetailsPanel {
+  visibility: visible;
+}
+
+.Minimized .DrawerPanel {
+  visibility: collapse;
+}
+
+.ExtraVisible #HeroExtraButton,
+.HeroExtraTabs .DemoButton.ActiveTab,
+.DetailsVisible #DebugDetailsButton,
+.StatsFrozen #HeroStatsFreezeButton {
+  background-color: #42705b;
+}
+
+#HeroExtraButton .DetailsArrow,
+#DebugDetailsButton .DetailsArrow {
+  width: 10px;
+  height: 10px;
+  vertical-align: middle;
+  horizontal-align: right;
+  margin-right: 7px;
+  background-image: url("s2r://panorama/images/control_icons/single_arrow_left_png.vtex");
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform: rotateZ(180deg);
+}
+
+.HUDFlipped #HeroExtraButton .DetailsArrow,
+.HUDFlipped #DebugDetailsButton .DetailsArrow {
+  transform: rotateZ(0deg);
+}
+
+#HeroExtraPanel {
+  width: 260px;
+  overflow: clip;
+}
+
+.HeroExtraTabs {
+  margin: 6px 6px 0px;
+}
+
+#HeroStatsPage {
+  width: 100%;
+  max-height: 460px;
+  flow-children: down;
+  overflow: squish scroll;
+  visibility: collapse;
+}
+
+.StatsTabActive #HeroStatsPage {
+  visibility: visible;
+}
+
+.StatsTabActive #HeroActionsPage {
+  visibility: collapse;
+}
+
+.StatsRow {
+  flow-children: right;
+  width: 100%;
+  margin: 2px 0px;
+}
+
+.StatsSection,
+.StatsSectionBody {
+  flow-children: down;
+  width: 100%;
+}
+
+.StatsSectionBody {
+  visibility: collapse;
+}
+
+.StatsSectionExpanded .StatsSectionBody {
+  visibility: visible;
+}
+
+.StatsSectionHeader {
+  flow-children: right;
+  width: 100%;
+  height: 22px;
+  margin: 2px 0px;
+  padding: 0px 5px;
+  background-color: #0d355493;
+}
+
+.StatsSectionHeader Label {
+  font-size: 12px;
+}
+
+.StatsSectionArrow {
+  width: 9px;
+  height: 9px;
+  margin-right: 5px;
+  vertical-align: middle;
+  background-image: url("s2r://panorama/images/control_icons/single_arrow_left_png.vtex");
+  background-size: contain;
+  background-repeat: no-repeat;
+  transform: rotateZ(180deg);
+}
+
+.StatsSectionExpanded .StatsSectionArrow {
+  transform: rotateZ(-90deg);
+}
+
+.StatsKey {
+  width: fill-parent-flow(1);
+  font-size: 12px;
+  color: #b9d7e8;
+  vertical-align: middle;
+  text-overflow: shrink;
+}
+
+.StatsValue {
+  width: fit-children;
+  horizontal-align: right;
+  text-align: right;
+  font-size: 12px;
+  color: #eefaff;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+.StatsValueWrap {
+  width: 100%;
+  font-size: 12px;
+  color: #eefaff;
+  margin-top: 2px;
+}
+
+.StatsModifiersList {
+  flow-children: down;
+  width: 100%;
+}
+
+.StatsModifierRow {
+  flow-children: right;
+  width: 100%;
+  margin: 1px 0px;
+}
+
+.StatsModifierName {
+  width: fill-parent-flow(1);
+  font-size: 11px;
+  color: #d6ecf8;
+  text-overflow: shrink;
+  vertical-align: middle;
+}
+
+.StatsModifierMeta {
+  width: fit-children;
+  horizontal-align: right;
+  text-align: right;
+  font-size: 11px;
+  color: #9ed4ee;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.StatsEmptyLabel {
+  font-size: 12px;
+  color: #8fb1c4;
 }

@@ -23,7 +23,7 @@ caster:AddNewModifier(caster, ability, "modifier_item_devastator", {})
 
 传进去的 `ability` 决定这个 modifier 读谁的 `AbilityValues`——**这就是「连属性一起复用」的来源**，也是同名字段双倍的来源。字段规则见 `custom-item` 第 1 步「先查复用」。
 
-**来源直接传自己的技能或物品，不要 `CreateItem` 造隐藏的原版物品**：数值由传入 `ability` 的 `AbilityValues` 提供，在自己的 KV 里按原版字段名写好即可（如觉醒魔免 `awaken-magic-immunity.ts` 传觉醒技能本身）。用隐藏原版物品当来源时，部分原版 modifier 不生效，容易误判成「原版 modifier 只能在物品栏用」。
+**来源直接传自己的技能或物品，不要 `CreateItem` 造隐藏的原版物品**：数值由传入 `ability` 的 `AbilityValues` 提供，在自己的 KV 里按原版字段名写好即可（如觉醒魔免 `awaken-magic-immunity.ts` 传觉醒技能本身）。用隐藏原版物品当来源时，部分原版 modifier 不生效，容易误判成「原版 modifier 只能在物品栏用」。例外：自己的 KV 放不下所需数值（被动、主动两组暴击共用 `crit_chance` / `crit_multiplier` 字段名）时，用不可购买的自制隐藏物品作来源，见下表 `modifier_item_greater_crit`。
 
 **表现差异不妨碍复用**：原版 modifier 在状态栏多出一个原版图标（如原版光环 buff）这类差异可以接受，原版能提供的效果（属性、光环、普攻吸血）照样交给原版，自制部分只补原版没有的。
 
@@ -54,6 +54,7 @@ caster:AddNewModifier(caster, ability, "modifier_item_devastator", {})
 
 | modifier | 来源物品 | 效果 | 仓库先例 |
 | --- | --- | --- | --- |
+| `modifier_item_greater_crit` | 代达罗斯之殇 | 暴击 + 攻击力，读 `crit_chance` / `crit_multiplier` / `bonus_damage`；技能触发的攻击也暴击，性能开销实测可接受。多层要各传一个来源实体，只要暴击时 `bonus_damage` 写 0。挂摘、死亡补挂照 `items/item_wasp.lua` | `item_wasp_callous` / `_despotic` / `_golden`（来源 `item_wasp_crit_src_*`） |
 | `modifier_item_blade_mail` | 刃甲 | 被动反伤 + 属性 | `item_beast_armor` |
 | `modifier_item_blade_mail_reflect` | 刃甲 | 主动反伤（带 `duration`） | `item_beast_armor` |
 | `modifier_item_battlefury` | 狂战斧 | 溅射 + 属性 | `item_magic_sword` |

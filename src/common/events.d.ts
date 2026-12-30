@@ -30,6 +30,7 @@ interface CustomGameEventDeclarations {
   lottery_forget_passive_tome: LotteryForgetPassiveTomeEventData;
   lottery_cancel_forget_passive_tome: Record<string, never>;
   player_info_refresh: Record<string, never>;
+  toggle_custom_pause: Record<string, never>;
   awaken_unlock_hero: AwakenUnlockHeroEventData;
   awaken_unlock_result: Record<string, never>;
   awaken_random_request: Record<string, never>;
@@ -49,6 +50,13 @@ interface CustomGameEventDeclarations {
   player_stats_radar_result: PlayerStatsRadarResultEventData;
 
   debug_panel_add_to_unit: DebugPanelAddToUnitEventData;
+  debug_panel_hero_action: DebugPanelHeroActionEventData;
+  debug_panel_request_stats: DebugPanelRequestStatsEventData;
+  debug_panel_stats_update: DebugPanelStatsUpdateEventData;
+  debug_panel_print_stats: DebugPanelPrintStatsEventData;
+  SpawnToTeamButtonPressed: DebugPanelSpawnEventData;
+  MoveToCoordPressed: DebugPanelMoveEventData;
+  display_custom_error: { message: string };
 
   dailytask_select_candidate: DailyTaskSelectCandidateEventData;
   dailytask_refresh_candidates: Record<string, never>;
@@ -195,11 +203,63 @@ interface PlayerConductEventData {
   type: string; // 'commend' | 'report'
 }
 
-// 调试面板「添加物品/技能」：对指定单位添加物品或技能。kind 预留 'modifier' 扩展。
+interface DebugPanelSpawnEventData {
+  str: string;
+  with_ai: 0 | 1;
+}
+
+interface DebugPanelMoveEventData {
+  str: string;
+  entindex: number;
+}
 interface DebugPanelAddToUnitEventData {
   entindex: number;
   kind: string; // 'item' | 'ability'
   name: string;
+}
+
+interface DebugPanelHeroActionEventData {
+  entindex: number;
+  action: string; // 'stun' | 'silence' | 'root' | 'hp_10' | 'mp_10' | 'damage' | 'kill'
+  value?: string;
+}
+
+interface DebugPanelRequestStatsEventData {
+  entindex: number;
+}
+
+interface DebugPanelStatsProperty {
+  name: string;
+  value: string;
+}
+
+interface DebugPanelStatsModifier {
+  name: string;
+  stacks: number;
+  remaining: number;
+}
+
+interface DebugPanelStatsUpdateEventData {
+  valid: 0 | 1;
+  entindex?: number;
+  unitName?: string;
+  ehpPhysical?: number;
+  ehpMagical?: number;
+  attackInterval?: number;
+  cooldownReductionPct?: number;
+  castRangeBonus?: number;
+  attackLifesteal?: number;
+  spellLifesteal?: number;
+  dealtPhysical?: number;
+  dealtMagical?: number;
+  dealtPure?: number;
+  takenDamage?: number;
+  properties?: DebugPanelStatsProperty[];
+  modifiers?: DebugPanelStatsModifier[];
+}
+
+interface DebugPanelPrintStatsEventData {
+  text: string;
 }
 
 // 玩家在候选卡里本地选择一个每日任务，taskId 不认识时服务端忽略

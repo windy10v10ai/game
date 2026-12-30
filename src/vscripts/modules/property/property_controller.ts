@@ -202,6 +202,45 @@ export class PropertyController {
     PropertyController.LevelupHeroProperty(hero, property);
   }
 
+  public static ResetBonusSkillPoints(steamAccountId: number): number {
+    const previous = PropertyController.bnusSkillPointsAdded.get(steamAccountId) ?? 0;
+    PropertyController.bnusSkillPointsAdded.delete(steamAccountId);
+    return previous;
+  }
+
+  public static RestoreBonusSkillPoints(steamAccountId: number, value: number): void {
+    if (value > 0) {
+      PropertyController.bnusSkillPointsAdded.set(steamAccountId, value);
+    } else {
+      PropertyController.bnusSkillPointsAdded.delete(steamAccountId);
+    }
+  }
+
+  /** Returns the account properties currently active on this hero at its current level. */
+  public static GetActiveHeroProperties(
+    hero: CDOTA_BaseNPC_Hero,
+    properties: PlayerProperty[],
+  ): Array<{ name: string; activeLevel: number }> {
+    const result: Array<{ name: string; activeLevel: number }> = [];
+    for (const property of properties) {
+      if (property.level <= 0) continue;
+      const isMoveSpeedProperty = property.name === 'property_movespeed_bonus_constant';
+      if (!GameRules.Option.enablePlayerAttribute && !isMoveSpeedProperty) continue;
+      const activeLevel = PropertyController.GetPropertyActiveLevel(hero, property);
+      if (activeLevel <= 0) continue;
+      const dataDrivenName = PropertyController.propertyDataDrivenModifierMap.get(property.name);
+      if (
+        dataDrivenName !== undefined &&
+        !dataDrivenName.endsWith('_level_') &&
+        activeLevel < PropertyController.SINGLE_DATA_DRIVEN_PROPERTY_MIN_LEVEL
+      ) {
+        continue;
+      }
+      result.push({ name: property.name, activeLevel });
+    }
+    return result;
+  }
+
   // 根据英雄等级和加点点数，计算当前应该生效的属性等级
   private static GetPropertyActiveLevel(hero: CDOTA_BaseNPC_Hero, property: PlayerProperty) {
     if (PropertyController.limitPropertyNames.includes(property.name)) {
