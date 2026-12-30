@@ -255,12 +255,9 @@ export class modifier_huskar_life_break_leap extends BaseModifierMotionHorizonta
     if (
       target.IsNull() ||
       !target.IsAlive() ||
+      GameRules.GetGameTime() >= this.chaseEndTime ||
       target.GetAbsOrigin().__sub(this.center).Length2D() > TARGET_LOST_DISTANCE
     ) {
-      this.target = undefined;
-      return;
-    }
-    if (GameRules.GetGameTime() >= this.chaseEndTime) {
       this.target = undefined;
       this.protectFlight(false);
       return;
