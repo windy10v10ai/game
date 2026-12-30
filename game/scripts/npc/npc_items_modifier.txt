@@ -468,7 +468,7 @@
 					"MODIFIER_PROPERTY_MANA_REGEN_TOTAL_PERCENTAGE"	"%item_treasure_bottle_mana_regen_pct"
 				}
 			}
-			// 神系列消耗品与神·魔瓶的永久加成：层数即使用次数，属性按层数倍乘；魔瓶的属性由脚本改基础值
+			// Permanent bonuses from divine consumables and Divine Bottle, kept here because the consumables are deleted when used up
 			"modifier_item_treasure_salve_nourish"
 			{
 				"IsHidden"				"0"

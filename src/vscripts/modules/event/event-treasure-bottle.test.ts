@@ -5,6 +5,10 @@ jest.mock('../helper/modifier-helper', () => ({
   ModifierHelper: { applyItemDataDrivenModifier: jest.fn() },
 }));
 
+jest.mock('../../items/ts_items/item_inventory_slot_unlock', () => ({
+  MODIFIER_NAME: 'modifier_item_inventory_slot_unlock',
+}));
+
 import { ModifierHelper } from '../helper/modifier-helper';
 import { EventTreasureBottle } from './event-treasure-bottle';
 
@@ -12,7 +16,7 @@ const BOTTLE = 'item_treasure_bottle';
 const POWER_RUNES = [0, 1, 2, 3, 4, 6, 9];
 const OTHER_RUNES = [5, 7, 8];
 
-function createHero(slots: Record<number, string>) {
+function createHero(slots: Record<number, string>, unlockedSlots = 0) {
   let stacks: number | undefined;
   const display = { IncrementStackCount: () => (stacks = (stacks ?? 0) + 1) };
   const hero = {
@@ -21,6 +25,8 @@ function createHero(slots: Record<number, string>) {
     ModifyIntellect: jest.fn(),
     HasModifier: () => stacks !== undefined,
     FindModifierByName: () => display,
+    GetModifierStackCount: (name: string) =>
+      name === 'modifier_item_inventory_slot_unlock' ? unlockedSlots : 0,
     GetItemInSlot: (slot: number) =>
       slots[slot] ? { GetAbilityName: () => slots[slot], GetSpecialValueFor: () => 3 } : undefined,
   };
@@ -62,11 +68,30 @@ describe('EventTreasureBottle rune absorb', () => {
   it.each([
     ['without the bottle', {}],
     ['with the bottle in the backpack', { 6: BOTTLE }],
-  ])('grants nothing %s', (_, slots) => {
-    const { hero, stacks } = createHero(slots);
+    ['with the bottle past the unlocked backpack slots', { 7: BOTTLE }, 1],
+  ])('grants nothing %s', (_, slots, unlockedSlots = 0) => {
+    const { hero, stacks } = createHero(slots, unlockedSlots);
 
     activate(0);
 
+    expect(hero.ModifyStrength).not.toHaveBeenCalled();
+    expect(stacks()).toBe(0);
+  });
+
+  it('grants attributes with the bottle in an unlocked backpack slot', () => {
+    const { hero, stacks } = createHero({ 6: BOTTLE }, 1);
+
+    activate(0);
+
+    expect(hero.ModifyStrength.mock.calls).toEqual([[3]]);
+    expect(stacks()).toBe(1);
+  });
+
+  it('grants nothing when the player has no hero', () => {
+    const { hero, stacks } = createHero({ 0: BOTTLE });
+    global.PlayerResource = { GetSelectedHeroEntity: () => undefined };
+
+    expect(() => activate(0)).not.toThrow();
     expect(hero.ModifyStrength).not.toHaveBeenCalled();
     expect(stacks()).toBe(0);
   });
@@ -80,12 +105,14 @@ describe('EventTreasureBottle rune absorb', () => {
     expect(stacks()).toBe(1);
   });
 
-  it('stacks across consecutive runes', () => {
+  it('stacks across consecutive runes on a single modifier', () => {
+    (ModifierHelper.applyItemDataDrivenModifier as jest.Mock).mockClear();
     const { stacks } = createHero({ 0: BOTTLE });
 
     activate(0);
     activate(1);
 
     expect(stacks()).toBe(2);
+    expect(ModifierHelper.applyItemDataDrivenModifier).toHaveBeenCalledTimes(1);
   });
 });

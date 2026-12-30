@@ -1,3 +1,4 @@
+import { MODIFIER_NAME as INVENTORY_SLOT_UNLOCK } from '../../items/ts_items/item_inventory_slot_unlock';
 import { ModifierHelper } from '../helper/modifier-helper';
 
 const BOTTLE = 'item_treasure_bottle';
@@ -54,7 +55,8 @@ export class EventTreasureBottle {
   }
 
   private FindCarriedBottle(hero: CDOTA_BaseNPC_Hero): CDOTA_Item | undefined {
-    for (let slot = InventorySlot.SLOT_1; slot <= InventorySlot.SLOT_6; slot++) {
+    const unlockedSlots = hero.GetModifierStackCount(INVENTORY_SLOT_UNLOCK, hero);
+    for (let slot = InventorySlot.SLOT_1; slot < InventorySlot.SLOT_7 + unlockedSlots; slot++) {
       const item = hero.GetItemInSlot(slot);
       if (item?.GetAbilityName() === BOTTLE) return item;
     }
