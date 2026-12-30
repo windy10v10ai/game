@@ -11,26 +11,23 @@ export interface ItemLotteryFrameStyle {
   flowChildren: string;
   borderWidth: string;
   borderStyle: string;
-  borderColor: string | undefined;
-  boxShadow: string | undefined;
+  borderColor?: string;
+  boxShadow?: string;
 }
 
 interface TierAppearance {
   borderWidth: number;
-  borderColor: string | undefined;
-  boxShadow: string | undefined;
+  borderColor?: string;
+  boxShadow?: string;
 }
 
 const ATTRIBUTE_TOME_APPEARANCE: TierAppearance = {
   borderWidth: 0,
-  borderColor: undefined,
-  boxShadow: undefined,
 };
 
 const DEFAULT_APPEARANCE: TierAppearance = {
   borderWidth: 2,
   borderColor: '#6E7278',
-  boxShadow: undefined,
 };
 
 // Panorama renders box shadows far denser than CSS, so the glow alpha has to stay very low.
@@ -70,7 +67,7 @@ export const getTierFrameStyle = (level?: number): ItemLotteryFrameStyle => {
     level === undefined
       ? ATTRIBUTE_TOME_APPEARANCE
       : (TIER_APPEARANCE[level] ?? DEFAULT_APPEARANCE);
-  const { borderWidth, borderColor, boxShadow } = appearance;
+  const { borderWidth, ...colors } = appearance;
   return {
     width: `${ICON_WIDTH + borderWidth * 2}px`,
     height: `${ICON_HEIGHT + borderWidth * 2}px`,
@@ -78,7 +75,8 @@ export const getTierFrameStyle = (level?: number): ItemLotteryFrameStyle => {
     flowChildren: 'none',
     borderWidth: `${borderWidth}px`,
     borderStyle: borderWidth === 0 ? 'none' : 'solid',
-    borderColor,
-    boxShadow,
+    // Unset keys must stay absent: the renderer only clears a style whose key is missing, so an
+    // explicit undefined could leave the previous round's glow on a reused panel.
+    ...colors,
   };
 };
