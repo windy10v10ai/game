@@ -159,7 +159,7 @@ export class HuskarLifeBreakAwaken extends BaseAbility {
       }))
       .sort((a, b) => (a.isHero === b.isHero ? a.distance - b.distance : a.isHero ? -1 : 1));
     const chosen = attackable.find(({ target }) => target === preferred) ?? attackable[0];
-    if (chosen) hero.MoveToTargetToAttack(chosen.target);
+    if (chosen !== undefined) hero.MoveToTargetToAttack(chosen.target);
   }
 }
 
