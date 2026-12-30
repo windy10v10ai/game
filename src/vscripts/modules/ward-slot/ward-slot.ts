@@ -87,7 +87,11 @@ export class WardSlot {
       | CBaseEntity
       | undefined;
     const owner = inventoryParent?.IsBaseNPC() ? inventoryParent : hero;
-    Timers.CreateTimer(0, () => this.convertExistingWardItems(hero, owner));
+    Timers.CreateTimer(0, () => {
+      // 复制敌方英雄的幻象归玩家所有，会带着敌人身上的眼触发入包事件。
+      if (!IsValidEntity(owner) || owner.IsIllusion()) return;
+      this.convertExistingWardItems(hero, owner);
+    });
   }
 
   private convertExistingWardItems(hero: CDOTA_BaseNPC_Hero, owner: CDOTA_BaseNPC = hero): void {
