@@ -5,7 +5,7 @@ import { LotteryDto } from '../../../common/dto/lottery';
 import { useNetTable } from '../shared/hooks/useNetTable';
 import { isPremiumMember } from '../shared/utils/member';
 import { GetLocalPlayerSteamAccountID } from '@utils/utils';
-import { colors } from './colors';
+import { getTierFrameStyle } from './item-lottery-frame';
 import LotteryRefreshButton, {
   MAX_PAID_REFRESH_COUNT,
   getPaidRefreshCost,
@@ -44,7 +44,8 @@ const rowStyle: Partial<VCSSStyleDeclaration> = {
 const itemStyle: Partial<VCSSStyleDeclaration> = {
   // DOTAItemImage 原生 88x64 比例，只设 height 让宽度自适应避免上下黑边
   height: '56px',
-  margin: '2px 6px',
+  horizontalAlign: 'center',
+  verticalAlign: 'center',
 };
 
 const progressTrackStyle: Partial<VCSSStyleDeclaration> = {
@@ -63,20 +64,6 @@ const progressFillStyle: Partial<VCSSStyleDeclaration> = {
   height: '100%',
   borderRadius: '5px',
   backgroundColor: 'gradient( linear, 0% 0%, 100% 0%, from( #0A4088ff ), to( #609AE0ff ) )',
-};
-
-// tier 颜色用轻发光，不抢戏
-const getTierGlow = (level: number): string => {
-  const map: Record<number, string> = {
-    1: colors.tier1,
-    2: colors.tier2,
-    3: colors.tier3,
-    4: colors.tier4,
-    5: colors.tier5,
-    6: colors.tier5,
-    7: colors.tier5,
-  };
-  return `0 0 2px 1px ${map[level] ?? colors.tier1}`;
 };
 
 function pickItem(candidate: LotteryDto, roundId: number) {
@@ -211,17 +198,19 @@ function ItemLottery() {
       />
       <Panel style={rowStyle}>
         {candidates.map((c, i) => (
-          <DOTAItemImage
+          <Panel
             key={`item-lottery-${i}-${c.name}`}
-            itemname={c.name}
-            showtooltip={true}
-            onactivate={() => pickItem(c, roundId)}
-            className="BrightHover"
-            style={{
-              ...itemStyle,
-              boxShadow: isAttributeTome ? undefined : getTierGlow(c.level),
-            }}
-          />
+            hittest={false}
+            style={getTierFrameStyle(isAttributeTome ? undefined : c.level)}
+          >
+            <DOTAItemImage
+              itemname={c.name}
+              showtooltip={true}
+              onactivate={() => pickItem(c, roundId)}
+              className="BrightHover"
+              style={itemStyle}
+            />
+          </Panel>
         ))}
         <Panel
           style={{ visibility: isAttributeTome ? 'collapse' : 'visible', verticalAlign: 'center' }}

@@ -14,7 +14,7 @@ Dota 窗口先最大化：引擎截图的分辨率等于窗口分辨率，小窗
 
 1. **切前台**：`powershell -NoProfile -ExecutionPolicy Bypass -File .claude/skills/dota-live-test/scripts/dota-front.ps1`，输出 `foreground is dota: True` 才算成功。Dota 不在前台时引擎不重绘，截到的是窗口失焦那一刻的旧画面（时钟停住）；`engine_no_focus_sleep 0` 解决不了。会短暂挡住用户屏幕，动手前告诉用户
 2. **悬停或点击**（需要时）：用 computer-use 移鼠标或点击，停住不动
-3. **截图**：等 2 秒让画面刷新，再发 `npm run dota:cmd -- "jpeg_screenshot"`，直接出 JPG（一张不到 1 MB）。文件在 `<dota>/game/dota/screenshots/`，文件名以日志 `[ScreenShot] Screenshot written to:` 行为准。没写出 JPG 时改发 `screenshot`（1920×1080 的 TGA，约 8 MB），出图后立刻转 JPG 并删掉 TGA
+3. **截图**：等 2 秒让画面刷新，再发 `npm run dota:cmd -- "jpeg_screenshot"`，直接出 JPG（一张不到 1 MB）。文件在 `<dota>/game/dota/screenshots/`，文件名以日志 `[ScreenShot] Screenshot written to:` 行为准。没写出 JPG 时改发 `screenshot`（1920×1080 的 TGA，约 8 MB），出图后立刻转 JPG 并删掉 TGA。量 1 到 2px 细线的颜色或宽度也用 `screenshot`，JPG 会把细线抹开
 4. **裁剪**：`python -c "from PIL import Image; Image.open('<原图>').convert('RGB').crop((x0, y0, x1, y1)).save('<jpg>', quality=92)"`，存会话 scratchpad。鼠标停在界面上会带出 tooltip，裁掉无关区域
 
 - 拍短特效：`sv_cheats 1` 后 `host_timescale 0.2` 慢放，分几个时间点连拍。慢放下两条 `say` 相隔不足约 1 秒游戏时间时后一条被丢掉，且不报错
