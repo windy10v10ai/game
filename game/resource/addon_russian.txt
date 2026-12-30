@@ -3728,12 +3728,6 @@
 		// item_aether_lens_copy 珍藏·以太透镜
 		"DOTA_Tooltip_Ability_item_aether_lens_copy"						"<font color='#B87333'>Драгоценный Aether Lens</font>"
 		"DOTA_Tooltip_ability_item_aether_lens_copy_Description"			"<h1>Пассивное: Эфирный фокус</h1>Увеличивает дальность применения направленных способностей и предметов.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
-		"DOTA_Tooltip_ability_item_starforge_copy_Note0"	"Звёздную вспышку могут вызвать оглушение, превращение, гипноз, циклон, провокация, страх, сон и изгнание."
-		"DOTA_Tooltip_ability_item_starforge_copy_bonus_strength"	"+$str"
-		"DOTA_Tooltip_ability_item_starforge_copy_bonus_agility"	"+$agi"
-		"DOTA_Tooltip_ability_item_starforge_copy_bonus_intellect"	"+$int"
-		"DOTA_Tooltip_ability_item_starforge_copy_spell_amp"	"%+к урону от заклинаний"
-		"DOTA_Tooltip_ability_item_starforge_copy_mana_regen_multiplier"	"%+к усилению восстановления маны"
 		"DOTA_Tooltip_ability_item_aether_lens_copy_Note0"					"Пассивный эффект не складывается."
 		"DOTA_Tooltip_ability_item_aether_lens_copy_bonus_mana"				"+$mana"
 		"DOTA_Tooltip_ability_item_aether_lens_copy_bonus_mana_regen"		"+$mana_regen"
@@ -3742,13 +3736,6 @@
 		// item_guardian_greaves_copy 珍藏·卫士胫甲
 		"DOTA_Tooltip_Ability_item_guardian_greaves_copy"						"<font color='#B87333'>Драгоценные Guardian Greaves</font>"
 		"DOTA_Tooltip_ability_item_guardian_greaves_copy_Description"			"<h1>Активное: Mend</h1>Восстанавливает союзникам вокруг %replenish_health% здоровья и %replenish_mana% маны, а также снимает с владельца большинство отрицательных эффектов.<br><br>Радиус: %replenish_radius%<br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">обычное</span>\n\n<h1>Пассивное: Guardian Aura</h1> Даёт союзникам вокруг %aura_health_regen% восстановления здоровья и %aura_mana_regen% восстановления маны в секунду.<br><br>Радиус: %aura_radius%\nБонусы к скорости передвижения от нескольких пар ботинок не складываются.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились."
-		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_Lore"			"Если бить достаточно быстро, противник просто не успеет заметить удар."
-		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_damage"		"+$damage"
-		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_strength"		"+$str"
-		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_mana_regen"		"+$mana_regen"
-
-		// item_echo_sabre_2 回音刀2
-		"DOTA_Tooltip_Ability_item_echo_sabre_2"				"Echo Sabre 2"
 		"DOTA_Tooltip_ability_item_guardian_greaves_copy_Note0"					"Mend не действует на существ, на которых уже сработали Mend или Restore от Mekansm, пока длится перезарядка Guardian Greaves."
 		"DOTA_Tooltip_ability_item_guardian_greaves_copy_bonus_movement"		"+$move_speed"
 		"DOTA_Tooltip_ability_item_guardian_greaves_copy_bonus_armor"			"+$armor"
