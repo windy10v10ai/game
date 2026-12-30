@@ -3727,7 +3727,13 @@
 
 		// item_aether_lens_copy 珍藏·以太透镜
 		"DOTA_Tooltip_Ability_item_aether_lens_copy"						"<font color='#B87333'>珍藏·以太透镜</font>"
-		"DOTA_Tooltip_ability_item_aether_lens_copy_Description"			"<h1>被动：以太焦点</h1>提升指向性技能和物品的施法距离。"
+		"DOTA_Tooltip_ability_item_aether_lens_copy_Description"			"<h1>被动：以太焦点</h1>提升指向性技能和物品的施法距离。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。"
+		"DOTA_Tooltip_ability_item_starforge_copy_Note0"	"眩晕、妖术、催眠、吹风、嘲讽、恐惧、睡眠和放逐可以触发星焰。"
+		"DOTA_Tooltip_ability_item_starforge_copy_bonus_strength"	"+$str"
+		"DOTA_Tooltip_ability_item_starforge_copy_bonus_agility"	"+$agi"
+		"DOTA_Tooltip_ability_item_starforge_copy_bonus_intellect"	"+$int"
+		"DOTA_Tooltip_ability_item_starforge_copy_spell_amp"	"%+技能增强"
+		"DOTA_Tooltip_ability_item_starforge_copy_mana_regen_multiplier"	"%+魔法恢复增强"
 		"DOTA_Tooltip_ability_item_aether_lens_copy_Note0"					"被动效果不会叠加。"
 		"DOTA_Tooltip_ability_item_aether_lens_copy_bonus_mana"				"+$mana"
 		"DOTA_Tooltip_ability_item_aether_lens_copy_bonus_mana_regen"		"+$mana_regen"
@@ -3735,7 +3741,14 @@
 
 		// item_guardian_greaves_copy 珍藏·卫士胫甲
 		"DOTA_Tooltip_Ability_item_guardian_greaves_copy"						"<font color='#B87333'>珍藏·卫士胫甲</font>"
-		"DOTA_Tooltip_ability_item_guardian_greaves_copy_Description"			"<h1>主动：修复</h1>使周围友军回复%replenish_health%点生命和%replenish_mana%点魔法，并移除施法者身上大部分的负面效果。<br><br>作用范围：%replenish_radius%<br>驱散类型：<span class=\"GameplayValues GameplayVariable\">弱驱散</span>\n\n<h1>被动：卫士光环</h1> 为周围友军提供%aura_health_regen%点/秒生命恢复和%aura_mana_regen%点/秒魔法恢复。<br><br>作用范围：%aura_radius%\n多个鞋类物品提供的移动速度加成不叠加。"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_Description"			"<h1>主动：修复</h1>使周围友军回复%replenish_health%点生命和%replenish_mana%点魔法，并移除施法者身上大部分的负面效果。<br><br>作用范围：%replenish_radius%<br>驱散类型：<span class=\"GameplayValues GameplayVariable\">弱驱散</span>\n\n<h1>被动：卫士光环</h1> 为周围友军提供%aura_health_regen%点/秒生命恢复和%aura_mana_regen%点/秒魔法恢复。<br><br>作用范围：%aura_radius%\n多个鞋类物品提供的移动速度加成不叠加。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_Lore"			"只要我出手够快，你就捕捉不到我的动作。"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_damage"		"+$damage"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_strength"		"+$str"
+		"DOTA_Tooltip_ability_item_echo_sabre_2_copy_bonus_mana_regen"		"+$mana_regen"
+
+		// item_echo_sabre_2 回音刀2
+		"DOTA_Tooltip_Ability_item_echo_sabre_2"				"音速战刃"
 		"DOTA_Tooltip_ability_item_guardian_greaves_copy_Note0"					"卫士胫甲的冷却时间内回复不能作用于已经被修复或梅肯斯姆的回复作用过的单位。"
 		"DOTA_Tooltip_ability_item_guardian_greaves_copy_bonus_movement"		"+$move_speed"
 		"DOTA_Tooltip_ability_item_guardian_greaves_copy_bonus_armor"			"+$armor"
