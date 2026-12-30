@@ -216,6 +216,10 @@ no_support_items = {
 	item_wings_of_haste = 1,
 	item_candy_candy = 1,
 	item_repair_kit = 1,
+	item_treasure_salve = 1,
+	item_treasure_clarity = 1,
+	item_treasure_cheese = 1,
+	item_treasure_bottle = 1,
 	-- 跳刀 影刀
 	item_jump_jump_jump = 1,
 	item_fallen_sky = 1,

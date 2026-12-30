@@ -31,7 +31,7 @@
 |---|---|---|
 | 10000–10099 | `npc_items_modifier.txt` | 10000–10003 |
 | 10100–10299 | `npc_items_artifact.txt` | 10100–10121 |
-| 10300–10999 | `npc_items_custom.txt`、`npc_items_treasure.txt` | 10300–10500 |
+| 10300–10999 | `npc_items_custom.txt`、`npc_items_treasure.txt` | 10300–10506 |
 
 新增条目取所属号段**已用区间的下一个数**，段内连续，不要跳号也不要复用被删条目的号。段尾留有空位，用尽再向后扩段。
 
@@ -76,6 +76,8 @@ comm -12 /tmp/ours.txt /tmp/valve.txt   # 有输出即冲突
 **不继承的是数值**：`AbilityValues` 要写进自己的物品块，否则 `GetSpecialValueFor` 一律返回 0，属性与 tooltip 都是空的（实测）。
 
 原版主动效果还需要在珍藏物品块中声明 `AbilityBehavior` 和适用的目标字段。
+
+`DOTA_ABILITY_BEHAVIOR_OPTIONAL_UNIT_TARGET`（按住 Ctrl 给队友）只有原版物品类认：`item_datadriven` / `item_lua` 物品收到带目标的指令会被引擎以 `invalid order (102)` 拒绝（实测）。改用 `item_lua`，只在服务端的 `GetBehavior` 加上 `UNIT_TARGET`，范例 `item_treasure_mango`。
 
 祈求者的原生神杖选择框按物品名识别神杖。馈赠给祈求者发放 `item_ultimate_scepter`，并关闭这件赠品的出售。
 

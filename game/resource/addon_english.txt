@@ -3241,21 +3241,27 @@
 
 		// item_treasure_salve 神·治疗药膏
 		"DOTA_Tooltip_Ability_item_treasure_salve"						"<font color='#818CFF'>Divine Healing Salve</font>"
-		"DOTA_Tooltip_ability_item_treasure_salve_Description"			"<h1>Use: Salve</h1>The target restores %health_regen% health per second for %buff_duration% seconds.<br><br>The effect persists through damage and is immune to dispels."
+		"DOTA_Tooltip_ability_item_treasure_salve_Description"			"<h1>Use: Salve</h1>The target restores %health_regen% health per second for %buff_duration% seconds.<br><br>The effect persists through damage and is immune to dispels.\n<h1>Passive: Nourish</h1>Each drink permanently increases maximum health by %permanent_health%. Stacks."
 		"DOTA_Tooltip_modifier_item_treasure_salve"						"<font color='#818CFF'>Divine Healing Salve</font>"
 		"DOTA_Tooltip_modifier_item_treasure_salve_Description"			"Restoring %dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT% health per second."
+		"DOTA_Tooltip_modifier_item_treasure_salve_nourish"					"Nourish: <font color='#818CFF'>Divine Healing Salve</font>"
+		"DOTA_Tooltip_modifier_item_treasure_salve_nourish_Description"		"+100 maximum health per stack."
 
 		// item_treasure_clarity 神·净化药水
 		"DOTA_Tooltip_Ability_item_treasure_clarity"					"<font color='#818CFF'>Divine Clarity</font>"
-		"DOTA_Tooltip_ability_item_treasure_clarity_Description"		"<h1>Use: Replenish</h1>The target restores %mana_regen% mana per second for %buff_duration% seconds.<br><br>The effect persists through damage."
+		"DOTA_Tooltip_ability_item_treasure_clarity_Description"		"<h1>Use: Replenish</h1>The target restores %mana_regen% mana per second for %buff_duration% seconds.<br><br>The effect persists through damage.\n<h1>Passive: Nourish</h1>Each drink permanently increases maximum mana by %permanent_mana%. Stacks."
 		"DOTA_Tooltip_modifier_item_treasure_clarity"					"<font color='#818CFF'>Divine Clarity</font>"
 		"DOTA_Tooltip_modifier_item_treasure_clarity_Description"		"Restoring %dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT% mana per second."
+		"DOTA_Tooltip_modifier_item_treasure_clarity_nourish"				"Nourish: <font color='#818CFF'>Divine Clarity</font>"
+		"DOTA_Tooltip_modifier_item_treasure_clarity_nourish_Description"	"+80 maximum mana per stack."
 
 		// item_treasure_mango 神·魔法芒果
 		"DOTA_Tooltip_Ability_item_treasure_mango"						"<font color='#818CFF'>Divine Enchanted Mango</font>"
-		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>Use: Eat Mango</h1>Instantly restores %replenish_amount% mana."
+		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>Use: Eat Mango</h1>Instantly restores %replenish_amount% mana.\n<h1>Passive: Nourish</h1>Each mango eaten permanently increases mana regeneration by %permanent_mana_regen% per second. Stacks."
 		"DOTA_Tooltip_ability_item_treasure_mango_Note0"				"Hold Ctrl to use on a nearby allied hero."
-		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+$hp_regen"
+		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+Health Regeneration (per mango)"
+		"DOTA_Tooltip_modifier_item_treasure_mango_nourish"					"Nourish: <font color='#818CFF'>Divine Enchanted Mango</font>"
+		"DOTA_Tooltip_modifier_item_treasure_mango_nourish_Description"		"+1 mana regeneration per second per stack."
 
 		// item_treasure_raindrop 神·凝魂之露
 		"DOTA_Tooltip_Ability_item_treasure_raindrop"					"<font color='#818CFF'>Divine Infused Raindrops</font>"
@@ -3264,11 +3270,15 @@
 
 		// item_treasure_bottle 神·魔瓶
 		"DOTA_Tooltip_Ability_item_treasure_bottle"						"<font color='#818CFF'>Divine Bottle</font>"
-		"DOTA_Tooltip_ability_item_treasure_bottle_Description"			"<h1>Use: Regenerate</h1>Consumes a charge to restore %health_restore% health and %mana_restore% mana over %restore_time% seconds. Also restores %health_regen_pct_tooltip%%% of max health and %mana_regen_pct_tooltip%%% of max mana per second. Taking damage does not interrupt regeneration.<br><br>Refills to %max_charges% charges at the allied fountain.<br><br>Hold Ctrl to use on an allied hero.\n\n<h1>Passive: Store Rune</h1>Right-click a rune to store it. Stored runes activate automatically after %rune_expire_time% seconds."
+		"DOTA_Tooltip_ability_item_treasure_bottle_Description"			"<h1>Use: Regenerate</h1>Consumes a charge to restore %health_restore% health and %mana_restore% mana over %restore_time% seconds. Also restores %health_regen_pct_tooltip%%% of max health and %mana_regen_pct_tooltip%%% of max mana per second. Taking damage does not interrupt regeneration.<br><br>Refills to %max_charges% charges at the allied fountain.<br><br>Hold Ctrl to use on an allied hero.\n\n<h1>Passive: Store Rune</h1>Right-click a rune to store it. Stored runes activate automatically after %rune_expire_time% seconds.\n<h1>Passive: Absorb Rune</h1>While carried, each power rune you activate permanently grants %permanent_all_stats% to all attributes. Stacks."
+		"DOTA_Tooltip_modifier_item_treasure_bottle_rune_absorb"			"Absorb Rune"
+		"DOTA_Tooltip_modifier_item_treasure_bottle_rune_absorb_Description"	"+3 all attributes per stack."
 
 		// item_treasure_cheese 神·奶酪
 		"DOTA_Tooltip_Ability_item_treasure_cheese"						"<font color='#818CFF'>Divine Cheese</font>"
-		"DOTA_Tooltip_ability_item_treasure_cheese_Description"			"<h1>Use: Fondue</h1>Instantly restores %health_restore% health and %mana_restore% mana.<br><br>Can be used 5 times and given to teammates."
+		"DOTA_Tooltip_ability_item_treasure_cheese_Description"			"<h1>Use: Fondue</h1>Instantly restores %health_restore% health and %mana_restore% mana.<br><br>Can be used 5 times and given to teammates.\n<h1>Passive: Nourish</h1>Each bite permanently increases maximum health by %permanent_health% and maximum mana by %permanent_mana%. Stacks."
+		"DOTA_Tooltip_modifier_item_treasure_cheese_nourish"				"Nourish: <font color='#818CFF'>Divine Cheese</font>"
+		"DOTA_Tooltip_modifier_item_treasure_cheese_nourish_Description"	"+300 maximum health and +150 maximum mana per stack."
 
 		// 圣女白莲
 		"DOTA_Tooltip_Ability_item_saint_orb"							"Saint White Lotus"

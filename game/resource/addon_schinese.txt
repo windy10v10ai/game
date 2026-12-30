@@ -3243,21 +3243,27 @@
 
 		// item_treasure_salve 神·治疗药膏
 		"DOTA_Tooltip_Ability_item_treasure_salve"						"<font color='#818CFF'>神·治疗药膏</font>"
-		"DOTA_Tooltip_ability_item_treasure_salve_Description"			"<h1>使用：药膏</h1>目标每秒恢复%health_regen%点生命，持续%buff_duration%秒。<br><br>受到伤害后仍会持续，免疫驱散。"
+		"DOTA_Tooltip_ability_item_treasure_salve_Description"			"<h1>使用：药膏</h1>目标每秒恢复%health_regen%点生命，持续%buff_duration%秒。<br><br>受到伤害后仍会持续，免疫驱散。\n<h1>被动：滋养</h1>每喝一次，最大生命值永久提高%permanent_health%点，可以叠加。"
 		"DOTA_Tooltip_modifier_item_treasure_salve"						"<font color='#818CFF'>神·治疗药膏</font>"
 		"DOTA_Tooltip_modifier_item_treasure_salve_Description"			"每秒恢复%dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT%点生命。"
+		"DOTA_Tooltip_modifier_item_treasure_salve_nourish"					"滋养：<font color='#818CFF'>神·治疗药膏</font>"
+		"DOTA_Tooltip_modifier_item_treasure_salve_nourish_Description"		"每层最大生命值+100。"
 
 		// item_treasure_clarity 神·净化药水
 		"DOTA_Tooltip_Ability_item_treasure_clarity"					"<font color='#818CFF'>神·净化药水</font>"
-		"DOTA_Tooltip_ability_item_treasure_clarity_Description"		"<h1>使用：回魔</h1>目标每秒恢复%mana_regen%点魔法，持续%buff_duration%秒。<br><br>受到伤害后仍会持续。"
+		"DOTA_Tooltip_ability_item_treasure_clarity_Description"		"<h1>使用：回魔</h1>目标每秒恢复%mana_regen%点魔法，持续%buff_duration%秒。<br><br>受到伤害后仍会持续。\n<h1>被动：滋养</h1>每喝一次，最大魔法值永久提高%permanent_mana%点，可以叠加。"
 		"DOTA_Tooltip_modifier_item_treasure_clarity"					"<font color='#818CFF'>神·净化药水</font>"
 		"DOTA_Tooltip_modifier_item_treasure_clarity_Description"		"每秒恢复%dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT%点魔法。"
+		"DOTA_Tooltip_modifier_item_treasure_clarity_nourish"				"滋养：<font color='#818CFF'>神·净化药水</font>"
+		"DOTA_Tooltip_modifier_item_treasure_clarity_nourish_Description"	"每层最大魔法值+80。"
 
 		// item_treasure_mango 神·魔法芒果
 		"DOTA_Tooltip_Ability_item_treasure_mango"						"<font color='#818CFF'>神·魔法芒果</font>"
-		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>使用：吞食芒果</h1>立即恢复%replenish_amount%点魔法。"
+		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>使用：吞食芒果</h1>立即恢复%replenish_amount%点魔法。\n<h1>被动：滋养</h1>每吃一个，每秒魔法恢复永久提高%permanent_mana_regen%点，可以叠加。"
 		"DOTA_Tooltip_ability_item_treasure_mango_Note0"				"按住Ctrl键点击附近友方英雄可以对其使用。"
-		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+$hp_regen"
+		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+生命恢复（每个芒果）"
+		"DOTA_Tooltip_modifier_item_treasure_mango_nourish"					"滋养：<font color='#818CFF'>神·魔法芒果</font>"
+		"DOTA_Tooltip_modifier_item_treasure_mango_nourish_Description"		"每层每秒魔法恢复+1。"
 
 		// item_treasure_raindrop 神·凝魂之露
 		"DOTA_Tooltip_Ability_item_treasure_raindrop"					"<font color='#818CFF'>神·凝魂之露</font>"
@@ -3266,11 +3272,15 @@
 
 		// item_treasure_bottle 神·魔瓶
 		"DOTA_Tooltip_Ability_item_treasure_bottle"						"<font color='#818CFF'>神·魔瓶</font>"
-		"DOTA_Tooltip_ability_item_treasure_bottle_Description"			"<h1>使用：恢复</h1>每次使用消耗一口，在%restore_time%秒内共恢复%health_restore%点生命和%mana_restore%点魔法，期间每秒额外恢复%health_regen_pct_tooltip%%%最大生命值和%mana_regen_pct_tooltip%%%最大魔法值。受到伤害不会打断恢复。<br><br>靠近友方泉水时补满至%max_charges%口。<br><br>按住Ctrl键可以对友方英雄使用。\n\n<h1>被动：储存神符</h1>右键点击神符可将其存入魔瓶，超过%rune_expire_time%秒后自动激活。"
+		"DOTA_Tooltip_ability_item_treasure_bottle_Description"			"<h1>使用：恢复</h1>每次使用消耗一口，在%restore_time%秒内共恢复%health_restore%点生命和%mana_restore%点魔法，期间每秒额外恢复%health_regen_pct_tooltip%%%最大生命值和%mana_regen_pct_tooltip%%%最大魔法值。受到伤害不会打断恢复。<br><br>靠近友方泉水时补满至%max_charges%口。<br><br>按住Ctrl键可以对友方英雄使用。\n\n<h1>被动：储存神符</h1>右键点击神符可将其存入魔瓶，超过%rune_expire_time%秒后自动激活。\n<h1>被动：吸收神符</h1>携带时每激活一枚强化神符，永久获得%permanent_all_stats%点全属性，可以叠加。"
+		"DOTA_Tooltip_modifier_item_treasure_bottle_rune_absorb"			"吸收神符"
+		"DOTA_Tooltip_modifier_item_treasure_bottle_rune_absorb_Description"	"每层全属性+3。"
 
 		// item_treasure_cheese 神·奶酪
 		"DOTA_Tooltip_Ability_item_treasure_cheese"						"<font color='#818CFF'>神·奶酪</font>"
-		"DOTA_Tooltip_ability_item_treasure_cheese_Description"			"<h1>使用：干酪</h1>立即恢复%health_restore%点生命和%mana_restore%点魔法。<br><br>可以使用5次，也可交给队友。"
+		"DOTA_Tooltip_ability_item_treasure_cheese_Description"			"<h1>使用：干酪</h1>立即恢复%health_restore%点生命和%mana_restore%点魔法。<br><br>可以使用5次，也可交给队友。\n<h1>被动：滋养</h1>每吃一口，最大生命值永久提高%permanent_health%点，最大魔法值永久提高%permanent_mana%点，可以叠加。"
+		"DOTA_Tooltip_modifier_item_treasure_cheese_nourish"				"滋养：<font color='#818CFF'>神·奶酪</font>"
+		"DOTA_Tooltip_modifier_item_treasure_cheese_nourish_Description"	"每层最大生命值+300，最大魔法值+150。"
 
 		// 圣女白莲
 		"DOTA_Tooltip_Ability_item_saint_orb"							"圣女白莲"
