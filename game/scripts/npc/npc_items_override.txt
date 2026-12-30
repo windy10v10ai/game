@@ -591,8 +591,7 @@
 
 	"item_skypiercer"
 	{
-		"AbilityCooldown"				"10"
-		"AbilityCastRange"				"1500"
+		"AbilityCastRange"				"900"
 		"AbilityValues"
 		{
 				"bonus_strength"			"70"
@@ -603,7 +602,7 @@
 				"hp_regen_amp"				"50"
 				"bonus_evasion"				"50"
 
-				"disarm_duration"			"5.0"
+				"disarm_duration"			"4.0"
 
 				"close_radius"						"1000"
 				"buff_cooldown_acceleration_pct"	"150"
