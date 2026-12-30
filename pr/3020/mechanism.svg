@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="sans-serif" font-size="15" text-anchor="middle">
+<rect width="900" height="300" fill="#fff"/>
+<g fill="#fff4e6" stroke="#e8710a" stroke-width="2">
+<rect x="40" y="70" width="170" height="50" rx="8"/><rect x="250" y="70" width="150" height="50" rx="8"/>
+<rect x="40" y="190" width="170" height="50" rx="8"/><rect x="250" y="190" width="150" height="50" rx="8"/>
+</g>
+<g fill="#e8f0fe" stroke="#1a73e8" stroke-width="2">
+<rect x="480" y="70" width="170" height="50" rx="8"/><rect x="690" y="45" width="170" height="40" rx="8"/><rect x="690" y="105" width="170" height="40" rx="8"/>
+<rect x="480" y="190" width="170" height="50" rx="8"/><rect x="690" y="190" width="170" height="50" rx="8"/>
+</g>
+<g fill="#222">
+<text x="220" y="30" font-size="18">改前</text><text x="670" y="30" font-size="18">改后</text>
+<text x="125" y="100">使用神系列消耗品</text><text x="325" y="100">临时回复</text>
+<text x="125" y="220">激活强化神符</text><text x="325" y="220">神符效果</text>
+<text x="565" y="100">使用神系列消耗品</text><text x="775" y="70">临时回复</text><text x="775" y="130">永久属性 +1 层</text>
+<text x="565" y="220">带魔瓶激活神符</text><text x="775" y="212">神符效果</text><text x="775" y="232">永久全属性 +3</text>
+</g>
+<g stroke="#666" stroke-width="2" fill="none">
+<path d="M210 95H250M210 215H250M650 95L690 65M650 95L690 125M650 215H690"/>
+</g>
+<line x1="440" y1="20" x2="440" y2="260" stroke="#ccc"/>
+<text x="450" y="285" fill="#555" font-size="13">消耗品 = item_treasure_consumables.lua，魔瓶 = event-treasure-bottle.ts，属性与层数图标挂在 item_apply_modifiers</text>
+</svg>
