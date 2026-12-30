@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 880" width="1400" height="880" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect width="1400" height="880" fill="#fcfcfb"/>
+<text x="40.0" y="52.0" font-size="30" font-weight="700" fill="#0b0b0b" text-anchor="start">普攻与伤害场景的每 tick 开销（20 名英雄，毫秒）</text>
+<text x="40.0" y="86.0" font-size="18" font-weight="400" fill="#52514e" text-anchor="start">条件段减同局前后基线，3 局均值</text>
+<text x="40.0" y="136.0" font-size="24" font-weight="700" fill="#0b0b0b" text-anchor="start">普攻场景</text>
+<text x="40.0" y="172.0" font-size="20" font-weight="700" fill="#2a78d6" text-anchor="start">基本持平</text>
+<rect x="-270.0" y="186" width="2133.3" height="176" fill="#b4b2a9" fill-opacity="0.25"/>
+<text x="796.7" y="408.0" font-size="14" font-weight="400" fill="#52514e" text-anchor="middle">灰带 = 测量误差范围 ±1，带内读作约等于 0</text>
+<line x1="370.0" y1="186" x2="370.0" y2="362" stroke="#e1e0d9"/>
+<text x="370.0" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.4</text>
+<line x1="476.7" y1="186" x2="476.7" y2="362" stroke="#e1e0d9"/>
+<text x="476.7" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.3</text>
+<line x1="583.3" y1="186" x2="583.3" y2="362" stroke="#e1e0d9"/>
+<text x="583.3" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.2</text>
+<line x1="690.0" y1="186" x2="690.0" y2="362" stroke="#e1e0d9"/>
+<text x="690.0" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.1</text>
+<line x1="796.7" y1="186" x2="796.7" y2="362" stroke="#e1e0d9"/>
+<text x="796.7" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">0.0</text>
+<line x1="903.3" y1="186" x2="903.3" y2="362" stroke="#e1e0d9"/>
+<text x="903.3" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.1</text>
+<line x1="1010.0" y1="186" x2="1010.0" y2="362" stroke="#e1e0d9"/>
+<text x="1010.0" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.2</text>
+<line x1="1116.7" y1="186" x2="1116.7" y2="362" stroke="#e1e0d9"/>
+<text x="1116.7" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.3</text>
+<line x1="1223.3" y1="186" x2="1223.3" y2="362" stroke="#e1e0d9"/>
+<text x="1223.3" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.4</text>
+<line x1="1330.0" y1="186" x2="1330.0" y2="362" stroke="#e1e0d9"/>
+<text x="1330.0" y="386.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.5</text>
+<line x1="796.7" y1="186" x2="796.7" y2="362" stroke="#898781" stroke-width="2"/>
+<text x="356.0" y="217.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">四种滋养增益各 15 层</text>
+<rect x="796.7" y="194" width="90.7" height="34" rx="4" fill="#2a78d6"/>
+<text x="895.3" y="218.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.09</text>
+<text x="356.0" y="273.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">携带神·魔法芒果</text>
+<rect x="796.7" y="250" width="29.9" height="34" rx="4" fill="#2a78d6"/>
+<text x="834.5" y="274.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.03</text>
+<text x="356.0" y="329.0" font-size="17" font-weight="400" fill="#0b0b0b" text-anchor="end">空物品对照</text>
+<rect x="633.5" y="306" width="163.2" height="34" rx="4" fill="#b4b2a9"/>
+<text x="625.5" y="330.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="end">−0.15</text>
+<text x="40.0" y="496.0" font-size="24" font-weight="700" fill="#0b0b0b" text-anchor="start">伤害场景</text>
+<text x="40.0" y="532.0" font-size="20" font-weight="700" fill="#2a78d6" text-anchor="start">基本持平</text>
+<rect x="263.3" y="546" width="1066.7" height="176" fill="#b4b2a9" fill-opacity="0.25"/>
+<text x="796.7" y="768.0" font-size="14" font-weight="400" fill="#52514e" text-anchor="middle">灰带 = 测量误差范围 ±0.5，带内读作约等于 0</text>
+<line x1="370.0" y1="546" x2="370.0" y2="722" stroke="#e1e0d9"/>
+<text x="370.0" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.4</text>
+<line x1="476.7" y1="546" x2="476.7" y2="722" stroke="#e1e0d9"/>
+<text x="476.7" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.3</text>
+<line x1="583.3" y1="546" x2="583.3" y2="722" stroke="#e1e0d9"/>
+<text x="583.3" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.2</text>
+<line x1="690.0" y1="546" x2="690.0" y2="722" stroke="#e1e0d9"/>
+<text x="690.0" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">−0.1</text>
+<line x1="796.7" y1="546" x2="796.7" y2="722" stroke="#e1e0d9"/>
+<text x="796.7" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">0.0</text>
+<line x1="903.3" y1="546" x2="903.3" y2="722" stroke="#e1e0d9"/>
+<text x="903.3" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.1</text>
+<line x1="1010.0" y1="546" x2="1010.0" y2="722" stroke="#e1e0d9"/>
+<text x="1010.0" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.2</text>
+<line x1="1116.7" y1="546" x2="1116.7" y2="722" stroke="#e1e0d9"/>
+<text x="1116.7" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.3</text>
+<line x1="1223.3" y1="546" x2="1223.3" y2="722" stroke="#e1e0d9"/>
+<text x="1223.3" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.4</text>
+<line x1="1330.0" y1="546" x2="1330.0" y2="722" stroke="#e1e0d9"/>
+<text x="1330.0" y="746.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="middle">+0.5</text>
+<line x1="796.7" y1="546" x2="796.7" y2="722" stroke="#898781" stroke-width="2"/>
+<text x="356.0" y="577.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">四种滋养增益各 15 层</text>
+<rect x="796.7" y="554" width="76.8" height="34" rx="4" fill="#2a78d6"/>
+<text x="881.5" y="578.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.07</text>
+<text x="356.0" y="633.0" font-size="17" font-weight="700" fill="#0b0b0b" text-anchor="end">携带神·魔法芒果</text>
+<rect x="796.7" y="610" width="37.3" height="34" rx="4" fill="#2a78d6"/>
+<text x="842.0" y="634.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="start">+0.04</text>
+<text x="356.0" y="689.0" font-size="17" font-weight="400" fill="#0b0b0b" text-anchor="end">空物品对照</text>
+<rect x="744.4" y="666" width="52.3" height="34" rx="4" fill="#b4b2a9"/>
+<text x="736.4" y="690.0" font-size="18" font-weight="700" fill="#0b0b0b" text-anchor="end">−0.05</text>
+<text x="40.0" y="858.0" font-size="15" font-weight="400" fill="#52514e" text-anchor="start">滋养增益：每名英雄 4 种各 15 层。灰带内的读数读作约等于 0</text>
+</svg>
