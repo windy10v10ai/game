@@ -6,7 +6,7 @@
 
 - 先看 `git status --short`、`git branch --show-current`、`git worktree list`。当前 checkout 干净且没有其他会话或进行中的分支占用时，直接在这里从最新 `develop` 切新分支
 - 当前在已合并的旧分支时，核实 PR 已合并、本地 HEAD 与 PR 末尾提交一致、没有未提交改动，再切回 `develop`、删旧本地分支、切新分支。远端显示 `gone` 不等于已合并；squash merge 后 `git branch --merged` 也查不到旧分支
-- worktree 只在三种情况下用：当前 checkout 有未提交改动、未合并分支仍在使用、确有多个会话共用这个 checkout。其他会话正在用的 checkout 与分支保持原样
+- worktree 只在三种情况下用：当前 checkout 有未提交改动、未合并分支仍在使用、确有多个会话同时要用这个 checkout。要实机验证的改动直接在主目录的分支上写和测，别的会话占着主目录时先问它何时让出，等得起就等。其他会话正在用的 checkout 与分支保持原样
 
 ## 小改动搭车
 
@@ -58,7 +58,7 @@ worktree 里借主目录的依赖，用 junction：`powershell -c "New-Item -Ite
 
 删 worktree 前先 `cmd //c rmdir <path>/node_modules` 拆掉 junction，否则 `--force` 会顺着它清空主目录的 `node_modules`。
 
-Dota 只加载主目录的 `game/`，要实机测 worktree 里的改动，先把分支搬回主目录。
+Dota 只加载主目录的 `game/`，要实机测 worktree 里的改动，主目录空出来后先把分支搬回主目录：先拆 `node_modules` junction 再删 worktree，然后在主目录 `git checkout <分支>`，之后的测试、修改、提交都在主目录这个分支上做。不用 detached HEAD 测自己的分支：测出问题没法就地改了提交，别人也看不出主目录在测什么。
 
 ## 误跑全量 prettier 后还原
 
