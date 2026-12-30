@@ -2,24 +2,23 @@ import { getTierFrameStyle } from './item-lottery-frame';
 
 describe('getTierFrameStyle', () => {
   it.each([
-    [1, '2px', '1px', 'solid', '#6E7278', undefined],
-    [2, '2px', '1px', 'solid', '#1E90FF', '0 0 5px #1E90FF88'],
-    [3, '1px', '2px', 'solid', '#B53CC6', '0 0 6px #A029AFAA'],
-    [4, '1px', '2px', 'solid', '#FFD700', '0 0 6px #FFD70088'],
-    [5, '0px', '3px', 'solid', '#FF4500', '0 0 12px 1px #FF4500'],
-    [6, '0px', '3px', 'solid', '#FF4500', '0 0 12px 1px #FF4500'],
-    [7, '0px', '3px', 'solid', '#FF4500', '0 0 12px 1px #FF4500'],
+    [1, '81px', '60px', '0px 4px', '2px', '#6E7278', undefined],
+    [2, '81px', '60px', '0px 4px', '2px', '#1E90FF', '0 0 5px #1E90FF0C'],
+    [3, '81px', '60px', '0px 4px', '2px', '#B53CC6', '0 0 6px #A029AF12'],
+    [4, '81px', '60px', '0px 4px', '2px', '#FFD700', '0 0 6px #FFD7000A'],
+    [5, '83px', '62px', '-1px 3px', '3px', '#FF4500', '0 0 6px #FF45000A'],
+    [6, '83px', '62px', '-1px 3px', '3px', '#FF4500', '0 0 6px #FF45000A'],
+    [7, '83px', '62px', '-1px 3px', '3px', '#FF4500', '0 0 6px #FF45000A'],
   ])(
     'returns the frame and glow for tier %i',
-    (level, padding, borderWidth, borderStyle, borderColor, boxShadow) => {
+    (level, width, height, margin, borderWidth, borderColor, boxShadow) => {
       expect(getTierFrameStyle(level)).toEqual({
-        width: '83px',
-        height: '62px',
-        margin: '-1px 3px',
-        padding,
+        width,
+        height,
+        margin,
         flowChildren: 'none',
         borderWidth,
-        borderStyle,
+        borderStyle: 'solid',
         borderColor,
         boxShadow,
       });
@@ -28,10 +27,9 @@ describe('getTierFrameStyle', () => {
 
   it('leaves the attribute tome without a border or glow', () => {
     expect(getTierFrameStyle()).toEqual({
-      width: '83px',
-      height: '62px',
-      margin: '-1px 3px',
-      padding: '3px',
+      width: '77px',
+      height: '56px',
+      margin: '2px 6px',
       flowChildren: 'none',
       borderWidth: '0px',
       borderStyle: 'none',

@@ -3,20 +3,11 @@ const ICON_HEIGHT = 56;
 const ICON_WIDTH = (ICON_HEIGHT * 88) / 64;
 const BASE_MARGIN_VERTICAL = 2;
 const BASE_MARGIN_HORIZONTAL = 6;
-const MAX_BORDER_WIDTH = 3;
-
-const BASE_SLOT_WIDTH = ICON_WIDTH + BASE_MARGIN_HORIZONTAL * 2;
-const BASE_SLOT_HEIGHT = ICON_HEIGHT + BASE_MARGIN_VERTICAL * 2;
-const FRAME_WIDTH = ICON_WIDTH + MAX_BORDER_WIDTH * 2;
-const FRAME_HEIGHT = ICON_HEIGHT + MAX_BORDER_WIDTH * 2;
-const FRAME_MARGIN_VERTICAL = (BASE_SLOT_HEIGHT - FRAME_HEIGHT) / 2;
-const FRAME_MARGIN_HORIZONTAL = (BASE_SLOT_WIDTH - FRAME_WIDTH) / 2;
 
 export interface ItemLotteryFrameStyle {
   width: string;
   height: string;
   margin: string;
-  padding: string;
   flowChildren: string;
   borderWidth: string;
   borderStyle: string;
@@ -37,57 +28,57 @@ const ATTRIBUTE_TOME_APPEARANCE: TierAppearance = {
 };
 
 const DEFAULT_APPEARANCE: TierAppearance = {
-  borderWidth: 1,
+  borderWidth: 2,
   borderColor: '#6E7278',
   boxShadow: undefined,
 };
 
+// Panorama renders box shadows far denser than CSS, so the glow alpha has to stay very low.
 const TOP_TIER_APPEARANCE: TierAppearance = {
   borderWidth: 3,
   borderColor: '#FF4500',
-  boxShadow: '0 0 12px 1px #FF4500',
+  boxShadow: '0 0 6px #FF45000A',
 };
 
 const TIER_APPEARANCE: Record<number, TierAppearance> = {
   1: DEFAULT_APPEARANCE,
   2: {
-    borderWidth: 1,
+    borderWidth: 2,
     borderColor: '#1E90FF',
-    boxShadow: '0 0 5px #1E90FF88',
+    boxShadow: '0 0 5px #1E90FF0C',
   },
   3: {
     borderWidth: 2,
     borderColor: '#B53CC6',
-    boxShadow: '0 0 6px #A029AFAA',
+    boxShadow: '0 0 6px #A029AF12',
   },
   4: {
     borderWidth: 2,
     borderColor: '#FFD700',
-    boxShadow: '0 0 6px #FFD70088',
+    boxShadow: '0 0 6px #FFD7000A',
   },
   5: TOP_TIER_APPEARANCE,
   6: TOP_TIER_APPEARANCE,
   7: TOP_TIER_APPEARANCE,
 };
 
-// Panorama width and height include border and padding, so keep the outer frame
-// fixed and absorb the border width with inner padding. This keeps the icon area
-// and row footprint identical for every tier and the attribute tome.
+// Panorama width and height include the border, so the frame grows around the icon and
+// the margin shrinks by the same amount. This keeps the icon area and row footprint
+// identical for every tier and the attribute tome.
 export const getTierFrameStyle = (level?: number): ItemLotteryFrameStyle => {
   const appearance =
     level === undefined
       ? ATTRIBUTE_TOME_APPEARANCE
       : (TIER_APPEARANCE[level] ?? DEFAULT_APPEARANCE);
-  const padding = MAX_BORDER_WIDTH - appearance.borderWidth;
+  const { borderWidth, borderColor, boxShadow } = appearance;
   return {
-    width: `${FRAME_WIDTH}px`,
-    height: `${FRAME_HEIGHT}px`,
-    margin: `${FRAME_MARGIN_VERTICAL}px ${FRAME_MARGIN_HORIZONTAL}px`,
-    padding: `${padding}px`,
+    width: `${ICON_WIDTH + borderWidth * 2}px`,
+    height: `${ICON_HEIGHT + borderWidth * 2}px`,
+    margin: `${BASE_MARGIN_VERTICAL - borderWidth}px ${BASE_MARGIN_HORIZONTAL - borderWidth}px`,
     flowChildren: 'none',
-    borderWidth: `${appearance.borderWidth}px`,
-    borderStyle: appearance.borderWidth === 0 ? 'none' : 'solid',
-    borderColor: appearance.borderColor,
-    boxShadow: appearance.boxShadow,
+    borderWidth: `${borderWidth}px`,
+    borderStyle: borderWidth === 0 ? 'none' : 'solid',
+    borderColor,
+    boxShadow,
   };
 };
