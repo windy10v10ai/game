@@ -79,7 +79,7 @@ end)
 
 - `check.expect(名字, 实际值, 预期值, 容差)` 打印 `[check] PASS|FAIL <名字> actual=<值> expected=<值>`，容差只对数值生效，默认 0；`check.done()` 打印 `[check] DONE`，必须在所有检查之后调用，异步检查放在最后一个回调里
 - 参数：`--hero <英雄名>` 开局选定英雄（同 `npm run launch -- --hero`）；`--timeout <秒>` 默认 300，本机从启动到开局约 70 秒；`--keep-open` 结束后不关 Dota，便于接着用 `dota:cmd` 排查
-- **只在主目录跑**：Dota 只加载主目录的 `game/`，命令发现自己不在那份 checkout 里就拒绝运行。worktree 里的改动先合到主目录当前分支，或把主目录切过去，跑前 `npm run build:vscripts`
+- **只在主目录跑**：Dota 只加载主目录的 `game/`，命令发现自己不在那份 checkout 里就拒绝运行。worktree 里的改动先把分支搬回主目录（见 `.claude/references/git-workflow.md`「worktree 与 node_modules」），跑前 `npm run build:vscripts`
 - **Dota 已开着就拒绝运行**，不会关掉用户正在用的 Dota；收尾时只按进程号关自己起的那个，别人开着的专用服不受影响
 - 检查脚本运行时报错（定时器回调里出错）时，命令可能等到超时判失败，也可能提前结束且不关 Dota。重跑前用 `tasklist` 核对，按进程号关掉自己起的 Dota，否则会按「Dota 已开着」拒绝运行
 - `npm run dota:check` 在前台跑超过约 2 分钟会被转到后台，输出可能为空，加 `timeout 118` 也可能照样被转，check 进程被杀后 Dota 成了孤儿。稳妥做法是 `--keep-open` 开局，之后用 `npm run dota:cmd -- "say -run checks.<脚本名>"` 在已开的局里跑脚本，读 `console.log` 的 `[VScript]` 行
@@ -104,7 +104,7 @@ end)
 - 对看不见的野怪施法要先 `AddFOWViewer`，测燃魔要给野怪 `SetMaxMana`
 - 装备带属性时，「攻击力 +N」的增量会多出属性换算的部分（一闪 +20 力量在 Axe 上多 20），预期值按改动前的实测定
 - 测属性增量用 Juggernaut，不用 Axe：Axe 的力量读数会随装备给的护甲、敏捷一起涨（止战之殇 +100 力量读成 +156.25，苍蓝幻想不加力量也多出 24 攻击力），Juggernaut 读数与 KV 一致
-- 主目录要测某个 PR 分支，而该分支被 worktree 占用时，`git checkout <分支>` 会失败但后续命令照跑，会误测成 develop。改用 `gh pr checkout <号> --detach`，或 `git fetch` 后 `git checkout --detach FETCH_HEAD`，测前 `git log -1` 核对
+- 主目录要测某个 PR 分支，而该分支被 worktree 占用时，`git checkout <分支>` 会失败但后续命令照跑，会误测成 develop。自己的 worktree 先删掉再切分支，测前 `git status` 核对分支名。只有该 worktree 属于别的会话、正在使用时，才用 `gh pr checkout <号> --detach` 只测不改
 - Lua 脚本里调编译产物模块的方法用冒号，如 `require("modules.awaken.awaken-replacer"):applyAwakenByHero(h)`
 - 对英雄 `SetBaseMaxHealth` 会被后续的 `CalculateStatBonus` 冲掉，改最大生命后要重新读数核对
 - `npm run dota:check` 被转到后台时 Dota 可能成为孤儿进程，结束后用 `tasklist` 核对，按进程号关掉自己起的那个
