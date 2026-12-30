@@ -167,6 +167,7 @@
 		"ItemRequirements"
 		{
 			"01"						"item_guardian_greaves;item_light_part"
+			"02"						"item_guardian_greaves_copy;item_light_part"
 		}
 	}
 	"item_guardian_greaves_artifact"

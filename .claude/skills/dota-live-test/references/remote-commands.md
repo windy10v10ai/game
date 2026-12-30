@@ -51,6 +51,8 @@ npm run dota:cmd -- "say -give item_blink" "say -stat"
 - **夜魇测试英雄当施法者**：会被拉回泉水并带 `modifier_fountain_invulnerability`，每回合移回原位、移除这个 modifier，先 `SetControllableByPlayer(0, true)` 再下令。用 `CreateUnitByName` 新建夜魇英雄可能崩溃，优先用开局已有的英雄
 - **测控制状态前先排除魔免**：施法者带着剑刃风暴这类减益免疫时，沉默、眩晕、变羊都加不上。禁用物品用 `modifier_muted`，`modifier_item_nullifier_mute` 离开自己的物品加不上
 - **技能等级不超过上限**：脚本统一升级技能时按 `GetMaxLevel()` 封顶，超过上限的等级冷却、耗蓝读出乱值
+- **读魔法、生命恢复前先等几秒**：刚从泉水传出来时泉水光环还在，读数会偏高很多
+- **连续测同名物品的主动先 `EndCooldown()`**：新给的一件会继承上一件的剩余冷却，看起来像没生效
 - **Lua 里调 TS 导出函数要传 self**：没标 `this: void` 的导出函数第一个参数是模块自身，写 `mod.fn(mod, ...)`
 - `script_reload` 会清空假人列表，但停不掉重载前开着的监视计时器，旧单位会继续刷日志、同一行打印多次。要干净数据就重启 Dota
 - 只有 `-watch` 时选中的单位才会被盯；之后新刷的假人自动加入，其余单位要关掉重开

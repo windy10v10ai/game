@@ -44,4 +44,10 @@ describe('itemTiers', () => {
     const all = itemTiers.reduce<string[]>((acc, tier) => acc.concat(tier.names), []);
     expect(new Set(all).size).toBe(all.length);
   });
+
+  it('offers the new treasured items in tier 1', () => {
+    const names = namesOf(1);
+    expect(names).toContain('item_aether_lens_copy');
+    expect(names).toContain('item_guardian_greaves_copy');
+  });
 });

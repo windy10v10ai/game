@@ -115,7 +115,7 @@ issue 正文只放用户要看的几块，写得最短；写给执行 AI 的细�
 - **做法**：先写用哪个 skill（如「按 `clone-ability`」；`AGENTS.md` 对照表里没有对得上的写「无」），再写已拍板的实现方案，含选型（如「用 KV Properties，不新增 Lua modifier」）。AI 自己推断、用户没拍板的取舍标「建议」
 - **改动范围**：允许改的文件或目录，逐条列出
 - **不做**：明确排除的相关改动
-- **验收命令**：必须通过的命令（默认 `npm test`、`npm run lint`、`npm run build:vscripts`；改 Panorama 加 `npm run build:panorama`；带持续性 buff 或永久属性的技能、物品加性能基准，见根 `CLAUDE.md`「Implementation Style」），以及要补的 jest 用例，每个用例写明输入与预期
+- **验收命令**：必须通过的命令（默认 `npm test`、`npm run lint`、`npm run build:vscripts`；改 Panorama 加 `npm run build:panorama`；要不要加性能基准按根 `CLAUDE.md`「Implementation Style」判断），以及要补的 jest 用例，每个用例写明输入与预期
 - **实机验证**：需要 / 不需要；需要时逐项标层级（见下文「实机验证分三层」）并写到可判定
 - **前提与后备**：方案依赖、还没实测过的引擎行为或读数，逐条写已验证（探针与结果）或不成立时走哪条后备；都没有写「无」
 - **跑不通时**：实机环境起不来或连不上时怎么判（如「只靠 jest 判定，试玩项记进「发版前」」或「不合并，留给用户」）；不需要实机写「无」
