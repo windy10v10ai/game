@@ -184,6 +184,8 @@ export function AwakenTab() {
   const steamId = GetLocalPlayerSteamAccountID();
   const player = useNetTable('player_table', steamId);
   const serverEnv = useNetTable('server_env', 'server_env');
+  // Always true in live matches, so the in-game unlock and random draw flows below are currently
+  // unused and the buttons open the website.
   const isLocalHost = serverEnv?.is_local_host === 1;
   const offline = useDataOffline();
   const localHostDisabledTooltip = isLocalHost

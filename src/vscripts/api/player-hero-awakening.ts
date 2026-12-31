@@ -8,6 +8,10 @@ import { ApiClient, HttpMethod } from './api-client';
 import { Player, PlayerInfoDto } from './player';
 
 /**
+ * Currently unused: every match runs on a player-hosted server, whose key the API rejects for
+ * spending points, so the awakening tab sends players to the website instead.
+ * If this is ever restored: the API draws the random candidates and ignores the ones sent here.
+ *
  * 积分解锁英雄觉醒：支持勇士积分与会员积分两种支付方式，由前端在确认弹窗中选择并透传
  * useMemberPoint。失败原因（英雄名无效/已觉醒/积分不足/玩家不存在）均由前端发请求前预判规避，
  * 故失败时不区分文案，仅打日志。
