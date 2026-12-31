@@ -108,8 +108,6 @@ function GetDotaHud() {
     var recipe = plan(itemId, inventory, []);
     // The native shop handles the first row by itself, but cannot see treasures or other rows.
     if (!recipe || (!recipe.usesTreasure && !recipe.usesAlternative)) return false;
-    // Buying part by part would drain the gold; the native shop refuses the whole purchase.
-    if (Players.GetGold(playerId) < recipe.cost) return false;
     recipe.missing.forEach(function (componentId) {
       $.DispatchEvent('DOTAShopPurchaseItem', shop, componentId);
     });
