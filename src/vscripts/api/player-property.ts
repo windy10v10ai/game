@@ -4,6 +4,8 @@ import { Player, PlayerInfoDto } from './player';
 
 export class PlayerPropertyApi {
   constructor() {
+    // The level-up and reset events below are currently unused: every match runs on a
+    // player-hosted server, whose key the API rejects for spending points. Players use the website.
     // 玩家属性升级
     CustomGameEventManager.RegisterListener<{ name: string; level: string }>(
       'player_property_levelup',
