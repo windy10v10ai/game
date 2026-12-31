@@ -123,6 +123,7 @@ export function AwakenRandomCandidatesDialog({
                   style={{ visibility: settled ? 'visible' : 'collapse' }}
                 >
                   <DOTAAbilityImage
+                    key={candidate?.abilityName ?? ''}
                     className="awaken-ability-icon"
                     abilityname={candidate ? candidate.abilityName : ''}
                     {...abilityTooltipEvents(candidate?.abilityName ?? '')}

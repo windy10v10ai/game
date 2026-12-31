@@ -72,6 +72,7 @@ const LotteryAbilityItem: React.FC<LotteryAbilityItemProps> = ({
   return (
     <Panel style={itemStyle} onactivate={handleClick}>
       <DOTAAbilityImage
+        key={name}
         abilityname={name}
         {...abilityTooltipEvents(name)}
         style={imageStyle}
