@@ -260,7 +260,7 @@
 		"item"		"item_lesser_crit"			// 水晶剑
  		"item"		"item_mage_slayer"			// 法师克星
 		"item"		"item_basher"				// 碎颅锤
-		"item"		"item_armlet_pro_max"		// 小鸡臂章
+		"item"		"item_berserkers_sabatons"	// 护足
 
 		"item"		"item_nullifier"			// 否决
  		"item"		"item_mjollnir_2"				// 神器大电锤

@@ -3160,13 +3160,13 @@
 		"DOTA_Tooltip_modifier_item_necronomicon_staff_debuff"				"Удар Некрономикона"
 		"DOTA_Tooltip_modifier_item_necronomicon_staff_debuff_Description"	"Вы превращены в овцу. Нельзя атаковать, применять способности и использовать предметы. Сопротивление магии снижено (фиксированное значение)."
 
-		"DOTA_Tooltip_ability_item_berserkers_sabatons_Description"						"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_Description"						"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются.\n\nМожно улучшить в: Светлые сабатоны, Тёмные сабатоны, «Артефакт: сабатоны света и тьмы»"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_bonus_movement_speed_melee"						"+ к скорости передвижения"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_bonus_movement_speed_ranged"						""
 
 		// item_berserkers_sabatons_copy 珍藏·护足
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy"										"<font color='#B87333'>Драгоценные сабатоны</font>"
-		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Description"							"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Description"							"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения.\n\nЗаменяет обычные сабатоны при сборке с Частицей света или Частицей тьмы."
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Lore"									"Эти сабатоны питаются жизненной силой владельца, позволяя ему пройти сквозь ряды врагов."
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Note0"									"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Note1"									"Изменение силы происходит спустя 0,6 секунды."
@@ -3175,33 +3175,6 @@
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_attack_speed"						"+$attack"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_health_regen"						"+$hp_regen"
-
-		// 小鸡护足
-		"DOTA_Tooltip_Ability_item_armlet_plus"				"Куриные сабатоны Plus"
-		"DOTA_Tooltip_ability_item_armlet_plus_Description"							"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
-		"DOTA_Tooltip_ability_item_armlet_plus_Lore"									"А вы знаете, что такое Куриные сабатоны?"
-		"DOTA_Tooltip_ability_item_armlet_plus_Note0"								"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
-		"DOTA_Tooltip_ability_item_armlet_plus_Note1"								"Изменение силы происходит спустя 0,6 секунды."
-		"DOTA_Tooltip_ability_item_armlet_plus_Note2"								"Включение и выключение Unholy Strength не останавливает прерываемые заклинания."
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_damage"							"+$damage"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_magical_armor"					"%+$spell_resist"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_health_regen"					"+$hp_regen"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_movement_speed_melee"			"+ к скорости передвижения"
-
-		"DOTA_Tooltip_Ability_item_armlet_pro_max"				"Куриные сабатоны Pro Max"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Description"							"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Lore"									"Куриный Armlet вообще-то не должен отнимать здоровье каждую секунду, но мы снизили потери чисто символически."
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Note0"								"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Note1"								"Изменение силы происходит спустя 0,6 секунды."
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Note2"								"Включение и выключение Unholy Strength не останавливает прерываемые заклинания."
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_damage"							"+$damage"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_magical_armor"					"%+$spell_resist"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_health_regen"					"+$hp_regen"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_movement_speed_melee"			"+ к скорости передвижения"
 
 		// 觉醒石
 		"DOTA_Tooltip_ability_item_awaken_stone"						"Камень пробуждения"
@@ -3694,7 +3667,7 @@
 
 		// item_armlet_artifact 神器·光暗护足
 		"DOTA_Tooltip_ability_item_armlet_artifact"									"<font color='#e03e2e'>Артефакт: сабатоны света и тьмы</font>"
-		"DOTA_Tooltip_ability_item_armlet_artifact_Description"						"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
+		"DOTA_Tooltip_ability_item_armlet_artifact_Description"						"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются.\n\nМожно улучшить в: Перчатка бесконечности"
 		"DOTA_Tooltip_ability_item_armlet_artifact_Lore"								"Свет и тьма, слитые в совершенстве, — владелец постигает вершины обоих."
 		"DOTA_Tooltip_ability_item_armlet_artifact_Note0"							"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
 		"DOTA_Tooltip_ability_item_armlet_artifact_Note1"							"Изменение силы происходит в течение 0,6 секунды."
