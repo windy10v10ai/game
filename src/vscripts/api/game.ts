@@ -18,7 +18,6 @@ class GameStart {
 
 export class Game {
   public static readonly GAME_START_URL = '/game/start';
-  public static readonly GAME_END_URL = '/game/end';
   public static readonly LOCAL_GAME_END_URL = '/game/end/local';
   public static customMatchId = '';
 
@@ -198,10 +197,9 @@ export class Game {
       status: 1,
     });
 
-    const isLocalhost = ApiClient.IsLocalhost();
     const apiParameter = {
       method: HttpMethod.POST,
-      path: isLocalhost ? Game.LOCAL_GAME_END_URL : Game.GAME_END_URL,
+      path: Game.LOCAL_GAME_END_URL,
       body: gameEndDto,
       // 三次尝试要在基地锁血的等待上限内跑完；后端处理最慢约 1 秒，超时回来时前一次已记上
       timeoutSeconds: 3,

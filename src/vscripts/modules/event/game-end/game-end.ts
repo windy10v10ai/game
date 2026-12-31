@@ -100,7 +100,7 @@ export class GameEnd {
     for (let i = 0; i < copies; i++) players.push(human);
     ApiClient.sendWithRetry({
       method: HttpMethod.POST,
-      path: ApiClient.IsLocalhost() ? '/game/end/local' : '/game/end',
+      path: '/game/end/local',
       body: { ...dto, players },
       timeoutSeconds: 3,
       validateResponse: (data: string) => data === 'OK',

@@ -47,7 +47,7 @@ describe('ApiClient.sendWithRetry', () => {
 
     ApiClient.sendWithRetry({
       method: HttpMethod.POST,
-      path: '/game/end',
+      path: '/game/end/local',
       successFunc,
       failureFunc,
       validateResponse: (body) => body === 'OK',
@@ -66,7 +66,7 @@ describe('ApiClient.sendWithRetry', () => {
 
     ApiClient.sendWithRetry({
       method: HttpMethod.POST,
-      path: '/game/end',
+      path: '/game/end/local',
       successFunc,
       failureFunc,
       validateResponse: (body) => body === 'OK',
