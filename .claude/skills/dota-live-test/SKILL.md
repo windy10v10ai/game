@@ -110,6 +110,10 @@ end)
 - `npm run dota:check` 被转到后台时 Dota 可能成为孤儿进程，结束后用 `tasklist` 核对，按进程号关掉自己起的那个
 - timer 回调 `return 0` 每帧会执行两次，逐帧移动单位要用 `GameRules:GetGameTime()` 的差值算位移，不用 `FrameTime()`，否则实际速度翻倍
 - 要不可见的目标用隐身符并核对施法时 `CanEntityBeSeenByMyTeam` 为 false，`modifier_invisible` 仍对对方可见
+- 测死亡：`ForceKill` 不触发 `entity_killed`，正常伤害击杀会触发，两种都要测。死亡点先 `AddFOWViewer`，否则看不到尸体与特效
+- `SetTimeUntilRespawn` 设过的值会留在该英雄身上，之后再死仍生效，测复活时间要用没设过的英雄
+- 拍尸体前先拍一张全员活着的图，并打印尸体坐标：英雄会倒到画面外，不能当成已消失
+- 对已死亡的自造英雄调 `UTIL_Remove` 会让 Dota 直接退出，复用时用 `RespawnHero`
 - timer 回调里不要 `return Timers:CreateTimer(...)`：返回值被当成下次间隔，报 `timers.lua` 的 `nextCall` 错误，之后整条 Timers 链停掉
 - 检查脚本里 `LinkLuaModifier` 不要指向检查脚本自己，引擎创建 modifier 时会重新执行这个文件。临时 modifier 放单独文件
 - `AddAbility` 英雄 KV 里不存在的天赋再 `SetLevel`，Dota 客户端直接崩溃
