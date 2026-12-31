@@ -72,9 +72,7 @@ function GetDotaHud() {
       });
       // Ties keep the earlier row unless it would spend a treasure for nothing.
       var cheaper =
-        !best ||
-        cost < best.cost ||
-        (cost === best.cost && best.usesTreasure && !usesTreasure);
+        !best || cost < best.cost || (cost === best.cost && best.usesTreasure && !usesTreasure);
       if (available && cheaper) {
         best = {
           inventory: remaining,
@@ -110,6 +108,8 @@ function GetDotaHud() {
     var recipe = plan(itemId, inventory, []);
     // The native shop handles the first row by itself, but cannot see treasures or other rows.
     if (!recipe || (!recipe.usesTreasure && !recipe.usesAlternative)) return false;
+    // Buying part by part would drain the gold; the native shop refuses the whole purchase.
+    if (Players.GetGold(playerId) < recipe.cost) return false;
     recipe.missing.forEach(function (componentId) {
       $.DispatchEvent('DOTAShopPurchaseItem', shop, componentId);
     });
