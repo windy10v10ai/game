@@ -15,7 +15,7 @@ interface DailyTaskPlayerState extends DailyTaskStartDto {
 }
 
 export interface DailyTaskCompletion {
-  /** 上报给 /game/end 的字段，仅此 */
+  /** 上报给 /game/end/local 的字段，仅此 */
   result: DailyTaskResultDto;
   /** 结算页展示用，同一次查找顺带取出，不重复判定 */
   candidate: TaskCandidateDto;
