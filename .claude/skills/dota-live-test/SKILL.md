@@ -119,6 +119,8 @@ end)
 - `npm run dota:cmd` 加 `--all --settle <毫秒>` 才能看到脚本自己的 `print`
 - 跑完 Dota Tools 可能重新编译 `game/` 下的资源（如 `.vsndevts_c`），`git status` 出现无关改动时用 `git checkout -- <文件>` 还原
 
+- 验商店购买扣了多少钱：会员账号的虚拟金币库会持续把金币补回，测前用临时 Lua 把 `VirtualGoldBank.prototype.balanceVirtualGold` 置空并清掉 `player_virtual_gold` 网表；买了哪些件读 `dota_item_purchased` 事件，电脑购买也在里面，按 `PlayerID == 0` 过滤
+
 出售物品用 `hero:SellItem(item)`，下 `DOTA_UNIT_ORDER_SELL_ITEM` 指令不生效。引擎会复用幻象单位，挂在单位上的脚本状态会带到下一个幻象。
 
 ## 派子代理跑
