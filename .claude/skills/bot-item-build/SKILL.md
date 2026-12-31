@@ -107,8 +107,8 @@ tier 目标数量下限定为 **至少 8 件**（而不是恰好 6）的根本�
   这类装备本质是用完即耗（如 `item_tome_of_luoshu` 洛书，KV 里 `ItemPermanent: "0"`），塞进装备槽位
   候选池会占用宝贵的槽位却买了就消失。添加候选前查一下该装备在
   `docs/reference/<version>/items.txt` 或 `npc_items_custom.txt` 里的 `ItemQuality`。
-- **臂章系列固定候选范围**：`item_armlet` 系列只出 `item_armlet`（基础档）或 `item_armlet_pro_max`
-  （终极档），**不出** `item_armlet_plus`（中间件），也不出 pro_max 之后的平行分支
+- **臂章系列固定候选范围**：`item_armlet` 系列只出 `item_armlet`（基础档）或 `item_berserkers_sabatons`
+  （终极档），不出它之后的平行分支
   `item_armlet_light`/`item_armlet_dark`/`item_armlet_artifact`。
 - **`sell-item-config.ts` 的 `SellItemCommonJunkList` 里的装备**（`item_magic_wand` 和「消耗品」
   段落里列出的几件除外——它们是设计上就该用完即扔的一次性/早期消耗品）：这份列表是背包超过出售阈值
@@ -271,5 +271,5 @@ npx jest src/vscripts/ai/build-item
   选择其中一件，但不强制使用。
 - **物品抽选池数据**：抽中某装备不代表玩家主动选择购买，不能按事件数/选择率排序。此类装备仅在同 tier 的
   持有时长与胜率都表现突出时才可纳入候选池，事件数仅用于确认样本量。
-- **臂章系列只出 `item_armlet` 或 `item_armlet_pro_max`**，不出 `item_armlet_plus`，也不出
+- **臂章系列只出 `item_armlet` 或 `item_berserkers_sabatons`**，不出
   `item_armlet_light`/`item_armlet_dark`/`item_armlet_artifact`。

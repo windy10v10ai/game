@@ -4607,142 +4607,6 @@
 		}
 	}
 	//=================================================================================================================
-	// Armlet Plus 小鸡臂章Plus
-	//=================================================================================================================
-	"item_recipe_armlet_plus"
-	{
-		// General
-		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"10395"										// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
-	    "BaseClass"						"item_recipe_armlet"
-		"AbilityTextureName"			"item_recipe_armlet_plus"
-		"Model"							"models/props_gameplay/recipe.vmdl"
-
-		// Item Info
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"100"
-		"ItemShopTags"					""
-
-		// Recipe
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemRecipe"					"1"
-		"ItemResult"					"item_armlet_plus"
-		"ItemRequirements"
-		{
-			"01"						"item_helm_of_iron_will;item_berserkers_sabatons"
-		}
-	}
-	"item_armlet_plus"
-	{
-		// General
-		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"10396"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
-		"BaseClass"						"item_berserkers_sabatons"
-		"AbilityTextureName"			"item_armlet_plus"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL | DOTA_ABILITY_BEHAVIOR_IGNORE_INVISIBLE"
-
-		// Stats
-		//-------------------------------------------------------------------------------------------------------------
-		"AbilityCooldown"				"0.0"
-
-		// Item Info
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"5125"
-		"ItemShopTags"					"damage;attack_speed;armor;regen_health;hard_to_tag"
-		"ItemQuality"					"epic"
-		"ItemAliases"					"armlet of mordiggian"
-		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
-		"ShouldBeSuggested"				"1"
-
-		// Special
-		//-------------------------------------------------------------------------------------------------------------
-		"AbilityValues"
-		{
-			"bonus_movement_speed_ranged"	"50"
-			"bonus_movement_speed_melee"	"50"
-			"phase_movement_speed"	"20"
-			"phase_movement_speed_range"	"20"
-			"bonus_damage"			"30"
-			"bonus_attack_speed"	"35"
-			"bonus_armor"			"12"
-			"bonus_health_regen"	"10"
-			"unholy_bonus_damage"	"45"
-			"unholy_bonus_strength"	"50"
-			"unholy_bonus_armor"	"8"
-			"unholy_bonus_slow_resistance"	"40"
-			"unholy_health_drain_per_second"	"25"
-			"toggle_cooldown"		"0.036f"
-		}
-	}
-	//=================================================================================================================
-	// Armlet Pro Max 小鸡臂章Pro Max
-	//=================================================================================================================
-	"item_recipe_armlet_pro_max"
-	{
-		// General
-		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"10397"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
-		"BaseClass"						"item_recipe_armlet"
-		"AbilityTextureName"			"item_recipe_armlet_pro_max"
-		"Model"							"models/props_gameplay/recipe.vmdl"
-
-		// Item Info
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"100"
-		"ItemShopTags"					""
-
-		// Recipe
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemRecipe"					"1"
-		"ItemResult"					"item_armlet_pro_max"
-		"ItemRequirements"
-		{
-			"01"						"item_helm_of_iron_will;item_armlet_plus"
-		}
-	}
-	"item_armlet_pro_max"
-	{
-		// General
-		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"10398"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
-		"BaseClass"						"item_berserkers_sabatons"
-		"AbilityTextureName"			"item_armlet_pro_max"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL | DOTA_ABILITY_BEHAVIOR_IGNORE_INVISIBLE"
-
-		// Stats
-		//-------------------------------------------------------------------------------------------------------------
-		"AbilityCooldown"				"0.0"
-
-		// Item Info
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"6200"
-		"ItemShopTags"					"damage;attack_speed;armor;regen_health;hard_to_tag"
-		"ItemQuality"					"epic"
-		"ItemAliases"					"armlet of mordiggian"
-		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
-		"ShouldBeSuggested"				"1"
-
-		// Special
-		//-------------------------------------------------------------------------------------------------------------
-		"AbilityValues"
-		{
-			"bonus_movement_speed_ranged"	"50"
-			"bonus_movement_speed_melee"	"50"
-			"phase_movement_speed"	"20"
-			"phase_movement_speed_range"	"20"
-			"bonus_damage"			"45"
-			"bonus_attack_speed"	"45"
-			"bonus_armor"			"18"
-			"bonus_health_regen"	"15"
-			"unholy_bonus_damage"	"55"
-			"unholy_bonus_strength"	"75"
-			"unholy_bonus_armor"	"12"
-			"unholy_bonus_slow_resistance"	"45"
-			"unholy_health_drain_per_second"	"5"
-			"toggle_cooldown"		"0.036"
-		}
-	}
-	//=================================================================================================================
 	// White Lotus 圣女白莲
 	//=================================================================================================================
 	"item_recipe_saint_orb"
@@ -6718,9 +6582,9 @@
 		"AbilityValues"
 		{
 			// 被动属性
-			"bonus_strength"			"150"	// 力量（光暗臂章切换部分折算）
+			"bonus_strength"			"140"	// 力量（光暗臂章切换部分折算）
 			"bonus_attack_speed"		"240"	// 攻击速度（取材料常驻较大值）
-			"bonus_damage"				"400"	// 攻击力（神雷锤/光暗臂章）
+			"bonus_damage"				"360"	// 攻击力（神雷锤/光暗臂章）
 			"bonus_armor"				"60"	// 护甲（光暗臂章）
 
 			"bat_reduce"			"20"	// 原版粗暴按此字段读数值，本地化也引用此名

@@ -528,13 +528,6 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     tier: ItemTier.T2,
     cost: 4500,
   },
-  item_armlet_plus: {
-    name: 'item_armlet_plus',
-    nameCN: '小鸡臂章Plus',
-    tier: ItemTier.T2,
-    cost: 4500,
-    baseItems: ['item_armlet'],
-  },
   item_gungir: {
     name: 'item_gungir',
     nameCN: '缚灵索',
@@ -764,12 +757,12 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     cost: 6250,
     baseItems: ['item_basher'],
   },
-  item_armlet_pro_max: {
-    name: 'item_armlet_pro_max',
-    nameCN: '小鸡臂章Pro Max',
+  item_berserkers_sabatons: {
+    name: 'item_berserkers_sabatons',
+    nameCN: '护足',
     tier: ItemTier.T3,
-    cost: 6500,
-    baseItems: ['item_armlet', 'item_armlet_plus'],
+    cost: 6000,
+    baseItems: ['item_armlet', 'item_phase_boots'],
   },
   item_sphere_2: {
     name: 'item_sphere_2',
@@ -1061,16 +1054,16 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     name: 'item_armlet_artifact',
     nameCN: '神器·光暗臂章',
     tier: ItemTier.T4,
-    cost: 18500,
-    baseItems: ['item_armlet_pro_max'],
+    cost: 18000,
+    baseItems: ['item_berserkers_sabatons'],
   },
-  // 与 item_armlet_artifact 同为 item_armlet_pro_max 的平行分支，二者互斥，同一 tier 不可共存
+  // 与 item_armlet_artifact 同为 item_berserkers_sabatons 的平行分支，二者互斥，同一 tier 不可共存
   item_armlet_light: {
     name: 'item_armlet_light',
     nameCN: '圣光·臂章',
     tier: ItemTier.T4,
-    cost: 12500,
-    baseItems: ['item_armlet_pro_max'],
+    cost: 12000,
+    baseItems: ['item_berserkers_sabatons'],
   },
   item_shivas_guard_2: {
     name: 'item_shivas_guard_2',
@@ -1262,7 +1255,7 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     name: 'item_swift_glove',
     nameCN: '无限手套',
     tier: ItemTier.T5,
-    cost: 47300,
+    cost: 46800,
   },
   item_shadow_impact: {
     name: 'item_shadow_impact',

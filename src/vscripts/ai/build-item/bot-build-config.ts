@@ -54,7 +54,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_butterfly', // 蝴蝶刀
         'item_dodo_desolator', // 黯灭头
         'item_sacred_trident', // 圣三叉戟
-        'item_armlet_pro_max', // 臂章·终极
+        'item_berserkers_sabatons', // 护足
         { item: 'item_monkey_king_bar_2', weight: 2 }, // 定海神针
       ],
       [ItemTier.T4]: [
@@ -207,7 +207,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
       [ItemTier.T3]: [
         'item_wasp_callous', // 大核荣耀冷酷
         'item_dodo_desolator', // 黯灭头
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_satanic', // 撒旦之邪力
         'item_butterfly', // 蝴蝶
         'item_sacred_trident', // 三叉戟
@@ -393,7 +393,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_vladmir_2', // 强袭祭品
         'item_sacred_trident', // 三叉戟
         'item_wasp_despotic', // 大核荣耀暴虐
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_adi_king_plus', // 阿迪王plus
         'item_greater_crit', // 代达罗斯之殇
         { item: 'item_monkey_king_bar_2', weight: 2 }, // 定海神针
@@ -520,7 +520,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_sacred_trident', // 三叉戟
         'item_skadi', // 斯嘉蒂之眼
         'item_mjollnir', // 雷神之锤
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_silver_edge_2', // 无敌之刃
         'item_butterfly', // 蝴蝶
         'item_wasp_despotic', // 大核荣耀暴虐
@@ -861,7 +861,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_consecrated_wraps_2', // 神器·急支糖衣
         'item_sacred_trident', // 三叉戟
         'item_aeon_pendant', // 咸鱼之王
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_vladmir_2', // 强袭祭品
         'item_dodo_desolator', // 黯灭头
       ],
@@ -1449,7 +1449,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_abyssal_blade', // 深渊之刃
         'item_heart', // 龙心
         'item_consecrated_wraps_2', // 神器·急支糖衣
-        'item_armlet_pro_max', // 臂章·终极
+        'item_berserkers_sabatons', // 护足
       ],
       [ItemTier.T4]: [
         { item: 'item_jump_jump_jump', weight: 2 }, // 跳跳跳刀（tier 归属修正：从 T5 移入，真实价格属于 T4）
@@ -1503,7 +1503,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_overwhelming_blink', // 盛势闪光
         'item_aeon_pendant', // 咸鱼之王
         'item_sacred_trident', // 三叉戟
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_vladmir_2', // 强袭祭品
         'item_bloodstone', // 血精神石
         'item_consecrated_wraps_2', // 神器·急支糖衣
@@ -1565,7 +1565,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_greater_crit', // 代达罗斯之殇
         'item_dodo_desolator', // 黯灭头
         'item_shotgun_v2', // 三管霰弹枪
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_heart', // 恐鳌之心
         'item_radiance_2', // 圣焰之光
         { item: 'item_monkey_king_bar_2', weight: 2 }, // 定海神针
@@ -1621,7 +1621,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
       [ItemTier.T3]: [
         'item_vladmir_2', // 强袭祭品
         'item_wasp_despotic', // 大核荣耀暴虐
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_dodo_desolator', // 黯灭头
         'item_greater_crit', // 代达罗斯之殇
         'item_sacred_trident', // 三叉戟
@@ -1680,7 +1680,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_wasp_despotic', // 大核荣耀暴虐
         'item_bloodstone', // 血精神石
         'item_dodo_desolator', // 黯灭头
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_sacred_trident', // 三叉戟
         'item_radiance_2', // 圣焰之光
       ],
@@ -1734,7 +1734,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
       [ItemTier.T3]: [
         'item_vladmir_2', // 强袭祭品
         'item_dodo_desolator', // 黯灭头
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_sacred_trident', // 三叉戟
         'item_heart', // 恐鳌之心
         'item_overwhelming_blink', // 力量跳刀
@@ -1793,7 +1793,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_vladmir_2', // 强袭祭品
         'item_wasp_despotic', // 大核荣耀暴虐
         'item_greater_crit', // 代达罗斯之殇
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_dodo_desolator', // 黯灭头
         'item_silver_edge', // 白银之锋
         'item_sacred_trident', // 三叉戟
@@ -1927,7 +1927,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_dodo_desolator', // 黯灭头
         'item_radiance_2', // 圣焰之光
         'item_blade_mail_2', // 刃甲2
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_sacred_trident', // 三叉戟
         'item_vladmir_2', // 强袭祭品
         'item_consecrated_wraps_2', // 神器·急支糖衣
@@ -1992,7 +1992,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_heart', // 恐鳌之心
         'item_sacred_trident', // 三叉戟
         'item_vladmir_2', // 强袭祭品
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_bloodstone', // 血精神石
         'item_consecrated_wraps_2', // 神器·急支糖衣
         'item_sphere_2', // 真·林肯法球
@@ -2353,7 +2353,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_skypiercer', // 破天之矛
         'item_blade_mail_2', // 刃甲2
         'item_sacred_trident', // 三叉戟
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_heart', // 恐鳌之心
         'item_consecrated_wraps_2', // 神器·急支糖衣
         'item_arcane_octarine_core', // 奥术之心
@@ -2410,7 +2410,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_dagon_5', // 达贡之神力
         'item_phylactery', // 灵匣
         'item_magic_scepter', // 魔云法杖
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_heart', // 恐鳌之心
         'item_sacred_trident', // 三叉戟
         'item_aeon_pendant', // 咸鱼之王
@@ -2481,7 +2481,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_aeon_pendant', // 咸鱼之王
         'item_magic_scepter', // 魔云法杖
         'item_consecrated_wraps_2', // 神器·急支糖衣
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_revenants_brooch_ultra', // 神器·魔武双修
         'item_arcane_octarine_core', // 奥术之心
       ],
@@ -2655,7 +2655,7 @@ export const HeroBuilds: Record<string, HeroBuildConfig> = {
         'item_heart', // 恐鳌之心
         'item_bloodstone', // 血精神石
         'item_aeon_pendant', // 咸鱼之王
-        'item_armlet_pro_max', // 小鸡臂章Pro Max
+        'item_berserkers_sabatons', // 护足
         'item_revenants_brooch_ultra', // 神器·魔武双修
         'item_consecrated_wraps_2', // 神器·急支糖衣
         'item_arcane_octarine_core', // 奥术之心
