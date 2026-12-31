@@ -363,14 +363,3 @@ export const FREE_TRIAL_HEROES: string[] = [
   'npc_dota_hero_centaur', // 半人马战行者
   'npc_dota_hero_rattletrap', // 发条技师
 ];
-
-/** 可觉醒英雄名去重列表（随机抽选的英雄池真源） */
-export function getAwakenHeroNames(): string[] {
-  const names: string[] = [];
-  for (const replacement of ABILITY_REPLACEMENTS) {
-    if (!names.includes(replacement.heroName)) {
-      names.push(replacement.heroName);
-    }
-  }
-  return names;
-}

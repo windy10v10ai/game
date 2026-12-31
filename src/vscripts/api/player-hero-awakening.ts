@@ -1,8 +1,3 @@
-import { getAwakenHeroNames } from '../modules/awaken/awaken-config';
-import {
-  AWAKEN_RANDOM_CANDIDATE_COUNT,
-  pickRandomCandidates,
-} from '../modules/awaken/awaken-random';
 import { applyAwakenByHero } from '../modules/awaken/awaken-replacer';
 import { ApiClient, HttpMethod } from './api-client';
 import { Player, PlayerInfoDto } from './player';
@@ -12,7 +7,7 @@ import { Player, PlayerInfoDto } from './player';
  * useMemberPoint。失败原因（英雄名无效/已觉醒/积分不足/玩家不存在）均由前端发请求前预判规避，
  * 故失败时不区分文案，仅打日志。
  *
- * 随机抽选（半价）：候选集由 API 账号级持久化，game 侧只负责建议候选与展示。
+ * 随机抽选（半价）：候选集由 API 抽取并按账号持久化，game 侧只负责请求与展示。
  * 半价由 API 内部按「heroName 命中候选集」派生，认领仍走同一直购端点、IF 不变。
  */
 export class PlayerHeroAwakeningApi {
@@ -51,22 +46,10 @@ export class PlayerHeroAwakeningApi {
   private onRandomRequest(event: { PlayerID: PlayerID }) {
     const playerId = event.PlayerID;
     const steamId = PlayerResource.GetSteamAccountID(playerId);
-    const awakenedHeroes = Player.GetAwakenedHeroes(steamId);
-    const candidates = pickRandomCandidates(
-      getAwakenHeroNames(),
-      awakenedHeroes,
-      AWAKEN_RANDOM_CANDIDATE_COUNT,
-    );
-    // 剩余可觉醒 < 3，随机不可用（前端按钮本应禁用，此处兜底不发请求）
-    if (candidates.length < AWAKEN_RANDOM_CANDIDATE_COUNT) {
-      return;
-    }
     ApiClient.sendWithRetry({
       method: HttpMethod.PUT,
       path: `/player/${steamId}/hero-awakening/random`,
-      body: { candidates },
       successFunc: (data) => {
-        // 必须用 API 返回的候选：账号已有未消费候选集时 API 忽略本次 body、原样返回旧值（防重刷）
         const result = json.decode(data)[0] as { candidates: string[] };
         CustomNetTables.SetTableValue('awaken_random', steamId.toString(), {
           candidates: result.candidates,
