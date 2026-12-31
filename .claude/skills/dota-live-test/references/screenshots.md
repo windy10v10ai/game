@@ -14,7 +14,7 @@ Dota 窗口先最大化：引擎截图的分辨率等于窗口分辨率，小窗
 
 1. **切前台**：`powershell -NoProfile -ExecutionPolicy Bypass -File .claude/skills/dota-live-test/scripts/dota-front.ps1`，输出 `foreground is dota: True` 才算成功。Dota 不在前台时引擎不重绘，截到的是窗口失焦那一刻的旧画面（时钟停住）；`engine_no_focus_sleep 0` 解决不了。会短暂挡住用户屏幕，动手前告诉用户
 2. **悬停或点击**（需要时）：用 computer-use 移鼠标或点击，停住不动
-3. **截图**：等 2 秒让画面刷新，再发 `npm run dota:cmd -- "jpeg_screenshot"`，直接出 JPG（一张不到 1 MB）。文件在 `<dota>/game/dota/screenshots/`，文件名以日志 `[ScreenShot] Screenshot written to:` 行为准。没写出 JPG 时改发 `screenshot`（1920×1080 的 TGA，约 8 MB），出图后立刻转 JPG 并删掉 TGA
+3. **截图**：等 2 秒让画面刷新，再发 `npm run dota:cmd -- "jpeg_screenshot"`，直接出 JPG（一张不到 1 MB）。文件在 `<dota>/game/dota/screenshots/`，文件名以日志 `[ScreenShot] Screenshot written to:` 行为准。没写出 JPG 时改发 `screenshot`（1920×1080 的 TGA，约 8 MB），出图后立刻转 JPG 并删掉 TGA。量 1 到 2px 细线的颜色或宽度也用 `screenshot`，JPG 会把细线抹开
 4. **裁剪**：`python -c "from PIL import Image; Image.open('<原图>').convert('RGB').crop((x0, y0, x1, y1)).save('<jpg>', quality=92)"`，存会话 scratchpad。鼠标停在界面上会带出 tooltip，裁掉无关区域
 
 - 拍短特效：`sv_cheats 1` 后 `host_timescale 0.2` 慢放，分几个时间点连拍。慢放下两条 `say` 相隔不足约 1 秒游戏时间时后一条被丢掉，且不报错
@@ -28,7 +28,8 @@ Dota 窗口先最大化：引擎截图的分辨率等于窗口分辨率，小窗
 computer-use 授权被拒或点不了时（`dota2.exe` 用户拒绝，`textinputhost.exe` 被策略拒绝），画面靠临时改代码或临时 Lua 触发，图仍用引擎命令截：
 
 - **个人中心觉醒页**：临时 Lua 用 `-run` 发自定义事件 `hud_open_page`，参数 `page=profile`、`param=awaken`，要带 `playerId`
-- **技能悬停提示，不移动鼠标**：在临时 HUD 脚本里对技能按钮派发 `DOTAShowAbilityTooltipForEntityIndex`，落点与真实悬停一致。改了说明或提示脚本后中英俄都要看：英文、俄文的提示标题是全大写，有的问题只在这两种语言出现
+- **技能悬停提示，不移动鼠标**：在临时 HUD 脚本里对技能按钮派发 `DOTAShowAbilityTooltipForEntityIndex`，落点与真实悬停一致。改了提示框的脚本或样式后中英俄都要看，只改说明文字看中文即可：英文、俄文的提示标题是全大写，有的问题只在这两种语言出现
+- **物品合成路线，不点右键**：在同一处临时 HUD 脚本里派发客户端事件 `dota_link_clicked`，`link` 填 `dota.item.<物品全名>`，商店会打开并定位到该物品。物品的悬停提示也用上一条的 `DOTAShowAbilityTooltipForEntityIndex`，事件要派发给游戏自带界面里的物品格（从根节点 `FindChildTraverse('inventory_slot_0')`），挂在自己新建的面板上不显示
 - **个人中心属性页**：同上，参数 `page=profile`、`param=attributes`
 - **常见问题**：每局随机抽一条，临时改 `content/panorama/scripts/custom_game/game_mode.js` 的抽取，强制成要拍的那条
 - **只有专用服才有的界面**：Tools 里 `IsDedicatedServer()` 恒为 false，临时把判断函数改成 `return true;`（如 `launcher-settle-log.ts` 的 `UsesLauncherSettleLog()`）

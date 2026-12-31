@@ -60,7 +60,7 @@ Windy10v10AI：PVE Dota 2 自定义游戏，10v10 对战、AI 对手、技能抽
 - 布尔方法名用常见直接的动词，不重复所属类或文件已表达的语境：`CanCast` 优于 `IsEligible`、`CanUseGenericFallback`
 - 多处需要同一逻辑（尤其要求口径一致的计算）时提取共享函数，避免只改一处产生口径分歧
 - 新物品、新技能、新机制的效果先找原版 modifier 或 KV，最后才写 Lua modifier，选型顺序与原因见 `src/vscripts/CLAUDE.md`「写技能、物品、modifier」
-- 带持续性 buff 或永久属性的技能、物品（KV 实现也算），验收要跑性能基准，把每 tick 开销写进 PR：整件物品用 `--swapItems`，单个 modifier 用 `--itemModifiers`，命令、场景选择与判读见 `.claude/skills/dota-live-test/references/perf-bench.md`，报告按其中「报告格式」画修改前后对比图
+- 带持续性 buff 或永久属性的技能、物品（KV 实现也算），验收要跑性能基准，把每 tick 开销写进 PR：整件物品用 `--swapItems`，单个 modifier 用 `--itemModifiers`，命令、场景选择与判读见 `.claude/skills/dota-live-test/references/perf-bench.md`，报告按其中「报告格式」画修改前后对比图。只用 `BaseClass` 继承原版物品、改数值和配方，没有 Lua 也没新增 modifier 的（如珍藏装备、克隆物品）跑的就是原版逻辑，不用跑
 
 ## 修不修
 

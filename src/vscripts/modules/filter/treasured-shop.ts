@@ -2,10 +2,12 @@
 import { TreasuredShopComponent } from '../../../common/net_tables';
 
 export const TREASURED_RECIPE_COMPONENTS = new Set([
+  'item_aether_lens_copy',
   'item_berserkers_sabatons_copy',
   'item_bfury_copy',
   'item_blade_mail_copy',
   'item_echo_sabre_2_copy',
+  'item_guardian_greaves_copy',
   'item_hand_of_midas_copy',
   'item_heart_copy',
   'item_hydras_breath_copy',

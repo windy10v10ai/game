@@ -79,7 +79,7 @@ end)
 
 - `check.expect(名字, 实际值, 预期值, 容差)` 打印 `[check] PASS|FAIL <名字> actual=<值> expected=<值>`，容差只对数值生效，默认 0；`check.done()` 打印 `[check] DONE`，必须在所有检查之后调用，异步检查放在最后一个回调里
 - 参数：`--hero <英雄名>` 开局选定英雄（同 `npm run launch -- --hero`）；`--timeout <秒>` 默认 300，本机从启动到开局约 70 秒；`--keep-open` 结束后不关 Dota，便于接着用 `dota:cmd` 排查
-- **只在主目录跑**：Dota 只加载主目录的 `game/`，命令发现自己不在那份 checkout 里就拒绝运行。worktree 里的改动先合到主目录当前分支，或把主目录切过去，跑前 `npm run build:vscripts`
+- **只在主目录跑**：Dota 只加载主目录的 `game/`，命令发现自己不在那份 checkout 里就拒绝运行。worktree 里的改动先把分支搬回主目录（见 `.claude/references/git-workflow.md`「worktree 与 node_modules」），跑前 `npm run build:vscripts`
 - **Dota 已开着就拒绝运行**，不会关掉用户正在用的 Dota；收尾时只按进程号关自己起的那个，别人开着的专用服不受影响
 - 检查脚本运行时报错（定时器回调里出错）时，命令可能等到超时判失败，也可能提前结束且不关 Dota。重跑前用 `tasklist` 核对，按进程号关掉自己起的 Dota，否则会按「Dota 已开着」拒绝运行
 - `npm run dota:check` 在前台跑超过约 2 分钟会被转到后台，输出可能为空，加 `timeout 118` 也可能照样被转，check 进程被杀后 Dota 成了孤儿。稳妥做法是 `--keep-open` 开局，之后用 `npm run dota:cmd -- "say -run checks.<脚本名>"` 在已开的局里跑脚本，读 `console.log` 的 `[VScript]` 行
@@ -104,10 +104,12 @@ end)
 - 对看不见的野怪施法要先 `AddFOWViewer`，测燃魔要给野怪 `SetMaxMana`
 - 装备带属性时，「攻击力 +N」的增量会多出属性换算的部分（一闪 +20 力量在 Axe 上多 20），预期值按改动前的实测定
 - 测属性增量用 Juggernaut，不用 Axe：Axe 的力量读数会随装备给的护甲、敏捷一起涨（止战之殇 +100 力量读成 +156.25，苍蓝幻想不加力量也多出 24 攻击力），Juggernaut 读数与 KV 一致
-- 主目录要测某个 PR 分支，而该分支被 worktree 占用时，`git checkout <分支>` 会失败但后续命令照跑，会误测成 develop。改用 `gh pr checkout <号> --detach`，或 `git fetch` 后 `git checkout --detach FETCH_HEAD`，测前 `git log -1` 核对
+- 主目录要测某个 PR 分支，而该分支被 worktree 占用时，`git checkout <分支>` 会失败但后续命令照跑，会误测成 develop。自己的 worktree 先删掉再切分支，测前 `git status` 核对分支名。只有该 worktree 属于别的会话、正在使用时，才用 `gh pr checkout <号> --detach` 只测不改
 - Lua 脚本里调编译产物模块的方法用冒号，如 `require("modules.awaken.awaken-replacer"):applyAwakenByHero(h)`
 - 对英雄 `SetBaseMaxHealth` 会被后续的 `CalculateStatBonus` 冲掉，改最大生命后要重新读数核对
 - `npm run dota:check` 被转到后台时 Dota 可能成为孤儿进程，结束后用 `tasklist` 核对，按进程号关掉自己起的那个
+- timer 回调 `return 0` 每帧会执行两次，逐帧移动单位要用 `GameRules:GetGameTime()` 的差值算位移，不用 `FrameTime()`，否则实际速度翻倍
+- 要不可见的目标用隐身符并核对施法时 `CanEntityBeSeenByMyTeam` 为 false，`modifier_invisible` 仍对对方可见
 - timer 回调里不要 `return Timers:CreateTimer(...)`：返回值被当成下次间隔，报 `timers.lua` 的 `nextCall` 错误，之后整条 Timers 链停掉
 - 检查脚本里 `LinkLuaModifier` 不要指向检查脚本自己，引擎创建 modifier 时会重新执行这个文件。临时 modifier 放单独文件
 - `AddAbility` 英雄 KV 里不存在的天赋再 `SetLevel`，Dota 客户端直接崩溃
@@ -168,7 +170,7 @@ $dota = "C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game\bin\win6
 
 `-condebug` 把输出写到 `<dota>/game/dota/console.log`，`-conclearlog` 每次启动清空该文件，避免跨会话累积。`-netconport` 打开远程控制台，供 `npm run dota:cmd` 发命令（`npm run launch` 已带上）。`+dota_launch_custom_game` 让地图自动加载，不需要点任何按钮。
 
-要以指定英雄测试时改用 `npm run launch -- --hero <英雄名>`（不带 `npc_dota_hero_` 前缀），开局直接为玩家选定该英雄；不带 `--hero` 启动会清掉上次的指定。没有中途换英雄的命令：替换英雄不预载资源，也不会重建各模块记录的英雄状态。
+要以指定英雄测试时改用 `npm run launch -- --hero <英雄名>`（不带 `npc_dota_hero_` 前缀），开局直接为玩家选定该英雄；不带 `--hero` 启动会清掉上次的指定。没有中途换英雄的命令。检查脚本里要换时，先 `PrecacheUnitByNameAsync` 再在回调里 `PlayerResource:ReplaceHeroWith`，只适合测技能、物品本身：各模块记录的英雄状态不会重建。
 
 普通 Tools 局默认 5v5、电脑随机选英雄；需要固定电脑阵容和默认 10v10 时用 `npm run perf`。左侧英雄测试面板每局收起，从侧边箭头展开。
 
@@ -181,7 +183,7 @@ $dota = "C:\Program Files (x86)\Steam\steamapps\common\dota 2 beta\game\bin\win6
 需要再跑一遍时有两种重开方式：
 
 - **重启进程**，参数同上。慢一两分钟，任何环境都能用。
-- **VConsole 命令框**输入 `dota_launch_custom_game windy10v10ai dota`，几秒钟重新加载。需要能操作窗口，即桌面应用的 computer-use MCP；Claude Code CLI 里没有这套工具。经远程控制台（`dota:cmd`）发这条命令曾让开了一个多小时的 Tools 进程挂死：日志停在 `[VConComm] Connection in progress...`，`Get-Process dota2` 的 `Responding` 持续为 False，`dota:cmd` 只是超时、不报错。发之前先确认进程有响应，发完 30 秒仍无新日志且不响应就按挂死处理，按进程号关掉重启（见「测试用的 Dota 归测试方完全控制」）
+- **VConsole 命令框**输入 `dota_launch_custom_game windy10v10ai dota`，几秒钟重新加载。需要能操作窗口，即桌面应用的 computer-use MCP；Claude Code CLI 里没有这套工具。经远程控制台（`dota:cmd`）发这条命令可能让 Dota 直接崩溃退出（`game/bin/win64/` 下多出 `accessviolation.mdmp`），用户自己开的 Dota 不发，先问能不能重启。也曾让开了一个多小时的 Tools 进程挂死：日志停在 `[VConComm] Connection in progress...`，`Get-Process dota2` 的 `Responding` 持续为 False，`dota:cmd` 只是超时、不报错。发之前先确认进程有响应，发完 30 秒仍无新日志且不响应就按挂死处理，按进程号关掉重启（见「测试用的 Dota 归测试方完全控制」）
 
 重开前记下当前行数（`wc -l < console.log`），之后用 `awk 'NR>N'` 只看新增部分。
 

@@ -67,6 +67,8 @@ export const itemTiers: Tier[] = [
       'item_hand_of_midas_copy',
       'item_starforge_copy',
       'item_dagon_ultra_copy',
+      'item_aether_lens_copy',
+      'item_guardian_greaves_copy',
       'item_treasure_salve',
       'item_treasure_clarity',
       'item_treasure_mango',

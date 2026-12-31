@@ -1048,11 +1048,9 @@
 
 		//普通一拳
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2"									"Normal Punch"
-		"DOTA_Tooltip_ability_dark_seer_normal_punch2_Description"						"Passively causes your next attack to damage and stun the target, while knocking an illusion out of them."
+		"DOTA_Tooltip_ability_dark_seer_normal_punch2_Description"						"Passively causes your next attack to deal bonus <font color='#05CAFF'>magical damage</font> and <font color='#2DD5E4'>stun</font> the target."
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2_Note0"							"Not affected by spell amplification nor spell lifesteal."
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2_max_stun"							"STUN DURATION:"
-		"DOTA_Tooltip_ability_dark_seer_normal_punch2_knockback_distance"				"MAX KNOCKBACK DISTANCE:"
-		"DOTA_Tooltip_ability_dark_seer_normal_punch2_illusion_duration"				"ILLUSION DURATION:"
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2_max_damage"						"BASE DAMAGE:"
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2_ad"								"BONUS DAMAGE PER ATTACK DAMAGE:"
 		//妙手空空
@@ -1456,8 +1454,8 @@
 
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>Life Break Awakened</font>"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"Life Break becomes a ground target ability, damaging and slowing all enemies in the area where Huskar lands."
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"Huskar draws upon his health to break his enemies' lives, leaping to a <font color='#FFFFFF'><b>target point</b></font> to shatter a percentage of the current health of all enemies in the area where he lands, dealing <font color='#05CAFF'>magical damage</font> and slowing both their movement and attack speed. While leaping and for %immunity_duration% seconds after landing, Huskar is <font color='#FFCC66'>Debuff Immune</font> and has %spell_reduce%%% increased magic resistance.<br><br>DISPEL TYPE: Basic Dispel<br><br><font color='#d000ff'>Awakening:</font> Life Break becomes a ground target ability, affecting all enemies in the area where Huskar lands."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"Life Break can target an enemy or the ground. Huskar chases the enemy as he leaps, damaging and slowing all enemies in the area where he lands."
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"Huskar draws upon his health to break his enemies' lives, leaping to an <font color='#FFFFFF'><b>enemy or target point</b></font> to shatter a percentage of the current health of all enemies in the area where he lands, dealing <font color='#05CAFF'>magical damage</font> and slowing both their movement and attack speed. While leaping and for %immunity_duration% seconds after landing, Huskar is <font color='#FFCC66'>Debuff Immune</font> and has %spell_reduce%%% increased magic resistance.<br><br>DISPEL TYPE: Basic Dispel<br><br><font color='#d000ff'>Awakening:</font> Life Break can target the ground, affecting all enemies in the area where Huskar lands.<br>When cast on an enemy, or on the ground near an enemy hero, Huskar chases them as he leaps."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"Forces enemies in the landing area to attack Huskar for %taunt_duration% seconds and increases cast range."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note0"										"Damage is not affected by spell amplification nor spell lifesteal."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note1"										"Huskar's health cost is paid only once per leap."
@@ -3243,21 +3241,27 @@
 
 		// item_treasure_salve 神·治疗药膏
 		"DOTA_Tooltip_Ability_item_treasure_salve"						"<font color='#818CFF'>Divine Healing Salve</font>"
-		"DOTA_Tooltip_ability_item_treasure_salve_Description"			"<h1>Use: Salve</h1>The target restores %health_regen% health per second for %buff_duration% seconds.<br><br>The effect persists through damage and is immune to dispels."
+		"DOTA_Tooltip_ability_item_treasure_salve_Description"			"<h1>Use: Salve</h1>The target restores %health_regen% health per second for %buff_duration% seconds.<br><br>The effect persists through damage and is immune to dispels.\n<h1><font color='#818CFF'>Passive: Nourish</font></h1>Each drink <font color='#FFFFFF'><b>permanently</b></font> increases maximum health by %permanent_health%. Stacks."
 		"DOTA_Tooltip_modifier_item_treasure_salve"						"<font color='#818CFF'>Divine Healing Salve</font>"
 		"DOTA_Tooltip_modifier_item_treasure_salve_Description"			"Restoring %dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT% health per second."
+		"DOTA_Tooltip_modifier_item_treasure_salve_nourish"					"<font color='#818CFF'>Nourish: Divine Healing Salve</font>"
+		"DOTA_Tooltip_modifier_item_treasure_salve_nourish_Description"		"+%dMODIFIER_PROPERTY_HEALTH_BONUS% maximum health."
 
 		// item_treasure_clarity 神·净化药水
 		"DOTA_Tooltip_Ability_item_treasure_clarity"					"<font color='#818CFF'>Divine Clarity</font>"
-		"DOTA_Tooltip_ability_item_treasure_clarity_Description"		"<h1>Use: Replenish</h1>The target restores %mana_regen% mana per second for %buff_duration% seconds.<br><br>The effect persists through damage."
+		"DOTA_Tooltip_ability_item_treasure_clarity_Description"		"<h1>Use: Replenish</h1>The target restores %mana_regen% mana per second for %buff_duration% seconds.<br><br>The effect persists through damage.\n<h1><font color='#818CFF'>Passive: Nourish</font></h1>Each drink <font color='#FFFFFF'><b>permanently</b></font> increases maximum mana by %permanent_mana%. Stacks."
 		"DOTA_Tooltip_modifier_item_treasure_clarity"					"<font color='#818CFF'>Divine Clarity</font>"
 		"DOTA_Tooltip_modifier_item_treasure_clarity_Description"		"Restoring %dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT% mana per second."
+		"DOTA_Tooltip_modifier_item_treasure_clarity_nourish"				"<font color='#818CFF'>Nourish: Divine Clarity</font>"
+		"DOTA_Tooltip_modifier_item_treasure_clarity_nourish_Description"	"+%dMODIFIER_PROPERTY_MANA_BONUS% maximum mana."
 
 		// item_treasure_mango 神·魔法芒果
 		"DOTA_Tooltip_Ability_item_treasure_mango"						"<font color='#818CFF'>Divine Enchanted Mango</font>"
-		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>Use: Eat Mango</h1>Instantly restores %replenish_amount% mana."
+		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>Use: Eat Mango</h1>Instantly restores %replenish_amount% mana.\n<h1><font color='#818CFF'>Passive: Nourish</font></h1>Each mango eaten <font color='#FFFFFF'><b>permanently</b></font> increases mana regeneration by %permanent_mana_regen% per second. Stacks."
 		"DOTA_Tooltip_ability_item_treasure_mango_Note0"				"Hold Ctrl to use on a nearby allied hero."
-		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+$hp_regen"
+		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+Health Regeneration (per mango)"
+		"DOTA_Tooltip_modifier_item_treasure_mango_nourish"					"<font color='#818CFF'>Nourish: Divine Enchanted Mango</font>"
+		"DOTA_Tooltip_modifier_item_treasure_mango_nourish_Description"		"+%dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT% mana regeneration per second."
 
 		// item_treasure_raindrop 神·凝魂之露
 		"DOTA_Tooltip_Ability_item_treasure_raindrop"					"<font color='#818CFF'>Divine Infused Raindrops</font>"
@@ -3266,11 +3270,15 @@
 
 		// item_treasure_bottle 神·魔瓶
 		"DOTA_Tooltip_Ability_item_treasure_bottle"						"<font color='#818CFF'>Divine Bottle</font>"
-		"DOTA_Tooltip_ability_item_treasure_bottle_Description"			"<h1>Use: Regenerate</h1>Consumes a charge to restore %health_restore% health and %mana_restore% mana over %restore_time% seconds. Also restores %health_regen_pct_tooltip%%% of max health and %mana_regen_pct_tooltip%%% of max mana per second. Taking damage does not interrupt regeneration.<br><br>Refills to %max_charges% charges at the allied fountain.<br><br>Hold Ctrl to use on an allied hero.\n\n<h1>Passive: Store Rune</h1>Right-click a rune to store it. Stored runes activate automatically after %rune_expire_time% seconds."
+		"DOTA_Tooltip_ability_item_treasure_bottle_Description"			"<h1>Use: Regenerate</h1>Consumes a charge to restore %health_restore% health and %mana_restore% mana over %restore_time% seconds. Also restores %health_regen_pct_tooltip%%% of max health and %mana_regen_pct_tooltip%%% of max mana per second. Taking damage does not interrupt regeneration.<br><br>Refills to %max_charges% charges at the allied fountain.<br><br>Hold Ctrl to use on an allied hero.\n\n<h1>Passive: Store Rune</h1>Right-click a rune to store it. Stored runes activate automatically after %rune_expire_time% seconds.\n<h1><font color='#818CFF'>Passive: Absorb Rune</font></h1>While carried, each power rune you activate <font color='#FFFFFF'><b>permanently</b></font> grants %permanent_all_stats% to all attributes. Stacks."
+		"DOTA_Tooltip_modifier_item_treasure_bottle_rune_absorb"			"<font color='#818CFF'>Absorb Rune</font>"
+		"DOTA_Tooltip_modifier_item_treasure_bottle_rune_absorb_Description"	"+3 all attributes per stack."
 
 		// item_treasure_cheese 神·奶酪
 		"DOTA_Tooltip_Ability_item_treasure_cheese"						"<font color='#818CFF'>Divine Cheese</font>"
-		"DOTA_Tooltip_ability_item_treasure_cheese_Description"			"<h1>Use: Fondue</h1>Instantly restores %health_restore% health and %mana_restore% mana.<br><br>Can be used 5 times and given to teammates."
+		"DOTA_Tooltip_ability_item_treasure_cheese_Description"			"<h1>Use: Fondue</h1>Instantly restores %health_restore% health and %mana_restore% mana.<br><br>Can be used 5 times and given to teammates.\n<h1><font color='#818CFF'>Passive: Nourish</font></h1>Each bite <font color='#FFFFFF'><b>permanently</b></font> increases maximum health by %permanent_health% and maximum mana by %permanent_mana%. Stacks."
+		"DOTA_Tooltip_modifier_item_treasure_cheese_nourish"				"<font color='#818CFF'>Nourish: Divine Cheese</font>"
+		"DOTA_Tooltip_modifier_item_treasure_cheese_nourish_Description"	"+%dMODIFIER_PROPERTY_HEALTH_BONUS% maximum health and +%dMODIFIER_PROPERTY_MANA_BONUS% maximum mana."
 
 		// 圣女白莲
 		"DOTA_Tooltip_Ability_item_saint_orb"							"Saint White Lotus"
@@ -3724,6 +3732,23 @@
 		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_health"		"+$health"
 		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_mana"		"+$mana"
 		"DOTA_Tooltip_ability_item_dagon_ultra_copy_cast_range_bonus"		"+$cast_range"
+
+		// item_aether_lens_copy 珍藏·以太透镜
+		"DOTA_Tooltip_Ability_item_aether_lens_copy"						"<font color='#B87333'>Treasured Aether Lens</font>"
+		"DOTA_Tooltip_ability_item_aether_lens_copy_Description"			"<h1>Passive: Aethereal Focus</h1> Increases targeted spell and item cast range.\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways, and it can be used to skip upgrade tiers when combining."
+		"DOTA_Tooltip_ability_item_aether_lens_copy_Note0"					"Passive does not stack."
+		"DOTA_Tooltip_ability_item_aether_lens_copy_bonus_mana"				"+$mana"
+		"DOTA_Tooltip_ability_item_aether_lens_copy_bonus_mana_regen"		"+$mana_regen"
+		"DOTA_Tooltip_ability_item_aether_lens_copy_cast_range_bonus"		"+$cast_range"
+
+		// item_guardian_greaves_copy 珍藏·卫士胫甲
+		"DOTA_Tooltip_Ability_item_guardian_greaves_copy"						"<font color='#B87333'>Treasured Guardian Greaves</font>"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_Description"			"<h1>Active: Mend</h1>Restores %replenish_health% health and %replenish_mana% mana to nearby allies, and removes most negative effects from the caster.<br><br>Radius: %replenish_radius%<br>Dispel Type: <span class=\"GameplayValues GameplayVariable\">Basic Dispel</span>\n\n<h1>Passive: Guardian Aura</h1> Grants %aura_health_regen% health regeneration and %aura_mana_regen% mana regeneration to allied units.<br><br>Radius: %aura_radius% \nMovement speed bonuses from multiple pairs of boots do not stack.\n\n<h1>Passive: Antique</h1>Can only be obtained from treasure chests. Over time, its stats and effects have changed in unusual ways."
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_Note0"					"Mend does not affect units that have been affected by Mend or Mekansm Restore within Guardian Greaves' cooldown."
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_bonus_movement"		"+$move_speed"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_bonus_armor"			"+$armor"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_bonus_mana"			"+$mana"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_mana_regen"			"+$mana_regen"
 
 		// 神器 一瞬千击
 		"DOTA_Tooltip_Ability_item_dagon_ultra"										"<font color='#e03e2e'>Artifact: Thousand Strikes</font>"

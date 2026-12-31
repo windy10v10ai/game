@@ -48,7 +48,7 @@ npm run perf -- --server tools --scenes <场景> --conditions <条件,...> --swa
 ## 结果可信前先核对场景
 
 - 日志里没有 `Script Runtime Error`，也没有测试自己用的 modifier 出现 `Attempted to create unknown modifier type`：引擎不认的 modifier 仍会产生开销，测出来的数字作废。`modifier_dragon_knight_dragon_tail_intrinsic` 每局开局固定报 10～15 次 unknown，与测试无关
-- 各段的存活英雄数（`[perf] phase=` 行的 `heroes=`）要一致：`atkbench` 里英雄会被打死，加生命的物品让更多英雄活着出手，伤害结算次数变多、读数虚高。某个场景里条件段与基线段的 `heroes=` 对不上，该场景的读数记为不可信
+- 各段的存活英雄数（`[perf] phase=` 行的 `heroes=`）要一致：`atkbench` 里英雄会被打死，加生命的物品让更多英雄活着出手，伤害结算次数变多、读数虚高。某个场景里条件段与基线段的 `heroes=` 对不上，该场景的读数记为不可信。测加生命的效果时用 `--botHeroes` 固定阵容，避开 luna、medusa、sven 这类普攻弹射或溅射会清场的英雄（Tools 里 0 号玩家的英雄不受它控制，跑完看 `[perf-heroes]` 核对）；作废后先查原因，不原参数重跑
 - 光环类条件看 `creep bench aura` 行：带物品的段里光环 buff 覆盖到全部友方 / 敌方兵，基线段为 0
 - 小兵用 `SetBaseMaxHealth` 放大血量（与出兵加强同一做法，不加 modifier），否则英雄几秒内清光一侧，兵数逐段起伏
 - 近战兵间距至少 64 才排得成单排；挤成一团时只有前排在打，「每次攻击进 Lua」的实现会被低估

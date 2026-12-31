@@ -47,6 +47,12 @@
 			"item_treasure_bottle_health_regen_pct"	"5"
 			"item_treasure_bottle_mana_regen_pct"	"6"
 
+			"item_treasure_salve_permanent_health"	"100"
+			"item_treasure_clarity_permanent_mana"	"80"
+			"item_treasure_mango_permanent_mana_regen"	"1"
+			"item_treasure_cheese_permanent_health"	"300"
+			"item_treasure_cheese_permanent_mana"	"150"
+
 			"item_aeon_amulet_guard_mana_regen"	"500"
 			"item_aeon_amulet_guard_mana_regen_pct"	"5"
 			"item_aeon_amulet_guard_damage_reduction"	"-50"
@@ -461,6 +467,69 @@
 					"MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE"		"%item_treasure_bottle_health_regen_pct"
 					"MODIFIER_PROPERTY_MANA_REGEN_TOTAL_PERCENTAGE"	"%item_treasure_bottle_mana_regen_pct"
 				}
+			}
+			// Permanent bonuses from divine consumables and Divine Bottle, kept here because the consumables are deleted when used up
+			"modifier_item_treasure_salve_nourish"
+			{
+				"IsHidden"				"0"
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"RemoveOnDeath"			"0"
+				"TextureName"			"item_treasure_salve"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_BONUS"	"%item_treasure_salve_permanent_health"
+				}
+			}
+			"modifier_item_treasure_clarity_nourish"
+			{
+				"IsHidden"				"0"
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"RemoveOnDeath"			"0"
+				"TextureName"			"item_treasure_clarity"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MANA_BONUS"	"%item_treasure_clarity_permanent_mana"
+				}
+			}
+			"modifier_item_treasure_mango_nourish"
+			{
+				"IsHidden"				"0"
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"RemoveOnDeath"			"0"
+				"TextureName"			"item_treasure_mango"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MANA_REGEN_CONSTANT"	"%item_treasure_mango_permanent_mana_regen"
+				}
+			}
+			"modifier_item_treasure_cheese_nourish"
+			{
+				"IsHidden"				"0"
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"RemoveOnDeath"			"0"
+				"TextureName"			"item_treasure_cheese"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_BONUS"	"%item_treasure_cheese_permanent_health"
+					"MODIFIER_PROPERTY_MANA_BONUS"	"%item_treasure_cheese_permanent_mana"
+				}
+			}
+			"modifier_item_treasure_bottle_rune_absorb"
+			{
+				"IsHidden"				"0"
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"RemoveOnDeath"			"0"
+				"TextureName"			"item_treasure_bottle"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
 			}
 			// 枯木逢春 主动 buff，持续时间由脚本传入
 			"modifier_item_withered_spring_active"

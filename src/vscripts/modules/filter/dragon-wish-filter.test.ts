@@ -39,6 +39,8 @@ describe('DragonWishFilter', () => {
 
   it.each([
     ['item_berserkers_sabatons_copy', false],
+    ['item_aether_lens_copy', false],
+    ['item_guardian_greaves_copy', false],
     ['item_ultimate_scepter_copy', false],
     ['item_ultimate_scepter', true],
     ['item_recipe_ultimate_scepter_2', true],

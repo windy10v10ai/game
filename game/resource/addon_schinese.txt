@@ -1048,11 +1048,9 @@
 
 		//普通一拳
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2"									"普通一拳"
-		"DOTA_Tooltip_ability_dark_seer_normal_punch2_Description"						"被动技能。使黑暗贤者下次攻击可以打出目标的复制体,造成伤害和眩晕。"
+		"DOTA_Tooltip_ability_dark_seer_normal_punch2_Description"						"被动技能。攻击时附带额外的<font color='#05CAFF'>魔法伤害</font>，并使目标<font color='#2DD5E4'>眩晕</font>。"
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2_Note0"							"不受技能增强，技能吸血影响。"
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2_max_stun"							"眩晕时间："
-		"DOTA_Tooltip_ability_dark_seer_normal_punch2_knockback_distance"				"最远击退距离："
-		"DOTA_Tooltip_ability_dark_seer_normal_punch2_illusion_duration"				"幻象持续时间："
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2_max_damage"						"基础伤害："
 		"DOTA_Tooltip_ability_dark_seer_normal_punch2_ad"								"攻击力伤害加成倍率："
 		//妙手空空
@@ -1456,8 +1454,8 @@
 
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>牺牲 觉醒</font>"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"牺牲可以对地施放，对着陆区域内所有敌人造成伤害和减速。"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"哈斯卡牺牲自己的生命来摧毁敌人的生命，他跃向<font color='#FFFFFF'><b>目标地点</b></font>，对着陆区域内所有敌人造成其当前生命值一定百分比的<font color='#05CAFF'>魔法伤害</font>，并且降低移动和攻击速度。哈斯卡在跳跃过程中以及着陆后%immunity_duration%秒内为<font color='#FFCC66'>减益免疫</font>，并且魔法抗性提升%spell_reduce%%%。<br><br>驱散类型：弱驱散<br><br><font color='#d000ff'>觉醒强化：</font>牺牲可以对地施放，作用于着陆区域内所有敌人。"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"牺牲可以对敌人或地面施放，会追着敌人跳过去，对着陆区域内所有敌人造成伤害和减速。"
+		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"哈斯卡牺牲自己的生命来摧毁敌人的生命，他跃向<font color='#FFFFFF'><b>敌人或目标地点</b></font>，对着陆区域内所有敌人造成其当前生命值一定百分比的<font color='#05CAFF'>魔法伤害</font>，并且降低移动和攻击速度。哈斯卡在跳跃过程中以及着陆后%immunity_duration%秒内为<font color='#FFCC66'>减益免疫</font>，并且魔法抗性提升%spell_reduce%%%。<br><br>驱散类型：弱驱散<br><br><font color='#d000ff'>觉醒强化：</font>牺牲可以对地施放，作用于着陆区域内所有敌人。<br>点中敌人，或点击的地方附近有敌方英雄时，会追着他跳过去。"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"着陆时强迫区域内敌人攻击哈斯卡%taunt_duration%秒，并提升施法距离。"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note0"										"伤害不受技能增强，技能吸血影响。"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note1"										"每次跳跃只消耗一次自身生命。"
@@ -3245,21 +3243,27 @@
 
 		// item_treasure_salve 神·治疗药膏
 		"DOTA_Tooltip_Ability_item_treasure_salve"						"<font color='#818CFF'>神·治疗药膏</font>"
-		"DOTA_Tooltip_ability_item_treasure_salve_Description"			"<h1>使用：药膏</h1>目标每秒恢复%health_regen%点生命，持续%buff_duration%秒。<br><br>受到伤害后仍会持续，免疫驱散。"
+		"DOTA_Tooltip_ability_item_treasure_salve_Description"			"<h1>使用：药膏</h1>目标每秒恢复%health_regen%点生命，持续%buff_duration%秒。<br><br>受到伤害后仍会持续，免疫驱散。\n<h1><font color='#818CFF'>被动：滋养</font></h1>每喝一次，最大生命值<font color='#FFFFFF'><b>永久</b></font>提高%permanent_health%点，可以叠加。"
 		"DOTA_Tooltip_modifier_item_treasure_salve"						"<font color='#818CFF'>神·治疗药膏</font>"
 		"DOTA_Tooltip_modifier_item_treasure_salve_Description"			"每秒恢复%dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT%点生命。"
+		"DOTA_Tooltip_modifier_item_treasure_salve_nourish"					"<font color='#818CFF'>滋养：神·治疗药膏</font>"
+		"DOTA_Tooltip_modifier_item_treasure_salve_nourish_Description"		"最大生命值+%dMODIFIER_PROPERTY_HEALTH_BONUS%。"
 
 		// item_treasure_clarity 神·净化药水
 		"DOTA_Tooltip_Ability_item_treasure_clarity"					"<font color='#818CFF'>神·净化药水</font>"
-		"DOTA_Tooltip_ability_item_treasure_clarity_Description"		"<h1>使用：回魔</h1>目标每秒恢复%mana_regen%点魔法，持续%buff_duration%秒。<br><br>受到伤害后仍会持续。"
+		"DOTA_Tooltip_ability_item_treasure_clarity_Description"		"<h1>使用：回魔</h1>目标每秒恢复%mana_regen%点魔法，持续%buff_duration%秒。<br><br>受到伤害后仍会持续。\n<h1><font color='#818CFF'>被动：滋养</font></h1>每喝一次，最大魔法值<font color='#FFFFFF'><b>永久</b></font>提高%permanent_mana%点，可以叠加。"
 		"DOTA_Tooltip_modifier_item_treasure_clarity"					"<font color='#818CFF'>神·净化药水</font>"
 		"DOTA_Tooltip_modifier_item_treasure_clarity_Description"		"每秒恢复%dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT%点魔法。"
+		"DOTA_Tooltip_modifier_item_treasure_clarity_nourish"				"<font color='#818CFF'>滋养：神·净化药水</font>"
+		"DOTA_Tooltip_modifier_item_treasure_clarity_nourish_Description"	"最大魔法值+%dMODIFIER_PROPERTY_MANA_BONUS%。"
 
 		// item_treasure_mango 神·魔法芒果
 		"DOTA_Tooltip_Ability_item_treasure_mango"						"<font color='#818CFF'>神·魔法芒果</font>"
-		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>使用：吞食芒果</h1>立即恢复%replenish_amount%点魔法。"
+		"DOTA_Tooltip_ability_item_treasure_mango_Description"			"<h1>使用：吞食芒果</h1>立即恢复%replenish_amount%点魔法。\n<h1><font color='#818CFF'>被动：滋养</font></h1>每吃一个，每秒魔法恢复<font color='#FFFFFF'><b>永久</b></font>提高%permanent_mana_regen%点，可以叠加。"
 		"DOTA_Tooltip_ability_item_treasure_mango_Note0"				"按住Ctrl键点击附近友方英雄可以对其使用。"
-		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+$hp_regen"
+		"DOTA_Tooltip_ability_item_treasure_mango_hp_regen"				"+生命恢复（每个芒果）"
+		"DOTA_Tooltip_modifier_item_treasure_mango_nourish"					"<font color='#818CFF'>滋养：神·魔法芒果</font>"
+		"DOTA_Tooltip_modifier_item_treasure_mango_nourish_Description"		"每秒魔法恢复+%dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT%。"
 
 		// item_treasure_raindrop 神·凝魂之露
 		"DOTA_Tooltip_Ability_item_treasure_raindrop"					"<font color='#818CFF'>神·凝魂之露</font>"
@@ -3268,11 +3272,15 @@
 
 		// item_treasure_bottle 神·魔瓶
 		"DOTA_Tooltip_Ability_item_treasure_bottle"						"<font color='#818CFF'>神·魔瓶</font>"
-		"DOTA_Tooltip_ability_item_treasure_bottle_Description"			"<h1>使用：恢复</h1>每次使用消耗一口，在%restore_time%秒内共恢复%health_restore%点生命和%mana_restore%点魔法，期间每秒额外恢复%health_regen_pct_tooltip%%%最大生命值和%mana_regen_pct_tooltip%%%最大魔法值。受到伤害不会打断恢复。<br><br>靠近友方泉水时补满至%max_charges%口。<br><br>按住Ctrl键可以对友方英雄使用。\n\n<h1>被动：储存神符</h1>右键点击神符可将其存入魔瓶，超过%rune_expire_time%秒后自动激活。"
+		"DOTA_Tooltip_ability_item_treasure_bottle_Description"			"<h1>使用：恢复</h1>每次使用消耗一口，在%restore_time%秒内共恢复%health_restore%点生命和%mana_restore%点魔法，期间每秒额外恢复%health_regen_pct_tooltip%%%最大生命值和%mana_regen_pct_tooltip%%%最大魔法值。受到伤害不会打断恢复。<br><br>靠近友方泉水时补满至%max_charges%口。<br><br>按住Ctrl键可以对友方英雄使用。\n\n<h1>被动：储存神符</h1>右键点击神符可将其存入魔瓶，超过%rune_expire_time%秒后自动激活。\n<h1><font color='#818CFF'>被动：吸收神符</font></h1>携带时每激活一枚强化神符，<font color='#FFFFFF'><b>永久</b></font>获得%permanent_all_stats%点全属性，可以叠加。"
+		"DOTA_Tooltip_modifier_item_treasure_bottle_rune_absorb"			"<font color='#818CFF'>吸收神符</font>"
+		"DOTA_Tooltip_modifier_item_treasure_bottle_rune_absorb_Description"	"每层全属性+3。"
 
 		// item_treasure_cheese 神·奶酪
 		"DOTA_Tooltip_Ability_item_treasure_cheese"						"<font color='#818CFF'>神·奶酪</font>"
-		"DOTA_Tooltip_ability_item_treasure_cheese_Description"			"<h1>使用：干酪</h1>立即恢复%health_restore%点生命和%mana_restore%点魔法。<br><br>可以使用5次，也可交给队友。"
+		"DOTA_Tooltip_ability_item_treasure_cheese_Description"			"<h1>使用：干酪</h1>立即恢复%health_restore%点生命和%mana_restore%点魔法。<br><br>可以使用5次，也可交给队友。\n<h1><font color='#818CFF'>被动：滋养</font></h1>每吃一口，最大生命值<font color='#FFFFFF'><b>永久</b></font>提高%permanent_health%点，最大魔法值<font color='#FFFFFF'><b>永久</b></font>提高%permanent_mana%点，可以叠加。"
+		"DOTA_Tooltip_modifier_item_treasure_cheese_nourish"				"<font color='#818CFF'>滋养：神·奶酪</font>"
+		"DOTA_Tooltip_modifier_item_treasure_cheese_nourish_Description"	"最大生命值+%dMODIFIER_PROPERTY_HEALTH_BONUS%，最大魔法值+%dMODIFIER_PROPERTY_MANA_BONUS%。"
 
 		// 圣女白莲
 		"DOTA_Tooltip_Ability_item_saint_orb"							"圣女白莲"
@@ -3726,6 +3734,23 @@
 		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_health"		"+$health"
 		"DOTA_Tooltip_ability_item_dagon_ultra_copy_bonus_mana"		"+$mana"
 		"DOTA_Tooltip_ability_item_dagon_ultra_copy_cast_range_bonus"		"+$cast_range"
+
+		// item_aether_lens_copy 珍藏·以太透镜
+		"DOTA_Tooltip_Ability_item_aether_lens_copy"						"<font color='#B87333'>珍藏·以太透镜</font>"
+		"DOTA_Tooltip_ability_item_aether_lens_copy_Description"			"<h1>被动：以太焦点</h1>提升指向性技能和物品的施法距离。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。"
+		"DOTA_Tooltip_ability_item_aether_lens_copy_Note0"					"被动效果不会叠加。"
+		"DOTA_Tooltip_ability_item_aether_lens_copy_bonus_mana"				"+$mana"
+		"DOTA_Tooltip_ability_item_aether_lens_copy_bonus_mana_regen"		"+$mana_regen"
+		"DOTA_Tooltip_ability_item_aether_lens_copy_cast_range_bonus"		"+$cast_range"
+
+		// item_guardian_greaves_copy 珍藏·卫士胫甲
+		"DOTA_Tooltip_Ability_item_guardian_greaves_copy"						"<font color='#B87333'>珍藏·卫士胫甲</font>"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_Description"			"<h1>主动：修复</h1>使周围友军回复%replenish_health%点生命和%replenish_mana%点魔法，并移除施法者身上大部分的负面效果。<br><br>作用范围：%replenish_radius%<br>驱散类型：<span class=\"GameplayValues GameplayVariable\">弱驱散</span>\n\n<h1>被动：卫士光环</h1> 为周围友军提供%aura_health_regen%点/秒生命恢复和%aura_mana_regen%点/秒魔法恢复。<br><br>作用范围：%aura_radius%\n多个鞋类物品提供的移动速度加成不叠加。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化。"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_Note0"					"卫士胫甲的冷却时间内回复不能作用于已经被修复或梅肯斯姆的回复作用过的单位。"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_bonus_movement"		"+$move_speed"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_bonus_armor"			"+$armor"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_bonus_mana"			"+$mana"
+		"DOTA_Tooltip_ability_item_guardian_greaves_copy_mana_regen"			"+$mana_regen"
 
 		// 神器 一瞬千击
 		"DOTA_Tooltip_Ability_item_dagon_ultra"										"<font color='#e03e2e'>神器·一瞬千击</font>"

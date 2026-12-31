@@ -28,6 +28,7 @@
 		{
 			"health_regen"				"200"
 			"buff_duration"				"30"
+			"permanent_health"			"100"
 		}
 
 		"OnSpellStart"
@@ -91,6 +92,7 @@
 		{
 			"mana_regen"				"150"
 			"buff_duration"				"30"
+			"permanent_mana"			"80"
 		}
 
 		"OnSpellStart"
@@ -128,7 +130,9 @@
 
 	"item_treasure_mango"
 	{
-		"BaseClass"						"item_enchanted_mango"
+		"ID"							"10506"
+		"BaseClass"						"item_lua"
+		"ScriptFile"					"items/item_treasure_consumables"
 		"AbilityTextureName"			"treasure_mango"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_OPTIONAL_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK | DOTA_ABILITY_BEHAVIOR_SUPPRESS_ASSOCIATED_CONSUMABLE"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
@@ -148,10 +152,16 @@
 		"SpeciallyBannedFromNeutralSlot"	"1"
 		"ShowGiveIndicatorOnTargetCast"	"1"
 
+		"precache"
+		{
+			"particle"	"particles/items3_fx/mango_active.vpcf"
+		}
+
 		"AbilityValues"
 		{
 			"hp_regen"					"10"
 			"replenish_amount"			"80000"
+			"permanent_mana_regen"		"1"
 		}
 	}
 
@@ -221,6 +231,7 @@
 			"max_charges"				"5"
 			"break_on_hero_damage"		"0"
 			"rune_expire_time"			"120"
+			"permanent_all_stats"		"3"
 		}
 	}
 
@@ -253,6 +264,8 @@
 		{
 			"health_restore"			"20000"
 			"mana_restore"				"10000"
+			"permanent_health"			"300"
+			"permanent_mana"			"150"
 		}
 
 		"OnSpellStart"

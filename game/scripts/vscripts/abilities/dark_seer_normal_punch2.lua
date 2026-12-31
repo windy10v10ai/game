@@ -33,23 +33,6 @@ function modifier_dark_seer_normal_punch2:OnAttackLanded(keys)
 		local ability = self:GetAbility()
 		ability:StartCooldown(ability:GetCooldown(-1) * self:GetParent():GetCooldownReduction())
 
-		if keys.target:IsRealHero() then
-			-- 创建幻象
-			local illusion = CreateIllusions(
-				self:GetCaster(), -- 拥有者
-				keys.target, -- 复制者
-				{
-					outgoing_damage = 0,
-					incoming_damage = 0,
-					duration = ability:GetSpecialValueFor("illusion_duration"),
-				},
-				1, -- 数量
-				100, -- nPadding
-				false, -- bScramblePosition
-				true -- bFindClearSpace
-			)
-		end
-
 		EmitSoundOn("Hero_Dark_Seer.NormalPunch.Lv2", keys.target)
 		--造成伤害
 		local damage = self:GetAbility():GetSpecialValueFor("max_damage") +
