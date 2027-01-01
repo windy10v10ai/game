@@ -1441,7 +1441,6 @@
 
 		// 英雄 美杜莎觉醒
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>Split Shot Awakened</font>"
-		"DOTA_Tooltip_ability_medusa_split_shot_awaken_SummaryDescription"						"Split Shot is always active and can switch to mana-restoring magic arrows. With Aghanim's Scepter, the main arrow periodically petrifies enemy heroes."
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"Medusa magically splits her shot into several arrows. These arrows deal a lower percent of her normal damage.<br><br><font color='#d000ff'>Awakening:</font> Split Shot is always active.<br>Toggle on to fire magic arrows that deal the same amount as <font color='#05CAFF'>magical damage</font>. Each arrow that hits restores <font color='#FFFFFF'><b>%mana_restore_pct%%%</b></font> of max mana."
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken_scepter_description"						"Allows on-hit effects to apply to the secondary attacks from Split Shot. Increases arrow count.<br><br><font color='#d000ff'>Awakening:</font> Once Stone Gaze is learned, the main arrow <font color='#2DD5E4'>petrifies</font> the enemy hero it hits for the same time as Stone Gaze's petrify, at most once every %stone_cooldown% seconds."
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note0"									"Magic arrows trigger spell lifesteal instead of attack lifesteal."
@@ -1453,7 +1452,6 @@
 
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>Life Break Awakened</font>"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"Life Break can target an enemy or the ground. Huskar chases the enemy as he leaps, damaging and slowing all enemies in the area where he lands."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"Huskar draws upon his health to break his enemies' lives, leaping to an <font color='#FFFFFF'><b>enemy or target point</b></font> to shatter a percentage of the current health of all enemies in the area where he lands, dealing <font color='#05CAFF'>magical damage</font> and slowing both their movement and attack speed. While leaping and for %immunity_duration% seconds after landing, Huskar is <font color='#FFCC66'>Debuff Immune</font> and has %spell_reduce%%% increased magic resistance.<br><br>DISPEL TYPE: Basic Dispel<br><br><font color='#d000ff'>Awakening:</font> Life Break can target the ground, affecting all enemies in the area where Huskar lands.<br>When cast on an enemy, or on the ground near an enemy hero, Huskar chases them as he leaps."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"Forces enemies in the landing area to attack Huskar for %taunt_duration% seconds and increases cast range."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note0"										"Damage is not affected by spell amplification nor spell lifesteal."
@@ -1469,7 +1467,6 @@
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash Awakened</font>"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"Tidehunter swings his mighty anchor to attack and deal bonus damage to nearby enemies and reduce their attack damage. The radius of Anchor Smash is Tidehunter's attack range plus %additional_range% units.<br><br><font color='#00CED1'>Autocast: </font>Anchor Smash casts automatically when enemies are nearby.<br><font color='#d000ff'>Gush: </font>Once Gush is learned, Anchor Smash applies Gush's damage and effects to enemies hit.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter automatically eats his own fish. Killing a lane creep or a regular neutral has a <font color='#FFFFFF'><b>5%%</b></font> chance to grant a fish, and an Ancient neutral or Roshan has a <font color='#FFFFFF'><b>10%%</b></font> chance."
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Lore"								"Stolen from one of Admiral Kunkka's flagships, Leviathan's heavy anchor proves useful as a melee weapon."
-		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_SummaryDescription"					"Anchor Smash casts automatically when enemies are nearby and applies Gush's damage and effects. Tidehunter automatically eats his own fish and can earn extra fish by killing creeps or Roshan."
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note0"								"Anchor Smash works on all Ancient creeps except for Roshan."
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note1"								"Damage done by Anchor Smashes triggered by Kraken Shell Cleanse is considered reflected damage. Reflected damage does not provide any lifesteal and cannot be reflected."
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_attack_damage"						"ATTACK BONUS DAMAGE:"
@@ -1480,14 +1477,12 @@
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots"						"<font color='#d000ff'>Spirit Breaker Awakened</font>"
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots_Description"			"Your fastest pair of boots grants <font color='#FFFFFF'><b>1%%</b></font> base attack damage per point of flat movement speed, and still counts after Wings of Haste is consumed."
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken"							"<font color='#d000ff'>Charge of Darkness Awakened</font>"
-		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_SummaryDescription"	"Boots grant percentage attack damage, and Charge of Darkness can charge freely toward the ground."
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_Description"				"Spirit Breaker fixes his sight on an enemy unit and starts charging through all objects, starting at %min_movespeed_bonus_pct%%% of the bonus speed and reaching his max speed after %windup_time%s.<br><br>All enemy units passed through and the targeted unit will be hit by a Greater Bash. If the targeted unit dies, Spirit Breaker will change his target to the nearest enemy unit to that location.<br><br><font color='#d000ff'>Awakening:</font><br>Your fastest pair of boots grants <font color='#FFFFFF'><b>1%%</b></font> base attack damage per point of flat movement speed, and still counts after Wings of Haste is consumed.<br><font color='#FFFFFF'><b>Target the ground</b></font> to charge as far as possible in that direction. While charging, <font color='#FFFFFF'><b>right-click the ground or the minimap</b></font> to change direction.<br>Gains <font color='#FFCC66'>Debuff Immunity</font> and %spell_reduce%%% Magic Resistance while charging."
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_movement_speed"		"CHARGE BONUS SPEED:"
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_stun_duration"		"STUN DURATION:"
 
 		// 英雄 水人觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade"		"<font color='#d000ff'>Morphling Awakened</font>"
-		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade_SummaryDescription"		"Casting Morph on an enemy hero temporarily borrows its attributes as Agility. Agility amplifies spells, and Waveform attacks enemies along its path."
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade_Description"		"<h1>Morph Awakened</h1>After casting Morph on an enemy hero, temporarily gain a percentage of that hero's combined Strength, Agility and Intelligence as Agility.<br>Recasting replaces and refreshes the bonus, which is removed on death.
 <h1>Waveform Awakened</h1>Attacks enemies along the path, applying attack effects.
 <h1>Enhancement</h1>Each point of Agility grants spell amplification."
@@ -1518,14 +1513,12 @@
 
 		// 敌法师 觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_antimage_mana_suppression_awaken"					"<font color='#d000ff'>Mana Suppression Awakened</font>"
-		"DOTA_Tooltip_ability_special_bonus_unique_antimage_mana_suppression_awaken_SummaryDescription"	"Blink drains nearby enemy heroes' mana and stops them from regaining it, and Mana Void deals damage to each enemy hero based on their own missing mana."
 		"DOTA_Tooltip_ability_special_bonus_unique_antimage_mana_suppression_awaken_Description"		"After casting Blink, enemy heroes within <font color='#FFFFFF'><b>600</b></font> instantly lose <font color='#FFFFFF'><b>50%%</b></font> of their current mana and cannot regain mana for <font color='#FFFFFF'><b>4</b></font> seconds.<br>Mana Void deals damage to each enemy hero in the area based on that hero's own missing mana.<br>After casting Blink, Counterspell is cast automatically."
 		"DOTA_Tooltip_modifier_special_bonus_unique_antimage_mana_suppression_awaken"					"<font color='#d000ff'>Mana Suppression Awakened</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_antimage_mana_suppression_awaken_Description"		"After casting Blink, enemy heroes within <font color='#FFFFFF'><b>600</b></font> instantly lose <font color='#FFFFFF'><b>50%%</b></font> of their current mana and cannot regain mana for <font color='#FFFFFF'><b>4</b></font> seconds.<br>Mana Void deals damage to each enemy hero in the area based on that hero's own missing mana.<br>After casting Blink, Counterspell is cast automatically."
 
 		// 恐怖利刃 魂断觉醒
 		"DOTA_Tooltip_ability_terrorblade_sunder_awakened_status"					"<font color='#d000ff'>Sunder Awakened</font>"
-		"DOTA_Tooltip_ability_terrorblade_sunder_awakened_status_SummaryDescription"	"Automatically casts Sunder on the highest-health enemy hero when low on health, even while disabled."
 		"DOTA_Tooltip_ability_terrorblade_sunder_awakened_status_Description"		"Severs the life from both Terrorblade and a target hero, exchanging a percentage of both units' current health. Some health points must remain.<br><br><font color='#00CED1'>Autocast:</font> Below <font color='#FFFFFF'><b>30%%</b></font> health, automatically casts Sunder on the enemy hero with the highest health percentage within cast range.<br><font color='#d000ff'>AWAKENED:</font> Still triggers while stunned, silenced, hexed, or otherwise disabled. Requires Sunder to be off cooldown with enough mana, and does not trigger if no enemy hero's health percentage is higher than your own."
 		"DOTA_Tooltip_modifier_terrorblade_sunder_awakened_status"					"<font color='#d000ff'>Sunder Awakened</font>"
 		"DOTA_Tooltip_modifier_terrorblade_sunder_awakened_status_Description"		"<font color='#00CED1'>Autocast:</font> Below <font color='#FFFFFF'><b>30%%</b></font> health, automatically casts Sunder on the enemy hero with the highest health percentage within cast range.<br><font color='#d000ff'>AWAKENED:</font> Still triggers while stunned, silenced, hexed, or otherwise disabled. Requires Sunder to be off cooldown with enough mana, and does not trigger if no enemy hero's health percentage is higher than your own."
@@ -1541,7 +1534,6 @@
 		// 司夜刺客 钻地觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_nyx_assassin_mobile_burrow_awaken"					"<font color='#d000ff'>Burrow Awakened</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_nyx_assassin_mobile_burrow_awaken_Description"		"Nyx Assassin can move freely at his normal movement speed while Burrowed, while retaining all other Burrow effects."
-		"DOTA_Tooltip_ability_special_bonus_unique_nyx_assassin_mobile_burrow_awaken_SummaryDescription"	"Allows Nyx Assassin to move normally while Burrowed without losing its other effects."
 		"DOTA_Tooltip_modifier_special_bonus_unique_nyx_assassin_mobile_burrow_awaken"				"<font color='#d000ff'>Burrow Awakened</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_nyx_assassin_mobile_burrow_awaken_Description"		"Nyx Assassin can move freely at his normal movement speed while Burrowed, while retaining all other Burrow effects."
 
@@ -1565,7 +1557,6 @@
 		// 孽主 恶魔之势觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken"					"<font color='#d000ff'>Demon's Reach Awakened</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_Description"		"Underlord's attacks cleave while he has bonus damage from Atrophy Aura. Cleave distance increases with each point of bonus damage."
-		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_SummaryDescription"	"Underlord's attacks cleave while he has bonus damage from Atrophy Aura."
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_cleave_damage_pct"		"%CLEAVE DAMAGE:"
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_cleave_distance_base"		"CLEAVE DISTANCE (BASE):"
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_cleave_distance_per_stack"	"CLEAVE DISTANCE (PER STACK):"
@@ -1575,14 +1566,12 @@
 		// 斯拉克 精华侵蚀觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_slark_permanent_essence_awaken"					"<font color='#d000ff'>Essence Erosion Awakened</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_slark_permanent_essence_awaken_Description"		"When Slark kills an enemy hero, he permanently steals %permanent_steal_pct%%% of the total attributes his Essence Shift has taken from that hero.<br>An enemy hero's base attributes never fall below <font color='#FFFFFF'><b>1</b></font>."
-		"DOTA_Tooltip_ability_special_bonus_unique_slark_permanent_essence_awaken_SummaryDescription"	"When Slark kills an enemy hero, he permanently steals part of the attributes his Essence Shift has taken from that hero."
 		"DOTA_Tooltip_modifier_special_bonus_unique_slark_permanent_essence_awaken"				"<font color='#d000ff'>Essence Erosion Awakened</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_slark_permanent_essence_awaken_Description"		"When Slark kills an enemy hero, he permanently steals <font color='#FFFFFF'><b>10%%</b></font> of the total attributes his Essence Shift has taken from that hero.<br>Permanently gained <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%</b></font> to all attributes."
 
 		// 亚巴顿 畅快淋漓觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_abaddon_quickening_awaken"					"<font color='#d000ff'>The Quickening Awakened</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_abaddon_quickening_awaken_Description"		"Whenever a unit dies within %radius% range of Abaddon, all his cooldowns are reduced. Non-hero deaths reduce them by %cooldown_reduction_creeps%s; hero deaths reduce them by %cooldown_reduction_heroes%s."
-		"DOTA_Tooltip_ability_special_bonus_unique_abaddon_quickening_awaken_SummaryDescription"		"Nearby deaths reduce the current cooldowns of all abilities and items."
 		"DOTA_Tooltip_modifier_special_bonus_unique_abaddon_quickening_awaken"				"<font color='#d000ff'>The Quickening Awakened</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_abaddon_quickening_awaken_Description"		"Whenever a unit dies within <font color='#FFFFFF'><b>900</b></font> range, the current cooldowns of all Abaddon's abilities and items are reduced. Non-hero deaths reduce them by <font color='#FFFFFF'><b>0.2</b></font>s; hero deaths reduce them by <font color='#FFFFFF'><b>3</b></font>s."
 
@@ -1604,7 +1593,6 @@
 
 		// Elder Titan Astral Spirit - Awakened
 		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken"						"<font color='#d000ff'>Astral Spirit Awakened</font>"
-		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken_SummaryDescription"		"Autocast: automatically sends the spirit toward the farthest enemy hero and recalls it automatically."
 		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken_Description"		"Elder Titan sends forth his Astral Spirit, damaging any units it passes through.  When the spirit rejoins the Titan, it grants bonus damage and movement speed for each unit it passed through.\n\nThe Astral Spirit possesses the Echo Stomp, Return Spirit, and Natural Order abilities.<br><br><font color='#d000ff'>Awakening Bonus:</font> Reduced cooldown.<br><font color='#00CED1'>Autocast:</font> Whenever the ability is off cooldown and an enemy hero is nearby, automatically sends the spirit toward the farthest enemy hero, then recalls it automatically as soon as the recall is available, with no manual input required. While active, manually cast spirits are also recalled automatically."
 		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken_spirit_duration"		"DURATION:"
 		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken_buff_duration"		"BUFF DURATION:"

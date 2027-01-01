@@ -50,7 +50,7 @@ disable-model-invocation: true
 5. **数值上限**：防止数值被无限刷高。属性按比例转成另一种加成的（如敏捷转技能增强），按本图后期几千点属性算一个例子，同一属性在一次伤害里被算两遍的要指出。伤害标志位（`REFLECTION`、`NO_SPELL_AMPLIFICATION`）与技能增强要显式声明
 6. **界面定时器与键位**：Panorama 里新增的 `setInterval` 对所有玩家的客户端都跑，只服务某个英雄的要先判断本地英雄再启动。写死键位的对照现有改键设置，会顶掉玩家自己键位的要指出
 7. **KV / 本地化一致性与去重**：格式按 `game/resource/CLAUDE.md`；多处硬编码的同一常量/价格（如出装 tier 的 cost 与 KV 的 ItemCost）收敛成单一来源；机制变更后失效的 KV 字段（如遗留的 `AbilityUnitTargetTeam`/`Flags`）一并清理
-8. **项目规范**：对照改动所在目录及上级的 `CLAUDE.md` 逐条核对（注释规约、命名、新增自定义事件前先复用已有事件、性能基准报告格式）。改的是某类功能且有对应 skill 的，按该 skill 的规则逐条核对：觉醒按 `awaken-ability`（选型、对玩家只有一个觉醒技能、`_SummaryDescription`、预览页 `abilityName`、special bonus 键序要进游戏核对数值），克隆技能按 `clone-ability`，自制物品按 `custom-item`
+8. **项目规范**：对照改动所在目录及上级的 `CLAUDE.md` 逐条核对（注释规约、命名、新增自定义事件前先复用已有事件、性能基准报告格式）。改的是某类功能且有对应 skill 的，按该 skill 的规则逐条核对：觉醒按 `awaken-ability`（选型、对玩家只有一个觉醒技能、预览页 `abilityName`、special bonus 键序要进游戏核对数值），克隆技能按 `clone-ability`，自制物品按 `custom-item`
 9. **大范围玩家侧影响分阶段验证**：全难度/全局机制或平衡改动，倾向建议先做成可选项或先在自定义模式验证
 
 ### 测试与证据
