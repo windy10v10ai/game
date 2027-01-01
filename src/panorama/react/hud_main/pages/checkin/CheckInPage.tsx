@@ -230,7 +230,7 @@ export function CheckInPage() {
                   />
                   <Label className="checkin-count-number" text={String(count)} />
                 </Panel>
-                <GiftCard gift={gift} checkedToday={checkedToday} />
+                <GiftCard gift={gift} checkedToday={checkedToday} onClaim={onToday} />
               </Panel>
               <Label className="checkin-refresh" text={$.Localize('#check_in_refresh')} />
             </Panel>

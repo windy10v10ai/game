@@ -7,6 +7,8 @@ interface GiftCardProps {
   /** 展示期外为 null，整张卡收起 */
   gift: CheckInGiftDto | null;
   checkedToday: boolean;
+  /** 今天签到就能领时，点卡片等同点今天的格子 */
+  onClaim: () => void;
 }
 
 // 礼包最多两项奖励，固定两个槽位只切显隐
@@ -15,12 +17,17 @@ const REWARD_SLOTS = [0, 1];
 const vis = (cond: boolean) => ({ visibility: cond ? 'visible' : 'collapse' }) as const;
 
 /** 左栏的节日礼包卡 */
-export function GiftCard({ gift, checkedToday }: GiftCardProps) {
+export function GiftCard({ gift, checkedToday, onClaim }: GiftCardProps) {
   const hint = gift ? giftHintText(getGiftHint(gift, checkedToday)) : { main: '', note: '' };
   const pair = (gift?.rewards.length ?? 0) > 1;
 
+  const claimable = gift?.status === 'claimable' && !checkedToday;
+
   return (
     <Panel
+      onactivate={() => {
+        if (claimable) onClaim();
+      }}
       className={`checkin-gift checkin-gift-${gift?.status ?? 'upcoming'} ${
         pair ? 'checkin-gift-pair' : ''
       }`}
