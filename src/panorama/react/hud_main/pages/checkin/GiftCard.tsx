@@ -1,6 +1,6 @@
 import React from 'react';
 import type { CheckInGiftDto } from '../../../../../common/dto/check-in-board';
-import { giftHintText, prizeIcon, prizeName } from './checkin-text';
+import { giftHintText, pairPrizeName, prizeIcon, prizeName } from './checkin-text';
 import { getGiftHint } from './checkin-ui';
 
 interface GiftCardProps {
@@ -34,13 +34,16 @@ export function GiftCard({ gift, checkedToday }: GiftCardProps) {
         {REWARD_SLOTS.map((i) => {
           const reward = gift?.rewards[i];
           let text = '';
-          // 单项积分图标旁只写数字，其余写奖励全名
+          // Single point rewards show only the amount next to the icon.
           if (reward) {
-            text = !pair && reward.type === 'season' ? String(reward.amount) : prizeName(reward);
+            text = pair
+              ? pairPrizeName(reward)
+              : reward.type === 'season'
+                ? String(reward.amount)
+                : prizeName(reward);
           }
           return (
             <Panel key={i} className="checkin-gift-reward" style={vis(reward !== undefined)}>
-              <Label className="checkin-gift-plus" text="+" style={vis(i > 0)} />
               <Image
                 className="checkin-gift-icon"
                 scaling="stretch-to-fit-preserve-aspect"

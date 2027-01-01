@@ -32,6 +32,11 @@ export function prizeName(prize: CheckInPrizeDto, short = false): string {
   return prize.amount > 1 ? `${text} ×${prize.amount}` : text;
 }
 
+/** Two-row gift rewards use short names outside Chinese so long names fit the cards. */
+export function pairPrizeName(prize: CheckInPrizeDto): string {
+  return prizeName(prize, $.Language() !== 'schinese');
+}
+
 export function tipText(tip: CellTip): string {
   switch (tip.kind) {
     case 'season':

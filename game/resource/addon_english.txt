@@ -172,7 +172,6 @@
 		"check_in_gift_tomorrow"				"Check in tomorrow to claim"
 		"check_in_gift_deadline"				"Available through {date}"
 		"check_in_gift_claimed"				"Claimed"
-		"check_in_gift_arrived"				"{name} is yours"
 		"check_in_gift_date"				"{month} {day}"
 		"check_in_month_1"				"January"
 		"check_in_month_2"				"February"

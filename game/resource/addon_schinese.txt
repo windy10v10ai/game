@@ -172,7 +172,6 @@
 		"check_in_gift_tomorrow"				"明天签到就能领"
 		"check_in_gift_deadline"				"{date}截止"
 		"check_in_gift_claimed"				"已领取"
-		"check_in_gift_arrived"				"{name}已到账"
 		"check_in_gift_date"				"{month}{day}日"
 		"check_in_month_1"				"1月"
 		"check_in_month_2"				"2月"

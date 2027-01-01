@@ -172,7 +172,6 @@
 		"check_in_gift_tomorrow"				"Отметьтесь завтра и заберите подарок"
 		"check_in_gift_deadline"				"Доступен по {date}"
 		"check_in_gift_claimed"				"Получено"
-		"check_in_gift_arrived"				"{name} ваш"
 		"check_in_gift_date"				"{day} {month}"
 		"check_in_month_1"				"января"
 		"check_in_month_2"				"февраля"
