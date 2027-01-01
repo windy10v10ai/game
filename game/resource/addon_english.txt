@@ -117,7 +117,6 @@
 		"check_in_daily_subtitle"			"Check in every day and earn points"
 		"check_in_total_caption"					"Days checked in"
 		"check_in_refresh"						"Resets every day at 00:00 UTC"
-		"check_in_today"							"Today"
 		"check_in_today_reward"					"Today's reward"
 		"check_in_rare"							"Rare"
 		"check_in_unit_season"					"Battle Points"
