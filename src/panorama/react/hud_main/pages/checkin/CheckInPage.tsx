@@ -26,7 +26,6 @@ const FADE_SECONDS = 0.25;
 // 结果再快也停够这么久，避免牌背一闪而过
 const MIN_WAIT_SECONDS = 0.6;
 const REVEAL_HOLD_SECONDS = 1.2;
-const GIFT_HOLD_SECONDS = 3;
 
 type Phase = 'none' | 'waiting' | 'reveal';
 
@@ -119,13 +118,14 @@ export function CheckInPage() {
   }
 
   useEffect(() => {
-    if (phase !== 'reveal') return undefined;
+    // A gift follows this card, so the player taps to move on.
+    if (phase !== 'reveal' || pendingGift) return undefined;
     const id = $.Schedule(REVEAL_HOLD_SECONDS, () => {
       setPhase('none');
       setOverlayShown(false);
     });
     return () => $.CancelScheduled(id);
-  }, [phase]);
+  }, [phase, pendingGift]);
 
   useEffect(() => {
     if (!overlayMounted || overlayShown || phase !== 'none') return undefined;
@@ -157,12 +157,6 @@ export function CheckInPage() {
     setCelebrationShown(false);
     setCelebrationClosing(true);
   }, [celebrationActive, celebrationClosing]);
-
-  useEffect(() => {
-    if (!celebrationActive || celebrationClosing) return undefined;
-    const id = $.Schedule(GIFT_HOLD_SECONDS, closeCelebration);
-    return () => $.CancelScheduled(id);
-  }, [celebrationActive, celebrationClosing, closeCelebration]);
 
   useEffect(() => {
     if (!celebrationClosing) return undefined;
