@@ -30,6 +30,7 @@ export function buildReadyEntry(
     checkedToday: board.checkedToday ? 1 : 0,
     flips: board.flips,
     prizes: board.prizes,
+    gift: board.gift,
   };
 }
 

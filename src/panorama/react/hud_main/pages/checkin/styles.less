@@ -80,6 +80,117 @@
   text-shadow: @text-shadow-soft;
 }
 
+// ========== 节日礼包卡 ==========
+.checkin-gift {
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px 8px 12px 8px;
+  flow-children: down;
+  border: 2px solid #6b5830;
+  border-radius: 10px;
+  background-color: #2b1f0d;
+}
+
+.checkin-gift-claimable {
+  border: 2px solid #f0c96a;
+  box-shadow: 0px 0px 8px 0px #f0c96a1a;
+}
+
+.checkin-gift-claimable:hover {
+  brightness: 1.3;
+}
+
+.checkin-gift-claimed {
+  border: 2px solid #c89a3a;
+}
+
+.checkin-gift-name {
+  horizontal-align: center;
+  max-width: 100%;
+  font-size: 18px;
+  font-weight: bold;
+  color: #f0d9a8;
+  white-space: nowrap;
+  text-overflow: shrink;
+}
+
+.checkin-gift-rewards {
+  height: 52px;
+  horizontal-align: center;
+  flow-children: right;
+}
+
+.checkin-gift-reward {
+  vertical-align: center;
+  flow-children: right;
+}
+
+.checkin-gift-icon {
+  width: 40px;
+  height: 40px;
+  vertical-align: center;
+  margin-right: 8px;
+}
+
+.checkin-gift-value {
+  vertical-align: center;
+  font-size: 34px;
+  font-weight: black;
+  color: #ffffff;
+  white-space: nowrap;
+  text-overflow: shrink;
+}
+
+.checkin-gift-pair .checkin-gift-rewards {
+  width: 100%;
+  height: fit-children;
+  flow-children: down;
+  margin: 2px 0px;
+}
+
+.checkin-gift-pair .checkin-gift-reward {
+  horizontal-align: center;
+  margin-bottom: 2px;
+}
+
+.checkin-gift-pair .checkin-gift-icon {
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
+}
+
+.checkin-gift-pair .checkin-gift-value {
+  max-width: 190px;
+  font-size: 22px;
+}
+
+.checkin-gift-upcoming .checkin-gift-icon {
+  opacity: 0.5;
+}
+
+.checkin-gift-upcoming .checkin-gift-value {
+  color: #9a8f80;
+}
+
+.checkin-gift-hint {
+  width: 100%;
+  text-align: center;
+  font-size: 15px;
+  color: #b9ad9a;
+}
+
+.checkin-gift-claimable .checkin-gift-hint {
+  font-weight: bold;
+  color: #ffb060;
+}
+
+.checkin-gift-note {
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  color: #b9ad9a;
+}
+
 .checkin-refresh {
   width: 100%;
   vertical-align: bottom;
@@ -251,9 +362,10 @@
 // 已签普通：勇士积分紫卡，会员积分是金字
 .checkin-cell-season,
 .checkin-cell-member {
-  border: 1px solid #8d6cc4;
-  background-color: gradient(linear, 0% 0%, 0% 100%, from(#2e2142), to(#181124));
-  box-shadow: inset 0px 0px 0px 2px #1a1228;
+  border: 2px solid #7a5cae;
+  border-top-color: #b296e6;
+  border-bottom-color: #55407c;
+  background-color: gradient(linear, 0% 0%, 0% 100%, from(#37284f), to(#181124));
 }
 
 .checkin-cell-member .checkin-cell-amount {
@@ -263,15 +375,17 @@
 // 大奖格：未到、已领共用金边卡
 .checkin-cell-prizeLocked,
 .checkin-cell-prizeDone {
-  border: 1px solid #c89a3a;
-  background-color: gradient(linear, 0% 0%, 100% 100%, from(#3b2a10), to(#1b1307));
-  box-shadow: inset 0px 0px 0px 2px #1b1307;
+  border: 2px solid #b08630;
+  border-top-color: #f0d080;
+  border-bottom-color: #7a5b20;
+  background-color: gradient(linear, 0% 0%, 0% 100%, from(#483312), to(#1b1307));
 }
 
 .checkin-cell-prizeDone {
-  border: 1px solid #e2b04ab3;
+  border: 2px solid #8f7033;
+  border-top-color: #c9a457;
+  border-bottom-color: #604a20;
   background-color: #2a2010;
-  box-shadow: none;
 }
 
 .checkin-cell-prizeLocked .checkin-cell-icon {
@@ -313,7 +427,7 @@
   background-image: url("file://{images}/custom_game/check_in/check_in_card_back.png");
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  box-shadow: 0px 0px 16px 2px #ff8c32bf;
+  box-shadow: 0px 0px 10px 0px #ff8c321a;
   transition-property: brightness;
   transition-duration: @transition-fast;
 }
@@ -353,7 +467,7 @@
 
 .checkin-big-back {
   border: 2px solid #ff9a3c;
-  box-shadow: 0px 0px 20px 2px #ff8c3299;
+  box-shadow: 0px 0px 10px 0px #ff8c321a;
   background-image: url("file://{images}/custom_game/check_in/check_in_card_back.png");
   background-size: 100% 100%;
   background-repeat: no-repeat;
@@ -361,13 +475,13 @@
 
 .checkin-big-season {
   border: 2px solid #8d6cc4;
-  box-shadow: 0px 0px 20px 2px #8d6cc499;
+  box-shadow: 0px 0px 10px 0px #8d6cc41a;
   background-color: gradient(linear, 0% 0%, 0% 100%, from(#3a2957), to(#1b1329));
 }
 
 .checkin-big-gold {
   border: 2px solid #f0c96a;
-  box-shadow: 0px 0px 20px 2px #f0c96a8c;
+  box-shadow: 0px 0px 10px 0px #f0c96a1a;
   background-color: gradient(linear, 0% 0%, 100% 100%, from(#4a3514), to(#1f1608));
 }
 
@@ -424,6 +538,44 @@
   text-shadow: 1px 1px 3px #000000;
   border-radius: 0px 0px 10px 10px;
   background-color: gradient(linear, 0% 0%, 0% 100%, from(#00000000), to(#000000e0));
+}
+
+// ========== 节日礼包大牌 ==========
+.checkin-big-title {
+  max-width: 190px;
+  horizontal-align: center;
+  margin-bottom: 12px;
+  text-align: center;
+  font-size: 16px;
+  color: #ffffffb8;
+}
+
+.checkin-big-rewards {
+  width: 100%;
+  flow-children: down;
+}
+
+.checkin-big-reward {
+  horizontal-align: center;
+  flow-children: right;
+  margin-bottom: 4px;
+}
+
+.checkin-big-reward-icon {
+  width: 28px;
+  height: 28px;
+  vertical-align: center;
+  margin-right: 6px;
+}
+
+.checkin-big-reward-text {
+  vertical-align: center;
+  max-width: 150px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+  white-space: nowrap;
+  text-overflow: shrink;
 }
 
 // ========== 读取失败 ==========
