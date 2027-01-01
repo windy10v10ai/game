@@ -104,6 +104,8 @@ end)
 - 对看不见的野怪施法要先 `AddFOWViewer`，测燃魔要给野怪 `SetMaxMana`
 - 装备带属性时，「攻击力 +N」的增量会多出属性换算的部分（一闪 +20 力量在 Axe 上多 20），预期值按改动前的实测定
 - 测属性增量用 Juggernaut，不用 Axe：Axe 的力量读数会随装备给的护甲、敏捷一起涨（止战之殇 +100 力量读成 +156.25，苍蓝幻想不加力量也多出 24 攻击力），Juggernaut 读数与 KV 一致
+- Juggernaut 的先天技能 `juggernaut_bladeform` 未受伤时会叠移速，拿它当固定移速的单位要先移除该技能和它的 modifier
+- 泉水光环有两层：自定义 `fountain_aura` 和引擎 `modifier_fountain_aura`，只清 buff 约 0.1 秒就会重新挂上。大血量下每秒回复会盖过伤害读数，测伤害前两层都移除
 - 主目录要测某个 PR 分支，而该分支被 worktree 占用时，`git checkout <分支>` 会失败但后续命令照跑，会误测成 develop。自己的 worktree 先删掉再切分支，测前 `git status` 核对分支名。只有该 worktree 属于别的会话、正在使用时，才用 `gh pr checkout <号> --detach` 只测不改
 - Lua 脚本里调编译产物模块的方法用冒号，如 `require("modules.awaken.awaken-replacer"):applyAwakenByHero(h)`
 - 对英雄 `SetBaseMaxHealth` 会被后续的 `CalculateStatBonus` 冲掉，改最大生命后要重新读数核对

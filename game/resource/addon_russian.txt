@@ -1483,6 +1483,14 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 小精灵 Tether 觉醒
+		"DOTA_Tooltip_ability_special_bonus_unique_wisp_upgrade"	"<font color='#d000ff'>Tether: пробуждение</font>"
+		"DOTA_Tooltip_ability_special_bonus_unique_wisp_upgrade_Description"	"Пока действует Tether, скорость передвижения Io равна скорости союзника и не ограничена пределом.<br>Получаемый союзником урон снижен на %damage_reduction_pct%%%, при этом Io берёт на себя половину предотвращённого урона.<br>Урон, который берёт на себя Io, не снижается его бронёй и сопротивлением магии и не может убить Io.<br>Передача здоровья и маны от Tether увеличена на %tether_regen_bonus_pct%%%."
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade"	"<font color='#d000ff'>Tether: пробуждение</font>"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_Description"	"Пока действует Tether, скорость передвижения Io равна скорости союзника и не ограничена пределом.<br>Получаемый союзником урон снижен на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%%%</b></font>, при этом Io берёт на себя половину предотвращённого урона.<br>Урон, который берёт на себя Io, не снижается его бронёй и сопротивлением магии и не может убить Io.<br>Передача здоровья и маны от Tether увеличена на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP2%%%</b></font>."
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_tether"	"<font color='#d000ff'>Tether: пробуждение</font>"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_tether_Description"	"Получаемый урон снижен на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%%%</b></font>, при этом Io берёт на себя половину предотвращённого урона."
+
 		// 英雄 美杜莎觉醒
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>Split Shot: пробуждение</font>"
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"Герой магически расщепляет свои стрелы, атакуя несколько целей, но при этом нанося меньше урона.<br><br><font color='#d000ff'>Пробуждение:</font> Split Shot действует всегда.<br>Включите, чтобы выпускать магические стрелы, наносящие столько же <font color='#05CAFF'>магического урона</font>. Каждое попадание стрелы восстанавливает <font color='#FFFFFF'><b>%mana_restore_pct%%%</b></font> максимальной маны."

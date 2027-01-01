@@ -1483,6 +1483,14 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 小精灵 Tether 觉醒
+		"DOTA_Tooltip_ability_special_bonus_unique_wisp_upgrade"	"<font color='#d000ff'>羁绊 觉醒</font>"
+		"DOTA_Tooltip_ability_special_bonus_unique_wisp_upgrade_Description"	"羁绊连接期间，艾欧的移动速度与队友一致，不受上限限制。<br>队友受到的伤害降低 %damage_reduction_pct%%%，其中一半由艾欧承担。<br>艾欧承担的伤害不受自身护甲和魔抗影响，也不会使艾欧阵亡。<br>羁绊的生命/魔法恢复传递提高 %tether_regen_bonus_pct%%%。"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade"	"<font color='#d000ff'>羁绊 觉醒</font>"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_Description"	"羁绊连接期间，艾欧的移动速度与队友一致，不受上限限制。<br>队友受到的伤害降低 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%%%</b></font>，其中一半由艾欧承担。<br>艾欧承担的伤害不受自身护甲和魔抗影响，也不会使艾欧阵亡。<br>羁绊的生命/魔法恢复传递提高 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP2%%%</b></font>。"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_tether"	"<font color='#d000ff'>羁绊 觉醒</font>"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_tether_Description"	"受到的伤害降低 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%%%</b></font>，其中一半由艾欧承担。"
+
 		// 英雄 美杜莎觉醒
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>分裂箭 觉醒</font>"
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"美杜莎施展魔法将她的箭分裂成若干支箭矢。分裂箭造成的伤害为正常攻击力的一定百分比。<br><br><font color='#d000ff'>觉醒强化：</font>分裂箭始终生效。<br>开启后改射魔法箭，造成等量<font color='#05CAFF'>魔法伤害</font>，每支箭命中回复<font color='#FFFFFF'><b>%mana_restore_pct%%%</b></font>最大魔法值。"

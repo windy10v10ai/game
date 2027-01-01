@@ -1483,6 +1483,14 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 小精灵 Tether 觉醒
+		"DOTA_Tooltip_ability_special_bonus_unique_wisp_upgrade"	"<font color='#d000ff'>Tether Awakened</font>"
+		"DOTA_Tooltip_ability_special_bonus_unique_wisp_upgrade_Description"	"While tethered, Io's movement speed matches its ally's and ignores the movement speed limit.<br>The tethered ally takes %damage_reduction_pct%%% less damage, and Io bears half of the prevented damage.<br>Damage Io bears ignores Io's own armor and magic resistance and cannot kill Io.<br>Tether's health and mana transfer is increased by %tether_regen_bonus_pct%%%."
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade"	"<font color='#d000ff'>Tether Awakened</font>"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_Description"	"While tethered, Io's movement speed matches its ally's and ignores the movement speed limit.<br>The tethered ally takes <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%%%</b></font> less damage, and Io bears half of the prevented damage.<br>Damage Io bears ignores Io's own armor and magic resistance and cannot kill Io.<br>Tether's health and mana transfer is increased by <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP2%%%</b></font>."
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_tether"	"<font color='#d000ff'>Tether Awakened</font>"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_tether_Description"	"Takes <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%%%</b></font> less damage, and Io bears half of the prevented damage."
+
 		// 英雄 美杜莎觉醒
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>Split Shot Awakened</font>"
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"Medusa magically splits her shot into several arrows. These arrows deal a lower percent of her normal damage.<br><br><font color='#d000ff'>Awakening:</font> Split Shot is always active.<br>Toggle on to fire magic arrows that deal the same amount as <font color='#05CAFF'>magical damage</font>. Each arrow that hits restores <font color='#FFFFFF'><b>%mana_restore_pct%%%</b></font> of max mana."
