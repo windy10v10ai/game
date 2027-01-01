@@ -167,7 +167,6 @@
 		"check_in_gift_title_anniversary"				"Happy anniversary!"
 		"check_in_gift_title_christmas"				"Merry Christmas!"
 		"check_in_gift_upcoming"				"Starts {date}"
-		"check_in_gift_upcoming_note"				"Check in once during the event to claim"
 		"check_in_gift_claimable"				"Check in today to claim"
 		"check_in_gift_tomorrow"				"Check in tomorrow to claim"
 		"check_in_gift_deadline"				"Available through {date}"

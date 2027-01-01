@@ -59,7 +59,7 @@ export function giftHintText(hint: GiftHint): { main: string; note: string } {
   if (hint.kind === 'upcoming') {
     return {
       main: format('#check_in_gift_upcoming', { date }),
-      note: $.Localize('#check_in_gift_upcoming_note'),
+      note: '',
     };
   }
   return {

@@ -167,7 +167,6 @@
 		"check_in_gift_title_anniversary"				"С годовщиной!"
 		"check_in_gift_title_christmas"				"С Рождеством!"
 		"check_in_gift_upcoming"				"Начнётся {date}"
-		"check_in_gift_upcoming_note"				"Отметьтесь один раз во время события, чтобы получить подарок"
 		"check_in_gift_claimable"				"Отметьтесь сегодня и заберите подарок"
 		"check_in_gift_tomorrow"				"Отметьтесь завтра и заберите подарок"
 		"check_in_gift_deadline"				"Доступен по {date}"

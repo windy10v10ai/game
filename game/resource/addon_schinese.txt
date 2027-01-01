@@ -167,7 +167,6 @@
 		"check_in_gift_title_anniversary"				"周年庆快乐！"
 		"check_in_gift_title_christmas"				"圣诞快乐！"
 		"check_in_gift_upcoming"				"{date}开始"
-		"check_in_gift_upcoming_note"				"活动期间签到一次就能领"
 		"check_in_gift_claimable"				"今天签到就能领"
 		"check_in_gift_tomorrow"				"明天签到就能领"
 		"check_in_gift_deadline"				"{date}截止"
