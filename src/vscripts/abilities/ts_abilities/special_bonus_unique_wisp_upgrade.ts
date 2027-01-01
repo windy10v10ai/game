@@ -5,10 +5,7 @@ import {
   registerAbility,
   registerModifier,
 } from '../../utils/dota_ts_adapter';
-import {
-  calculateWispTetherDamageShare,
-  shouldFollowWispTetherMoveSpeed,
-} from './wisp-awaken-logic';
+import { calculateWispTetherDamageShare } from './wisp-awaken-logic';
 
 const TETHER_ABILITY = 'wisp_tether';
 const TETHER_MODIFIER = 'modifier_wisp_tether';
@@ -108,6 +105,8 @@ export class modifier_special_bonus_unique_wisp_upgrade extends WispAwakenModifi
       this.detach();
       return;
     }
+    const ability = this.GetAbility();
+    if (ability) this.ensureTetherModifier(target, ability);
     this.syncSpeed(parent, target);
   }
 
@@ -116,19 +115,19 @@ export class modifier_special_bonus_unique_wisp_upgrade extends WispAwakenModifi
     this.detach();
     const ability = this.GetAbility();
     if (!ability) return;
-    const parent = this.GetParent();
     this.target = target;
     this.targetIndex = target.entindex();
-    target.AddNewModifier(
-      parent,
-      ability,
-      modifier_special_bonus_unique_wisp_upgrade_tether.name,
-      {},
-    );
+    this.ensureTetherModifier(target, ability);
     ModifierEventHub.RegisterDamageByVictim(target, this, (event) =>
       this.onTargetTakeDamage(event),
     );
     this.StartIntervalThink(SYNC_INTERVAL);
+  }
+
+  private ensureTetherModifier(target: CDOTA_BaseNPC, ability: CDOTABaseAbility): void {
+    const modifierName = modifier_special_bonus_unique_wisp_upgrade_tether.name;
+    if (target.HasModifier(modifierName)) return;
+    target.AddNewModifier(this.GetParent(), ability, modifierName, {});
   }
 
   private detach(): void {
@@ -161,11 +160,8 @@ export class modifier_special_bonus_unique_wisp_upgrade extends WispAwakenModifi
     const followName = modifier_special_bonus_unique_wisp_upgrade_movespeed.name;
     const follow = parent.FindModifierByNameAndCaster(followName, parent);
     if (
-      !shouldFollowWispTetherMoveSpeed(
-        speed,
-        ability.GetSpecialValueFor('move_speed_follow_threshold'),
-        target.HasModifier(followName),
-      )
+      target.HasModifier(followName) ||
+      speed <= ability.GetSpecialValueFor('move_speed_follow_threshold')
     ) {
       if (follow) follow.Destroy();
       return;
