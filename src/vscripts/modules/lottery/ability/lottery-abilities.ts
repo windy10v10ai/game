@@ -89,7 +89,7 @@ export const abilityTiersActive: Tier[] = [
       // 主动技能
       // 大招
       'tidehunter_ravage', // 毁灭
-      'bounty_hunter_track', // 追踪术
+      'bounty_hunter_track_awaken', // 追踪术（觉醒，自动施放）
       'lion_finger_of_death', // 死亡一指
       'silencer_global_silence', // 全领域禁默
       'winter_wyvern_winters_curse', // 寒冬诅咒
@@ -377,6 +377,8 @@ export const butterflyPassiveAbilities = [
 // 英雄自带技能与抽选技能叠加会出 bug 或过强时，该英雄不会抽到对应技能
 // 月刃每次弹射都算完整攻击，会反复触发攻击类被动，额外攻击又带出新的弹射，叠成无限攻击
 export const heroAbilityConflicts: Record<string, string[]> = {
+  // 觉醒版靠隐藏的原生追踪术实现效果，两者同时持有会互相覆盖
+  bounty_hunter_track: ['bounty_hunter_track_awaken'],
   luna_moon_glaive: [
     'jakiro_double_trouble2', // 天生一对
     'faceless_void_time_lock', // 时间锁定
