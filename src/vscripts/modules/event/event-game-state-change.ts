@@ -1,16 +1,22 @@
+import { BotPick } from '../../ai/bot-pick/bot-pick';
 import { InitializeItemReplaceMap } from '../../ai/build-item/item-tier-config';
 import { BotTeam } from '../../ai/team/bot-team';
 import { GA4 } from '../../api/analytics/ga4/ga4';
-import { GA4ItemTracker } from '../../api/analytics/ga4/ga4-item-tracker';
 import { Game } from '../../api/game';
-import { Ranking } from '../../api/ranking';
-import { modifier_fort_think } from '../../modifiers/global/fort_think';
 import { GameConfig } from '../GameConfig';
+import { BotOrderProbe } from '../debug/bot-order-probe';
+import { PerfAuto } from '../debug/perf-auto';
+import { WatchLauncherRoom } from '../launcher-room';
+import { IS_DEBUG_RUN } from '../debug/perf-config';
 import { ModifierHelper } from '../helper/modifier-helper';
 import { PlayerHelper } from '../helper/player-helper';
 import { HeroBuyback } from '../hero/hero-buyback';
 import { HeroPick } from '../hero/hero-pick';
+import { LagTelemetry } from '../lag-telemetry/lag-telemetry';
+import { HeroItemUsage } from '../../api/analytics/hero-item-usage';
+import { GameEnd } from './game-end/game-end';
 import { CreepBuffManager } from './game-in-progress/creep-buff-manager';
+import { TormentorSpawner } from './game-in-progress/tormentor-spawner';
 import { MidOnlyMode } from './pre-game/mid-only-mode';
 
 export class EventGameStateChange {
@@ -27,10 +33,7 @@ export class EventGameStateChange {
         // 设置玩家颜色
         this.setPlayerColor();
       });
-      // 加载排行榜信息 略微延迟
-      Timers.CreateTimer(10, () => {
-        Ranking.LoadRankingInfo();
-      });
+      WatchLauncherRoom();
     } else if (state === GameState.HERO_SELECTION) {
       this.OnHeroSelection();
     } else if (state === GameState.STRATEGY_TIME) {
@@ -58,7 +61,12 @@ export class EventGameStateChange {
   private OnStrategyTime(): void {
     GameConfig.SetMaxLevelXPRequire();
     HeroPick.PickHumanHeroes();
-    HeroPick.PickBotHeroes();
+    // 延迟创建，避免在当前事件处理里耗时过长导致玩家被断开
+    Timers.CreateTimer({
+      endTime: 0.1,
+      useGameTime: false,
+      callback: () => BotPick.PickBotHeroes(),
+    });
   }
 
   /**
@@ -67,6 +75,9 @@ export class EventGameStateChange {
   private OnPreGame(): void {
     // 初始化游戏
     print(`[EventGameStateChange] OnPreGame`);
+
+    // 英雄出生与技能抽选都在此之后，仍没有玩家数据就直接用离线快照
+    Game.EnsurePlayerData();
 
     // 中路模式：移除上下路建筑
     if (GameRules.Option.midOnlyMode) {
@@ -100,9 +111,8 @@ export class EventGameStateChange {
     const bases = Entities.FindAllByClassname('npc_dota_fort') as CDOTA_BaseNPC[];
     for (const base of bases) {
       this.addModifierToTowers(base);
-      // 监听游戏结束
-      base.AddNewModifier(base, undefined, modifier_fort_think.name, {});
     }
+    GameEnd.WatchForts(bases);
 
     // 延迟为泉水设置技能等级
     Timers.CreateTimer(1, () => {
@@ -129,15 +139,20 @@ export class EventGameStateChange {
       }
     });
     this.setPlayerColor();
+    // 赛前就写好首刷时间，倒计时界面才不会露出引擎自带的时间
+    TormentorSpawner.Start();
   }
 
   private OnGameInProgress(): void {
-    // 记录游戏开始时间用于 GA4 统计
-    GA4.RecordGameStartTime();
-    // 启动物品持有时长采样
-    GA4ItemTracker.StartTracking();
-    // 初始化Bot团队策略，挂载到 GameRules.AI 供 FSA 层访问
+    GA4.FetchCountryCode();
+    LagTelemetry.Start();
+    HeroItemUsage.Start();
+    // 初始化 bot 团队调度，挂载到 GameRules.AI 供英雄 AI 访问
     GameRules.AI.BotTeam = new BotTeam();
+    if (IS_DEBUG_RUN) {
+      PerfAuto.onGameInProgress();
+      BotOrderProbe.install();
+    }
     // 初始化Bot出装系统
     InitializeItemReplaceMap();
   }
@@ -214,12 +229,6 @@ export class EventGameStateChange {
     // 检查是否是基地
     if (buildingName.includes('fort')) {
       this.addTowerAbilities(building, towerLevel);
-      // 基地额外添加法力破坏
-      const manaBreak = building.AddAbility('tower_antimage_mana_break');
-      if (manaBreak !== undefined) {
-        // 修改这里
-        manaBreak.SetLevel(towerLevel);
-      }
     }
   }
 

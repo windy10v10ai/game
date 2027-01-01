@@ -1,6 +1,8 @@
 import { Player } from '../../api/player';
 import { PlayerHelper } from '../helper/player-helper';
+import { GameEnd } from './game-end/game-end';
 import { ItemLotteryPool } from '../lottery/item/item-lottery-helper';
+import { teamKillGold } from '../filter/team-kill-gold';
 
 // 全局游戏状态 - 记录塔摧毁情况
 export class TowerPushStatus {
@@ -20,20 +22,50 @@ export class TowerPushStatus {
 export class EventEntityKilled {
   constructor() {
     ListenToGameEvent('entity_killed', (keys) => this.OnEntityKilled(keys), this);
+    // Some deaths skip entity_killed, and high-level heroes can get huge engine respawn times.
+    // SetFixedRespawnTime would keep corpses from sinking and leave attached effects behind.
+    Timers.CreateTimer(1, () => {
+      PlayerHelper.ForEachPlayer((playerId) => {
+        // A throwing timer callback is removed permanently, so isolate each hero.
+        const [ok, error] = pcall(() => {
+          const hero = PlayerResource.GetSelectedHeroEntity(playerId);
+          if (!hero || hero.IsAlive()) return;
+          const remaining = hero.GetTimeUntilRespawn();
+          if (!(remaining <= this.respawnTimeMax)) {
+            this.setRespawnTime(hero);
+            print(
+              `[EventEntityKilled] respawn time fallback: ${hero.GetUnitName()} ${remaining} -> ${hero.GetTimeUntilRespawn()}`,
+            );
+          }
+        });
+        if (!ok) {
+          print(`[EventEntityKilled] respawn check error: ${error}`);
+        }
+      });
+      return 1;
+    });
   }
 
   OnEntityKilled(keys: GameEventProvidedProperties & EntityKilledEvent): void {
     if (!keys.entindex_killed) {
       return;
     }
-    if (!keys.entindex_attacker) {
-      return;
-    }
     const killedUnit = EntIndexToHScript(keys.entindex_killed) as CDOTA_BaseNPC | undefined;
-    const attacker = EntIndexToHScript(keys.entindex_attacker) as CDOTA_BaseNPC | undefined;
     if (!killedUnit) {
       return;
     }
+    if (PlayerHelper.IsPlayerHero(killedUnit)) {
+      this.onHeroKilled(killedUnit as CDOTA_BaseNPC_Hero, keys.entindex_attacker);
+      return;
+    }
+    if (killedUnit.GetClassname() === 'npc_dota_fort') {
+      GameEnd.OnFortKilled(killedUnit);
+      return;
+    }
+    if (!keys.entindex_attacker) {
+      return;
+    }
+    const attacker = EntIndexToHScript(keys.entindex_attacker) as CDOTA_BaseNPC | undefined;
     //print(`[EventEntityKilled] Unit killed: ${killedUnit.GetUnitName()}`);
     // 检查是否为防御塔
     if (killedUnit.IsTower()) {
@@ -42,10 +74,6 @@ export class EventEntityKilled {
     // 检查是否为兵营
     else if (this.isBarrack(killedUnit)) {
       this.onBarrackKilled(killedUnit);
-    }
-    // 检查是否为英雄
-    else if (killedUnit.IsRealHero() && !killedUnit.IsReincarnating()) {
-      this.onHeroKilled(killedUnit as CDOTA_BaseNPC_Hero, attacker);
     }
     // 检查是否为小兵
     else if (killedUnit.IsCreep()) {
@@ -168,8 +196,46 @@ export class EventEntityKilled {
   // 英雄击杀
   //--------------------------------------------------------------------------------------------------------
 
-  private onHeroKilled(hero: CDOTA_BaseNPC_Hero, _attacker: CDOTA_BaseNPC | undefined): void {
+  private onHeroKilled(hero: CDOTA_BaseNPC_Hero, attackerIndex?: EntityIndex): void {
+    if (hero.IsReincarnating()) {
+      return;
+    }
     this.setRespawnTime(hero);
+    this.rewardTeamKillGold(hero, attackerIndex);
+  }
+
+  /** 天辉玩家击杀夜魇英雄时，给其余天辉玩家发保底金币。 */
+  private rewardTeamKillGold(hero: CDOTA_BaseNPC_Hero, attackerIndex?: EntityIndex): void {
+    if (!attackerIndex) {
+      return;
+    }
+    const attacker = EntIndexToHScript(attackerIndex) as CDOTA_BaseNPC | undefined;
+    const killer = attacker?.GetPlayerOwner();
+    if (!killer) {
+      return;
+    }
+    const killerId = killer.GetPlayerID();
+    if (
+      !PlayerHelper.IsGoodTeamPlayer(killerId) ||
+      PlayerResource.GetTeam(hero.GetPlayerID()) !== DotaTeam.BADGUYS
+    ) {
+      return;
+    }
+
+    const baseGold = teamKillGold(hero.GetLevel(), PlayerHelper.IsMultiplayerGame());
+    PlayerHelper.ForEachPlayer((playerId) => {
+      if (playerId === killerId || !PlayerHelper.IsGoodTeamPlayer(playerId)) {
+        return;
+      }
+      const teammate = PlayerResource.GetSelectedHeroEntity(playerId);
+      if (!teammate) {
+        return;
+      }
+      // 到账值已算完所有倍率，飘字用同一个数；UNSPECIFIED 不再经过金币过滤器
+      const gold = GameRules.GoldXPFilter.getHeroKillGold(playerId, baseGold);
+      teammate.ModifyGold(gold, true, ModifyGoldReason.UNSPECIFIED);
+      SendOverheadEventMessage(undefined, OverheadAlert.GOLD, teammate, gold, undefined);
+    });
   }
 
   private readonly dotaRespawnTime = [
@@ -299,13 +365,15 @@ export class EventEntityKilled {
           true,
         );
 
-        // 击杀肉山：全体人类玩家各获得一次 ULTRA 物品抽奖
-        PlayerHelper.ForEachPlayer((playerId) => {
-          if (!PlayerHelper.IsHumanPlayerByPlayerId(playerId)) return;
-          const hero = PlayerResource.GetSelectedHeroEntity(playerId);
-          if (!hero) return;
-          GameRules.Lottery.Item.onTriggered(hero, ItemLotteryPool.ULTRA);
-        });
+        this.triggerItemLotteryForHumans(ItemLotteryPool.ULTRA);
+      }
+    } else if (creepName === 'npc_dota_miniboss') {
+      if (PlayerHelper.IsGoodTeamUnit(attacker)) {
+        // 护盾等级即本局第几只
+        const spawnCount = creep.FindAbilityByName('miniboss_unyielding_shield')?.GetLevel() ?? 1;
+        this.triggerItemLotteryForHumans(
+          spawnCount >= 3 ? ItemLotteryPool.ULTRA : ItemLotteryPool.PREMIUM,
+        );
       }
     } else if (creep.IsAncient()) {
       // 击杀远古
@@ -342,6 +410,16 @@ export class EventEntityKilled {
         );
       }
     }
+  }
+
+  /** 全体人类玩家各获得一次物品抽奖。 */
+  private triggerItemLotteryForHumans(pool: ItemLotteryPool): void {
+    PlayerHelper.ForEachPlayer((playerId) => {
+      if (!PlayerHelper.IsHumanPlayerByPlayerId(playerId)) return;
+      const hero = PlayerResource.GetSelectedHeroEntity(playerId);
+      if (!hero) return;
+      GameRules.Lottery.Item.onTriggered(hero, pool);
+    });
   }
 
   /**

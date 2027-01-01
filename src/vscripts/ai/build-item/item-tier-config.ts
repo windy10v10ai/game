@@ -265,6 +265,12 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     tier: ItemTier.T2,
     cost: 2575,
   },
+  item_meteor_hammer: {
+    name: 'item_meteor_hammer',
+    nameCN: '陨星锤',
+    tier: ItemTier.T2,
+    cost: 2850,
+  },
   item_consecrated_wraps: {
     name: 'item_consecrated_wraps',
     nameCN: '圣化护服',
@@ -300,7 +306,7 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     name: 'item_revenants_brooch',
     nameCN: '英灵胸针',
     tier: ItemTier.T2,
-    cost: 3300,
+    cost: 2000,
   },
   item_blink: {
     name: 'item_blink',
@@ -439,7 +445,7 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     name: 'item_force_staff_2',
     nameCN: '风力法杖',
     tier: ItemTier.T2,
-    cost: 3700,
+    cost: 3500,
     baseItems: ['item_force_staff'],
   },
   item_pipe: { name: 'item_pipe', nameCN: '洞察烟斗', tier: ItemTier.T2, cost: 3725 },
@@ -514,19 +520,13 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     nameCN: '飓风长戟',
     tier: ItemTier.T2,
     cost: 4450,
+    baseItems: ['item_force_staff'],
   },
   item_shotgun: {
     name: 'item_shotgun',
     nameCN: '双管霰弹枪',
     tier: ItemTier.T2,
     cost: 4500,
-  },
-  item_armlet_plus: {
-    name: 'item_armlet_plus',
-    nameCN: '小鸡臂章Plus',
-    tier: ItemTier.T2,
-    cost: 4500,
-    baseItems: ['item_armlet'],
   },
   item_gungir: {
     name: 'item_gungir',
@@ -646,8 +646,9 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
   item_force_staff_3: {
     name: 'item_force_staff_3',
     nameCN: '黄金法杖',
+    // 风力法杖占着 T2，升级品放 T3 才有出装节奏，价格按 T2 区间算
     tier: ItemTier.T3,
-    cost: 5200,
+    cost: 5000,
     baseItems: ['item_force_staff', 'item_force_staff_2'],
   },
   item_swift_blink: {
@@ -696,6 +697,7 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     cost: 5800,
     baseItems: ['item_blade_mail'],
   },
+  // 死亡掉落，电脑出了会被玩家捡走、还会反复补买，出装不要选；仅作合成材料登记
   item_rapier: {
     name: 'item_rapier',
     nameCN: '圣剑',
@@ -715,12 +717,6 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     cost: 6000,
     baseItems: ['item_radiance'],
   },
-  item_disperser_chaos: {
-    name: 'item_disperser_chaos',
-    nameCN: '混沌·散魂剑',
-    tier: ItemTier.T3,
-    cost: 6100,
-  },
   item_veil_of_discord_2: {
     name: 'item_veil_of_discord_2',
     nameCN: '赫拉的神秘面纱',
@@ -734,11 +730,12 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     tier: ItemTier.T3,
     cost: 6000,
   },
-  item_meteor_hammer_2: {
-    name: 'item_meteor_hammer_2',
-    nameCN: '星落',
+  item_starforge: {
+    name: 'item_starforge',
+    nameCN: '锻星炉',
     tier: ItemTier.T3,
     cost: 6000,
+    baseItems: ['item_meteor_hammer'],
   },
   item_aeon_pendant: {
     name: 'item_aeon_pendant',
@@ -760,12 +757,12 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     cost: 6250,
     baseItems: ['item_basher'],
   },
-  item_armlet_pro_max: {
-    name: 'item_armlet_pro_max',
-    nameCN: '小鸡臂章Pro Max',
+  item_berserkers_sabatons: {
+    name: 'item_berserkers_sabatons',
+    nameCN: '护足',
     tier: ItemTier.T3,
-    cost: 6500,
-    baseItems: ['item_armlet', 'item_armlet_plus'],
+    cost: 6000,
+    baseItems: ['item_armlet', 'item_phase_boots'],
   },
   item_sphere_2: {
     name: 'item_sphere_2',
@@ -844,11 +841,11 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     cost: 9000,
     baseItems: ['item_bloodstone_v2'],
   },
-  item_heavens_halberd_v2: {
-    name: 'item_heavens_halberd_v2',
-    nameCN: '无锋战戟',
+  item_skypiercer: {
+    name: 'item_skypiercer',
+    nameCN: '破天之矛',
     tier: ItemTier.T3,
-    cost: 9500,
+    cost: 6000,
     baseItems: ['item_heavens_halberd'],
   },
   item_adi_king_plus: {
@@ -858,25 +855,12 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     cost: 9600,
     baseItems: ['item_adi_king', 'item_phase_boots'],
   },
-  item_eternal_shroud_ultra: {
-    name: 'item_eternal_shroud_ultra',
-    nameCN: '法师泳衣',
-    tier: ItemTier.T3,
-    cost: 9600,
-    baseItems: ['item_eternal_shroud'],
-  },
   item_hurricane_pike_2: {
     name: 'item_hurricane_pike_2',
     nameCN: '黄金魔龙枪 Ultimate',
     tier: ItemTier.T3,
     cost: 9700,
     baseItems: ['item_hurricane_pike'],
-  },
-  item_angels_demise: {
-    name: 'item_angels_demise',
-    nameCN: '绝刃',
-    tier: ItemTier.T3,
-    cost: 9800,
   },
   item_vladmir_2: {
     name: 'item_vladmir_2',
@@ -909,7 +893,7 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     name: 'item_revenants_brooch_ultra',
     nameCN: '神器·魔武双修',
     tier: ItemTier.T3,
-    cost: 10000,
+    cost: 8700,
     baseItems: ['item_revenants_brooch'],
   },
   item_consecrated_wraps_2: {
@@ -939,6 +923,13 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     cost: 9800,
     baseItems: ['item_monkey_king_bar'],
   },
+  item_arcane_octarine_core: {
+    name: 'item_arcane_octarine_core',
+    nameCN: '奥术之心',
+    tier: ItemTier.T3,
+    cost: 10000,
+    baseItems: ['item_aether_lens_2', 'item_octarine_core'],
+  },
 
   // ===== T4: 后期装备 (10000-30000金，不含30000) =====
   item_shotgun_v2: {
@@ -952,8 +943,15 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     name: 'item_arcane_blink',
     nameCN: '爱因斯坦闪光',
     tier: ItemTier.T4,
-    cost: 10100,
+    cost: 10600,
     baseItems: ['item_arcane_blink_2'],
+  },
+  item_angels_demise: {
+    name: 'item_angels_demise',
+    nameCN: '绝刃',
+    tier: ItemTier.T4,
+    cost: 10200,
+    baseItems: ['item_phylactery'],
   },
   item_overwhelming_blink_2: {
     name: 'item_overwhelming_blink_2',
@@ -961,13 +959,6 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     tier: ItemTier.T4,
     cost: 10600,
     baseItems: ['item_overwhelming_blink'],
-  },
-  item_arcane_octarine_core: {
-    name: 'item_arcane_octarine_core',
-    nameCN: '奥术之心',
-    tier: ItemTier.T4,
-    cost: 10600,
-    baseItems: ['item_aether_lens_2', 'item_octarine_core'],
   },
   item_swift_blink_2: {
     name: 'item_swift_blink_2',
@@ -1063,16 +1054,16 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     name: 'item_armlet_artifact',
     nameCN: '神器·光暗臂章',
     tier: ItemTier.T4,
-    cost: 18500,
-    baseItems: ['item_armlet_pro_max'],
+    cost: 18000,
+    baseItems: ['item_berserkers_sabatons'],
   },
-  // 与 item_armlet_artifact 同为 item_armlet_pro_max 的平行分支，二者互斥，同一 tier 不可共存
+  // 与 item_armlet_artifact 同为 item_berserkers_sabatons 的平行分支，二者互斥，同一 tier 不可共存
   item_armlet_light: {
     name: 'item_armlet_light',
     nameCN: '圣光·臂章',
     tier: ItemTier.T4,
-    cost: 12500,
-    baseItems: ['item_armlet_pro_max'],
+    cost: 12000,
+    baseItems: ['item_berserkers_sabatons'],
   },
   item_shivas_guard_2: {
     name: 'item_shivas_guard_2',
@@ -1127,16 +1118,12 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     name: 'item_jump_jump_jump',
     nameCN: '跳！跳！跳！刀',
     tier: ItemTier.T4,
-    cost: 15650,
-    // 可以有多个前置：overwhelming_blink_2, arcane_blink, swift_blink_2，选择其中一个作为主要前置
+    cost: 18600,
     baseItems: [
-      'item_arcane_blink',
-      'item_arcane_blink_2',
-      'item_blink',
-      'item_overwhelming_blink',
       'item_overwhelming_blink_2',
-      'item_swift_blink',
       'item_swift_blink_2',
+      'item_arcane_blink',
+      'item_starforge',
     ],
   },
   item_necronomicon_staff: {
@@ -1169,7 +1156,7 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     name: 'item_refresh_core',
     nameCN: '熔火核心',
     tier: ItemTier.T4,
-    cost: 19900,
+    cost: 19200,
     baseItems: [
       'item_aether_lens_2',
       'item_arcane_octarine_core',
@@ -1232,12 +1219,12 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     tier: ItemTier.T5,
     cost: 36300,
   },
-  item_shadow_judgment: {
-    name: 'item_shadow_judgment',
-    nameCN: '暗影裁决',
+  item_war_lament: {
+    name: 'item_war_lament',
+    nameCN: '止战之殇',
     tier: ItemTier.T5,
-    cost: 47175,
-    baseItems: ['item_abyssal_blade_v2'],
+    cost: 36000,
+    baseItems: ['item_abyssal_blade_v2', 'item_blue_fantasy', 'item_skypiercer'],
   },
   item_dracula_mask: {
     name: 'item_dracula_mask',
@@ -1268,13 +1255,7 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     name: 'item_swift_glove',
     nameCN: '无限手套',
     tier: ItemTier.T5,
-    cost: 47300,
-  },
-  item_forbidden_blade: {
-    name: 'item_forbidden_blade',
-    nameCN: '禁忌战刃',
-    tier: ItemTier.T5,
-    cost: 62544,
+    cost: 46800,
   },
   item_shadow_impact: {
     name: 'item_shadow_impact',
@@ -1299,7 +1280,7 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     name: 'item_magic_crit_blade',
     nameCN: '魔龙狂舞',
     tier: ItemTier.T5,
-    cost: 43800,
+    cost: 36800,
     baseItems: ['item_hallowed_scepter'],
   },
   item_beast_armor: {
@@ -1312,21 +1293,21 @@ export const ItemTierConfig: Record<string, ItemConfig> = {
     name: 'item_magic_sword',
     nameCN: '魔渊剑',
     tier: ItemTier.T5,
-    cost: 59000,
+    cost: 49000,
     baseItems: ['item_bfury_ultra', 'item_infernal_desolator', 'item_skadi_2'],
   },
   item_beast_shield: {
     name: 'item_beast_shield',
     nameCN: '兽化盾',
     tier: ItemTier.T5,
-    cost: 57300,
+    cost: 52200,
     baseItems: ['item_black_king_bar_2'],
   },
   item_time_gem: {
     name: 'item_time_gem',
     nameCN: '时间宝石',
     tier: ItemTier.T5,
-    cost: 62300,
+    cost: 51700,
     baseItems: ['item_refresh_core'],
   },
   item_switchable_crit_blade: {
@@ -1400,7 +1381,7 @@ let ItemReplaceMap: Map<string, string[]> = new Map();
  * 初始化装备替代关系（游戏开始时调用一次）
  */
 export function InitializeItemReplaceMap(): void {
-  print('[AI] InitializeItemReplaceMap 初始化装备替代关系');
+  // print('[AI] InitializeItemReplaceMap 初始化装备替代关系');
   ItemReplaceMap = BuildItemReplaceMap(ItemTierConfig);
 }
 

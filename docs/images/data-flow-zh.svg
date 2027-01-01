@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="游戏内数据流：以抽奖选技能为例，界面发自定义事件给逻辑，逻辑写 Net Table，界面自动刷新。访问后端由界面里的隐藏网页控件代发">
+<style>.a-t{font:600 14.5px 'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif}.a-d{font:12.5px 'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif}.a-b{font:700 13px 'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif}.a-m{font:12px ui-monospace,'Cascadia Mono',Consolas,monospace}.a-w{fill:none;stroke-width:1.6}.a-pw{fill:none;stroke-width:2;stroke-dasharray:6 5}.a-ig{fill:#7c5cff}.a-ic{fill:#12a594}.a-ix{fill:#8b8aa3}.a-ia{fill:#eaa81c}.a-i{fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.a-bg{fill:#ffffff}.a-band{fill:#f6f6fb}.a-t{fill:#1d1b2e}.a-d{fill:#5d5b73}.a-w{stroke:#8f8da8}.a-h{fill:#8f8da8}.a-box{fill:#ffffff;stroke:#dcdbe8}.a-g{fill:#f1edff;stroke:#cdbfff}.a-gt{fill:#6a45e8}.a-gb{fill:#ffffff;stroke:#cdbfff}.a-c{fill:#e3f8f4;stroke:#9be0d5}.a-ct{fill:#077f73}.a-cb{fill:#ffffff;stroke:#9be0d5}.a-p{fill:#fff5d6;stroke:#f3c64f}.a-pw{stroke:#f3c64f}.a-ph{fill:#f3c64f}@media (prefers-color-scheme:dark){.a-bg{fill:#16151f}.a-band{fill:#1f1e2b}.a-t{fill:#f0eefa}.a-d{fill:#b1aec6}.a-w{stroke:#8a87a3}.a-h{fill:#8a87a3}.a-box{fill:#23222f;stroke:#3d3b4f}.a-g{fill:#29233f;stroke:#5d4d9e}.a-gt{fill:#b9a5ff}.a-gb{fill:#23222f;stroke:#5d4d9e}.a-c{fill:#15302e;stroke:#2b7269}.a-ct{fill:#5fe0cf}.a-cb{fill:#23222f;stroke:#2b7269}.a-p{fill:#372e17;stroke:#a07f2c}.a-pw{stroke:#a07f2c}.a-ph{fill:#a07f2c}}</style>
+<defs><marker id="fl-zh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="a-h" d="M0 0L10 5L0 10z"/></marker><marker id="fl-zh-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="a-ph" d="M0 0L10 5L0 10z"/></marker></defs><rect class="a-bg" x="0" y="0" width="960" height="440" rx="10"/>
+<rect class="a-band" x="196" y="8" width="290" height="424" rx="12"/>
+<rect class="a-band" x="662" y="8" width="290" height="424" rx="12"/>
+<text class="a-d a-b" x="341" y="32" text-anchor="middle">界面（玩家的客户端）</text>
+<text class="a-d a-b" x="807" y="32" text-anchor="middle">逻辑（主机上的服务端）</text>
+<text class="a-gt a-b" x="212" y="66">例一：玩家在抽奖面板选一个技能</text>
+<rect class="a-gb" x="212" y="80" width="258" height="58" rx="12"/>
+<text class="a-t" x="226" y="105">点击技能卡</text>
+<text class="a-d a-m" x="226" y="125">LotteryAbilityItem.tsx</text>
+<rect class="a-gb" x="678" y="80" width="258" height="58" rx="12"/>
+<text class="a-t" x="692" y="105">收到事件，检查后把技能给英雄</text>
+<text class="a-d a-m" x="692" y="125">ability-lottery.ts</text>
+<rect class="a-gb" x="212" y="162" width="258" height="58" rx="12"/>
+<text class="a-t" x="226" y="187">数据变化，面板自动刷新</text>
+<text class="a-d a-m" x="226" y="207">LotteryRow.tsx</text>
+<rect class="a-gb" x="678" y="162" width="258" height="58" rx="12"/>
+<text class="a-t" x="692" y="187">把已选技能写进共享表</text>
+<text class="a-d a-m" x="692" y="207">CustomNetTables.SetTableValue</text>
+<path class="a-w" d="M470 109H676" marker-end="url(#fl-zh)"/>
+<text class="a-d" x="573" y="101" text-anchor="middle">自定义事件</text>
+<text class="a-d a-m" x="573" y="127" text-anchor="middle">lottery_pick_ability</text>
+<path class="a-w" d="M807 138V160" marker-end="url(#fl-zh)"/>
+<path class="a-w" d="M678 191H472" marker-end="url(#fl-zh)"/>
+<text class="a-d" x="573" y="183" text-anchor="middle">Net Table</text>
+<text class="a-d a-m" x="573" y="209" text-anchor="middle">lottery_status</text>
+<text class="a-gt a-b" x="212" y="262">例二：开局读取玩家档案</text>
+<rect class="a-gb" x="212" y="276" width="258" height="58" rx="12"/>
+<text class="a-t" x="226" y="301">隐藏网页控件打开请求地址</text>
+<text class="a-d a-m" x="226" y="321">HTML panel</text>
+<rect class="a-gb" x="678" y="276" width="258" height="58" rx="12"/>
+<text class="a-t" x="692" y="301">组装请求，挑一名玩家代发</text>
+<text class="a-d a-m" x="692" y="321">api-html-proxy.ts</text>
+<rect class="a-c" x="16" y="276" width="110" height="58" rx="12"/>
+<text class="a-t" x="30" y="301">后端 API</text>
+<text class="a-d a-m" x="30" y="321">NestJS</text>
+<path class="a-w" d="M678 294H472" marker-end="url(#fl-zh)"/>
+<text class="a-d" x="573" y="286" text-anchor="middle">自定义事件</text>
+<path class="a-w" d="M470 318H676" marker-end="url(#fl-zh)"/>
+<text class="a-d" x="573" y="336" text-anchor="middle">自定义事件带回结果</text>
+<path class="a-w" d="M212 294H128" marker-end="url(#fl-zh)"/>
+<text class="a-d" x="170" y="268" text-anchor="middle">HTTPS GET</text>
+<path class="a-w" d="M126 318H210" marker-end="url(#fl-zh)"/>
+<text class="a-d" x="20" y="358">网页标题里放 JSON</text>
+<rect class="a-box" x="212" y="378" width="724" height="40" rx="12"/>
+<text class="a-d" x="574" y="403" text-anchor="middle">两边共用的类型定义：src/common/events.d.ts、net_tables.d.ts</text>
+</svg>

@@ -13,8 +13,9 @@
 			"increase_aspd"			"10"	// 5
 			"increase_health"		"60"	// 30
 			"increase_armor"		"1"		// 0.5
-			"increase_gold"			"2"		// 1
-			"increase_xp"			"10"	// 5
+			// 7.42 起每次升级只涨最低或最高其中一个，翻倍以保持平均成长不变
+			"increase_gold"			"4"		// 1
+			"increase_xp"			"10"	// 4
 		}
 	}
 
@@ -332,6 +333,16 @@
 		"AbilityValues"
 		{
 			"bonus_cdr"			"10 13 16 20"	// 10 11 12 14
+		}
+	}
+
+	// 痛苦魔方 刚强巨盾：等级按本局第几只递增
+	"miniboss_unyielding_shield"
+	{
+		"MaxLevel"						"5"
+		"AbilityValues"
+		{
+			"damage_absorb"			"4000 8000 12000 16000 20000"		// 4000
 		}
 	}
 }

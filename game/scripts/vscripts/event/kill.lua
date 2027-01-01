@@ -1,34 +1,10 @@
-local dropTable = nil
-
-local function CreateItemLocal(sItemName, hEntity)
-    local item = CreateItem(sItemName, nil, nil)
-    local pos = hEntity:GetAbsOrigin()
-    CreateItemOnPositionSync(pos, item)
-    local pos_launch = pos + RandomVector(RandomFloat(150, 200))
-    item:LaunchLoot(false, 200, 0.75, pos_launch, nil)
-end
+local RAPIER_ULTRA_DROP_CHANCE = 33
 
 local function RollDrops(hHero)
-    if not dropTable then
-        dropTable = LoadKeyValues("scripts/kv/item_drops.kv")
-    end
-    for item_name, chance in pairs(dropTable) do
-        for i = 0, 8 do
-            local hItem = hHero:GetItemInSlot(i)
-            if hItem then
-                local hItem_name = hItem:GetName()
-                if item_name == hItem_name then
-                    if RollPercentage(chance) then
-                        -- Remove the item
-                        -- hHero:RemoveItem(hItem)
-                        UTIL_RemoveImmediate(hItem)
-                        -- Create the item
-                        if item_name == "item_excalibur" then
-                            CreateItemLocal(item_name, hHero)
-                        end
-                    end
-                end
-            end
+    for i = 0, 8 do
+        local hItem = hHero:GetItemInSlot(i)
+        if hItem and hItem:GetName() == "item_rapier_ultra" and RollPercentage(RAPIER_ULTRA_DROP_CHANCE) then
+            UTIL_RemoveImmediate(hItem)
         end
     end
 end
@@ -48,29 +24,6 @@ local function HeroKilled(keys)
 
     local iLevel = hHero:GetLevel()
     local GameTime = GameRules:GetDOTATime(false, false)
-
-    -- 玩家团队奖励逻辑
-    if attackerPlayer and IsGoodTeamPlayer(attackerPlayerID) and IsBadTeamPlayer(playerId) then
-        -- 前期增长慢，电脑等级较高时，增长快
-        local gold = 0
-        if iLevel <= 30 then
-            gold = 5 + iLevel * 0.5
-        elseif iLevel <= 50 then
-            gold = 20 + (iLevel - 30) * 1
-        else
-            gold = 40
-        end
-        gold = math.ceil(gold)
-        for playerID = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
-            if attackerPlayerID ~= playerID and PlayerResource:IsValidPlayerID(playerID) and PlayerResource:IsValidPlayer(playerID) and
-                PlayerResource:GetSelectedHeroEntity(playerID) and IsGoodTeamPlayer(playerID) then
-                GameRules:ModifyGoldFiltered(playerID, gold, true, DOTA_ModifyGold_HeroKill)
-                local playerHero = PlayerResource:GetSelectedHeroEntity(playerID)
-                SendOverheadEventMessage(playerHero, OVERHEAD_ALERT_GOLD, playerHero,
-                    gold * AIGameMode:GetPlayerGoldXpMultiplier(playerID), playerHero)
-            end
-        end
-    end
 
     -- AI连续死亡记录
     if attackerPlayer and IsGoodTeamPlayer(attackerPlayerID) and IsBadTeamPlayer(playerId) then

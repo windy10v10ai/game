@@ -29,16 +29,22 @@ export function formatStatNumberParts(
       ? { divisor: 1e6, suffix: 'M' }
       : { divisor: 1e3, suffix: 'K' };
 
-  const scaled = numericValue / unit.divisor;
-  return { value: addThousandsSeparators(trimToThreeSignificant(scaled)), unit: unit.suffix };
+  return {
+    value: addThousandsSeparators(trimToThreeSignificant(numericValue, unit.divisor)),
+    unit: unit.suffix,
+  };
 }
 
-/** 缩放后的数保留约 3 位有效数字（整数部分位数决定小数位），并去掉无意义尾零。 */
-function trimToThreeSignificant(n: number): string {
-  const intDigits = Math.floor(n).toString().length;
+/** 缩放后的数保留约 3 位有效数字（整数部分位数决定小数位），向下取整并去掉无意义尾零。 */
+function trimToThreeSignificant(value: number, divisor: number): string {
+  const intDigits = Math.floor(value / divisor).toString().length;
   const decimals = Math.max(0, 3 - intDigits);
+  // 向下取整：四舍五入会让未达标的任务进度显示得和目标一样
+  // 先按整数步长取整再缩放，避开小数乘法的浮点误差
+  const step = divisor / 10 ** decimals;
+  const floored = Math.floor(value / step) / 10 ** decimals;
   // parseFloat 去尾零且不误伤整数尾零：10.0 → 10、1.20 → 1.2、123 → 123
-  return parseFloat(n.toFixed(decimals)).toString();
+  return parseFloat(floored.toFixed(decimals)).toString();
 }
 
 function addThousandsSeparators(text: string): string {

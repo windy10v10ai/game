@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { PrimaryButton } from '../../../../shared/components';
+import { abilityTooltipEvents } from '../../../../../utils/hovered-ability';
 
 interface Candidate {
   heroName: string;
@@ -122,9 +123,10 @@ export function AwakenRandomCandidatesDialog({
                   style={{ visibility: settled ? 'visible' : 'collapse' }}
                 >
                   <DOTAAbilityImage
+                    key={candidate?.abilityName ?? ''}
                     className="awaken-ability-icon"
                     abilityname={candidate ? candidate.abilityName : ''}
-                    showtooltip={true}
+                    {...abilityTooltipEvents(candidate?.abilityName ?? '')}
                   />
                   <PrimaryButton
                     className="awaken-unlock-btn"

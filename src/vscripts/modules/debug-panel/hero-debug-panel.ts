@@ -1,13 +1,61 @@
+import { ActionMove } from '../../ai/action/action-move';
+import { HeroUtil } from '../../ai/hero/hero-util';
+import { Player } from '../../api/player';
 import { modifier_debug_invulnerable } from '../../modifiers/debug/modifier_debug_invulnerable';
 import { modifier_debug_manual_control } from '../../modifiers/debug/modifier_debug_manual_control';
+import {
+  applyDebugControl,
+  applyDebugPureDamage,
+  killDebugUnit,
+  parsePositiveNumber,
+  setUnitHealthFraction,
+  setUnitManaFraction,
+} from '../debug/debug-hero-actions';
+import { spawnTargetDummy } from '../debug/debug-test-cmd';
+import { PERF_CONFIG } from '../debug/perf-config';
+import { EventNpcSpawned } from '../event/event-npc-spawned';
+import { PlayerHelper } from '../helper/player-helper';
+import { Lifesteal } from '../lifesteal/lifesteal';
+import { ModifierEventHub } from '../modifier-event/modifier-event-hub';
+import { PropertyController } from '../property/property_controller';
+import { DebugDamageTracker, DebugDamageType } from './debug-damage-tracker';
+import { advanceLevels, canUpgrade } from './debug-panel-levels';
+import { DebugSeatTracker, SeatProbe } from './debug-panel-seats';
+import {
+  calculateAttackInterval,
+  calculateCooldownReductionPct,
+  calculateMagicalEhp,
+  calculatePhysicalEhp,
+  formatAccountPropertyBonus,
+  resolveKvNumber,
+} from './debug-stats-calc';
 
-// 调试面板默认生成英雄（npc_dota_hero_18 → sven），与原生面板初始体验一致。
+// Match the default hero in the engine's demo panel.
 const DEFAULT_SPAWN_HERO_ID = 18;
+const DEFAULT_CONTROL_DURATION = 5;
+const DEFAULT_DAMAGE_AMOUNT = 500;
+const DAMAGE_PRUNE_INTERVAL = 30;
 
-// 面板按钮通过 Valve 内置 FireCustomGameEvent_Str 发送，payload 固定为 { str, PlayerID }。
-interface StrEventData {
+interface StrEventData extends Partial<DebugPanelSpawnEventData>, Partial<DebugPanelMoveEventData> {
   PlayerID: PlayerID;
   str: string;
+}
+
+interface SpawnedHero {
+  hero: CDOTA_BaseNPC_Hero;
+  kind: 'manual' | 'bot';
+  team: DotaTeam;
+  fakePlayerId?: PlayerID;
+  removing?: boolean;
+}
+
+interface SavedInventoryItem {
+  slot: InventorySlot;
+  name: string;
+  charges: number;
+  secondaryCharges: number;
+  combineLocked: boolean;
+  cooldownRemaining: number;
 }
 
 /**
@@ -19,6 +67,19 @@ export class HeroDebugPanel {
   private playerHeroEntIndex = new Map<PlayerID, EntityIndex>();
   // 已创建调试面板 HUD 的玩家，避免重复创建。
   private hudCreatedPlayers = new Set<PlayerID>();
+  private readonly spawnedHeroes = new Map<EntityIndex, SpawnedHero>();
+  private readonly seatTracker = new DebugSeatTracker();
+  private readonly damageTracker = new DebugDamageTracker();
+  // DebugCreateUnit spawns a hero at most once per fake client seat.
+  private readonly debugSpawnedSeats = new Set<PlayerID>();
+  private readonly seatProbe: SeatProbe = {
+    isValidPlayerId: (id) => PlayerResource.IsValidPlayerID(id),
+    getTeam: (id) => PlayerResource.GetTeam(id),
+    hasPlayer: (id) => {
+      const player = PlayerResource.GetPlayer(id);
+      return player !== undefined && !player.IsNull();
+    },
+  };
 
   constructor() {
     if (!IsInToolsMode()) {
@@ -29,11 +90,31 @@ export class HeroDebugPanel {
 
     this.registerButtonListeners();
 
-    // 结构化事件：添加物品/技能到指定单位
     CustomGameEventManager.RegisterListener<DebugPanelAddToUnitEventData>(
       'debug_panel_add_to_unit',
       (_userId, event) => this.onAddToUnit(event),
     );
+    CustomGameEventManager.RegisterListener<DebugPanelHeroActionEventData>(
+      'debug_panel_hero_action',
+      (_userId, event) => this.onHeroAction(event),
+    );
+    CustomGameEventManager.RegisterListener<DebugPanelRequestStatsEventData>(
+      'debug_panel_request_stats',
+      (_userId, event) => this.onRequestStats(event),
+    );
+    CustomGameEventManager.RegisterListener<DebugPanelPrintStatsEventData>(
+      'debug_panel_print_stats',
+      (_userId, event) => this.onPrintStats(event),
+    );
+
+    // Mount the 5-second damage window only in interactive Tools sessions, never during perf runs or live matches.
+    if (PERF_CONFIG === undefined) {
+      ModifierEventHub.RegisterGlobalDamageTap(this, (event) => this.onGlobalDamage(event));
+      Timers.CreateTimer(DAMAGE_PRUNE_INTERVAL, () => {
+        this.damageTracker.pruneAll(GameRules.GetGameTime());
+        return DAMAGE_PRUNE_INTERVAL;
+      });
+    }
 
     ListenToGameEvent('npc_spawned', (keys) => this.onNpcSpawned(keys), this);
     ListenToGameEvent('dota_on_hero_finish_spawn', (keys) => this.onHeroFinishSpawn(keys), this);
@@ -50,11 +131,12 @@ export class HeroDebugPanel {
     this.onStr('RequestInitialSpawnHeroID', () => this.sendSpawnHeroId(DEFAULT_SPAWN_HERO_ID));
 
     // 编辑所选单位（payload.str 为目标 entindex）
+    this.onStr('RefreshHero', (e) => this.refreshUnit(this.getUnit(tonumber(e.str))));
     this.onStr('LevelUpHero', (e) => this.withHero(e, (h) => this.levelUpHero(h)));
     this.onStr('MaxLevelUpHero', (e) => this.withHero(e, (h) => this.maxLevelHero(h)));
     this.onStr('ScepterHero', (e) => this.withHero(e, (h) => this.grantScepter(h)));
     this.onStr('ShardHero', (e) => this.withHero(e, (h) => this.grantShard(h)));
-    this.onStr('ResetHero', (e) => this.withHero(e, (h) => this.resetHero(h)));
+    this.onStr('ResetHero', (e) => this.onResetHero(e));
     this.onStr('LogModifiersButtonPressed', (e) => this.onLogModifiers(e));
     this.onStr('RemoveHeroButtonPressed', (e) => this.onRemoveHero(e));
     this.onStr('InvulnOnHero', (e) => this.withHero(e, (h) => this.setInvulnerable(h, true)));
@@ -69,8 +151,6 @@ export class HeroDebugPanel {
     this.onStr('FreeSpellsButtonPressed', () => this.toggleFreeSpells());
     this.onStr('RefreshButtonPressed', () => SendToServerConsole('dota_dev hero_refresh'));
     this.onStr('ToggleDayNight', () => this.toggleDayNight());
-    this.onStr('PauseButtonPressed', () => SendToServerConsole('dota_pause'));
-    this.onStr('LeaveButtonPressed', () => SendToServerConsole('disconnect'));
 
     this.onStr('MoveToCoordPressed', (e) => this.onMoveToCoord(e));
     this.onStr('SpawnTreasureAtCoordPressed', (e) => this.onSpawnTreasure(e));
@@ -91,15 +171,32 @@ export class HeroDebugPanel {
     });
   }
 
-  // 解析 payload.str 为目标英雄并执行操作
-  private withHero(event: StrEventData, action: (hero: CDOTA_BaseNPC_Hero) => void): void {
-    const entIndex = tonumber(event.str);
-    if (entIndex === undefined) {
-      return;
+  private getUnit(entIndex: number | undefined): CDOTA_BaseNPC | undefined {
+    if (entIndex === undefined || entIndex <= 0 || entIndex !== Math.floor(entIndex)) {
+      return undefined;
     }
-    const hero = EntIndexToHScript(entIndex as EntityIndex) as CDOTA_BaseNPC_Hero | undefined;
-    if (hero && !hero.IsNull() && hero.IsHero()) {
-      action(hero);
+    const entity = EntIndexToHScript(entIndex as EntityIndex);
+    if (entity && !entity.IsNull() && entity.IsBaseNPC() && !IsMarkedForDeletion(entity)) {
+      return entity;
+    }
+    return undefined;
+  }
+
+  private withHero(event: StrEventData, action: (hero: CDOTA_BaseNPC_Hero) => void): void {
+    const unit = this.getUnit(tonumber(event.str));
+    if (unit?.IsHero()) action(unit);
+  }
+
+  private showError(playerId: PlayerID, message: string): void {
+    const player = PlayerResource.GetPlayer(playerId);
+    if (player) {
+      CustomGameEventManager.Send_ServerToPlayer<'display_custom_error'>(
+        player,
+        'display_custom_error',
+        {
+          message,
+        },
+      );
     }
   }
 
@@ -139,22 +236,112 @@ export class HeroDebugPanel {
 
   private onSpawnToTeam(event: StrEventData): void {
     const playerId = event.PlayerID;
-    const selectedHero = this.getSelectedHero(playerId);
-    if (!selectedHero) {
-      return;
-    }
-
     const team = tonumber(event.str) ?? PlayerResource.GetTeam(playerId);
-    const player = PlayerResource.GetPlayer(playerId);
-    if (!player) {
-      return;
-    }
     const heroName = Convars.GetStr('dota_hero_demo_default_enemy');
-    if (heroName === undefined) {
+
+    if (event.with_ai === 1) {
+      if (
+        (team !== DotaTeam.GOODGUYS && team !== DotaTeam.BADGUYS) ||
+        heroName === undefined ||
+        heroName === ''
+      ) {
+        this.showError(playerId, '#debug_panel_error_bot_add');
+        return;
+      }
+      this.spawnDebugBot(playerId, heroName, team);
       return;
     }
 
-    this.spawnDebugHero(player, playerId, heroName, team, selectedHero.GetAbsOrigin());
+    const player = PlayerResource.GetPlayer(playerId);
+    if (!player || heroName === undefined || heroName === '') return;
+    const selectedHero = this.getSelectedHero(playerId);
+    const playerTeam = PlayerResource.GetTeam(playerId);
+    const spawnLoc =
+      team === playerTeam
+        ? selectedHero?.GetAbsOrigin()
+        : (this.getTeamSpawnPosition(team) ?? selectedHero?.GetAbsOrigin());
+    if (!spawnLoc) return;
+    this.spawnDebugHero(player, playerId, heroName, team, spawnLoc);
+  }
+
+  private getTeamSpawnPosition(team: DotaTeam): Vector | undefined {
+    const spawnClass =
+      team === DotaTeam.GOODGUYS
+        ? 'info_player_start_goodguys'
+        : team === DotaTeam.BADGUYS
+          ? 'info_player_start_badguys'
+          : undefined;
+    if (spawnClass !== undefined) {
+      const start = Entities.FindByClassname(undefined, spawnClass);
+      if (start && !start.IsNull()) {
+        return start.GetAbsOrigin();
+      }
+    }
+    const fountain = HeroUtil.GetTeamFountainPosition(team);
+    if (fountain) {
+      return fountain;
+    }
+    if (team === DotaTeam.GOODGUYS) return ActionMove.posRadiantBase;
+    if (team === DotaTeam.BADGUYS) return ActionMove.posDireBase;
+    return undefined;
+  }
+
+  private findFakePlayerIdForHero(
+    hero: CDOTA_BaseNPC_Hero,
+    requesterId: PlayerID,
+  ): PlayerID | undefined {
+    const directId = hero.GetPlayerID();
+    if (
+      directId !== requesterId &&
+      PlayerResource.IsValidPlayerID(directId) &&
+      PlayerResource.IsFakeClient(directId)
+    ) {
+      return directId;
+    }
+    for (let id = 0 as PlayerID; id < DOTA_MAX_TEAM_PLAYERS; id++) {
+      if (
+        id !== requesterId &&
+        PlayerResource.IsValidPlayerID(id) &&
+        PlayerResource.IsFakeClient(id) &&
+        PlayerResource.GetSelectedHeroEntity(id) === hero
+      ) {
+        return id;
+      }
+    }
+    return undefined;
+  }
+
+  private spawnDebugBot(playerId: PlayerID, heroName: string, team: DotaTeam): void {
+    if (
+      !this.seatTracker.hasCapacity(
+        team,
+        PlayerResource.GetPlayerCountForTeam(team),
+        GameRules.GetCustomGameTeamMaxPlayers(team),
+        this.seatProbe,
+      )
+    ) {
+      this.showError(playerId, '#debug_panel_error_team_full');
+      return;
+    }
+    const [ok, hero] = pcall(function (this: void) {
+      return GameRules.AddBotPlayerWithEntityScript(heroName, `Debug ${heroName}`, team, '', false);
+    });
+    if (!ok || !hero || hero.IsNull()) {
+      print(`[DebugPanel] Could not add ${heroName} to team ${team}`);
+      this.showError(playerId, '#debug_panel_error_bot_add');
+      return;
+    }
+    const botId = hero.GetPlayerID();
+    const fakePlayerId = PlayerResource.IsValidPlayerID(botId) ? botId : undefined;
+    if (fakePlayerId !== undefined) {
+      this.seatTracker.markOccupied(fakePlayerId);
+    }
+    this.spawnedHeroes.set(hero.GetEntityIndex(), {
+      hero,
+      kind: 'bot',
+      team,
+      fakePlayerId,
+    });
   }
 
   // 在指定位置创建一个由调试玩家手动控制的英雄。
@@ -164,47 +351,103 @@ export class HeroDebugPanel {
     heroName: string,
     team: DotaTeam,
     spawnLoc: Vector,
+    savedItems?: SavedInventoryItem[],
   ): void {
-    DebugCreateUnit(player, heroName, team, false, (spawned) => {
+    const spawnGroup = DebugCreateUnit(player, heroName, team, false, (spawned) => {
       const hero = spawned as CDOTA_BaseNPC_Hero;
-      // 标记为调试面板英雄：跳过出生点重置、bot AI 初始化与出装。
-      hero.AddNewModifier(hero, undefined, modifier_debug_manual_control.name, {});
-
-      // DebugCreateUnit 回调晚于 npc_spawned，events.lua 已在同步阶段挂上
-      // bot AI modifier，标记拦不住，这里必须主动清除。
-      // hero.RemoveModifierByName('modifier_bot_think_item_use');
-
-      FindClearSpaceForUnit(hero, spawnLoc, false);
-      hero.SetRespawnPosition(spawnLoc);
-      // 绑定到操作者，使其手动控制、不被 bot AI 接管。
-      hero.SetOwner(player);
-      hero.SetPlayerID(playerId);
-      hero.SetControllableByPlayer(playerId, false);
-      hero.RemoveModifierByName('modifier_rooted');
-      // 关闭自动索敌并立刻 Hold，保持静止等待玩家操作。
-      hero.SetAcquisitionRange(0);
-      hero.SetIdleAcquire(false);
-      hero.Hold();
+      // Capture the fake client slot before binding the hero to the operator.
+      const fakePlayerId = this.findFakePlayerIdForHero(hero, playerId);
+      if (fakePlayerId !== undefined) {
+        this.seatTracker.markOccupied(fakePlayerId);
+        this.debugSpawnedSeats.add(fakePlayerId);
+      }
+      this.setupManualHero(hero, player, playerId, team, spawnLoc, fakePlayerId, savedItems);
     });
+    if (spawnGroup === 0) {
+      this.showError(playerId, '#debug_panel_error_team_full');
+      return;
+    }
+
+    const reusedSeat = this.seatTracker.takeReconnectedSeat(this.seatProbe);
+    if (reusedSeat !== undefined && this.debugSpawnedSeats.has(reusedSeat)) {
+      PrecacheUnitByNameAsync(heroName, () =>
+        this.spawnManualHeroOnSeat(
+          reusedSeat,
+          player,
+          playerId,
+          heroName,
+          team,
+          spawnLoc,
+          savedItems,
+        ),
+      );
+    }
+  }
+
+  private spawnManualHeroOnSeat(
+    seatId: PlayerID,
+    player: CDOTAPlayerController,
+    playerId: PlayerID,
+    heroName: string,
+    team: DotaTeam,
+    spawnLoc: Vector,
+    savedItems?: SavedInventoryItem[],
+  ): void {
+    const [ok, hero] = pcall(function (this: void) {
+      const seat = PlayerResource.GetPlayer(seatId);
+      return seat ? CreateHeroForPlayer(heroName, seat) : undefined;
+    });
+    if (!ok || !hero || hero.IsNull()) {
+      print(`[DebugPanel] Could not add ${heroName} to seat ${seatId}`);
+      this.showError(playerId, '#debug_panel_error_hero_add');
+      this.releaseManualSeat(seatId, team);
+      return;
+    }
+    this.setupManualHero(hero, player, playerId, team, spawnLoc, seatId, savedItems);
+  }
+
+  private setupManualHero(
+    hero: CDOTA_BaseNPC_Hero,
+    player: CDOTAPlayerController,
+    playerId: PlayerID,
+    team: DotaTeam,
+    spawnLoc: Vector,
+    fakePlayerId: PlayerID | undefined,
+    savedItems?: SavedInventoryItem[],
+  ): void {
+    this.spawnedHeroes.set(hero.GetEntityIndex(), {
+      hero,
+      kind: 'manual',
+      team,
+      fakePlayerId,
+    });
+    // Keep the regular spawn setup from taking control of this unit.
+    hero.AddNewModifier(hero, undefined, modifier_debug_manual_control.name, {});
+
+    FindClearSpaceForUnit(hero, spawnLoc, false);
+    hero.SetRespawnPosition(spawnLoc);
+    // 绑定到操作者，使其手动控制、不被 bot AI 接管。
+    hero.SetOwner(player);
+    hero.SetPlayerID(playerId);
+    hero.SetControllableByPlayer(playerId, false);
+    hero.RemoveModifierByName('modifier_rooted');
+    // 关闭自动索敌并立刻 Hold，保持静止等待玩家操作。
+    hero.SetAcquisitionRange(0);
+    hero.SetIdleAcquire(false);
+    hero.Hold();
+    if (savedItems !== undefined) {
+      this.restoreInventory(hero, savedItems);
+    }
   }
 
   private onSpawnDummyTarget(event: StrEventData): void {
-    const selectedHero = this.getSelectedHero(event.PlayerID);
-    if (!selectedHero) {
+    const target = this.getUnit(tonumber(event.str)) ?? this.getSelectedHero(event.PlayerID);
+    if (!target) {
       return;
     }
-    const dummy = CreateUnitByName(
-      'npc_dota_hero_target_dummy',
-      selectedHero.GetAbsOrigin(),
-      true,
-      undefined,
-      undefined,
-      DotaTeam.NEUTRALS,
-    );
-    dummy.SetControllableByPlayer(event.PlayerID, false);
-    dummy.Hold();
-    dummy.SetIdleAcquire(false);
-    dummy.SetAcquisitionRange(0);
+    const spawnPos = target.GetAbsOrigin().__add(target.GetForwardVector().__mul(200));
+    spawnPos.z = GetGroundHeight(spawnPos, undefined);
+    spawnTargetDummy(event.PlayerID, spawnPos);
   }
 
   private onSelectSpawnHero(event: StrEventData): void {
@@ -245,21 +488,53 @@ export class HeroDebugPanel {
     hero.ModifyGold(5000, false, ModifyGoldReason.UNSPECIFIED);
   }
 
+  private refreshUnit(unit: CDOTA_BaseNPC | undefined): void {
+    if (!unit) return;
+    if (unit.IsAlive()) {
+      unit.SetHealth(unit.GetMaxHealth());
+      unit.SetMana(unit.GetMaxMana());
+    }
+    for (let i = 0; i < unit.GetAbilityCount(); i++) {
+      unit.GetAbilityByIndex(i)?.EndCooldown();
+    }
+    if (unit.HasInventory()) {
+      for (let slot = InventorySlot.SLOT_1; slot <= InventorySlot.NEUTRAL_PASSIVE_SLOT; slot++) {
+        unit.GetItemInSlot(slot)?.EndCooldown();
+      }
+    }
+  }
+
   private maxLevelHero(hero: CDOTA_BaseNPC_Hero): void {
     hero.ModifyGold(99999, false, ModifyGoldReason.UNSPECIFIED);
-    hero.AddExperience(59900, ModifyXpReason.UNSPECIFIED, false, false, 0);
+    // Refresh the TP scroll so the tester can leave the fountain right away.
+    hero.GetItemInSlot(InventorySlot.TP_SCROLL)?.EndCooldown();
+    advanceLevels(
+      () => hero.GetLevel(),
+      GameRules.Option.maxLevel,
+      () => hero.HeroLevelUp(false),
+    );
     const abilityCount = hero.GetAbilityCount();
     for (let i = 0; i < abilityCount; i++) {
       const ability = hero.GetAbilityByIndex(i);
-      if (ability && !ability.IsAttributeBonus()) {
-        while (
-          ability.GetLevel() < ability.GetMaxLevel() &&
-          ability.CanAbilityBeUpgraded() &&
-          !ability.IsHidden()
-        ) {
-          hero.UpgradeAbility(ability);
-        }
-      }
+      // Leave talent choices and innate scaling to the engine.
+      if (
+        !ability ||
+        ability.IsAttributeBonus() ||
+        ability.GetAbilityType() === AbilityTypes.ATTRIBUTES
+      )
+        continue;
+      advanceLevels(
+        () => ability.GetLevel(),
+        ability.GetMaxLevel(),
+        () => {
+          if (
+            !ability.IsHidden() &&
+            canUpgrade(ability.CanAbilityBeUpgraded(), AbilityLearnResult.CAN_BE_UPGRADED)
+          ) {
+            hero.UpgradeAbility(ability);
+          }
+        },
+      );
     }
   }
 
@@ -275,41 +550,424 @@ export class HeroDebugPanel {
     }
   }
 
-  // 添加物品/技能到指定单位。名字合法性不校验，由调试面板使用者自负责。
-  private onAddToUnit(event: DebugPanelAddToUnitEventData): void {
-    const name = event.name;
-    if (name === undefined || name === '') {
+  private onAddToUnit(event: DebugPanelAddToUnitEventData & { PlayerID: PlayerID }): void {
+    const hero = this.getUnit(event.entindex);
+    if (!hero?.IsHero()) {
+      this.showError(event.PlayerID, '#debug_panel_error_target_hero');
       return;
     }
-    const hero = EntIndexToHScript(event.entindex as EntityIndex) as CDOTA_BaseNPC_Hero | undefined;
-    if (!hero || hero.IsNull() || !hero.IsHero()) {
-      return;
-    }
-    if (event.kind === 'item') {
-      hero.AddItemByName(name);
-    } else if (event.kind === 'ability') {
-      hero.AddAbility(name);
+    if (event.kind !== 'item' && event.kind !== 'ability') return;
+
+    const name = event.name?.trim();
+    const isItem = event.kind === 'item';
+    const [ok, added] = pcall(function (this: void) {
+      if (name === undefined || name === '' || name.startsWith('item_') !== isItem)
+        return undefined;
+      const definition = GetAbilityKeyValuesByName(name) as object | undefined;
+      if (!definition || Object.keys(definition).length === 0) return undefined;
+      return isItem ? hero.AddItemByName(name) : hero.AddAbility(name);
+    });
+    if (!ok || !added || added.IsNull()) {
+      this.showError(
+        event.PlayerID,
+        isItem ? '#debug_panel_error_item' : '#debug_panel_error_ability',
+      );
     }
   }
 
-  // 重置选中单位：回到初始状态（1 级、技能加点清零、属性归零）。
-  // 引擎无英雄降级 API，因此采用销毁原英雄后在原位重建一个全新 1 级英雄的方式。
-  private resetHero(hero: CDOTA_BaseNPC_Hero): void {
-    // 仅处理调试面板生成的英雄，避免误销毁玩家自己的主英雄。
-    if (!hero.HasModifier(modifier_debug_manual_control.name)) {
+  private onHeroAction(event: DebugPanelHeroActionEventData & { PlayerID: PlayerID }): void {
+    const unit = this.getUnit(event.entindex);
+    if (!unit) {
+      this.showError(event.PlayerID, '#debug_panel_error_target_unit');
       return;
     }
-    const player = hero.GetPlayerOwner();
+
+    const action = event.action;
+    if (action === 'stun' || action === 'silence' || action === 'root') {
+      const duration = parsePositiveNumber(event.value, DEFAULT_CONTROL_DURATION);
+      if (duration === undefined) {
+        this.showError(event.PlayerID, '#debug_panel_error_invalid_duration');
+        return;
+      }
+      applyDebugControl(unit, action, duration);
+      return;
+    }
+
+    if (action === 'hp_10') {
+      setUnitHealthFraction(unit, 0.1, true);
+      return;
+    }
+
+    if (action === 'mp_10') {
+      setUnitManaFraction(unit, 0.1, true);
+      return;
+    }
+
+    if (action === 'damage') {
+      const damage = parsePositiveNumber(event.value, DEFAULT_DAMAGE_AMOUNT);
+      if (damage === undefined) {
+        this.showError(event.PlayerID, '#debug_panel_error_invalid_damage');
+        return;
+      }
+      applyDebugPureDamage(unit, damage, true);
+      return;
+    }
+
+    if (action === 'kill') {
+      killDebugUnit(unit);
+    }
+  }
+
+  private onGlobalDamage(event: ModifierInstanceEvent): void {
+    const now = GameRules.GetGameTime();
+    const attacker = event.attacker;
+    const victim = event.unit;
+    const attackerId = attacker && !attacker.IsNull() ? attacker.entindex() : undefined;
+    const victimId = victim && !victim.IsNull() ? victim.entindex() : undefined;
+    const damageType: DebugDamageType =
+      event.damage_type === DamageTypes.PHYSICAL
+        ? 'physical'
+        : event.damage_type === DamageTypes.MAGICAL
+          ? 'magical'
+          : 'pure';
+    this.damageTracker.record(now, attackerId, victimId, event.damage, damageType);
+  }
+
+  private onRequestStats(event: DebugPanelRequestStatsEventData & { PlayerID: PlayerID }): void {
+    const player = PlayerResource.GetPlayer(event.PlayerID);
+    if (!player) return;
+
+    const unit = this.getUnit(event.entindex);
+    if (!unit) {
+      CustomGameEventManager.Send_ServerToPlayer(player, 'debug_panel_stats_update', {
+        valid: 0,
+      });
+      return;
+    }
+
+    const maxHealth = unit.GetMaxHealth();
+    const armor = unit.GetPhysicalArmorValue(false);
+    const magicResist = unit.Script_GetMagicalArmorValue(undefined as unknown as object);
+    const incomingDamagePct = this.readIncomingDamagePct(unit);
+    const ehpPhysical = calculatePhysicalEhp(maxHealth, armor, incomingDamagePct) ?? -1;
+    const ehpMagical = calculateMagicalEhp(maxHealth, magicResist, incomingDamagePct) ?? -1;
+    const attackInterval = calculateAttackInterval(
+      unit.GetSecondsPerAttack(false),
+      unit.GetAttacksPerSecond(false),
+    );
+    const cooldownReductionPct = calculateCooldownReductionPct(unit.GetCooldownReduction());
+    const castRangeBonus = Math.round(unit.GetCastRangeBonus());
+    const lifesteal = Lifesteal.Get(unit);
+    const damageSummary = this.damageTracker.getSummary(unit.entindex(), GameRules.GetGameTime());
+
+    const properties: DebugPanelStatsProperty[] = [];
+    if (
+      unit.IsHero() &&
+      !unit.HasModifier(modifier_debug_manual_control.name) &&
+      PlayerHelper.IsHumanPlayer(unit)
+    ) {
+      const steamId = PlayerResource.GetSteamAccountID(unit.GetPlayerOwnerID());
+      const rawProps = Player.playerInfoMap.get(steamId.toString())?.properties ?? [];
+      for (const active of PropertyController.GetActiveHeroProperties(unit, rawProps)) {
+        const value = formatAccountPropertyBonus(active.name, active.activeLevel);
+        if (value !== undefined) {
+          properties.push({ name: active.name, value });
+        }
+      }
+    }
+
+    const modifiers: DebugPanelStatsModifier[] = [];
+    for (const modifier of unit.FindAllModifiers()) {
+      if (modifier.IsNull()) continue;
+      const remainingTime = modifier.GetRemainingTime();
+      const remaining =
+        modifier.GetDuration() <= 0 || remainingTime <= 0
+          ? -1
+          : Math.round(remainingTime * 10) / 10;
+      modifiers.push({
+        name: modifier.GetName(),
+        stacks: modifier.GetStackCount(),
+        remaining,
+      });
+    }
+
+    CustomGameEventManager.Send_ServerToPlayer(player, 'debug_panel_stats_update', {
+      valid: 1,
+      entindex: unit.entindex(),
+      unitName: unit.GetUnitName(),
+      ehpPhysical,
+      ehpMagical,
+      attackInterval,
+      cooldownReductionPct,
+      castRangeBonus,
+      attackLifesteal: Math.round(lifesteal.attack * 10) / 10,
+      spellLifesteal: Math.round(lifesteal.spell * 10) / 10,
+      dealtPhysical: damageSummary.dealtPhysical,
+      dealtMagical: damageSummary.dealtMagical,
+      dealtPure: damageSummary.dealtPure,
+      takenDamage: damageSummary.takenTotal,
+      properties,
+      modifiers,
+    });
+  }
+
+  private onPrintStats(event: DebugPanelPrintStatsEventData & { PlayerID: PlayerID }): void {
+    const text = event.text ?? '';
+    if (text === '') return;
+    for (const line of text.split('\n')) {
+      print(`[DebugPanel] ${line}`);
+    }
+  }
+
+  // Sums static DataDriven MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE values readable from KV;
+  // C++ vanilla modifiers and event-conditional Lua callbacks do not expose an engine getter.
+  private readIncomingDamagePct(unit: CDOTA_BaseNPC): number {
+    let total = 0;
+    for (const modifier of unit.FindAllModifiers()) {
+      if (modifier.IsNull()) continue;
+      const ability = modifier.GetAbility();
+      if (!ability || ability.IsNull()) continue;
+      const kv = GetAbilityKeyValuesByName(ability.GetAbilityName()) as
+        | { Modifiers?: Record<string, { Properties?: Record<string, unknown> }> }
+        | undefined;
+      const raw =
+        kv?.Modifiers?.[modifier.GetName()]?.Properties
+          ?.MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE;
+      if (raw !== undefined) {
+        total += resolveKvNumber(raw, (key) => ability.GetSpecialValueFor(key));
+      }
+    }
+    return total;
+  }
+
+  private snapshotInventory(hero: CDOTA_BaseNPC_Hero): SavedInventoryItem[] {
+    const items: SavedInventoryItem[] = [];
+    for (let slot = InventorySlot.SLOT_1; slot <= InventorySlot.NEUTRAL_PASSIVE_SLOT; slot++) {
+      const item = hero.GetItemInSlot(slot);
+      if (!item || item.IsNull()) continue;
+      items.push({
+        slot,
+        name: item.GetAbilityName(),
+        charges: item.GetCurrentCharges(),
+        secondaryCharges: item.GetSecondaryCharges(),
+        combineLocked: item.IsCombineLocked(),
+        cooldownRemaining: item.GetCooldownTimeRemaining(),
+      });
+    }
+    return items;
+  }
+
+  private restoreInventory(hero: CDOTA_BaseNPC_Hero, items: SavedInventoryItem[]): void {
+    // Clear starter items (such as the default TP scroll) so the snapshot restores exact charges.
+    for (let slot = InventorySlot.SLOT_1; slot <= InventorySlot.NEUTRAL_PASSIVE_SLOT; slot++) {
+      const existing = hero.GetItemInSlot(slot);
+      if (existing && !existing.IsNull()) {
+        UTIL_RemoveImmediate(existing);
+      }
+    }
+
+    const created: Array<{ item: CDOTA_Item; entry: SavedInventoryItem }> = [];
+    for (const entry of items) {
+      const item = CreateItem(entry.name, undefined, undefined);
+      if (!item || item.IsNull()) continue;
+      item.SetCombineLocked(true);
+      item.SetPurchaser(hero);
+      const added = hero.AddItem(item);
+      if (!added || added.IsNull()) {
+        UTIL_RemoveImmediate(item);
+        continue;
+      }
+      if (added.GetCurrentCharges() !== entry.charges) {
+        added.SetCurrentCharges(entry.charges);
+      }
+      if (added.GetSecondaryCharges() !== entry.secondaryCharges) {
+        added.SetSecondaryCharges(entry.secondaryCharges);
+      }
+      created.push({ item: added, entry });
+
+      if (entry.slot <= InventorySlot.STASH_6) {
+        const landedSlot = this.findItemSlot(hero, added);
+        if (landedSlot !== undefined && landedSlot !== entry.slot) {
+          hero.SwapItems(landedSlot, entry.slot);
+        }
+      }
+    }
+
+    for (const { item, entry } of created) {
+      if (item.IsNull()) continue;
+      item.SetCombineLocked(entry.combineLocked);
+      if (entry.cooldownRemaining > 0) {
+        item.StartCooldown(entry.cooldownRemaining);
+      } else {
+        item.EndCooldown();
+      }
+    }
+
+    // Clear engine-applied post-spawn or slot-swap cooldowns (e.g. TP scroll) for ready items.
+    Timers.CreateTimer(0, () => {
+      for (const { item, entry } of created) {
+        if (item.IsNull()) continue;
+        if (entry.cooldownRemaining <= 0 && item.GetCooldownTimeRemaining() > 0) {
+          item.EndCooldown();
+        }
+      }
+    });
+  }
+
+  private findItemSlot(hero: CDOTA_BaseNPC_Hero, target: CDOTA_Item): InventorySlot | undefined {
+    for (let slot = InventorySlot.SLOT_1; slot <= InventorySlot.NEUTRAL_PASSIVE_SLOT; slot++) {
+      if (hero.GetItemInSlot(slot) === target) {
+        return slot;
+      }
+    }
+    return undefined;
+  }
+
+  private clearHeroTomeTable(heroName: string): void {
+    CustomNetTables.SetTableValue('player_tome_table', `str_tome_${heroName}`, { str: 0 });
+    CustomNetTables.SetTableValue('player_tome_table', `agi_tome_${heroName}`, { agi: 0 });
+    CustomNetTables.SetTableValue('player_tome_table', `int_tome_${heroName}`, { int: 0 });
+  }
+
+  private hasOtherHeroWithName(excluded: CDOTA_BaseNPC_Hero, heroName: string): boolean {
+    for (const other of HeroList.GetAllHeroes()) {
+      if (
+        other !== excluded &&
+        !other.IsNull() &&
+        other.IsRealHero() &&
+        other.GetUnitName() === heroName
+      ) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  private onResetHero(event: StrEventData): void {
+    const unit = this.getUnit(tonumber(event.str));
+    if (!unit?.IsHero()) {
+      this.showError(event.PlayerID, '#debug_panel_error_target_hero');
+      return;
+    }
+    this.resetHero(event.PlayerID, unit);
+  }
+
+  /** Resets a hero to level 1 with fresh abilities and cleared consumed/lottery states while keeping gold, position, items, and account attributes. */
+  private resetHero(requesterId: PlayerID, hero: CDOTA_BaseNPC_Hero): void {
+    const isRealHero: boolean = hero.IsRealHero();
+    const isClone: boolean = hero.IsClone();
+    const isTempestDouble: boolean = hero.IsTempestDouble();
+    if (!isRealHero || isClone || isTempestDouble) {
+      this.showError(requesterId, '#debug_panel_error_reset_denied');
+      return;
+    }
+
+    // Panel-spawned manual heroes share the operator's PlayerID and must never invoke ReplaceHeroWith.
+    if (hero.HasModifier(modifier_debug_manual_control.name)) {
+      this.resetManualHero(requesterId, hero);
+      return;
+    }
+
+    this.resetAssignedHero(requesterId, hero);
+  }
+
+  private resetManualHero(requesterId: PlayerID, hero: CDOTA_BaseNPC_Hero): void {
+    const entIndex = hero.GetEntityIndex();
+    const entry = this.spawnedHeroes.get(entIndex);
+    const player = hero.GetPlayerOwner() ?? PlayerResource.GetPlayer(requesterId);
     if (!player) {
+      this.showError(requesterId, '#debug_panel_error_reset_failed');
       return;
     }
+
     const playerId = hero.GetPlayerID();
     const heroName = hero.GetUnitName();
     const team = hero.GetTeamNumber();
     const spawnLoc = hero.GetAbsOrigin();
+    const savedItems = this.snapshotInventory(hero);
+    if (!this.hasOtherHeroWithName(hero, heroName)) {
+      this.clearHeroTomeTable(heroName);
+    }
 
-    hero.Destroy();
-    this.spawnDebugHero(player, playerId, heroName, team, spawnLoc);
+    const seatId = entry?.fakePlayerId;
+    if (seatId === undefined) {
+      if (entry) {
+        this.removeSpawnedHero(entIndex, entry);
+      } else {
+        this.cleanupHeroEntity(entIndex, hero);
+      }
+      this.spawnDebugHero(player, playerId, heroName, team, spawnLoc, savedItems);
+      return;
+    }
+
+    // Replacing the hero on the seat would reset the scoreboard level, but it also clears the
+    // operator's assigned hero and leaves them unable to control units.
+    this.cleanupHeroEntity(entIndex, hero);
+    this.spawnManualHeroOnSeat(seatId, player, playerId, heroName, team, spawnLoc, savedItems);
+  }
+
+  private resetAssignedHero(requesterId: PlayerID, hero: CDOTA_BaseNPC_Hero): void {
+    const playerId = hero.GetPlayerID();
+    if (
+      !PlayerResource.IsValidPlayerID(playerId) ||
+      PlayerResource.GetSelectedHeroEntity(playerId) !== hero
+    ) {
+      this.showError(requesterId, '#debug_panel_error_reset_denied');
+      return;
+    }
+
+    const entIndex = hero.GetEntityIndex();
+    const heroName = hero.GetUnitName();
+    const pos = hero.GetAbsOrigin();
+    const gold = PlayerResource.GetGold(playerId);
+    const savedItems = this.snapshotInventory(hero);
+    const isBot = PlayerResource.IsFakeClient(playerId);
+    const steamAccountId = isBot ? 0 : PlayerResource.GetSteamAccountID(playerId);
+    const spawnedEntry = this.spawnedHeroes.get(entIndex);
+
+    const prevBonusSp =
+      !isBot && steamAccountId > 0 ? PropertyController.ResetBonusSkillPoints(steamAccountId) : 0;
+    if (isBot) {
+      GameRules.AI.BotTeam?.cancelJungleRecoveryMovement(hero);
+    }
+
+    EventNpcSpawned.BeginDebugHeroReset(playerId);
+    const [ok, err] = pcall(function (this: void) {
+      PlayerResource.ReplaceHeroWithNoTransfer(playerId, heroName, gold, 0);
+    });
+
+    const newHero = PlayerResource.GetSelectedHeroEntity(playerId);
+    if (!ok || !newHero || newHero.IsNull() || newHero === hero) {
+      EventNpcSpawned.EndDebugHeroReset(playerId);
+      if (!isBot && steamAccountId > 0) {
+        PropertyController.RestoreBonusSkillPoints(steamAccountId, prevBonusSp);
+      }
+      print(`[DebugPanel] Failed to reset hero ${heroName} for player ${playerId}: ${err}`);
+      this.showError(requesterId, '#debug_panel_error_reset_failed');
+      return;
+    }
+
+    Timers.CreateTimer(0.2, () => {
+      EventNpcSpawned.EndDebugHeroReset(playerId);
+    });
+
+    if (!hero.IsNull() && !IsMarkedForDeletion(hero)) {
+      UTIL_Remove(hero);
+    }
+    if (spawnedEntry) {
+      this.spawnedHeroes.delete(entIndex);
+      this.spawnedHeroes.set(newHero.GetEntityIndex(), { ...spawnedEntry, hero: newHero });
+    }
+
+    FindClearSpaceForUnit(newHero, pos, false);
+    this.restoreInventory(newHero, savedItems);
+    this.clearHeroTomeTable(heroName);
+
+    if (!isBot) {
+      GameRules.Lottery.Ability.resetForPlayer(playerId);
+      GameRules.Lottery.PassiveTome.resetForPlayer(playerId);
+      GameRules.Lottery.Item.resetForPlayer(playerId);
+    }
   }
 
   private setInvulnerable(hero: CDOTA_BaseNPC_Hero, invulnerable: boolean): void {
@@ -325,22 +983,119 @@ export class HeroDebugPanel {
   }
 
   private onRemoveHero(event: StrEventData): void {
-    const entIndex = tonumber(event.str);
-    if (entIndex === undefined) {
+    const unit = this.getUnit(tonumber(event.str));
+    const entIndex = unit?.GetEntityIndex();
+    const entry = entIndex === undefined ? undefined : this.spawnedHeroes.get(entIndex);
+    if (entIndex === undefined || !entry || entry.hero !== unit) {
+      this.showError(event.PlayerID, '#debug_panel_error_remove_denied');
       return;
     }
-    const hero = EntIndexToHScript(entIndex as EntityIndex) as CDOTA_BaseNPC_Hero | undefined;
-    if (!hero || hero.IsNull() || !hero.IsHero()) {
-      return;
+    if (entry.kind === 'manual') {
+      this.removeSpawnedHero(entIndex, entry);
+    } else if (!entry.removing) {
+      this.removeDebugBot(event.PlayerID, entIndex, entry);
     }
-    // 仅移除调试面板生成的英雄。玩家自己的主英雄没有该标记，自然被拒绝，
-    // 避免误删（客户端无法可靠判断，由服务端用 modifier 标记统一把关）。
-    if (!hero.HasModifier(modifier_debug_manual_control.name)) {
+  }
+
+  private removeDebugBot(requester: PlayerID, entIndex: EntityIndex, entry: SpawnedHero): void {
+    const hero = entry.hero;
+    const botId = entry.fakePlayerId ?? hero.GetPlayerID();
+    if (
+      !PlayerResource.IsValidPlayerID(botId) ||
+      !PlayerResource.IsFakeClient(botId) ||
+      PlayerResource.GetSelectedHeroEntity(botId) !== hero
+    ) {
+      this.showError(requester, '#debug_panel_error_remove_bot');
       return;
     }
 
-    // 调试英雄是 DebugCreateUnit 创建的额外单位，直接销毁实体即可。
-    hero.Destroy();
+    GameRules.AI.BotTeam?.cancelJungleRecoveryMovement(hero);
+    entry.removing = true;
+    const disconnected = this.releaseFakeSeat(botId, entry.team, (stillPresent) => {
+      entry.removing = false;
+      if (stillPresent) {
+        print(`[DebugPanel] Bot ${botId} failed to disconnect`);
+        this.showError(requester, '#debug_panel_error_remove_bot');
+      }
+      if (!stillPresent || hero.IsNull() || IsMarkedForDeletion(hero)) {
+        this.cleanupHeroEntity(entIndex, hero);
+      }
+    });
+    if (!disconnected) {
+      entry.removing = false;
+      this.showError(requester, '#debug_panel_error_remove_bot');
+    }
+  }
+
+  private removeSpawnedHero(entIndex: EntityIndex, entry: SpawnedHero): void {
+    this.cleanupHeroEntity(entIndex, entry.hero);
+    const fakePlayerId = entry.fakePlayerId;
+    if (
+      fakePlayerId === undefined ||
+      !PlayerResource.IsValidPlayerID(fakePlayerId) ||
+      !PlayerResource.IsFakeClient(fakePlayerId) ||
+      this.isFakeSeatOwnedByActiveHero(fakePlayerId)
+    ) {
+      return;
+    }
+    this.releaseManualSeat(fakePlayerId, entry.team);
+  }
+
+  private releaseManualSeat(seatId: PlayerID, team: DotaTeam): void {
+    this.releaseFakeSeat(seatId, team, (stillPresent) => {
+      if (stillPresent) {
+        print(`[DebugPanel] Manual hero fake client ${seatId} failed to disconnect`);
+      }
+    });
+  }
+
+  // RemoveFakeClient disconnects the fake client so future spawns can reuse the slot,
+  // while PlayerResource retains the team slot and top-bar entry until reuse.
+  private releaseFakeSeat(
+    fakePlayerId: PlayerID,
+    team: DotaTeam,
+    onSettled: (stillPresent: boolean) => void,
+  ): boolean {
+    const previousController = PlayerResource.GetPlayer(fakePlayerId);
+    const [ok, error] = pcall(function (this: void) {
+      GameRules.RemoveFakeClient(fakePlayerId);
+    });
+    if (!ok) {
+      print(`[DebugPanel] Could not remove fake client ${fakePlayerId}: ${error}`);
+      return false;
+    }
+    if (!this.seatProbe.hasPlayer(fakePlayerId)) {
+      this.seatTracker.markFreed(team, fakePlayerId);
+    }
+
+    // A disconnect need not finish in the same frame.
+    Timers.CreateTimer(0.1, () => {
+      const currentPlayer = PlayerResource.GetPlayer(fakePlayerId);
+      const hasPlayer = currentPlayer !== undefined && !currentPlayer.IsNull();
+      const stillPresent =
+        hasPlayer && previousController !== undefined && currentPlayer === previousController;
+      if (stillPresent) {
+        this.seatTracker.markOccupied(fakePlayerId);
+      } else if (!hasPlayer) {
+        this.seatTracker.markFreed(team, fakePlayerId);
+      }
+      onSettled(stillPresent);
+    });
+    return true;
+  }
+
+  private isFakeSeatOwnedByActiveHero(fakePlayerId: PlayerID): boolean {
+    for (const active of this.spawnedHeroes.values()) {
+      if (active.fakePlayerId === fakePlayerId) return true;
+    }
+    return false;
+  }
+
+  private cleanupHeroEntity(entIndex: EntityIndex, hero: CDOTA_BaseNPC_Hero): void {
+    if (this.spawnedHeroes.get(entIndex)?.hero === hero) {
+      this.spawnedHeroes.delete(entIndex);
+    }
+    if (!hero.IsNull() && !IsMarkedForDeletion(hero)) UTIL_Remove(hero);
     CustomGameEventManager.Send_ServerToAllClients<{ entindex: number }>('remove_hero_entry', {
       entindex: entIndex,
     });
@@ -377,14 +1132,22 @@ export class HeroDebugPanel {
   }
 
   private onMoveToCoord(event: StrEventData): void {
-    const hero = this.getSelectedHero(event.PlayerID);
-    if (!hero) return;
+    const unit = this.getUnit(event.entindex);
+    if (!unit) return;
     const target = this.parseVectorStr(event.str);
     if (!target) return;
-    FindClearSpaceForUnit(hero, target, false);
+    FindClearSpaceForUnit(unit, target, false);
   }
 
   private onSpawnTreasure(event: StrEventData): void {
+    if (event.str.trim() === '') {
+      const hero = this.getSelectedHero(event.PlayerID);
+      if (!hero) return;
+      const target = hero.GetAbsOrigin().__add(hero.GetForwardVector().__mul(150));
+      target.z = GetGroundHeight(target, undefined);
+      GameRules.Treasure.debugSpawnAt(target);
+      return;
+    }
     const point = this.parseVectorStr(event.str);
     if (!point) return;
     GameRules.Treasure.debugSpawnAt(point);
@@ -433,6 +1196,9 @@ export class HeroDebugPanel {
       return;
     }
     const hero = unit as CDOTA_BaseNPC_Hero;
+    if (hero.GetUnitName() === 'npc_dota_hero_target_dummy') {
+      return;
+    }
     const isRealHero: boolean = hero.IsRealHero();
     const isClone: boolean = hero.IsClone();
     const isTempestDouble: boolean = hero.IsTempestDouble();

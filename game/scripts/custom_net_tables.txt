@@ -16,9 +16,11 @@
     "player_stats",
     // TS tables
     "loading_status",
+    "launcher_room",
+    "server_env",
+    "treasured_shop",
     "ending_status",
     "player_table",
-    "ranking_table",  // 排行榜
     "point_info",   // 游戏加载时获取积分信息
     // 抽选相关
     "lottery_active_abilities",
@@ -31,5 +33,11 @@
 	  "bot_passive_abilities",  // Bot 被动技能表
 	  "alipay_order",  // 支付宝订单状态
 	  "awaken_random",  // 随机抽选觉醒候选集
+	  "daily_task",  // 每日任务：候选、本地选择、当日完成状态
+	  "daily_task_progress",  // 每日任务：局内实时进度
+	  "check_in_board",  // 游戏内签到板：读取与签到状态
+	  "api_route",  // Per-player relay line readiness and country, used to pick the website domain
+	  "tormentor_timer",  // 痛苦魔方倒计时
+	  "hero_native_abilities",  // 玩家英雄出生时自带的技能名，悬停提示补神杖说明时用来跳过自带技能
   ]
 }

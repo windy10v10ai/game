@@ -1,6 +1,5 @@
 import { AbilityItemType, LotteryDto } from '../../../../common/dto/lottery';
 import { LotteryStatusDto } from '../../../../common/dto/lottery-status';
-import { ApiClient } from '../../../api/api-client';
 import { PlayerMemberPointApi } from '../../../api/player-member-point';
 import { MemberLevel, Player } from '../../../api/player';
 import { reloadable } from '../../../utils/tstl-utils';
@@ -14,6 +13,9 @@ import { abilityTiersActive, abilityTiersPassive } from './lottery-abilities';
 export class AbilityLottery {
   readonly randomCountBase = 6;
   readonly randomCountExtra = 2;
+
+  // 每个槽位由抽奖添加的技能实例，洗掉时只删这一份
+  private readonly addedAbilities = new Map<string, CDOTABaseAbility>();
 
   // 会员积分刷新累进消耗：首次免费后，第 n 次积分刷新(n 从 0)取此表，封顶 50
   readonly paidRefreshCosts = [10, 20, 30, 50];
@@ -79,6 +81,15 @@ export class AbilityLottery {
     );
   }
 
+  /** Clears tracked lottery ability handles and re-rolls fresh opening candidates for a player. */
+  resetForPlayer(playerId: PlayerID): void {
+    const steamAccountID = PlayerResource.GetSteamAccountID(playerId).toString();
+    this.addedAbilities.delete(this.getAddedAbilityKey(steamAccountID, AbilityItemTypes.Active));
+    this.addedAbilities.delete(this.getAddedAbilityKey(steamAccountID, AbilityItemTypes.Passive));
+    this.addedAbilities.delete(this.getAddedAbilityKey(steamAccountID, AbilityItemTypes.Passive2));
+    this.initLottery(playerId);
+  }
+
   /**
    * 获取技能表名称
    */
@@ -88,6 +99,10 @@ export class AbilityLottery {
     if (abilityType === AbilityItemTypes.Active) return 'lottery_active_abilities';
     if (abilityType === AbilityItemTypes.Passive) return 'lottery_passive_abilities';
     return 'lottery_passive_abilities_2';
+  }
+
+  private getAddedAbilityKey(steamAccountID: string, abilityType: string): string {
+    return steamAccountID + ':' + abilityType;
   }
 
   /**
@@ -153,19 +168,16 @@ export class AbilityLottery {
     // 应用固定技能
     if (abilityLotteryResults.length > 0) {
       const specifiedAbilityInfo = this.getSpecifiedAbilityByFixedAbility();
-      if (specifiedAbilityInfo) {
+      if (
+        specifiedAbilityInfo &&
+        !AbilityLotteryHelper.isOwnedByHero(specifiedAbilityInfo.ability.name, hero)
+      ) {
         // 固定技能逻辑
         const { ability: specifiedAbility, isActive } = specifiedAbilityInfo;
         if (isActive && abilityType === AbilityItemTypes.Active) {
           abilityLotteryResults[0] = specifiedAbility;
         } else if (!isActive && abilityType === AbilityItemTypes.Passive) {
           abilityLotteryResults[0] = specifiedAbility;
-        }
-      }
-      if (IsInToolsMode()) {
-        // 开发测试用固定技能
-        if (abilityType === AbilityItemTypes.Active) {
-          abilityLotteryResults[0] = { name: 'pudge_meat_hook_lua', level: 2 };
         }
       }
     }
@@ -222,7 +234,13 @@ export class AbilityLottery {
     if (!hero) {
       return;
     }
-    hero.AddAbility(event.name);
+    // 客户端可能还留着旧候选，已有技能不再叠加，避免洗掉时删到英雄自己的技能
+    if (AbilityLotteryHelper.isOwnedByHero(event.name, hero)) {
+      print('[Lottery] Ability already owned: ' + event.name);
+      return;
+    }
+    const addedAbility = hero.AddAbility(event.name);
+    this.addedAbilities.set(this.getAddedAbilityKey(steamAccountID, abilityType), addedAbility);
 
     // 记录选择的技能
     if (abilityType === AbilityItemTypes.Active) {
@@ -271,12 +289,6 @@ export class AbilityLottery {
       this.randomAbilityForPlayer(event.PlayerID, abilityType);
       this.setSlotRefreshed(lotteryStatus, abilityType, true);
       CustomNetTables.SetTableValue('lottery_status', steamAccountID, lotteryStatus);
-      return;
-    }
-
-    // 会员积分刷新仅限官方服务器
-    if (ApiClient.IsLocalhost()) {
-      print('非官方服务器不能付费刷新');
       return;
     }
 
@@ -373,6 +385,23 @@ export class AbilityLottery {
   }
 
   /**
+   * 兜底取最后一份同名技能：抽奖添加的技能排在英雄自身技能之后，按名字删会先删到自身的那份
+   */
+  private findAddedAbility(
+    hero: CDOTA_BaseNPC_Hero,
+    abilityName: string,
+  ): CDOTABaseAbility | undefined {
+    let result: CDOTABaseAbility | undefined;
+    for (let i = 0; i < hero.GetAbilityCount(); i++) {
+      const ability = hero.GetAbilityByIndex(i);
+      if (ability && ability.GetAbilityName() === abilityName) {
+        result = ability;
+      }
+    }
+    return result;
+  }
+
+  /**
    * 重置技能
    */
   resetAbility(userId: EntityIndex, event: LotteryRefreshEventData & CustomGameEventDataBase) {
@@ -415,13 +444,18 @@ export class AbilityLottery {
       return;
     }
 
-    const oldAbility = hero.FindAbilityByName(pickedAbilityName);
+    const addedAbilityKey = this.getAddedAbilityKey(steamAccountID, abilityType);
+    const trackedAbility = this.addedAbilities.get(addedAbilityKey);
+    this.addedAbilities.delete(addedAbilityKey);
+    let oldAbility: CDOTABaseAbility | undefined;
+    if (trackedAbility === undefined) {
+      oldAbility = this.findAddedAbility(hero, pickedAbilityName);
+    } else if (!trackedAbility.IsNull() && trackedAbility.GetAbilityName() === pickedAbilityName) {
+      oldAbility = trackedAbility;
+    }
     if (oldAbility) {
       const abilityPoints = oldAbility.GetLevel();
-      hero.RemoveAbility(pickedAbilityName);
-      if (abilityPoints > 0) {
-        hero.SetAbilityPoints(hero.GetAbilityPoints() + abilityPoints);
-      }
+      AbilityLotteryHelper.removeAbility(hero, oldAbility);
       print(
         '[Lottery] Removed ability: ' +
           pickedAbilityName +

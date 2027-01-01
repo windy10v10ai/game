@@ -1,6 +1,7 @@
 #base "npc_items_modifier.txt"
 #base "npc_items_artifact.txt"
 #base "npc_items_clone.txt"
+#base "npc_items_treasure.txt"
 
 "DOTAAbilities"
 {
@@ -34,7 +35,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"						"9002"
+		"ID"						"10300"
 		"BaseClass"					"item_datadriven"
 		"AbilityTextureName" 		"item_moon_shard_datadriven"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
@@ -122,7 +123,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_datadriven"
-		"ID"							"9003"
+		"ID"							"10301"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_ultimate_scepter_2"
 
@@ -138,6 +139,7 @@
 		"ItemRequirements"
 		{
 			"01"						"item_ultimate_scepter"
+			"02"						"item_ultimate_scepter_copy"
 		}
 	}
 	"item_ultimate_scepter_2"
@@ -145,7 +147,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"					"item_datadriven"
-		"ID"						"9004"
+		"ID"						"10302"
 		"AbilityTextureName"		"item_ultimate_scepter_2"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
 		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
@@ -253,7 +255,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"					"item_datadriven"
-		"ID"						"9005"
+		"ID"						"10303"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"item_recipe_consumable_gem"
 
@@ -276,7 +278,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"					"item_lua"
-		"ID"						"9006"
+		"ID"						"10304"
 		"AbilityTextureName"		"item_consumable_gem"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
 		"ScriptFile"				"items/item_consumable_gem"
@@ -310,7 +312,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"					"item_datadriven"
-		"ID"						"9009"
+		"ID"						"10305"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"item_recipe_wings_of_haste"
 
@@ -336,7 +338,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"					"item_datadriven"
-		"ID"						"9010"
+		"ID"						"10306"
 		"AbilityTextureName"		"item_wings_of_haste"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
 		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
@@ -406,6 +408,7 @@
 
 				"TextureName"		"item_wings_of_haste"
 
+				// 设定：吃掉后只保留这 4 项加成，全属性只在持有时生效
 				"Properties"
 				{
 					"MODIFIER_PROPERTY_MOVESPEED_BONUS_UNIQUE"		"100"
@@ -421,7 +424,7 @@
 	//=================================================================================================================
 	"item_royal_jelly_custom"
 	{
-		"ID"						"9029"
+		"ID"						"10307"
 		"BaseClass"					"item_lua"
 		"ScriptFile"				"items/item_royal_jelly_custom"
 		"AbilityTextureName"		"royal_jelly"
@@ -456,7 +459,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"						"9030"
+		"ID"						"10308"
 		"BaseClass"					"item_lua"
 		"AbilityTextureName"		"pirate_hat"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -486,14 +489,14 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"9031"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10309"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_datadriven"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_blade_mail_2"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"2000"
+		"ItemCost"						"2050"
 		"ItemShopTags"					""
 
 		// Recipe
@@ -513,7 +516,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"9032"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10310"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_blade_mail"
 		"AbilityTextureName"			"item_blade_mail_2"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
@@ -555,7 +558,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_datadriven"
-		"ID"							"9033"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10311"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"Model"							"models/props_gameplay/recipe.mdl"
 		"AbilityTextureName"			"item_recipe_radiance_2"
 
@@ -578,7 +581,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_radiance"
-		"ID"							"9034"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10312"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE"
 		"AbilityTextureName"			"item_radiance_2"
 
@@ -618,13 +621,13 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_datadriven"
-		"ID"							"9037"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10313"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_aether_lens_2"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						""
+		"ItemCost"						"250"
 		"ItemShopTags"					""
 
 		// Recipe
@@ -640,14 +643,14 @@
 	{
 			// General
 			//-------------------------------------------------------------------------------------------------------------
-			"ID"                            "9038"
+			"ID"                            "10314"
 			"BaseClass"						"item_aether_lens"
 			"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 			"AbilityTextureName"			"item_aether_lens_2"
 
 			// Item Info
 			//-------------------------------------------------------------------------------------------------------------
-			"ItemCost"                      "3850"
+			"ItemCost"                      "3200"
 			"ItemShopTags"                  "int;regen_mana;move_speed;hard_to_tag"
 			"ItemQuality"                   "rare"
 			"ItemAliases"                   "aether lens"
@@ -659,7 +662,7 @@
 
 				"bonus_mana"			"400"
 				"bonus_mana_regen"		"3"
-				"cast_range_bonus"			"250"
+				"cast_range_bonus"			"250"	// 200
 			}
 	}
 	//=================================================================================================================
@@ -674,7 +677,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_datadriven"
-		"ID"							"9043"  //Valve's version of this item uses the ID "118".
+		"ID"							"10315"  //Valve's version of this item uses the ID "118".
 		"Model"							"models/props_gameplay/recipe.mdl"
 		"AbilityTextureName"			"item_recipe_vladmir_2"
 
@@ -701,7 +704,7 @@
 			// General
 			//-------------------------------------------------------------------------------------------------------------
 			"BaseClass"						"item_datadriven"
-			"ID"							"9044"  //Valve's version of this item uses the ID "81".
+			"ID"							"10316"  //Valve's version of this item uses the ID "81".
 			"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 			"Model"							"models/props_gameplay/red_box.vmdl"
 			"Effect"						"particles/generic_gameplay/dropped_item.vpcf"
@@ -722,10 +725,10 @@
 					"bonus_armor"			"20"
 					"mana_regen_aura"		"6"
 					"damage_aura"			"20"
-					"vampiric_aura"			"25"
+					"lifesteal_aura"		"25"
 					"aura_radius"			"900"
 					"aura_positive_armor"	"10"
-					"aura_attack_speed"		"60"
+					"aura_attack_speed"		"50"
 					"aura_negative_armor"	"-10"
 			}
 
@@ -741,6 +744,23 @@
 							{
 									"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"			"%bonus_attack_speed"
 									"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"				"%bonus_armor"
+							}
+							// 吸血、攻击力、回蓝光环交给原版强袭祭品光环
+							"OnCreated"
+							{
+								"RunScript"
+								{
+									"ScriptFile"	"items/item_vladmir_2"
+									"Function"		"NativeAuraCreated"
+								}
+							}
+							"OnDestroy"
+							{
+								"RunScript"
+								{
+									"ScriptFile"	"items/item_vladmir_2"
+									"Function"		"NativeAuraDestroyed"
+								}
 							}
 					}
 					"modifier_item_vladmir_2_building_aura_emitter"  //We use two aura emitters because the lifesteal part only affects melee units.
@@ -787,20 +807,8 @@
 
 							"Properties"
 							{
-									"MODIFIER_PROPERTY_BASEDAMAGEOUTGOING_PERCENTAGE"		"%damage_aura"
 									"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"				"%aura_positive_armor"
-									"MODIFIER_PROPERTY_MANA_REGEN_CONSTANT"					"%mana_regen_aura"
 									"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"			"%aura_attack_speed"
-							}
-
-							"OnAttackLanded"
-							{
-								"RunScript"
-								{
-									"ScriptFile"	"items/item_vladmir_2"
-									"Function"		"VampiricAuraApply"
-									"attack_damage"	"%attack_damage"
-								}
 							}
 					}
 
@@ -839,7 +847,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_recipe_sphere"
-		"ID"							"9045"
+		"ID"							"10317"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_sphere_2"
 
@@ -866,7 +874,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_sphere"
-		"ID"							"9046"
+		"ID"							"10318"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
@@ -879,7 +887,7 @@
 
 		"AbilityValues"
 		{
-				"bonus_all_stats"		"20"
+				"bonus_all_stats"		"20"	// 17
 				"bonus_health_regen"	"12"
 				"bonus_mana_regen"		"9"
 				"block_cooldown"		"7.0"
@@ -894,7 +902,7 @@
 	"item_recipe_excalibur"
 	{
 		"BaseClass"						"item_datadriven"
-		"ID"							"9047"
+		"ID"							"10319"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_excalibur"
 
@@ -922,7 +930,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_datadriven"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"ID"							"9048"
+		"ID"							"10320"
 		"AbilityTextureName"			"item_excalibur"
 
 		"ItemKillable"					"0"
@@ -931,7 +939,7 @@
 
 		"AbilityValues"
 		{
-			"bonus_damage"			"400"
+			"bonus_damage"			"350"
 			"bonus_spell_amp"		"50"
 			"bonus_damage_percent"	"100"
 		}
@@ -964,7 +972,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_quelling_blade"
-		"ID"							"9049"
+		"ID"							"10321"
 		"AbilityTextureName"			"item_quelling_blade_2_datadriven"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_TREE | DOTA_UNIT_TARGET_CUSTOM"
@@ -990,13 +998,13 @@
 	"item_recipe_undying_heart"
 	{
 		"BaseClass"						"item_recipe_heart"
-		"ID"							"9050"
+		"ID"							"10322"
 		"Model"							"models/props_gameplay/recipe.mdl"
 		"AbilityTextureName"			"item_recipe_undying_heart"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"4500"
+		"ItemCost"						"4400"
 		"ItemShopTags"					""
 
 		// Recipe
@@ -1016,8 +1024,8 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"						"item_lua"
-		"ID"							"9051"
+		"BaseClass"						"item_datadriven"
+		"ID"							"10323"
 		"AbilityTextureName"			"item_undying_heart"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
 
@@ -1031,22 +1039,66 @@
 		"ItemAliases"					"hot;heart of tarrasque"
 		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
 		"ShouldBeSuggested"				"1"
-		"ScriptFile"					"items/item_undying_heart"
 
 		// Special
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-				"bonus_strength"		"100"	// Tooltip, real value in modifier_item_undying_heart_stats
-				"bonus_health"			"1200"	// Tooltip, real value in modifier_item_undying_heart_stats
-				"health_regen_pct"		"2"
-				"bonus_evasion"			"20"	// Tooltip, real value in modifier_item_undying_heart_stats
-				"status_resistance"		"8"
-				"dur"					"5"
-				"active_hp_regen"		"1000"
-				"active_hp_regen_pct"	"4"
-				"buff_hp_regen"			"200"
-				"buff_hp_regen_pct"		"2"
+			// 力量与回复由原版 modifier_item_heart 按原版字段名读取
+			"bonus_strength"			"100"
+			"hp_regen"					"1"
+			"missing_health_regen"		"2"
+
+			// 生命不能用 bonus_health：原版 modifier_item_heart 也读这个字段，会多加一份
+			"bonus_health_passive"		"1200"
+			"bonus_evasion"				"20"
+
+			"dur"						"5"
+			"active_hp_regen"			"1000"
+			"active_hp_regen_pct"		"4"
+			"buff_hp_regen"				"200"
+			"buff_hp_regen_pct"			"2"
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_undying_heart"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"			"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_BONUS"			"%bonus_health_passive"
+					"MODIFIER_PROPERTY_EVASION_CONSTANT"		"%bonus_evasion"
+				}
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_undying_heart"
+						"Function"		"UndyingHeartOnCreated"
+					}
+				}
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_undying_heart"
+						"Function"		"UndyingHeartOnDestroy"
+					}
+				}
+			}
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_undying_heart"
+				"Function"		"UndyingHeartOnSpellStart"
+			}
 		}
 	}
 
@@ -1058,13 +1110,13 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_recipe_force_staff"
-		"ID"							"9052"
+		"ID"							"10324"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_force_staff_2"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"1000"
+		"ItemCost"						"800"
 		"ItemShopTags"					""
 
 		// Recipe
@@ -1082,7 +1134,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_datadriven"
-		"ID"							"9053"
+		"ID"							"10325"
 		"AbilityTextureName"			"item_force_staff_2"
 		"Model"        "models/props_gameplay/red_box.vmdl"
 		"Effect"       "particles/generic_gameplay/dropped_item.vpcf"
@@ -1226,7 +1278,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_recipe_force_staff"
-		"ID"							"9054"
+		"ID"							"10326"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_force_staff_3"
 
@@ -1249,7 +1301,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_datadriven"
-		"ID"							"9055"
+		"ID"							"10327"
 		"AbilityTextureName"			"item_force_staff_3"
 		"Model"        "models/props_gameplay/red_box.vmdl"
 		"Effect"       "particles/generic_gameplay/dropped_item.vpcf"
@@ -1392,7 +1444,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_datadriven"
-		"ID"                            "9056"
+		"ID"                            "10328"
 		"Model"                         "models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"            "item_recipe_insight_armor"
 
@@ -1416,7 +1468,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_datadriven"
-		"ID"                            "9057"
+		"ID"                            "10329"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
 		"Model"                         "models/props_gameplay/red_box.vmdl"
 		"Effect"                        "particles/generic_gameplay/dropped_item.vpcf"
@@ -1437,7 +1489,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-				"bonus_health"			"1000"
+				"bonus_health"			"900"
 				"bonus_armor"			"20"
 				"magical_resis"			"20"
 
@@ -1548,13 +1600,13 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"9058"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10330"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_datadriven"
 		"AbilityTextureName" 			"item_recipe_arcane_octarine_core"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"2600"
+		"ItemCost"						"1700"
 		"ItemShopTags"					""
 
 		// Recipe
@@ -1564,6 +1616,7 @@
 		"ItemRequirements"
 		{
 			"01"						"item_octarine_core;item_aether_lens_2"
+			"02"						"item_octarine_core;item_aether_lens_copy"
 		}
 	}
 
@@ -1574,7 +1627,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"9059"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10331"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
         "BaseClass"						"item_lua"
         "ScriptFile"                    "items/item_arcane_octarine_core"
 		"AbilityTextureName" 			"item_arcane_octarine_core"
@@ -1607,7 +1660,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"9060"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10332"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_recipe_aeon_disk"
 		"AbilityTextureName" 			"item_recipe_aeon_pendant"
 		"Model"							"models/props_gameplay/recipe.vmdl"
@@ -1634,7 +1687,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"						"9061"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"						"10333"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_aeon_disk"
 		"AbilityTextureName" 			"item_aeon_pendant"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -1670,7 +1723,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"9062"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10334"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_recipe_monkey_king_bar"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_monkey_king_bar_2"
@@ -1686,7 +1739,7 @@
 		"ItemResult"					"item_monkey_king_bar_2"
 		"ItemRequirements"
 		{
-			"01"						"item_monkey_king_bar;item_javelin;item_javelin"
+			"01"						"item_monkey_king_bar;item_quarterstaff;item_quarterstaff"
 		}
 	}
 
@@ -1694,7 +1747,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"9063"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10335"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_monkey_king_bar"
 		"AbilityTextureName" 			"item_monkey_king_bar_2"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -1712,10 +1765,22 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-				"bonus_damage"			"60"
-				"bonus_attack_speed"	"50"
-				"bonus_chance"			"85"
-				"bonus_chance_damage"	"260"
+				"bonus_damage"					"60"	// 55
+				"bonus_attack_speed"			"50"
+				"bonus_chance"
+				{
+					"value"				"85"
+					"apply_effectiveness"	"1"
+				}
+				"bonus_chance_damage"
+				{
+					"value"				"260"
+				}
+
+				"bonus_chance_damage_illu"
+				{
+					"value"				"260"
+				}
 		}
 	}
 
@@ -1727,14 +1792,14 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3021"
+		"ID"							"10336"
 		"BaseClass"						"item_datadriven"
 		"AbilityTextureName" 			"item_recipe_magic_scepter"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"3100"
+		"ItemCost"						"3200"
 		"ItemShopTags"					""
 
 		// Recipe
@@ -1754,12 +1819,12 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3022"
+		"ID"							"10337"
 		"BaseClass"						"item_lua"
 		"AbilityTextureName" 			"magic_scepter"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
 		"Effect"						"particles/generic_gameplay/dropped_item.vpcf"
-		"ScriptFile"					"items/item_magic_scepter"
+		"ScriptFile"					"items/ts_items/item_magic_scepter"
 		"AbilitySharedCooldown"			"magic_scepter"
 
 		"AbilityCooldown"				"60.0"
@@ -1782,8 +1847,11 @@
 		{
 				"bonus_intelligence"		"60"	// tooltip, real value in item_magic_scepter_bonus_intelligence
 				"spell_amp_per_int"			"0.1"
-				"active_boost"				"50"
-				"active_boost_duration"		"4"
+				"active_boost"				"50"	// tooltip, real value in item_magic_scepter_active_boost
+				"active_duration"			"4"
+				// 慧光被动 modifier_item_kaya 按这两个键名取值
+				"spell_amp"					"18"
+				"mana_regen_multiplier"		"25"
 		}
 	}
 
@@ -1794,7 +1862,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3023"
+		"ID"							"10338"
 		"BaseClass"						"item_datadriven"
 		"AbilityTextureName" 			"item_recipe_hallowed_scepter"
 		"Model"							"models/props_gameplay/recipe.vmdl"
@@ -1822,12 +1890,12 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3024"
+		"ID"							"10339"
 		"BaseClass"						"item_lua"
 		"AbilityTextureName" 			"hallowed_scepter"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
 		"Effect"						"particles/generic_gameplay/dropped_item.vpcf"
-		"ScriptFile"					"items/item_hallowed_scepter"
+		"ScriptFile"					"items/ts_items/item_magic_scepter"
 		"AbilitySharedCooldown"			"magic_scepter"
 
 		"AbilityCooldown"				"60.0"
@@ -1850,8 +1918,11 @@
 		{
 				"bonus_intelligence"		"120"	// Tooltip, real value in item_hallowed_scepter_bonus_intelligence
 				"spell_amp_per_int"			"0.2"
-				"active_boost"				"100"
-				"active_boost_duration"		"4"
+				"active_boost"				"100"	// tooltip, real value in item_hallowed_scepter_active_boost
+				"active_duration"			"4"
+				// 慧光被动 modifier_item_kaya 按这两个键名取值
+				"spell_amp"					"24"
+				"mana_regen_multiplier"		"30"
 		}
 	}
 
@@ -1862,7 +1933,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3025"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10340"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_recipe_skadi"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_skadi_2"
@@ -1885,7 +1956,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3026"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10341"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_skadi"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"			"skadi_2"
@@ -1895,12 +1966,32 @@
 				"bonus_all_stats"		"80"
 				// "bonus_health"			"600"
 				// "bonus_mana"			"600"
-				"cold_slow_melee"		"-60"
-				"cold_attack_slow_melee"	"-60"
-				"cold_slow_ranged"	"-75"
-				"cold_attack_slow_ranged"	"-60"
+				"cold_slow_melee"
+				{
+					"value"		"-60"	// -20
+					"apply_effectiveness"	"1"
+				}
+				"cold_attack_slow_melee"
+				{
+					"value"		"-60"
+					"apply_effectiveness"	"1"
+				}
+				"cold_slow_ranged"
+				{
+					"value"		"-75"	// -40
+					"apply_effectiveness"	"1"
+				}
+				"cold_attack_slow_ranged"
+				{
+					"value"		"-60"
+					"apply_effectiveness"	"1"
+				}
 				"cold_duration"	"4.0"
-				"restoration_reduction" "60"	// 40
+				"restoration_reduction"
+				{
+					"value"		"60"	// 40
+					"apply_effectiveness"	"1"
+				}
 				"heal_reduction"	"60"		// 40
 		}
 	}
@@ -1910,7 +2001,7 @@
 	//=================================================================================================================
 	"item_tome_of_agility"
 	{
-		"ID"						"3027"
+		"ID"						"10342"
 		"BaseClass"					"item_lua"
 		"ScriptFile"				"items/item_tome_of_agility"
 		"AbilityTextureName"		"tome_of_agility"
@@ -1940,7 +2031,7 @@
 	//=================================================================================================================
 	"item_tome_of_intelligence"
 	{
-		"ID"						"3028"
+		"ID"						"10343"
 		"BaseClass"					"item_lua"
 		"ScriptFile"				"items/item_tome_of_intelligence"
 		"AbilityTextureName"		"tome_of_intelligence"
@@ -1970,7 +2061,7 @@
 	//=================================================================================================================
 	"item_tome_of_strength"
 	{
-		"ID"						"3029"
+		"ID"						"10344"
 		"BaseClass"					"item_lua"
 		"ScriptFile"				"items/item_tome_of_strength"
 		"AbilityTextureName"		"tome_of_strength"
@@ -2001,14 +2092,14 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3030"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10345"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_recipe_manta"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_manta_1"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"550"
+		"ItemCost"						"650"
 		"ItemShopTags"					""
 
 		// Recipe
@@ -2024,7 +2115,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3031"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10346"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
 		"BaseClass"						"item_manta"
 		"AbilityTextureName"			"manta_1"
@@ -2045,7 +2136,7 @@
 				"bonus_agility"			"50"
 				"bonus_intellect"		"20"
 				"bonus_attack_speed"	"30"
-				"bonus_movement_speed"	"20"
+				"bonus_movement_speed"	"20"	// 6
 				"images_count"			"1"	// 2
 				"illusion_duration"			"24"	// 18
 				"images_do_damage_percent_melee"	"-0"
@@ -2097,7 +2188,7 @@
 				"bonus_agility"			"100"	//26
 				"bonus_intellect"		"60"	//10
 				"bonus_attack_speed"	"60"	//15
-				"bonus_movement_speed"	"30"	//10
+				"bonus_movement_speed"	"30"	// 6
 				"images_count"			"1"		//2
 				"illusion_duration"			"30"	// 18
 				"images_do_damage_percent_melee"	"+50"
@@ -2118,7 +2209,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3032"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10347"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_recipe_silver_edge"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_silver_edge_2"
@@ -2144,7 +2235,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3033"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10348"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_silver_edge"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
 		"AbilityTextureName"			"silver_edge_2"
@@ -2170,10 +2261,14 @@
 			"bonus_intellect"			"0"
 			"bonus_mana_regen"		"0"
 			"windwalk_duration"		"17.0"
-			"windwalk_movement_speed"	"30"
+			"windwalk_movement_speed"	"30"	// 18
 			"windwalk_fade_time"	"0.3"
 			"windwalk_bonus_damage"	"600"
-			"backstab_duration"		"6"
+			"backstab_duration"
+			{
+				"value"		"6"		// 5
+				"apply_effectiveness"	"1"
+			}
 			"max_movement_speed"	"200"
 			"visibility_radius"		"1025"
 		}
@@ -2187,7 +2282,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3034"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10349"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_recipe_black_king_bar"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_black_king_bar_2"
@@ -2214,7 +2309,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3035"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10350"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
 		"FightRecapLevel"				"2"
 		"BaseClass"						"item_black_king_bar"
@@ -2235,7 +2330,7 @@
 		{
 			"bonus_strength"		"60"
 			"bonus_damage"			"100"
-			"duration"				"12 11 10 9"
+			"duration"				"11 10 9 8"
 			"max_level"				"4"
 			"model_scale"			"50"     // Percentage over model scale
 			"spell_reduce"			"100"
@@ -2249,7 +2344,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3075"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10351"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_recipe_desolator"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_dodo_desolator"
@@ -2272,7 +2367,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3076"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10352"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"item_desolator"
 		"AbilityTextureName"			"item_dodo_desolator"
@@ -2293,7 +2388,11 @@
 		"AbilityValues"
 		{
 				"bonus_damage"			"120"
-				"corruption_armor"		"-12"
+				"corruption_armor"
+				{
+					"value"		"-12"
+					"apply_effectiveness"	"1"
+				}
 				"corruption_duration"	"7.0"
 				"bonus_damage_per_kill"	"3"
 				"bonus_damage_per_assist"	"2"
@@ -2307,7 +2406,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3036"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10353"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_recipe_desolator"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_infernal_desolator"
@@ -2330,7 +2429,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3037"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10354"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"BaseClass"						"item_desolator"
 		"AbilityTextureName"			"item_infernal_desolator"
@@ -2350,8 +2449,12 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"bonus_damage"			"260"
-			"corruption_armor"		"-25"
+			"bonus_damage"			"240"
+			"corruption_armor"
+			{
+				"value"		"-20"
+				"apply_effectiveness"	"1"
+			}
 			"corruption_duration"	"7.0"
 			"bonus_damage_per_kill"	"5"
 			"bonus_damage_per_assist"	"2"
@@ -2366,14 +2469,14 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3038"
+		"ID"							"10355"
 		"BaseClass"						"item_datadriven"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_sacred_trident"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"2100"
+		"ItemCost"						"2400"
 		"ItemShopTags"					""
 
 		// Recipe
@@ -2397,7 +2500,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_trident"
-		"ID"							"3039"
+		"ID"							"10356"
 		"AbilityTextureName"			"item_sacred_trident"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 
@@ -2411,9 +2514,9 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"bonus_strength"		"36"
-			"bonus_agility"			"36"
-			"bonus_intellect"		"36"
+			"bonus_strength"		"30"
+			"bonus_agility"			"30"
+			"bonus_intellect"		"30"
 			"status_resistance"		"25"
 			"bonus_attack_speed"	"33"
 			"movement_speed_percent_bonus"				"12"
@@ -2431,7 +2534,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3040"
+		"ID"							"10357"
 		"BaseClass"						"item_datadriven"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_sacred_six_vein"
@@ -2458,9 +2561,9 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"						"item_lua"
-		"ID"							"3041"
-		"ScriptFile"					"items/ts_items/item_sacred_six_vein"
+		"BaseClass"						"item_datadriven"
+		"ID"							"10358"
+		"ScriptFile"					"items/item_sacred_six_vein"
 		"AbilityTextureName"			"item_sacred_six_vein"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 
@@ -2475,21 +2578,54 @@
 		"AbilityValues"
 		{
 			// 由原生 modifier_item_trident 提供，它不属于散华/夜叉/慧光家族，多件之间正常叠加
-			"bonus_strength"				"180"
-			"bonus_agility"					"180"
-			"bonus_intellect"				"180"
-			"bonus_attack_speed"			"140"
+			"bonus_strength"				"130"
+			"bonus_agility"					"130"
+			"bonus_intellect"				"130"
+			"bonus_attack_speed"			"100"
 			"movement_speed_percent_bonus"	"40"
-			"status_resistance"				"50"
+			"status_resistance"				"46"
 			"hp_regen_amp"					"80"
-			"mana_regen_multiplier"			"120"
-			"spell_amp"						"60"
-			"magic_damage_attack"			"100"
+			"mana_regen_multiplier"			"100"
+			"spell_amp"						"50"
+			"magic_damage_attack"			"50"
 
-			// 三叉戟没有这三项，由脚本侧读取
-			"slow_resistance"				"75"
+			// KV 属性表写不了蓝耗降低，由中立强化「神秘」的原生 modifier 读取
 			"manacost_reduction"			"40"
-			"cast_speed_pct"				"50"
+			"cast_pct_improvement"			"50"
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_sacred_six_vein"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"			"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_CASTTIME_PERCENTAGE"	"%cast_pct_improvement"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_sacred_six_vein"
+						"Function"		"SixVeinOnCreated"
+					}
+				}
+
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_sacred_six_vein"
+						"Function"		"SixVeinOnDestroy"
+					}
+				}
+			}
 		}
 	}
 
@@ -2500,7 +2636,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3042"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10359"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"Model"									"models/props_gameplay/recipe.vmdl"
 		"BaseClass"								"item_datadriven"
 		"AbilityTextureName"					"item_recipe_abyssal_blade_v2"
@@ -2508,7 +2644,7 @@
 		"FightRecapLevel"						"1"
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"4550"
+		"ItemCost"						"4650"
 		"ItemShopTags"					""
 
 		// Recipe
@@ -2527,12 +2663,17 @@
 	//=================================================================================================================
 	"item_abyssal_blade_v2"
 	{
+		"precache"
+		{
+			"particle"				"particles/econ/items/juggernaut/jugg_arcana/juggernaut_arcana_v2_omni_slash_tgt.vpcf"
+		}
+
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3043"
-		"BaseClass"						"item_lua"
+		"ID"							"10360"
+		"BaseClass"						"item_datadriven"
 		"AbilityTextureName"			"item_abyssal_blade_v2"
-		"ScriptFile"					"items/item_abyssal_blade_v2"												// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ScriptFile"					"items/item_abyssal_blade_v2"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
@@ -2559,99 +2700,70 @@
 
 		"AbilityValues"
 		{
-			"bonus_damage"			"80"	// tooltip, real value in modifier_item_abyssal_blade_v2_stats
+			// 攻击力、力量与概率眩晕由原版深渊之刃 modifier 按下面同名字段提供
+			"bonus_damage"			"80"
+			"bonus_strength"		"20"
+			"bash_chance_melee"		"25"
+			"bash_chance_ranged"	"10"
+			"bash_duration"			"1.2"
+			"bash_cooldown"			"1.5"
+			"bonus_chance_damage"	"240"
+			"base_attack_range_melee"	"0"
+			// 生命、生命回复、格挡由自己的 Properties 提供
 			"bonus_health"			"600"
 			"bonus_health_regen"	"20"
-			"bonus_strength"		"20"	// tooltip, real value in modifier_item_abyssal_blade_v2_stats
+			"block_chance"			"100"	// tooltip
+			"block_damage"			"120"
 			// active
 			"stun_m"				"1.6"
 			"active_damage_base"	"200"
 			"active_damage_multi"	"1"
-			// Passive
-			"stun"					"1.2"
-			"ch_m"					"25"
-			"ch_r"					"10"
-			"block_chance"			"100"	// tooltip
-			"block_damage"			"120"
-			"damatt"				"240"
-		}
-	}
-
-	//=================================================================================================================
-	// recipe heavens halberd v2 大天堂 无锋战戟
-	//=================================================================================================================
-	"item_recipe_heavens_halberd_v2"
-	{
-		// General
-		//-------------------------------------------------------------------------------------------------------------
-		"ID"									"3044"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
-		"Model"									"models/props_gameplay/recipe.vmdl"
-		"BaseClass"								"item_datadriven"
-		"AbilityTextureName"					"item_recipe_heavens_halberd_v2"
-		"AbilityBehavior"						"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		// Item Info
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"								"3200"
-		"ItemShopTags"							""
-
-
-		// Recipe
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemRecipe"							"1"
-		"ItemResult"							"item_heavens_halberd_v2"
-		"ItemRequirements"
-		{
-			"01"								"item_heavens_halberd_2"
-		}
-	}
-
-	//=================================================================================================================
-	// heavens halberd v2
-	//=================================================================================================================
-	"item_heavens_halberd_v2"
-	{
-		// General
-		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3045"
-		"BaseClass"						"item_lua"
-		"AbilityTextureName"			"item_heavens_halberd_v2"
-		"ScriptFile"					"items/ts_items/item_heavens_halberd_v2"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL | DOTA_ABILITY_BEHAVIOR_IGNORE_PSEUDO_QUEUE"
-
-		// Stats
-		//-------------------------------------------------------------------------------------------------------------
-		"AbilityCooldown"				"25"
-		"AbilityManaCost"				"150"
-
-		// Item Info
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"10100"
-		"ItemShopTags"					"armor;boost_armor"
-		"ItemQuality"					"rare"
-		"ItemAliases"					"jinkela;heaven's halberd;heaven's lament;heavens halberd;heavens lament"
-		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
-
-		"precache"
-		{
-			"particle"	"particles/neutral_fx/roshan_slam.vpcf"
 		}
 
-		"AbilityValues"
+		"OnSpellStart"
 		{
-			"bonus_evasion"			"30"
-			"bonus_strength"		"50"	// tooltip, real value in item_heavens_halberd_v2_bonus_strength
-			"disarm_con_base"		"2"
-			"disarm_con_per_str"	"300"
-			"disarm_con_max"		"4"
-			"hp_regen_amp"			"30"
-			"attch"					"25"
-			"disarm"				"1"
-			"status_resistance"		"20"
-			"spell_resist"			"30"
-			"knockback_range"		"450"
-			"knockback_distance"	"150"
-			"spell_lifesteal"		"20"
-			"mana_re"				"7.6"
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_abyssal_blade_v2"
+				"Function"		"AbyssalBladeV2OnSpellStart"
+			}
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_abyssal_blade_v2"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_BONUS"				"%bonus_health"
+					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"		"%bonus_health_regen"
+					"MODIFIER_PROPERTY_PHYSICAL_CONSTANT_BLOCK"	"%block_damage"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_abyssal_blade_v2"
+						"Function"		"AbyssalBladeV2OnCreated"
+					}
+				}
+
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_abyssal_blade_v2"
+						"Function"		"AbyssalBladeV2OnDestroy"
+					}
+				}
+			}
 		}
 	}
 
@@ -2662,7 +2774,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"									"3046"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"									"10363"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"Model"									"models/props_gameplay/recipe.vmdl"
 		"BaseClass"								"item_datadriven"
 		"AbilityTextureName"					"item_recipe_adi_king"
@@ -2688,9 +2800,14 @@
 	//=================================================================================================================
 	"item_adi_king"
 	{
+		"precache"
+		{
+			"particle"				"particles/econ/events/ti10/phase_boots_ti10.vpcf"
+		}
+
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"									"3047"
+		"ID"									"10364"
 		"BaseClass"								"item_lua"
 		"AbilityTextureName"					"item_adi_king"
 		"ScriptFile"							"items/item_adi_king"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
@@ -2737,7 +2854,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"									"3048"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"									"10365"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"Model"									"models/props_gameplay/recipe.vmdl"
 		"BaseClass"								"item_datadriven"
 		"AbilityTextureName"					"item_recipe_adi_king_plus"
@@ -2763,9 +2880,14 @@
 	//=================================================================================================================
 	"item_adi_king_plus"
 	{
+		"precache"
+		{
+			"particle"				"particles/econ/events/ti10/phase_boots_ti10.vpcf"
+		}
+
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"									"3049"
+		"ID"									"10366"
 		"BaseClass"								"item_lua"
 		"AbilityTextureName"					"item_adi_king_plus"
 		"ScriptFile"							"items/item_adi_king_plus"													// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
@@ -2774,7 +2896,7 @@
 
 		// Stats
 		//-------------------------------------------------------------------------------------------------------------
-		"AbilityCooldown"						"12"
+		"AbilityCooldown"						"15"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
@@ -2796,7 +2918,7 @@
 				"rate"					"50"
 				"bonus_evasion"		    "20"
 				// actual values
-				"active_sp"				"50"
+				"active_sp"				"40"
 				"active_evasion"		"20"
 				"dur"					"3"
 
@@ -2811,14 +2933,14 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3050"
+		"ID"							"10367"
 		"BaseClass"						"item_recipe_hurricane_pike"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_hurricane_pike_2"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"4250"
+		"ItemCost"						"4150"
 		"ItemShopTags"					""
 
 		// Recipe
@@ -2833,7 +2955,7 @@
 
 	"item_hurricane_pike_2"
 	{
-		"ID"							"3051"
+		"ID"							"10368"
 		"BaseClass"						"item_hurricane_pike"
 		"AbilityTextureName"			"item_hurricane_pike_2"
 
@@ -2849,7 +2971,7 @@
 		"AbilitySharedCooldown"			"force"
 
 		"AbilityManaCost"				"250"
-		"ItemCost"						"4450"
+		"ItemCost"						"9710"
 		"ItemShopTags"					"int;damage;attack_speed;hard_to_tag"
 		"ItemQuality"					"epic"
 		"ItemAliases"					"fs;force staff"
@@ -2884,7 +3006,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"								"3052"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"								"10369"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"Model"								"models/props_gameplay/recipe.vmdl"
 		"BaseClass"							"item_datadriven"
 		"AbilityTextureName"				"item_recipe_blue_fantasy"
@@ -2908,10 +3030,10 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"									"3053"
-		"BaseClass"								"item_lua"
+		"ID"									"10370"
+		"BaseClass"								"item_datadriven"
 		"AbilityTextureName"					"item_blue_fantasy"
-		"ScriptFile"							"items/item_blue_fantasy"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ScriptFile"							"items/item_blue_fantasy"
 		"AbilityBehavior"						"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"AbilityUnitTargetTeam"					"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"					"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
@@ -2943,20 +3065,87 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-				"bonus_damage"			"80"	// tooltip, real value is set in modifier_item_blue_fantasy_stats
-				"agi"					"50"	// tooltip, real value is set in modifier_item_blue_fantasy_stats
-				"int"					"25"	// tooltip, real value is set in modifier_item_blue_fantasy_stats
-				"bonus_armor"			"10"	// tooltip, real value is set in modifier_item_blue_fantasy_stats
+				// 属性与燃魔由原版散魂剑 modifier 按下面同名字段提供
+				"bonus_damage"			"80"
+				"bonus_agility"			"50"
+				"bonus_intellect"		"25"
+				"feedback_mana_burn"	"100"
+				"damage_per_burn"		"1.0"
+				// 护甲与生命回复由自己的 Properties 提供
+				"bonus_armor"			"10"
 				"bonus_regen"			"10"
 
-				"mana_base"				"100"
-				// debuff
+				// debuff, tooltip, real value is set in modifier_item_blue_fantasy_debuff
 				"mute_duration"			"4.0"
 				"projectile_speed"		"1800"
 				"slow_pct"				"-60"
 				"attack_slow"			"-200"
 				"max_hp_dmg_pct"		"4"
 				"hp_regen_reduction"	"-80"
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_blue_fantasy"
+				"Function"		"BlueFantasyOnSpellStart"
+			}
+			"TrackingProjectile"
+			{
+				"Target"			"TARGET"
+				"EffectName"		"particles/items4_fx/nullifier_proj.vpcf"
+				"Dodgeable"			"0"
+				"ProvidesVision"	"1"
+				"VisionRadius"		"400"
+				"MoveSpeed"			"%projectile_speed"
+			}
+		}
+
+		"OnProjectileHitUnit"
+		{
+			"DeleteOnHit"	"1"
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_blue_fantasy"
+				"Function"		"BlueFantasyOnProjectileHit"
+			}
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_blue_fantasy"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"		"%bonus_armor"
+					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"		"%bonus_regen"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_blue_fantasy"
+						"Function"		"BlueFantasyOnCreated"
+					}
+				}
+
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_blue_fantasy"
+						"Function"		"BlueFantasyOnDestroy"
+					}
+				}
+			}
 		}
 	}
 
@@ -2967,14 +3156,14 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3054"
+		"ID"							"10371"
 		"BaseClass"						"item_datadriven"
 		"AbilityTextureName" 			"item_recipe_wasp_despotic"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"2100"
+		"ItemCost"						"2000"
 		"ItemShopTags"					""
 
 		// Recipe
@@ -2994,7 +3183,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3055"
+		"ID"							"10372"
 		"BaseClass"						"item_datadriven"
 		"AbilityTextureName" 			"item_wasp_despotic"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
@@ -3009,7 +3198,7 @@
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"11000"
+		"ItemCost"						"10000"
 		"ItemShopTags"					"damage"
 		"ItemQuality"					"arcane"
 		"ItemAliases"					"DMD;daedalus;greater crit;"
@@ -3021,10 +3210,10 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-				"bonus_damage"		        "120"
+				"bonus_damage"		        "100"
 				"bonus_agile"		   		"30"
 				"crit_chance"				"30"
-				"crit_multiplier"			"250"
+				"crit_multiplier"			"260"
 				"active_boost_duration"		"4"
 				"active_crit_chance"		"75"
 				"active_crit_multiplier"	"200"
@@ -3036,6 +3225,12 @@
 					"Target"				"CASTER"
 					"ModifierName"			"modifier_item_despotic_active"
 					"Duration"				"%active_boost_duration"
+			}
+			// Every cast, not OnCreated: a refresh by another copy must rebind the crit to it.
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_wasp"
+				"Function"		"WaspCritActiveOnCast"
 			}
 			"FireSound"
 			{
@@ -3058,25 +3253,20 @@
 					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"				"%bonus_agile"
 				}
 
-				"OnAttackStart"
+				"OnCreated"
 				{
-					"RemoveModifier"
+					"RunScript"
 					{
-						"ModifierName" 	"modifier_despotic_crit"
-						"Target" 		"CASTER"
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritPassiveOnCreated"
 					}
-
-					"Random"
+				}
+				"OnDestroy"
+				{
+					"RunScript"
 					{
-						"Chance" "%crit_chance"
-						"OnSuccess"
-						{
-							"ApplyModifier"
-							{
-								"ModifierName" 	"modifier_despotic_crit"
-								"Target"    	"CASTER"
-							}
-						}
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritPassiveOnDestroy"
 					}
 				}
 			}
@@ -3086,60 +3276,12 @@
 				"Passive"			"0"
 				"IsHidden"			"0"
 
-				"OnAttackStart"
+				"OnDestroy"
 				{
-					"RemoveModifier"
+					"RunScript"
 					{
-						"ModifierName" 	"modifier_despotic_crit_active"
-						"Target" 		"CASTER"
-					}
-
-					"Random"
-					{
-						"Chance" "%active_crit_chance"
-						"OnSuccess"
-						{
-							"ApplyModifier"
-							{
-								"ModifierName" 	"modifier_despotic_crit_active"
-								"Target"    	"CASTER"
-							}
-						}
-					}
-				}
-			}
-
-			"modifier_despotic_crit"
-			{
-				"IsHidden"  "1"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE" 		"%crit_multiplier"
-				}
-
-				"OnAttackLanded"
-				{
-					"RemoveModifier"
-					{
-						"ModifierName"  "modifier_despotic_crit"
-						"Target"   		"CASTER"
-					}
-				}
-			}
-			"modifier_despotic_crit_active"
-			{
-				"IsHidden"  "1"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE" 		"%active_crit_multiplier"
-				}
-
-				"OnAttackLanded"
-				{
-					"RemoveModifier"
-					{
-						"ModifierName"  "modifier_despotic_crit_active"
-						"Target"   		"CASTER"
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritDespoticActiveOnDestroy"
 					}
 				}
 			}
@@ -3152,14 +3294,14 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3056"
+		"ID"							"10373"
 		"BaseClass"						"item_datadriven"
 		"AbilityTextureName" 			"item_recipe_wasp_callous"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"2550"
+		"ItemCost"						"3000"
 		"ItemShopTags"					""
 
 		// Recipe
@@ -3179,7 +3321,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3057"
+		"ID"							"10374"
 		"BaseClass"						"item_datadriven"
 		"AbilityTextureName" 			"item_wasp_callous"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
@@ -3212,7 +3354,7 @@
 				"bonus_agile"		   		"40"
 				"attack_speed"		   		"30"
 				"crit_chance"				"30"
-				"crit_multiplier"			"180"
+				"crit_multiplier"			"200"
 				"active_boost_duration"		"4"
 				"active_dodge_chance"		"75"
 				"move_speed"				"20"
@@ -3248,25 +3390,20 @@
 					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"      "%attack_speed"
 				}
 
-				"OnAttackStart"
+				"OnCreated"
 				{
-					"RemoveModifier"
+					"RunScript"
 					{
-						"ModifierName" 	"modifier_callous_crit"
-						"Target" 		"CASTER"
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritPassiveOnCreated"
 					}
-
-					"Random"
+				}
+				"OnDestroy"
+				{
+					"RunScript"
 					{
-						"Chance" "%crit_chance"
-						"OnSuccess"
-						{
-							"ApplyModifier"
-							{
-								"ModifierName" 	"modifier_callous_crit"
-								"Target"    	"CASTER"
-							}
-						}
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritPassiveOnDestroy"
 					}
 				}
 			}
@@ -3283,24 +3420,6 @@
 				}
 
 			}
-
-			"modifier_callous_crit"
-			{
-				"IsHidden"  "1"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE" 		"%crit_multiplier"
-				}
-
-				"OnAttackLanded"
-				{
-					"RemoveModifier"
-					{
-						"ModifierName"  "modifier_callous_crit"
-						"Target"   		"CASTER"
-					}
-				}
-			}
 		}
 	}
 	//=================================================================================================================
@@ -3310,7 +3429,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3058"
+		"ID"							"10375"
 		"BaseClass"						"item_datadriven"
 		"AbilityTextureName" 			"item_recipe_wasp_golden"
 		"Model"							"models/props_gameplay/recipe.vmdl"
@@ -3337,7 +3456,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3059"
+		"ID"							"10376"
 		"BaseClass"						"item_datadriven"
 		"AbilityTextureName" 			"item_wasp_golden"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
@@ -3365,7 +3484,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-				"bonus_damage"		        "200"
+				"bonus_damage"		        "180"
 				"dodge_chance"		   		"35"
 				"bonus_agile"		   		"70"
 				"attack_speed"		   		"30"
@@ -3375,7 +3494,7 @@
 				"active_dodge_chance"		"75"
 				"move_speed"				"30"
 				"active_crit_multiplier"	"300"
-				"active_crit_chance"		"75"
+				"active_crit_chance"		"70"
 		}
 		"OnSpellStart"
 		{
@@ -3384,6 +3503,12 @@
 					"Target"				"CASTER"
 					"ModifierName"			"modifier_item_soul_active"
 					"Duration"				"%active_boost_duration"
+			}
+			// Every cast, not OnCreated: a refresh by another copy must rebind the crit to it.
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_wasp"
+				"Function"		"WaspCritActiveOnCast"
 			}
 			"FireSound"
 			{
@@ -3408,25 +3533,20 @@
 					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"      "%attack_speed"
 				}
 
-				"OnAttackStart"
+				"OnCreated"
 				{
-					"RemoveModifier"
+					"RunScript"
 					{
-						"ModifierName" 	"modifier_soul_crit"
-						"Target" 		"CASTER"
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritPassiveOnCreated"
 					}
-
-					"Random"
+				}
+				"OnDestroy"
+				{
+					"RunScript"
 					{
-						"Chance" 		"%crit_chance"
-						"OnSuccess"
-						{
-							"ApplyModifier"
-							{
-								"ModifierName" 	"modifier_soul_crit"
-								"Target"    	"CASTER"
-							}
-						}
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritPassiveOnDestroy"
 					}
 				}
 			}
@@ -3442,67 +3562,111 @@
 					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"		"%move_speed"
 				}
 
-				"OnAttackStart"
+				"OnDestroy"
 				{
-					"RemoveModifier"
+					"RunScript"
 					{
-						"ModifierName" 	"modifier_soul_crit_active"
-						"Target" 		"CASTER"
-					}
-
-					"Random"
-					{
-						"Chance" "%active_crit_chance"
-						"OnSuccess"
-						{
-							"ApplyModifier"
-							{
-									"ModifierName" 	"modifier_soul_crit_active"
-									"Target"    	"CASTER"
-							}
-						}
-					}
-				}
-			}
-
-			"modifier_soul_crit"
-			{
-				"IsHidden"  "1"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE" 		"%crit_multiplier"
-
-				}
-
-				"OnAttackLanded"
-				{
-					"RemoveModifier"
-					{
-						"ModifierName"  "modifier_soul_crit"
-						"Target"   		"CASTER"
-					}
-				}
-			}
-			"modifier_soul_crit_active"
-			{
-				"IsHidden"  "1"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_PREATTACK_CRITICALSTRIKE" 		"%active_crit_multiplier"
-
-				}
-
-				"OnAttackLanded"
-				{
-					"RemoveModifier"
-					{
-						"ModifierName"  "modifier_soul_crit_active"
-						"Target"   		"CASTER"
+						"ScriptFile"	"items/item_wasp"
+						"Function"		"WaspCritGoldenActiveOnDestroy"
 					}
 				}
 			}
 		}
 	}
+
+	//=================================================================================================================
+	// Hidden crit value sources for the native critical strike modifier
+	//=================================================================================================================
+	"item_wasp_crit_src_30x200"
+	{
+		"ID"							"10501"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_greater_crit"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemDroppable"					"0"
+		"AbilityValues"
+		{
+			"bonus_damage"				"0"
+			"crit_chance"				"30"
+			"crit_multiplier"			"200"
+		}
+	}
+
+	"item_wasp_crit_src_30x260"
+	{
+		"ID"							"10502"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_greater_crit"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemDroppable"					"0"
+		"AbilityValues"
+		{
+			"bonus_damage"				"0"
+			"crit_chance"				"30"
+			"crit_multiplier"			"260"
+		}
+	}
+
+	"item_wasp_crit_src_30x300"
+	{
+		"ID"							"10503"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_greater_crit"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemDroppable"					"0"
+		"AbilityValues"
+		{
+			"bonus_damage"				"0"
+			"crit_chance"				"30"
+			"crit_multiplier"			"300"
+		}
+	}
+
+	"item_wasp_crit_src_75x200"
+	{
+		"ID"							"10504"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_greater_crit"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemDroppable"					"0"
+		"AbilityValues"
+		{
+			"bonus_damage"				"0"
+			"crit_chance"				"75"
+			"crit_multiplier"			"200"
+		}
+	}
+
+	"item_wasp_crit_src_70x300"
+	{
+		"ID"							"10505"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_greater_crit"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"ItemCost"						"0"
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"0"
+		"ItemDroppable"					"0"
+		"AbilityValues"
+		{
+			"bonus_damage"				"0"
+			"crit_chance"				"70"
+			"crit_multiplier"			"300"
+		}
+	}
+
 	//=================================================================================================================
 	// Recipe: Echo Sabre 2 音速战刃图纸，回音刃2
 	//=================================================================================================================
@@ -3510,7 +3674,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3060"
+		"ID"							"10377"
 		"BaseClass"						"item_recipe_echo_sabre"
 		"AbilityTextureName" 			"item_recipe_echo_sabre_2"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"Model"							"models/props_gameplay/recipe.vmdl"
@@ -3531,7 +3695,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3061"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10378"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_echo_sabre"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityCastPoint"				"0.0"
@@ -3634,7 +3798,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3066"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10379"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_datadriven"
 		"AbilityTextureName" 			"item_recipe_shotgun"
 		"Model"							"models/props_gameplay/recipe.vmdl"
@@ -3650,7 +3814,7 @@
 		"ItemResult"					"item_shotgun"
 		"ItemRequirements"
 		{
-			"01"						"item_mithril_hammer;item_blitz_knuckles;item_javelin"
+			"01"						"item_mithril_hammer;item_blitz_knuckles;item_quarterstaff"
 		}
 	}
 	//=================================================================================================================
@@ -3660,7 +3824,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3067"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10380"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_lua"
 		"AbilityTextureName" 			"shotgun"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -3706,7 +3870,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3068"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10381"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_datadriven"
 		"AbilityTextureName" 			"item_recipe_shotgun_v2"
 		"Model"							"models/props_gameplay/recipe.vmdl"
@@ -3732,7 +3896,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3069"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10382"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_lua"
 		"AbilityTextureName" 			"shotgun_v2"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -3774,59 +3938,59 @@
 	//=================================================================================================================
 	// 星落
 	//=================================================================================================================
-	"item_recipe_meteor_hammer_2"
-	{
-		"BaseClass"						"item_recipe_meteor_hammer"
-		"ItemCost"						"350"
-		"ItemShopTags"					""
-		"ItemRecipe"					"1"
-		"ItemResult"					"item_meteor_hammer_2"
-		"ItemRequirements"
-		{
-			"01"						"item_meteor_hammer;item_ultimate_orb"
-		}
-	}
-	"item_meteor_hammer_2"
-	{
-		"BaseClass"						"item_meteor_hammer"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
-		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
-		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
-		"FightRecapLevel"				"1"
-		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
-		"AbilityChannelTime"			"1.5"	//2
-		"AbilityCastRange"				"900"	//600
-		"AbilityCooldown"				"20"
-		"AbilityManaCost"				"300"
-		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
-		"ShouldBeSuggested"				"1"
-		"AbilityTextureName"			"meteor_hammer_2"
-		"AbilityValues"
-		{
-				"bonus_strength"		"30"	//6
-				"bonus_agility"			"30"	//6
-				"bonus_intellect"		"50"	//24
-				"spell_amp"				"30"	//10
-				"mana_regen_multiplier"	"75"	//25
-
-				"burn_dps_buildings"	"60"	//50
-				"burn_dps_units"		"150"	//50
-				"burn_slow"			"50"		//20
-				"burn_duration"		"6"			//6
-				"stun_duration"		"1.0"		//0.75
-				"burn_interval"			"1.0"	//1.0
-				"land_time"				".5"	//0.5
-				"impact_radius"
-				{
-					"value"		"400"			// 400
-					"affected_by_aoe_increase"	"1"
-				}
-				"max_duration"		"1.5"			//2
-				"impact_damage_buildings"	"120"	//90
-				"impact_damage_units"		"400"	//130
-				"enemy_particles_visible"		"0"
-		}
-	}
+	//{
+	//	"BaseClass"						"item_recipe_meteor_hammer"
+	//	"ItemCost"						"450"
+	//	"ItemShopTags"					""
+	//	"ItemRecipe"					"1"
+	//	"ItemResult"					"item_meteor_hammer_2"
+	//	"ItemRequirements"
+	//	{
+	//		"01"						"item_meteor_hammer;item_ultimate_orb"
+	//	}
+	//}
+	//"item_meteor_hammer_2"
+	//{
+	//	"BaseClass"						"item_meteor_hammer"
+	//	"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
+	//	"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+	//	"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
+	//	"FightRecapLevel"				"1"
+	//	"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+	//	"AbilityChannelTime"			"1.5"	//2
+	//	"AbilityCastRange"				"900"	//600
+	//	"AbilityCooldown"				"20"
+	//	"AbilityManaCost"				"300"
+	//	"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
+	//"item_recipe_meteor_hammer_2"
+	//	"ShouldBeSuggested"				"1"
+	//	"AbilityTextureName"			"meteor_hammer_2"
+	//	"AbilityValues"
+	//	{
+	//			"bonus_strength"		"30"	//6
+	//			"bonus_agility"			"30"	//6
+	//			"bonus_intellect"		"50"	//24
+	//			"spell_amp"				"24"	//10
+	//			"mana_regen_multiplier"	"50"	//25
+//
+	//			"burn_dps_buildings"	"60"	//50
+	//			"burn_dps_units"		"100"	//50
+	//			"burn_slow"			"40"		//20
+	//			"burn_duration"		"6"			//6
+	//			"stun_duration"		"1.0"		//0.75
+	//			"burn_interval"			"1.0"	//1.0
+	//			"land_time"				".5"	//0.5
+	//			"impact_radius"
+	//			{
+	//				"value"		"400"			// 400
+	//				"affected_by_aoe_increase"	"1"
+	//			}
+	//			"max_duration"		"1.5"			//2
+	//			"impact_damage_buildings"	"120"	//90
+	//			"impact_damage_units"		"300"	//130
+	//			"enemy_particles_visible"		"0"
+	//	}
+	//}
 	//=================================================================================================================
 	// Jump!Jump!Jump! 跳！跳！跳！刀合成图
 	//=================================================================================================================
@@ -3834,14 +3998,14 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3070"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10383"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_datadriven"
 		"AbilityTextureName" 			"item_recipe_jump_jump_jump"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"0"
+		"ItemCost"						"2000"
 		"ItemShopTags"					""
 
 		// Recipe
@@ -3850,54 +4014,190 @@
 		"ItemResult"					"item_jump_jump_jump"
 		"ItemRequirements"
 		{
-			"01"						"item_overwhelming_blink;item_swift_blink;item_arcane_blink_2"
+			"01"						"item_overwhelming_blink_2;item_starforge"
+			"02"						"item_swift_blink_2;item_starforge"
+			"03"						"item_arcane_blink;item_starforge"
+			"04"						"item_overwhelming_blink_2;item_starforge_copy"
+			"05"						"item_swift_blink_2;item_starforge_copy"
+			"06"						"item_arcane_blink;item_starforge_copy"
 		}
 	}
 	"item_jump_jump_jump"
 	{
-		"ID"							"3071"
+		"precache"
+		{
+			"particle"				"particles/items3_fx/blink_overwhelming_burst.vpcf"
+			"particle"				"particles/items4_fx/meteor_hammer_spell.vpcf"
+			"particle"				"particles/items_fx/blink_dagger_end.vpcf"
+			"particle"				"particles/items_fx/blink_dagger_start.vpcf"
+		}
+
+		"ID"							"10384"
 		"BaseClass"						"item_lua"
-		"ScriptFile"					"items/item_jump_jump_jump"
+		"ScriptFile"					"items/ts_items/item_jump_jump_jump"
 		"AbilityTextureName"			"jump_jump_jump"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_ALT_CASTABLE"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
 		"Effect"						"particles/generic_gameplay/dropped_item.vpcf"
-		"AbilityCastRange"				"1200"
 		"AbilityCastPoint"				"0.0"
-		"AbilityCooldown"				"15"
-		"AbilityManaCost"				"250"
+		"AbilityCooldown"				"12"
+		"AbilityManaCost"				"200"
 		"AbilitySharedCooldown"			"blink"
 
-		"ItemCost"						"15650"
+		"ItemCost"						"18600"
 		"ItemAliases"					"blink dagger;arcane blink;swift blink;overwhelming blink;fallen sky;meteor hammer"
 
 		"AbilityValues"
 		{
-			"bonus_all_stats"		"35"	// Tooltip, real value in item_jump_jump_jump_bonus_all_stats
-			"blink_damage_cooldown"	"1.0"
-			"meteor_fall_time"		"0.5"
-			"meteor_land_radius"
+			"bonus_strength"			"60"
+			"bonus_agility"			"60"
+			"bonus_intellect"		"60"
+			"spell_amp"				"36"
+			"mana_regen_multiplier"	"50"
+
+			"blink_range"			"1600"
+			"blink_damage_cooldown"	"0.2"
+			"meteor_fall_time"		"0.3"
+			"remote_cast_range"		"900"
+			"remote_land_time"		"0.5"
+
+			"impact_radius"
 			{
 				"value"		"400"
 				"affected_by_aoe_increase"	"1"
 			}
-			"buff_duration"			"6"
-			// Below are the overwhelming, swift, and arcane modifier values
-			"movement_slow"			"50"
-			"attack_slow"			"50"
+			"stun_duration"			"1.0"
+			"impact_damage_units"	"300"
+			"impact_damage_buildings"	"150"
+			"impact_stat_pct_units"	"30"
+			"impact_stat_pct_buildings"	"15"
+			"burn_dps_units"			"200"
+			"burn_dps_buildings"		"75"
+			"burn_slow"				"40"
+			"burn_duration"			"6"
+			"burn_interval"			"1.0"
 
-			"bonus_movement"		"40"
-			"bonus_agi_active"		"35"
-
+			"movement_slow"			"80"
+			"attack_slow"			"100"
+			"slow_duration"			"6"
+			"bonus_movement"			"60"
+			"bonus_agi_active"		"70"
+			"buff_duration"			"7"
+			"heal_amount"			"1000"
+			"mana_amount"			"400"
 			"cast_pct_improvement"	"50"
 			"manacost_reduction"	"25"
-			"debuff_amp"			"20"
-			// Fall down effect
-			"base_damage"			"100"
-			"str_damage"			"100"
-			"meteor_stun_duration"	"1.0"
-			"slow_duration"			"6.0"
-			"meteor_burn_duration"	"6.0"
-			"meteor_burn_dps"		"100"
+		}
+	}
+	//=================================================================================================================
+	// Fall!Fall!Fall! 落！落！落！刀：跳！跳！跳！刀施放方式对调，两者经转换来回合成
+	//=================================================================================================================
+	"item_exchange"
+	{
+		"ID"							"10465"
+		"BaseClass"						"item_datadriven"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityTextureName"			"exchange"
+		"ItemCost"						"1000"
+		"ItemShopTags"					""
+		"ItemAliases"					"exchange;swap"
+	}
+	"item_recipe_fall_fall_fall"
+	{
+		"ID"							"10466"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_recipe_jump_jump_jump"
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		"ItemCost"						"0"
+		"ItemShopTags"					""
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_fall_fall_fall"
+		"ItemRequirements"
+		{
+			"01"						"item_jump_jump_jump;item_exchange"
+		}
+	}
+	"item_recipe_jump_jump_jump_swap"
+	{
+		"ID"							"10468"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"item_recipe_jump_jump_jump"
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		"ItemCost"						"0"
+		"ItemShopTags"					""
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_jump_jump_jump"
+		"ItemRequirements"
+		{
+			"01"						"item_fall_fall_fall;item_exchange"
+		}
+	}
+	"item_fall_fall_fall"
+	{
+		"precache"
+		{
+			"particle"				"particles/items3_fx/blink_overwhelming_burst.vpcf"
+			"particle"				"particles/items4_fx/meteor_hammer_spell.vpcf"
+			"particle"				"particles/items_fx/blink_dagger_end.vpcf"
+			"particle"				"particles/items_fx/blink_dagger_start.vpcf"
+		}
+
+		"ID"							"10467"
+		"BaseClass"						"item_lua"
+		"ScriptFile"					"items/ts_items/item_jump_jump_jump"
+		"AbilityTextureName"			"fall_fall_fall"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_ALT_CASTABLE"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+		"Effect"						"particles/generic_gameplay/dropped_item.vpcf"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"12"
+		"AbilityManaCost"				"200"
+		"AbilitySharedCooldown"			"blink"
+
+		"ItemCost"						"18600"
+		"ItemAliases"					"blink dagger;arcane blink;swift blink;overwhelming blink;fallen sky;meteor hammer"
+
+		// 与 item_jump_jump_jump 同步
+		"AbilityValues"
+		{
+			"bonus_strength"			"60"
+			"bonus_agility"			"60"
+			"bonus_intellect"		"60"
+			"spell_amp"				"36"
+			"mana_regen_multiplier"	"50"
+
+			"blink_range"			"1600"
+			"blink_damage_cooldown"	"0.2"
+			"meteor_fall_time"		"0.3"
+			"remote_cast_range"		"900"
+			"remote_land_time"		"0.5"
+
+			"impact_radius"
+			{
+				"value"		"400"
+				"affected_by_aoe_increase"	"1"
+			}
+			"stun_duration"			"1.0"
+			"impact_damage_units"	"300"
+			"impact_damage_buildings"	"150"
+			"impact_stat_pct_units"	"30"
+			"impact_stat_pct_buildings"	"15"
+			"burn_dps_units"			"200"
+			"burn_dps_buildings"		"75"
+			"burn_slow"				"40"
+			"burn_duration"			"6"
+			"burn_interval"			"1.0"
+
+			"movement_slow"			"80"
+			"attack_slow"			"100"
+			"slow_duration"			"6"
+			"bonus_movement"			"60"
+			"bonus_agi_active"		"70"
+			"buff_duration"			"7"
+			"heal_amount"			"1000"
+			"mana_amount"			"400"
+			"cast_pct_improvement"	"50"
+			"manacost_reduction"	"25"
 		}
 	}
 	//=================================================================================================================
@@ -3907,7 +4207,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3072"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10385"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_recipe_gungir"
 		"AbilityTextureName" 			"item_recipe_gungir_2"
 		"Model"							"models/props_gameplay/recipe.vmdl"
@@ -3930,7 +4230,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3073"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10386"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
@@ -3963,7 +4263,7 @@
 		{
 			"bonus_aoe"					"150"			// If changing this, change radius_tooltip
 			"bonus_hp"					"900"			// 450
-			"bonus_intellect"			"30"			// 15
+			"bonus_intellect"			"30"			// 20
 			"bonus_mana"				"400"			// 200
 			"radius"
 			{
@@ -3991,7 +4291,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3077"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10387"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_datadriven"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_satanic_2"
@@ -4014,7 +4314,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3078"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10388"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
 		"FightRecapLevel"				"2"
 		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
@@ -4055,7 +4355,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3081"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10389"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_datadriven"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_orb_of_the_brine"
@@ -4080,8 +4380,8 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3082"
-		"BaseClass"						"item_lua"
+		"ID"							"10390"
+		"BaseClass"						"item_datadriven"
 		"AbilityTextureName"			"orb_of_the_brine"
 		"ScriptFile"					"items/item_orb_of_the_brine"
 
@@ -4111,10 +4411,11 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"bonus_all_stats"		"20"	// tooltip, real value in item_orb_of_the_brine_bonus_all_stats
+			"bonus_all_stats"		"20"
 			"bonus_health"			"600"
+			// 由原生 modifier_item_enhancement_restorative 读取，KV 属性表的治疗增强不生效
 			"bonus_mana"			"600"
-			"heal_increase"			"50"
+			"heal_amp"				"50"
 
 			"bubble_duration"		"1"
 			"bubble_move_speed"		"400"
@@ -4122,6 +4423,52 @@
 
 			"bubble_total_heal_tip"	"1500"
 			"bubble_total_mana_tip"	"1500"
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_orb_of_the_brine"
+				"Function"		"OrbOfTheBrineOnSpellStart"
+			}
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_orb_of_the_brine"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"			"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"				"%bonus_all_stats"
+					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"					"%bonus_all_stats"
+					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"				"%bonus_all_stats"
+					"MODIFIER_PROPERTY_HEALTH_BONUS"						"%bonus_health"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_orb_of_the_brine"
+						"Function"		"OrbOfTheBrineOnCreated"
+					}
+				}
+
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_orb_of_the_brine"
+						"Function"		"OrbOfTheBrineOnDestroy"
+					}
+				}
+			}
 		}
 	}
 
@@ -4132,7 +4479,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3083"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10391"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_datadriven"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_tome_of_luoshu"
@@ -4154,7 +4501,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3084"
+		"ID"							"10392"
 		"BaseClass"						"item_lua"
 		"AbilityTextureName"			"tome_of_luoshu"
 		"ScriptFile"                    "items/item_tome_of_luoshu"
@@ -4193,7 +4540,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3085"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10393"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"BaseClass"						"item_datadriven"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"			"item_recipe_necronomicon_staff"
@@ -4215,7 +4562,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3086"
+		"ID"							"10394"
 		"BaseClass"						"item_lua"
 		"AbilityTextureName"			"necronomicon_staff"
 		"ScriptFile"					"items/item_necronomicon_staff"
@@ -4254,137 +4601,9 @@
 
 			"sheep_duration"		"3.0"
 			"sheep_movement_speed"	"120"
-			"blast_damage_base"		"100"
-			"blast_att_multiplier"	"0.8"
+			"blast_damage_base"		"200"
+			"blast_att_multiplier"	"0.5"
 			"blast_magic_resist"	"-30"
-		}
-	}
-	//=================================================================================================================
-	// Armlet Plus 小鸡臂章Plus
-	//=================================================================================================================
-	"item_recipe_armlet_plus"
-	{
-		// General
-		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3087"										// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
-	    "BaseClass"						"item_recipe_armlet"
-		"AbilityTextureName"			"item_recipe_armlet_plus"
-		"Model"							"models/props_gameplay/recipe.vmdl"
-
-		// Item Info
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"1025"
-		"ItemShopTags"					""
-
-		// Recipe
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemRecipe"					"1"
-		"ItemResult"					"item_armlet_plus"
-		"ItemRequirements"
-		{
-			"01"						"item_helm_of_iron_will;item_armlet"
-		}
-	}
-	"item_armlet_plus"
-	{
-		// General
-		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3088"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
-		"BaseClass"						"item_armlet"
-		"AbilityTextureName"			"item_armlet_plus"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
-
-		// Stats
-		//-------------------------------------------------------------------------------------------------------------
-		"AbilityCooldown"				"0.0"
-
-		// Item Info
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"5000"
-		"ItemShopTags"					"damage;attack_speed;armor;regen_health;hard_to_tag"
-		"ItemQuality"					"epic"
-		"ItemAliases"					"armlet of mordiggian"
-		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
-		"ShouldBeSuggested"				"1"
-
-		// Special
-		//-------------------------------------------------------------------------------------------------------------
-		"AbilityValues"
-		{
-			"bonus_damage"			"30"
-			"bonus_attack_speed"	"35"
-			"bonus_armor"			"12"
-			"bonus_health_regen"	"10"
-			"unholy_bonus_damage"	"45"
-			"unholy_bonus_strength"	"50"
-			"unholy_bonus_armor"	"8"
-			"unholy_bonus_slow_resistance"	"35"
-			"unholy_health_drain_per_second"	"25"
-			"toggle_cooldown"		"0.036f"
-		}
-	}
-	//=================================================================================================================
-	// Armlet Pro Max 小鸡臂章Pro Max
-	//=================================================================================================================
-	"item_recipe_armlet_pro_max"
-	{
-		// General
-		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3089"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
-		"BaseClass"						"item_recipe_armlet"
-		"AbilityTextureName"			"item_recipe_armlet_pro_max"
-		"Model"							"models/props_gameplay/recipe.vmdl"
-
-		// Item Info
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"1025"
-		"ItemShopTags"					""
-
-		// Recipe
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemRecipe"					"1"
-		"ItemResult"					"item_armlet_pro_max"
-		"ItemRequirements"
-		{
-			"01"						"item_helm_of_iron_will;item_armlet_plus"
-		}
-	}
-	"item_armlet_pro_max"
-	{
-		// General
-		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3090"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
-		"BaseClass"						"item_armlet"
-		"AbilityTextureName"			"item_armlet_pro_max"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
-
-		// Stats
-		//-------------------------------------------------------------------------------------------------------------
-		"AbilityCooldown"				"0.0"
-
-		// Item Info
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"						"6500"
-		"ItemShopTags"					"damage;attack_speed;armor;regen_health;hard_to_tag"
-		"ItemQuality"					"epic"
-		"ItemAliases"					"armlet of mordiggian"
-		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
-		"ShouldBeSuggested"				"1"
-
-		// Special
-		//-------------------------------------------------------------------------------------------------------------
-		"AbilityValues"
-		{
-			"bonus_damage"			"45"
-			"bonus_attack_speed"	"45"
-			"bonus_armor"			"18"
-			"bonus_health_regen"	"15"
-			"unholy_bonus_damage"	"55"
-			"unholy_bonus_strength"	"75"
-			"unholy_bonus_armor"	"12"
-			"unholy_bonus_slow_resistance"	"45"
-			"unholy_health_drain_per_second"	"5"
-			"toggle_cooldown"		"0.036"
 		}
 	}
 	//=================================================================================================================
@@ -4397,7 +4616,7 @@
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		// General
 		// -------------------------------------------------------------------------------------------------------------
-		"ID"	"3091"
+		"ID"	"10399"
 		"Model"	"models/props_gameplay/recipe.vmdl"
 		// Item Info
 		// -------------------------------------------------------------------------------------------------------------
@@ -4431,7 +4650,7 @@
 
 		// General
 		// -------------------------------------------------------------------------------------------------------------
-		"ID"	"3092"
+		"ID"	"10400"
 		"ItemQuality"	"rare"
 		"ItemCost"	"11200"
 		"ItemDeclarations"	"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
@@ -4466,7 +4685,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3093"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10401"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK | DOTA_ABILITY_BEHAVIOR_SUPPRESS_ASSOCIATED_CONSUMABLE"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
@@ -4507,7 +4726,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3094"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10402"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"BaseClass"						"item_recipe_hand_of_midas"
 		"AbilityTextureName"					"item_recipe_hand_of_group"
@@ -4535,7 +4754,7 @@
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"ID"							"3095"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+		"ID"							"10403"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_CREEP"
@@ -4571,6 +4790,7 @@
 		"ShouldBeSuggested"				"1"
 		"precache"
 		{
+			"particle"				"particles/items2_fx/refresher.vpcf"
 			"particle"	"particles/items2_fx/hand_of_midas.vpcf"
 			"particle"	"particles/items_fx/chain_lightning.vpcf"
 		}
@@ -4596,7 +4816,7 @@
     {
         // General
         //-------------------------------------------------------------------------------------------------------------
-        "ID"							"9501"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+        "ID"							"10404"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
         "BaseClass"						"item_recipe_bloodstone"
         "AbilityTextureName" 			"item_recipe_bloodstone"
         "Model"							"models/props_gameplay/recipe.vmdl"
@@ -4619,7 +4839,7 @@
     {
         // General
         //-------------------------------------------------------------------------------------------------------------
-        "ID"							"9502"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+        "ID"							"10405"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
         "BaseClass"						"item_bloodstone"
         // "ScriptFile"                    "items/item_bloodstone_v2"
         "AbilityTextureName"			"item_bloodstone"
@@ -4665,7 +4885,7 @@
     {
         // General
         //-------------------------------------------------------------------------------------------------------------
-        "ID"							"9503"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+        "ID"							"10406"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
         "BaseClass"						"item_datadriven"
         "AbilityTextureName" 			"item_recipe_refresh_core"
         "Model"							"models/props_gameplay/recipe.vmdl"
@@ -4687,7 +4907,7 @@
     {
         // General
         //-------------------------------------------------------------------------------------------------------------
-        "ID"							"9504"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
+        "ID"							"10407"														// unique ID number for this item.  Do not change this once established or it will invalidate collected stats.
         "BaseClass"						"item_lua"
         "ScriptFile"                    "items/item_refresh_core"
         "AbilityTextureName"			"item_refresh_core"
@@ -4702,7 +4922,7 @@
 
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"						"19800"
+        "ItemCost"						"19200"
 		"ItemShopTags"					"move_speed;boost_mana;mana_pool"
 		"ItemQuality"					"rare"
 		"ItemAliases"					"mana;mb;refresh core;refresher orb;octarine core"
@@ -4730,7 +4950,7 @@
 	"item_recipe_rapier_ultra"
 	{
 		"BaseClass"						"item_datadriven"
-		"ID"							"9594"
+		"ID"							"10408"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName" 			"item_recipe_rapier_ultra"
 		"ItemCost"						"2000"
@@ -4747,7 +4967,7 @@
 	{
 		"BaseClass"						"item_datadriven"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"ID"							"9595"
+		"ID"							"10409"
 		"AbilityTextureName"			"item_rapier_ultra"
 		"ItemCost"						"32000"
 
@@ -4795,7 +5015,7 @@
 	"item_recipe_rapier_ultra_bot"
 	{
 		"BaseClass"						"item_datadriven"
-		"ID"							"9596"
+		"ID"							"10410"
 		"Model"							"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName" 			"item_recipe_rapier_ultra"
 		"ItemCost"						"2000"
@@ -4811,7 +5031,7 @@
 	{
 		"BaseClass"						"item_datadriven"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"ID"							"9597"
+		"ID"							"10411"
 		"AbilityTextureName"			"item_rapier_ultra"
 		"ItemCost"						"40000"
 
@@ -4857,7 +5077,7 @@
 	{
 		"BaseClass"						"item_datadriven"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"ID"							"9598"
+		"ID"							"10412"
 		"AbilityTextureName"			"item_rapier_ultra"
 		"ItemCost"						"40000"
 
@@ -4904,7 +5124,7 @@
 	//=================================================================================================================
 	"item_recipe_bfury_ultra"
 	{
-		"ID"							"9590"
+		"ID"							"10413"
 		"BaseClass"						"item_recipe_bfury"
 		"ItemCost"						"4100"
 		"ItemRecipe"					"1"
@@ -4917,7 +5137,7 @@
 
 	"item_bfury_ultra"
 	{
-		"ID"							"9591"
+		"ID"							"10414"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_TREE | DOTA_UNIT_TARGET_CUSTOM"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_CUSTOM"
@@ -4933,7 +5153,7 @@
 		"AbilityValues"
 		{
 				"bonus_damage"			"160"
-				"bonus_health_regen"	"20"
+				"bonus_health_regen"	"15"
 				"bonus_mana_regen"		"8"
 				"cleave_damage_percent"	"80"
 				"cleave_damage_percent_creep"	"80"
@@ -4960,9 +5180,9 @@
 	"item_recipe_bloodthorn_ultra"
 	{
 		"BaseClass"						"item_recipe_bloodthorn"
-		"ID"							"9592"
+		"ID"							"10415"
 		"Model"							"models/props_gameplay/recipe.vmdl"
-		"ItemCost"						"0"
+		"ItemCost"						"150"
 		"ItemRecipe"					"1"
 		"ItemResult"					"item_bloodthorn_ultra"
 		"AbilityTextureName"			"item_recipe_bloodthorn_ultra"
@@ -4974,7 +5194,7 @@
 	"item_bloodthorn_ultra"
 	{
 		"BaseClass"						"item_bloodthorn"
-		"ID"							"9593"
+		"ID"							"10416"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
@@ -4995,16 +5215,19 @@
 				"bonus_intellect"			"30"
 				"bonus_attack_speed"		"160"
 				"bonus_mana_regen"			"10"
-				"bonus_health_regen"		"15"
 				"silence_duration"			"5"
 				"silence_damage_percent"	"120"
 				"bonus_damage"				"30"
 				"duration"					"6"
 				"spell_amp_debuff"			"70"
-				"proc_damage_heroes"		"100"
-				"proc_damage_creeps"		"50"
-				"passive_proc_damage"		"120"
-				"proc_chance"				"80"
+				"proc_damage_heroes"
+				{
+					"value"					"100"	// 50
+				}
+				"proc_damage_creeps"
+				{
+					"value"					"50"	// 20
+				}
 		}
 	}
 
@@ -5066,11 +5289,21 @@
 				"bonus_armor"			"14"
 				"bonus_mana_regen"		"3"
 				"projectile_speed"		"300"
-				"int_damage_multiplier"	"1.2"
-				"slow"	"50"
-				"slow_duration"	"4"
-				"active_mres_reduction"		"35"
-				"passive_cooldown"		"4"
+				"int_damage_multiplier"	"1.2"	// 0.85
+				"slow"
+				{
+					"value"		"50"					// 25
+					"apply_effectiveness"	"1"
+				}
+				"slow_duration"		"4"
+				"reduction_duration"	"4"
+				"passive_cooldown"	"4"
+				"building_effectiveness_pct"	"40"
+				"active_mres_reduction"
+				{
+					"value"		"35"					// 15
+					"apply_effectiveness"	"1"
+				}
 		}
 	}
 
@@ -5102,9 +5335,9 @@
 					"value"	"1200"				// 800
 					"affected_by_aoe_increase"	"1"
 				}
-				"movement_slow"		"80"			//50
-				"attack_slow"		"100"			//50
-				"duration"		"6"					//6
+				"movement_slow"		"70"	// 35 x2
+				"attack_slow"		"140"	// 70 x2
+				"duration"		"4.5"					// 4.5
 				"damage_base"			"200"		//100
 				"damage_pct_instant"		"100"	//50
 				"damage_pct_over_time"		"200"	//100
@@ -5220,7 +5453,7 @@
 	"item_recipe_kaya_and_sange_1"
 	{
 		"BaseClass"						"item_recipe_kaya_and_sange"
-		"ItemCost"						"0"
+		"ItemCost"						"400"
 		"ItemRecipe"					"1"
 		"ItemResult"					"item_kaya_and_sange_1"
 		"AbilityTextureName"			"item_recipe_kaya_and_sange_1"
@@ -5240,12 +5473,12 @@
 		"AbilityTextureName"			"item_kaya_and_sange_1"
 		"AbilityValues"
 		{
-				"bonus_strength"		"60"
+				"bonus_strength"		"40"
 				"bonus_intellect"			"60"
 				"slow_resistance"			"50"	// 25
-				"mana_regen_multiplier"		"60"	// 30
-				"spell_amp"				"25"		// 12
-				"hp_regen_amp"			"40"		// 20
+				"mana_regen_multiplier"		"50"	// 25
+				"spell_amp"				"25"	// 10
+				"hp_regen_amp"			"40"	// 20
 				"manacost_reduction"	"40"		// 25
 		}
 	}
@@ -5256,7 +5489,7 @@
 	"item_recipe_sange_and_yasha_1"
 	{
 		"BaseClass"						"item_recipe_sange_and_yasha"
-		"ItemCost"						"0"
+		"ItemCost"						"400"
 		"ItemRecipe"					"1"
 		"ItemResult"					"item_sange_and_yasha_1"
 		"AbilityTextureName"			"item_recipe_sange_and_yasha_1"
@@ -5277,11 +5510,11 @@
 		"AbilityValues"
 		{
 				"bonus_strength"		"60"	// 16
-				"bonus_agility"			"60"	// 16
-				"status_resistance"		"35"	// 15
-				"bonus_attack_speed"	"50"	// 20
-				"movement_speed_percent_bonus"	"25" // 12
-				"hp_regen_amp"			"40"	// 25
+				"bonus_agility"			"40"	// 16
+				"status_resistance"		"30"	// 15
+				"bonus_attack_speed"	"40"	// 20
+				"movement_speed_percent_bonus"	"25"	// 10
+				"hp_regen_amp"			"40"	// 20
 				"slow_resistance"		"50"	// 25
 		}
 	}
@@ -5292,7 +5525,7 @@
 	"item_recipe_yasha_and_kaya_1"
 	{
 		"BaseClass"						"item_recipe_yasha_and_kaya"
-		"ItemCost"						"0"
+		"ItemCost"						"400"
 		"ItemRecipe"					"1"
 		"ItemResult"					"item_yasha_and_kaya_1"
 		"AbilityTextureName"			"item_recipe_yasha_and_kaya_1"
@@ -5313,50 +5546,12 @@
 		"AbilityValues"
 		{
 				"bonus_agility"			"60"
-				"bonus_intellect"		"60"
-				"bonus_attack_speed"	"50" // 20
-				"mana_regen_multiplier"	"60" // 30
-				"movement_speed_percent_bonus"	"25" // 12
-				"spell_amp"				"25" // 12
+				"bonus_intellect"		"40"
+				"bonus_attack_speed"	"40" // 20
+				"mana_regen_multiplier"	"50"	// 25
+				"movement_speed_percent_bonus"	"25"	// 10
+				"spell_amp"				"25"	// 10
 				"cast_speed_pct"		"50" // 25
-		}
-	}
-
-	//=================================================================================================================
-	// 法师泳衣
-	//=================================================================================================================
-	"item_recipe_eternal_shroud_ultra"
-	{
-		"BaseClass"						"item_recipe_eternal_shroud"
-		"ItemCost"						"2200"
-		"ItemShopTags"					""
-		"ItemRecipe"					"1"
-		"AbilityTextureName"			"item_recipe_eternal_shroud_ultra"
-		"ItemResult"					"item_eternal_shroud_ultra"
-		"ItemRequirements"
-		{
-			"01"						"item_cloak;item_ogre_axe;item_vitality_booster"
-		}
-	}
-
-	"item_eternal_shroud_ultra"
-	{
-		"BaseClass"						"item_eternal_shroud"
-		"AbilityTextureName"			"item_eternal_shroud_ultra"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"SuggestLategame"				"1"
-		"AbilityValues"
-		{
-			"bonus_spell_resist"					"30"	//20
-			"bonus_strength"						"20"	//10
-			"bonus_health"							"500"	//250
-			// 禁用被动防止炸房
-			"stack_threshold"						"99999"	//300
-			"stack_duration"						"0"		//5
-			"stack_resist"							"0.0"	//3.5
-
-			"mana_restore_pct"						"30"	//25
-			"max_stacks"							"8"		//6
 		}
 	}
 
@@ -5368,7 +5563,7 @@
 	"item_fusion_hawkeye"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10101"
+		"ID"						"10417"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"fusion_hawkeye"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -5382,7 +5577,7 @@
 		"ItemPermanent"				"1"
 		"ItemDroppable"				"1"		// 添加:允许丢弃
 		"ItemStackable"				"0"		// 添加:不可堆叠
-		"ItemInitialStockTime"		"0"
+		"ItemInitialStockTime"		"1"
 		"ItemStockInitial"			"0"
 		"ItemStockMax"				"3"
 		"ItemStockTime"				"180"
@@ -5393,7 +5588,7 @@
 	"item_fusion_forbidden"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10102"
+		"ID"						"10418"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"fusion_forbidden"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -5408,7 +5603,7 @@
 		"ItemDroppable"				"1"		// 添加:允许丢弃
 		"ItemStackable"				"0"		// 添加:不可堆叠
 		"ItemDisassembleRule"		"DOTA_ITEM_DISASSEMBLE_NEVER"	// 添加:不可拆解
-		"ItemInitialStockTime"		"0"
+		"ItemInitialStockTime"		"1"
 		"ItemStockInitial"			"0"
 		"ItemStockMax"				"3"
 		"ItemStockTime"				"180"
@@ -5418,7 +5613,7 @@
 	"item_fusion_brutal"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10103"
+		"ID"						"10419"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"fusion_brutal"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -5433,7 +5628,7 @@
 		"ItemDroppable"				"1"		// 添加:允许丢弃
 		"ItemStackable"				"0"		// 添加:不可堆叠
 		"ItemDisassembleRule"		"DOTA_ITEM_DISASSEMBLE_NEVER"	// 添加:不可拆解
-		"ItemInitialStockTime"		"0"
+		"ItemInitialStockTime"		"1"
 		"ItemStockInitial"			"0"
 		"ItemStockMax"				"3"
 		"ItemStockTime"				"180"
@@ -5443,12 +5638,12 @@
 	"item_fusion_beast"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10104"
+		"ID"						"10420"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"fusion_beast"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 
-		"ItemCost"					"20000"
+		"ItemCost"					"10000"
 		"ItemIsNeutralDrop"			"0"
 		"ItemPurchasable"			"1"
 		"ItemKillable"				"0"
@@ -5458,7 +5653,7 @@
 		"ItemDroppable"				"1"		// 添加:允许丢弃
 		"ItemStackable"				"0"		// 添加:不可堆叠
 		"ItemDisassembleRule"		"DOTA_ITEM_DISASSEMBLE_NEVER"	// 添加:不可拆解
-		"ItemInitialStockTime"		"0"
+		"ItemInitialStockTime"		"1"
 		"ItemStockInitial"			"0"
 		"ItemStockMax"				"3"
 		"ItemStockTime"				"180"
@@ -5468,7 +5663,7 @@
 	"item_fusion_life"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10105"
+		"ID"						"10421"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"fusion_life"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -5483,7 +5678,7 @@
 		"ItemDroppable"				"1"		// 添加:允许丢弃
 		"ItemStackable"				"0"		// 添加:不可堆叠
 		"ItemDisassembleRule"		"DOTA_ITEM_DISASSEMBLE_NEVER"	// 添加:不可拆解
-		"ItemInitialStockTime"		"0"
+		"ItemInitialStockTime"		"1"
 		"ItemStockInitial"			"0"
 		"ItemStockMax"				"3"
 		"ItemStockTime"				"180"
@@ -5493,7 +5688,7 @@
 	"item_fusion_shadow"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10106"
+		"ID"						"10422"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"fusion_shadow"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -5508,7 +5703,7 @@
 		"ItemDroppable"				"1"		// 添加:允许丢弃
 		"ItemStackable"				"0"		// 添加:不可堆叠
 		"ItemDisassembleRule"		"DOTA_ITEM_DISASSEMBLE_NEVER"	// 添加:不可拆解
-		"ItemInitialStockTime"		"0"
+		"ItemInitialStockTime"		"1"
 		"ItemStockInitial"			"0"
 		"ItemStockMax"				"3"
 		"ItemStockTime"				"180"
@@ -5518,12 +5713,12 @@
 	"item_fusion_magic"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10107"
+		"ID"						"10423"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"fusion_magic"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 
-		"ItemCost"					"20000"
+		"ItemCost"					"10000"
 		"ItemIsNeutralDrop"			"0"
 		"ItemPurchasable"			"1"
 		"ItemKillable"				"0"
@@ -5533,7 +5728,7 @@
 		"ItemDroppable"				"1"		// 添加:允许丢弃
 		"ItemStackable"				"0"		// 添加:不可堆叠
 		"ItemDisassembleRule"		"DOTA_ITEM_DISASSEMBLE_NEVER"	// 添加:不可拆解
-		"ItemInitialStockTime"		"0"
+		"ItemInitialStockTime"		"1"
 		"ItemStockInitial"			"0"
 		"ItemStockMax"				"3"
 		"ItemStockTime"				"180"
@@ -5543,7 +5738,7 @@
 	"item_fusion_agile"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10108"
+		"ID"						"10424"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"fusion_agile"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -5558,51 +5753,19 @@
 		"ItemDroppable"				"1"		// 添加:允许丢弃
 		"ItemStackable"				"0"		// 添加:不可堆叠
 		"ItemDisassembleRule"		"DOTA_ITEM_DISASSEMBLE_NEVER"	// 添加:不可拆解
-		"ItemInitialStockTime"		"0"
+		"ItemInitialStockTime"		"1"
 		"ItemStockInitial"			"0"
 		"ItemStockMax"				"3"
 		"ItemStockTime"				"180"
 	}
 
 	//=================================================================================================================
-	// 洗炼石/转化石
-	//=================================================================================================================
-	// 洗炼石
-	"item_rune_transmuter_random"
-	{
-		"BaseClass"					"item_lua"
-		"ID"						"10109"
-		"ScriptFile"				"items/item_rune_transmuter_random"
-		"AbilityTextureName"		"rune_transmuter_random"
-		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
-
-		"ItemCost"					"2000"
-		"ItemIsNeutralDrop"			"0"
-		"ItemPurchasable"			"1"
-		"ItemKillable"				"0"
-		"ItemSellable"				"0"
-		"ItemShareability"			"ITEM_FULLY_SHAREABLE"
-		"ItemPermanent"				"0"
-		"ItemDroppable"				"1"
-		"ItemStackable"				"1"
-		"ItemInitialCharges"		"1"
-		"ItemDisassembleRule"		"DOTA_ITEM_DISASSEMBLE_NEVER"
-
-		"ItemInitialStockTime"		"360"	// 5分钟开卖（含-60秒准备期）
-		"ItemStockInitial"			"0"
-		"ItemStockMax"				"1"
-		"ItemStockTime"				"300"	// 5分钟补货CD
-
-		"ItemShopTags"				"consumable"
-		"ItemQuality"				"consumable"
-		"IsTempestDoubleClonable"	"0"
-	}
-
 	// 转化石
+	//=================================================================================================================
 	"item_rune_transmuter_advanced"
 	{
 		"BaseClass"					"item_lua"
-		"ID"						"10110"
+		"ID"						"10426"
 		"ScriptFile"				"items/item_rune_transmuter_advanced"
 		"AbilityTextureName"		"rune_transmuter_advanced"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
@@ -5630,40 +5793,6 @@
 	}
 
 	//=================================================================================================================
-	// 通用符文 - 自动合成物品
-	//=================================================================================================================
-	"item_universal_rune"
-	{
-		// General
-		//-------------------------------------------------------------------------------------------------------------
-		"ID"						"10335"
-		"BaseClass"					"item_lua"
-		"ScriptFile"				"items/item_universal_rune"
-		"AbilityTextureName"		"universal_rune"
-		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
-
-		// Item Info
-		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"					"29999"
-		"ItemPermanent"				"0"
-		"ItemStackable"				"0"
-		"ItemPurchasable"			"1"
-		"ItemKillable"				"0"
-		"ItemSellable"				"0"
-		"ItemShareability"			"ITEM_FULLY_SHAREABLE"
-		"ItemInitialStockTime"		"0"
-		"ItemStockInitial"			"0"
-		"ItemStockMax"				"1"
-		"ItemStockTime"				"60"
-		"AbilityCooldown"			"1.0"
-
-		"ItemShopTags"				"consumable"
-		"ItemQuality"				"artifact"
-		"IsTempestDoubleClonable"	"0"
-		"ItemCanBeUsedWithoutInventory"	"1"
-	}
-
-	//=================================================================================================================
 	// 鹰眼炮台
 	//=================================================================================================================
 	"item_recipe_hawkeye_turret"
@@ -5671,7 +5800,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"					"item_datadriven"
-		"ID"						"10201"
+		"ID"						"10427"
 		"Model"						"models/props_gameplay/recipe.mdl"
 		"AbilityTextureName"		"item_recipe_hawkeye_turret"
 
@@ -5693,7 +5822,7 @@
 	"item_hawkeye_turret"
 	{
 		"BaseClass"						"item_datadriven"
-		"ID"							"10202"
+		"ID"							"10428"
 		"ScriptFile"					"items/item_hawkeye_turret"
 		"AbilityTextureName"			"hawkeye_turret"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
@@ -5723,7 +5852,7 @@
 
 			// Desolator 参数（从 item_infernal_desolator 继承）
 			"bonus_damage"				"300"	// 攻击力
-			"corruption_armor"			"-45"	// 护甲降低
+			"corruption_armor"			"-40"	// 护甲降低
 			"corruption_duration"		"7.0"	// 护甲降低持续时间
 			"bonus_damage_per_kill"		"10"	// 每次击杀增加的攻击力
 			"bonus_damage_per_assist"	"2"		// 每次助攻增加的攻击力
@@ -5829,7 +5958,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"					"item_datadriven"
-		"ID"						"10203"
+		"ID"						"10429"
 		"Model"						"models/props_gameplay/recipe.mdl"
 		"AbilityTextureName"		"item_recipe_hawkeye_fighter"
 
@@ -5850,8 +5979,13 @@
 
 	"item_hawkeye_fighter"
 	{
+		"precache"
+		{
+			"particle"				"particles/econ/events/ti10/phase_boots_ti10.vpcf"
+		}
+
 		"BaseClass"					"item_lua"
-		"ID"						"10205"
+		"ID"						"10430"
 		"ScriptFile"				"items/item_hawkeye_fighter"
 		"AbilityTextureName"		"yingyanzhanji"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
@@ -5868,13 +6002,13 @@
 		{
 			// 被动属性（已迁移到 item_apply_modifiers 的 DataDriven，仅用于 tooltip 显示）
 			"bonus_all_stats"			"30"	// tooltip only - 全属性
-			"bonus_movement_speed"		"140"	// tooltip only - 移动速度
-			"bonus_movement_speed_pct"	"20"	// tooltip only - 移动速度百分比
+			"bonus_movement_speed"		"120"	// tooltip only - 移动速度
+			"bonus_movement_speed_pct"	"10"	// tooltip only - 移动速度百分比
 			"bonus_turn_rate"			"50"	// tooltip only - 转身速率
 			"bonus_evasion"			"20"	// tooltip only - 闪避
 			// 主动效果（在 Lua 中实现）
-			"active_movement_speed_pct"	"50"
-			"active_duration"			"4"
+			"active_movement_speed_pct"	"40"
+			"active_duration"			"3"
 		}
 	}
 
@@ -5884,7 +6018,7 @@
 	"item_recipe_forbidden_staff"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10301"
+		"ID"						"10431"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"item_recipe_forbidden_staff"
 
@@ -5902,7 +6036,7 @@
 	"item_forbidden_staff"
 	{
 		"BaseClass"					"item_lua"
-		"ID"						"10302"
+		"ID"						"10432"
 		"ScriptFile"				"items/item_forbidden_staff"
 		"AbilityTextureName"		"jinjifachui"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
@@ -5941,7 +6075,7 @@
 				"value"						"600"		// NOTE: radius_tooltip = ( radius + bonus_aoe )
 				"affected_by_aoe_increase"	"1"
 			}
-			"necrolyte_att_multiplier"	"0.4"	// Lua 逻辑需要 - 死灵冲击全属性倍数
+			"necrolyte_att_multiplier"	"0.3"	// Lua 逻辑需要 - 死灵冲击全属性倍数
 			"lightning_damage"
 			{
 				"value"					"1200"
@@ -5957,84 +6091,9 @@
 		}
 		"precache"
 		{
+			"particle"				"particles/items4_fx/meteor_hammer_spell.vpcf"
 			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_necrolyte.vsndevts"
 			"particle"					"particles/units/heroes/hero_necrolyte/necrolyte_pulse.vpcf"
-		}
-	}
-
-	//=================================================================================================================
-	// 禁忌战刃
-	//=================================================================================================================
-	"item_recipe_forbidden_blade"
-	{
-		"BaseClass"					"item_datadriven"
-		"ID"						"10303"
-		"Model"						"models/props_gameplay/recipe.vmdl"
-		"AbilityTextureName"		"jinjizhanren"
-
-		"ItemCost"					"0"
-		"ItemShopTags"				""
-
-		"ItemRecipe"				"1"
-		"ItemResult"				"item_forbidden_blade"
-		"ItemRequirements"
-		{
-			"01"					"item_abyssal_blade_v2;item_gungir_2;item_blue_fantasy;item_fusion_forbidden"
-		}
-	}
-
-	"item_forbidden_blade"
-	{
-		"BaseClass"					"item_lua"
-		"ID"						"10304"
-		"ScriptFile"				"items/item_forbidden_blade"
-		"AbilityTextureName"		"jinjizhanren"
-		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
-		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
-		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
-
-		"ItemShopTags"				"damage;str;hard_to_tag"
-		"ItemQuality"				"epic"
-		"ItemPurchasable"			"1"
-		"ItemSellable"				"0"
-
-		"AbilityCooldown"			"50"
-		"AbilityManaCost"			"300"
-		"AbilityCastRange"			"800"	// 添加施法距离
-		"AbilityCastPoint"			"0.2"	// 添加施法前摇
-
-		"AOERadius"					"300"	// 添加固定的 AOE 指示器
-		"AbilityValues"
-		{
-			// 主动效果
-			"radius"
-			{
-				"value"					"450"
-				"affected_by_aoe_increase"	"1"
-			}
-			"active_damage_base"
-			{
-				"value"					"200"
-				"CalculateSpellDamageTooltip"	"1"	// 启用技能伤害计算
-			}
-			"active_damage_multi"		"0.6"
-			"stun_duration"			"2.0"
-			// 闪电风暴伤害
-			"lightning_damage"
-			{
-				"value"					"1000"
-				"CalculateSpellDamageTooltip"	"1"	// 启用技能伤害计算
-			}
-			"mute_duration"			"4.0"
-
-			// 被动属性（已迁移到 item_apply_modifiers 的 DataDriven，仅用于 tooltip 显示）
-			"bonus_strength"			"35"	// tooltip only - 力量（一闪20 + 额外15）
-			"bonus_agility"				"65"	// tooltip only - 敏捷（苍蓝幻想50 + 额外15）
-			"bonus_damage"				"180"	// tooltip only - 攻击力（一闪80 + 苍蓝幻想80 + 额外20）
-			"bonus_armor"				"15"	// tooltip only - 护甲（一闪5 + 苍蓝幻想10）
-			"bonus_attack_speed"		"80"	// tooltip only - 攻击速度（风暴之锤）
-			"bonus_health"				"600"	// tooltip only - 生命值（一闪）
-			"spell_amp"					"20"	// tooltip only - 法术增强
 		}
 	}
 
@@ -6046,7 +6105,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"					"item_datadriven"
-		"ID"						"9996"
+		"ID"						"10435"
 		"Model"						"models/props_gameplay/recipe.mdl"
 		"AbilityTextureName"		"item_recipe_switchable_crit_blade"
 
@@ -6068,7 +6127,7 @@
 	"item_switchable_crit_blade"
 	{
 		"BaseClass"					"item_lua"
-		"ID"						"9997"
+		"ID"						"10436"
 		"AbilityTextureName"		"guihaiyidao"
 		"ScriptFile"				"items/item_switchable_crit_blade"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
@@ -6085,29 +6144,29 @@
 		"AbilityValues"
 		{
 			// 被动属性（已迁移到 item_apply_modifiers 的 DataDriven，仅用于 tooltip 显示）
-			"bonus_damage"				"600"	// tooltip only - 攻击力
+			"bonus_damage"				"500"	// tooltip only - 攻击力
 			"bonus_spell_amp"			"50"	// tooltip only - 法术增强
 			"bonus_damage_percent"		"100"	// tooltip only - 基础伤害加成
-			"bonus_agility"				"100"	// tooltip only - 敏捷
+			"bonus_agility"				"80"	// tooltip only - 敏捷
 			"bonus_evasion"				"35"	// tooltip only - 闪避
 
 			// 暴击参数（Lua 逻辑需要 - 动态暴击计算）
 			// 模式1:
-			"crit_chance_mode1"			"18"
-			"crit_multiplier_mode1"		"5"
+			"crit_chance_mode1"			"15"
+			"crit_multiplier_mode1"		"4"
 			"guaranteed_crit_multiplier_mode1"	"4"
 			"cooldown_mode1"			"4"
 
 			// 模式2:
-			"crit_chance_mode2"			"6"
-			"crit_multiplier_mode2"		"13"
-			"guaranteed_crit_multiplier_mode2"	"12"
+			"crit_chance_mode2"			"5"
+			"crit_multiplier_mode2"		"10"
+			"guaranteed_crit_multiplier_mode2"	"10"
 			"cooldown_mode2"			"12"
 
 			// 模式3:
 			"crit_chance_mode3"			"1"
-			"crit_multiplier_mode3"		"80"
-			"guaranteed_crit_multiplier_mode3"	"30"
+			"crit_multiplier_mode3"		"50"
+			"guaranteed_crit_multiplier_mode3"	"20"
 			"cooldown_mode3"			"30"
 		}
 	}
@@ -6120,7 +6179,7 @@
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"					"item_datadriven"
-		"ID"						"9995"
+		"ID"						"10437"
 		"Model"						"models/props_gameplay/recipe.mdl"
 		"AbilityTextureName"		"item_recipe_magic_crit_blade"
 
@@ -6135,96 +6194,48 @@
 		"ItemResult"				"item_magic_crit_blade"
 		"ItemRequirements"
 		{
-			"01"					"item_hallowed_scepter;item_devastator_2;item_veil_of_discord_2;item_fusion_brutal"
+			"01"					"item_hallowed_scepter;item_force_staff_3;item_veil_of_discord_2;item_fusion_brutal"
 		}
 	}
 
 	"item_magic_crit_blade"
 	{
-		"BaseClass"					"item_datadriven"
-		"ID"						"9998"
+		"BaseClass"					"item_lua"
+		"ID"						"10438"
 		"AbilityTextureName"		"molongkuangwu"
-		"ScriptFile"				"items/item_magic_crit_blade"
+		"ScriptFile"				"items/ts_items/item_magic_scepter"
 
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
-		"AbilityCooldown"			"4"
+		"AbilityCooldown"			"60"
 		"AbilityManaCost"			"1200"
 		"AbilitySharedCooldown"		"magic_scepter"
 
-		"ItemCost"					"43800"
+		"ItemCost"					"36800"
 		"ItemPurchasable"			"1"
 		"ItemSellable"				"0"
 
+		"precache"
+		{
+			"particle"	"particles/items2_fx/veil_of_discord.vpcf"
+		}
+
 		"AbilityValues"
 		{
-			// Lua 逻辑需要 - 法术增强计算(动态)
+			"bonus_intelligence"		"180"	// tooltip, real value in item_magic_crit_blade_bonus_intelligence
 			"spell_amp_per_int"			"0.3"
+			// 慧光被动 modifier_item_kaya 按这两个键名取值
+			"spell_amp"					"40"
+			"mana_regen_multiplier"		"40"
 
-			// 主动技能 - 龙息爆发
-			"active_cooldown"			"60"
+			// 主动：龙息爆发
 			"active_duration"			"4"
 			"spell_amp_multiplier"		"2"
+			"active_radius"				"1200"
+			"active_mres_reduction"		"25"	// tooltip, real value in item_magic_crit_blade_mres_reduction
 
-			// 神圣斧
-			"bonus_intellect"			"200"
-			"bonus_attack_speed"		"80"
-			"bonus_armor"				"14"
-			// 巫师之刃 + 魔蚀 modifier
-			"projectile_speed"			"300"
-			"int_damage_multiplier"		"1.2"
-			"slow"						"50"
-			"slow_duration"				"4"
-			"active_mres_reduction"		"40"
-			"passive_cooldown"			"4"
-
-			// 法术暴击 modifier
+			// 法术暴击
 			"spell_crit_chance"			"30"
-			"spell_crit_multiplier"		"200"
-		}
-
-
-		"OnSpellStart"
-		{
-			"RunScript"
-			{
-				"ScriptFile"	"items/item_magic_crit_blade"
-				"Function"		"MagicCritBladeOnSpellStart"
-			}
-		}
-
-		"Modifiers"
-		{
-			"modifier_item_magic_crit_blade"
-			{
-				"Passive"			"1"
-				"IsHidden"			"1"
-				"RemoveOnDeath"		"0"
-
-				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
-
-				"States"
-				{
-					"MODIFIER_STATE_CANNOT_MISS"		"MODIFIER_STATE_VALUE_ENABLED"
-				}
-
-				"OnCreated"
-				{
-					"RunScript"
-					{
-						"ScriptFile"	"items/item_magic_crit_blade"
-						"Function"		"MagicCritBladeOnCreated"
-					}
-				}
-
-				"OnDestroy"
-				{
-					"RunScript"
-					{
-						"ScriptFile"	"items/item_magic_crit_blade"
-						"Function"		"MagicCritBladeOnDestroy"
-					}
-				}
-			}
+			"spell_crit_multiplier"		"180"
 		}
 	}
 
@@ -6234,7 +6245,7 @@
 	"item_recipe_withered_spring"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10313"
+		"ID"						"10439"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"item_recipe_withered_spring"
 
@@ -6246,14 +6257,14 @@
 		"ItemRequirements"
 		{
 			"01"					"item_aeon_pendant;item_undying_heart;item_guardian_greaves_artifact;item_fusion_life"
+			"02"					"item_aeon_pendant;item_heart_copy;item_guardian_greaves_artifact;item_fusion_life"
 		}
 	}
 
 	"item_withered_spring"
 	{
-		"BaseClass"					"item_lua"
-		"ID"						"10314"
-		"ScriptFile"				"items/ts_items/item_withered_spring"
+		"BaseClass"					"item_datadriven"
+		"ID"						"10440"
 		"AbilityTextureName"		"withered_spring"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
 		"AbilitySharedCooldown"		"aeon"
@@ -6284,11 +6295,12 @@
 			"cooldown_duration"			"60"	// 单值 + max_level 1 关闭原版的触发递增
 			"max_level"					"1"
 			"initial_cooldown"			"6"
-			"bonus_health"				"2500"
 			"bonus_mana"				"2500"
 
-			// DataDriven 表达不了，留在 TS
-			"health_regen_pct"			"3"
+			// 力量由原版 modifier_item_heart 按原版字段名读取
+			"bonus_strength"			"100"
+			"hp_regen"					"1"
+			"missing_health_regen"		"2.5"
 
 			// 主动技能参数
 			"replenish_health"			"2500"
@@ -6305,10 +6317,55 @@
 			"bonus_armor_active"		"20"
 			"bonus_regen_active"		"300"
 
-			// 被动属性，真值在 item_apply_modifiers，此处仅供 tooltip
-			"bonus_strength"			"100"
+			// 被动生命、护甲与闪避，真值在本物品被动 modifier 的 Properties
+			// 生命不能用 bonus_health：原版 modifier_item_heart 也读这个字段，会和永恒之盘各加一次
+			"bonus_health_passive"		"2500"
 			"bonus_armor"				"20"
 			"bonus_evasion"				"20"
+		}
+
+		"Modifiers"
+		{
+			// 魔法由原版 modifier_item_aeon_disk 提供，力量由原版 modifier_item_heart 提供，
+			// 在 Properties 里再写一遍会双倍
+			"modifier_item_withered_spring"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"			"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_BONUS"			"%bonus_health_passive"
+					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"	"%bonus_armor"
+					"MODIFIER_PROPERTY_EVASION_CONSTANT"		"%bonus_evasion"
+				}
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_withered_spring"
+						"Function"		"WitheredSpringOnCreated"
+					}
+				}
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_withered_spring"
+						"Function"		"WitheredSpringOnDestroy"
+					}
+				}
+			}
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_withered_spring"
+				"Function"		"WitheredSpringOnSpellStart"
+			}
 		}
 	}
 	//=================================================================================================================
@@ -6318,7 +6375,7 @@
 	"item_recipe_dracula_mask"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10315"
+		"ID"						"10441"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"item_recipe_dracula_mask"
 
@@ -6336,7 +6393,7 @@
 	"item_dracula_mask"
 	{
 		"BaseClass"					"item_lua"
-		"ID"						"10316"
+		"ID"						"10442"
 		"ScriptFile"				"items/item_dracula_mask"
 		"AbilityTextureName"		"xixuemianzhao"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
@@ -6381,97 +6438,6 @@
 			"bonus_health_regen"		"0"		// tooltip only - 生命回复
 		}
 	}
-
-	//=================================================================================================================
-	// 暗影裁决
-	//=================================================================================================================
-	// 一闪+苍蓝幻想+变态辣 融合所有debuff，cd适当短，但不能无限
-	"item_recipe_shadow_judgment"
-	{
-		"BaseClass"					"item_datadriven"
-		"ID"						"10311"
-		"Model"						"models/props_gameplay/recipe.vmdl"
-		"AbilityTextureName"		"item_recipe_shadow_judgment"
-
-		"ItemCost"					"0"
-		"ItemShopTags"				""
-
-		"ItemRecipe"				"1"
-		"ItemResult"				"item_shadow_judgment"
-		"ItemRequirements"
-		{
-			"01"					"item_abyssal_blade_v2;item_blue_fantasy;item_bloodthorn_ultra;item_fusion_shadow"
-		}
-	}
-
-	"item_shadow_judgment"
-	{
-		"BaseClass"					"item_lua"
-		"ID"						"10312"
-		"ScriptFile"				"items/item_shadow_judgment"
-		"AbilityTextureName"		"anyingcaijue"
-		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
-		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
-		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
-		"AbilityUnitTargetFlags"	"DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"	// 允许选中魔免目标
-		"FightRecapLevel"			"1"
-		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"	// 一闪效果穿透魔免
-
-		"ItemShopTags"				"damage;hard_to_tag"
-		"ItemQuality"				"epic"
-		"ItemPurchasable"			"1"
-		"ItemSellable"				"0"
-
-		"AbilityCooldown"			"12"
-		"AbilityManaCost"			"800"
-		"AbilityCastRange"			"900"
-		"AbilityCastPoint"			"0.2"
-		// 添加这个precache部分
-		"precache"
-		{
-			"particle"				"particles/items4_fx/nullifier_slow.vpcf"
-			"particle"				"particles/items4_fx/nullifier_mute_debuff.vpcf"
-			"particle"				"particles/status_fx/status_effect_nullifier.vpcf"
-			"particle"				"particles/items4_fx/nullifier_mute.vpcf"
-			"particle"				"particles/items4_fx/bloodthorn_pop.vpcf"
-			"particle"				"particles/econ/items/shadow_fiend/sf_fire_arcana/sf_fire_arcana_requiem.vpcf"
-			"particle"				"particles/econ/events/ti9/blink_dagger_ti9_start_lvl2.vpcf"
-			"particle"				"particles/econ/events/ti9/blink_dagger_ti9_lvl2_end.vpcf"
-		}
-		"AbilityValues"
-		{
-			// 一闪效果
-			"stun_duration"			"2.0"
-			"active_damage_base"
-			{
-				"value"					"200"
-				"CalculateSpellDamageTooltip"	"1"
-			}
-			"active_damage_multi"	"1.0"
-
-			// 苍蓝幻想效果
-			"mute_duration"			"4.0"
-			"slow_pct"				"-60"
-			"attack_slow"			"-200"
-			"max_hp_dmg_pct"		"4"		// 添加这个参数
-			"hp_regen_reduction"	"-80"	// 添加这个参数
-
-			// 变态辣效果
-			"silence_duration"		"5.0"
-			"silence_damage_percent"	"30"
-
-			// 被动属性（已迁移到 item_apply_modifiers 的 DataDriven，仅用于 tooltip 显示）
-			"bonus_strength"		"55"	// tooltip only - 力量
-			"bonus_agility"			"115"	// tooltip only - 敏捷
-			"bonus_intellect"		"85"	// tooltip only - 智力
-			"bonus_damage"			"360"	// tooltip only - 攻击力
-			"bonus_armor"			"25"	// tooltip only - 护甲
-			"bonus_attack_speed"	"150"	// tooltip only - 攻击速度
-			"bonus_health"			"600"	// tooltip only - 生命值
-			"bonus_mana_regen"		"25"	// tooltip only - 魔法恢复
-			"spell_amp"				"50"	// tooltip only - 法术增强
-		}
-	}
 	//=================================================================================================================
 	// 暗影法杖
 	//=================================================================================================================
@@ -6479,7 +6445,7 @@
 	"item_recipe_shadow_impact"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10344"
+		"ID"						"10445"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"item_recipe_shadow_impact"
 
@@ -6497,7 +6463,7 @@
 	"item_shadow_impact"
 	{
 		"BaseClass"					"item_lua"
-		"ID"						"10345"
+		"ID"						"10446"
 		"ScriptFile"				"items/item_shadow_impact"
 		"AbilityTextureName"		"shadow_impact"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
@@ -6509,8 +6475,8 @@
 		"ItemPurchasable"			"1"
 		"ItemSellable"				"0"
 
-		"AbilityCooldown"			"3"	// 被动冷却，主动冷却见 active_cooldown
-		"AbilityManaCost"			"800"
+		"AbilityCooldown"			"0.1"	// 被动冷却，主动冷却见 active_cooldown
+		"AbilityManaCost"			"600"
 		"AbilityCastRange"			"800"
 		"AbilityCastPoint"			"0.2"
 
@@ -6525,11 +6491,11 @@
 			}
 			"pure_damage"
 			{
-				"value"					"500"
+				"value"					"400"
 				"CalculateSpellDamageTooltip"	"1"
 			}
 
-			"necrolyte_att_multiplier"	"0.8"	// Lua 逻辑需要 - 死灵冲击全属性倍数
+			"necrolyte_att_multiplier"	"0.5"	// Lua 逻辑需要 - 死灵冲击全属性倍数
 			"sheep_duration"			"3.0"	// Lua 逻辑需要 - 变形持续时间
 			"sheep_movement_speed"		"120"	// Lua 逻辑需要 - 变形移动速度
 			"blast_magic_resist"		"-30"	// Lua 逻辑需要 - 魔法抗性减少
@@ -6541,9 +6507,9 @@
 			"bonus_mana_regen"			"30"
 			// "bonus_all_stats"			"25"	// 绝刃自身加成
 			"slow"						"50"	// 绝刃减速
-			"slow_duration"				"3"		// 绝刃减速持续时间
-			"bonus_spell_damage"		"900"	// 绝刃法术伤害加成
-			"passive_cooldown"			"3"		// 绝刃自身充能冷却
+			"slow_duration"				"2"		// 绝刃减速持续时间
+			"bonus_spell_damage"		"600"	// 绝刃法术伤害加成
+			"passive_cooldown"			"0.1"	// tooltip only - 被动冷却，实际读 AbilityCooldown
 
 			// 被动属性（已迁移到 item_apply_modifiers 的 DataDriven，仅用于 tooltip 显示）
 			"bonus_intellect"			"200"	// tooltip only - 智力
@@ -6558,6 +6524,7 @@
 
 		"precache"
 		{
+			"particle"				"particles/items_fx/dagon.vpcf"
 			"soundfile"					"soundevents/game_sounds_heroes/game_sounds_necrolyte.vsndevts"
 			"particle"					"particles/units/heroes/hero_necrolyte/necrolyte_pulse.vpcf"
 		}
@@ -6569,7 +6536,7 @@
 	"item_recipe_swift_glove"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10317"
+		"ID"						"10447"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"item_recipe_swift_glove"
 		"ItemCost"					"0"
@@ -6579,14 +6546,14 @@
 		"ItemRequirements"
 		{
 			"01"					"item_hand_of_group;item_armlet_artifact;item_mjollnir_2;item_fusion_agile"
+			"02"					"item_hand_of_midas_copy;item_armlet_artifact;item_mjollnir_2;item_fusion_agile"
 		}
 	}
 
 	"item_swift_glove"
 	{
-		"BaseClass"					"item_lua"
-		"ScriptFile"				"items/item_swift_glove"
-		"ID"						"10318"
+		"BaseClass"					"item_datadriven"
+		"ID"						"10448"
 		"AbilityTextureName"		"swift_glove"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
 		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
@@ -6601,7 +6568,7 @@
 
 		"AbilityCooldown"			"0"
 		"AbilityCharges"			"2"
-		"AbilityChargeRestoreTime"	"90"
+		"AbilityChargeRestoreTime"	"120"
 		"ItemInitialCharges"		"1"
 		"ItemRequiresCharges"		"1"
 		"ItemDisplayCharges"		"1"
@@ -6614,21 +6581,23 @@
 
 		"AbilityValues"
 		{
-			// 被动属性（已迁移到 item_apply_modifiers 的 DataDriven，仅用于 tooltip 显示）
-			"bonus_strength"			"200"	// tooltip only - 力量（光暗臂章切换部分折算）
-			"bonus_attack_speed"		"240"	// tooltip only - 攻击速度（取材料常驻较大值）
-			"bonus_damage"				"400"	// tooltip only - 攻击力（神雷锤/光暗臂章）
-			"bonus_armor"				"60"	// tooltip only - 护甲（光暗臂章）
+			// 被动属性
+			"bonus_strength"			"140"	// 力量（光暗臂章切换部分折算）
+			"bonus_attack_speed"		"240"	// 攻击速度（取材料常驻较大值）
+			"bonus_damage"				"360"	// 攻击力（神雷锤/光暗臂章）
+			"bonus_armor"				"60"	// 护甲（光暗臂章）
 
-			// Lua 逻辑需要的参数
-			"bat_reduction_pct"			"25"	// Lua 逻辑需要 - 动态计算 BAT
+			"bat_reduce"			"20"	// 原版粗暴按此字段读数值，本地化也引用此名
+
+			// 脚本需要的参数
 			"self_xp"			"2"
 			"self_gold"			"600"
 			"group_range"		"1800"
 			"group_xp"			"0.5"
 			"group_gold"		"120"
+			// Half of all lives, like the Thanos snap: balance the glove elsewhere, not here
 			"hero_kill_chance"	"50"
-			"chain_chance"		"40"
+			"chain_chance"		"30"
 			"chain_damage"		"500"
 			"chain_strikes"		"12"
 			"chain_radius"		"900"
@@ -6643,6 +6612,50 @@
 			"decuple_damage_multiplier"	"3"
 			"decuple_damage_cooldown"	"1"
 		}
+
+		"Modifiers"
+		{
+			"modifier_item_swift_glove"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"IsPurgable"			"0"
+				"RemoveOnDeath"			"0"
+				"Attributes"			"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"		"%bonus_strength"
+					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"	"%bonus_attack_speed"
+					"MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE"		"%bonus_damage"
+					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"		"%bonus_armor"
+				}
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_swift_glove"
+						"Function"		"SwiftGloveOnCreated"
+					}
+				}
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_swift_glove"
+						"Function"		"SwiftGloveOnDestroy"
+					}
+				}
+			}
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_swift_glove"
+				"Function"		"SwiftGloveOnSpellStart"
+			}
+		}
 	}
 
 	//=================================================================================================================
@@ -6652,7 +6665,7 @@
 	"item_recipe_time_gem"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10321"
+		"ID"						"10449"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"item_recipe_time_gem"
 		"ItemCost"					"0"
@@ -6667,7 +6680,12 @@
 
 	"item_time_gem"
 	{
-		"ID"						"10322"
+		"precache"
+		{
+			"particle"				"particles/items2_fx/refresher.vpcf"
+		}
+
+		"ID"						"10450"
 		"BaseClass"					"item_lua"
 		"ScriptFile"				"items/item_time_gem"
 		"AbilityTextureName"		"shijianbaoshi"
@@ -6682,7 +6700,7 @@
 
 		// Item Info
 		//-------------------------------------------------------------------------------------------------------------
-		"ItemCost"					"62300"
+		"ItemCost"					"51700"
 		"ItemShopTags"				"move_speed;boost_mana;mana_pool"
 		"ItemQuality"				"rare"
 		"ItemAliases"				"mana;mb;refresh core;refresher orb;octarine core"
@@ -6697,18 +6715,18 @@
 		"AbilityValues"
 		{
 			// 被动属性（已迁移到 item_apply_modifiers 的 DataDriven，仅用于 tooltip 显示）
-			"bonus_all_stats"			"80"	// tooltip only - 全属性
+			"bonus_all_stats"			"70"	// tooltip only - 全属性
 			"bonus_health"				"1500"	// tooltip only - 生命值
 			"bonus_mana"				"1500"	// tooltip only - 魔法值
 			"bonus_health_regen"		"20.0"	// tooltip only - 生命恢复
 			"bonus_mana_regen"			"15.0"	// tooltip only - 魔法恢复
 
 			// Lua 逻辑需要的参数
-			"manacost_reduction"		"50"	// 新增:减魔耗百分比
+			"manacost_reduction"		"45"	// 新增:减魔耗百分比
 			"cast_speed_pct"			"50"	// 新增:施法速度加成百分比
-			"bonus_cooldown"			"50"
-			"bonus_cooldown_stack"		"25"	// activates to correctly interact
-			"cast_range_bonus"			"400"
+			"bonus_cooldown"			"40"
+			"bonus_cooldown_stack"		"9"	// activates to correctly interact
+			"cast_range_bonus"			"300"
 		}
 	}
 
@@ -6718,7 +6736,7 @@
 	"item_recipe_beast_shield"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10323"
+		"ID"						"10451"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"item_recipe_beast_shield"
 		"ItemCost"					"0"
@@ -6726,7 +6744,7 @@
 		"ItemResult"				"item_beast_shield"
 		"ItemRequirements"
 		{
-			"01"					"item_black_king_bar_2;item_vladmir_2;item_eternal_shroud_ultra;item_insight_armor;item_fusion_beast"
+			"01"					"item_black_king_bar_2;item_vladmir_2;item_insight_armor;item_fusion_beast"
 		}
 	}
 
@@ -6734,7 +6752,7 @@
 	{
 		"BaseClass"					"item_datadriven"
 		"ScriptFile"				"items/item_beast_shield"
-		"ID"						"10324"
+		"ID"						"10452"
 		"AbilityTextureName"		"beast_shield"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
 
@@ -6742,39 +6760,30 @@
 		"AbilityCooldown"			"60.0"
 		"AbilityManaCost"			"300"
 
-		"ItemCost"					"57300"
+		"ItemCost"					"42200"
 
 		"AbilityValues"
 		{
 			// 主动技能
 			"active_duration"				"8"
 			"active_bonus_multiplier_tooltip"	"100"
-			// BKB
-			"magic_resist"					"100"
-
-			// 法师泳衣被动
-			// 禁用被动防止炸房
-			"stack_threshold"			"99999"
-			"stack_duration"			"0"
-			"stack_resist"				"0"
-
-			"mana_restore_pct"			"30"
-			"max_stacks"				"8"
+			// modifier_black_king_bar_immune 的魔抗
+			"spell_reduce"					"100"
 
 			// 被动属性
-			"passive_bonus_strength"			"100"
-			"passive_bonus_health"				"2000"
+			"passive_bonus_strength"			"60"
+			"passive_bonus_health"				"1000"
 			"passive_bonus_armor"				"40"
 			"passive_bonus_spell_resist"		"40"
-			"passive_bonus_health_regen"		"50"
-			"passive_bonus_attack_speed"		"50"
+			"passive_bonus_health_regen"		"30"
+			"passive_bonus_attack_speed"		"40"
 			"passive_bonus_damage"				"100"
 
 			// 强袭光环
 			"aura_radius"					"900"
-			"aura_positive_armor"			"15"
-			"aura_attack_speed"				"90"
-			"aura_negative_armor"			"-15"
+			"aura_positive_armor"			"10"
+			"aura_attack_speed"				"50"
+			"aura_negative_armor"			"-10"
 		}
 
 		"OnSpellStart"
@@ -6785,11 +6794,10 @@
 				"Target"		"CASTER"
 			}
 
-			"ApplyModifier"
+			"RunScript"
 			{
-				"ModifierName"	"modifier_black_king_bar_immune"
-				"Target"		"CASTER"
-				"Duration"		"%active_duration"
+				"ScriptFile"	"items/item_beast_shield"
+				"Function"		"BeastShieldOnSpellStart"
 			}
 
 			"ApplyModifier"
@@ -6819,24 +6827,6 @@
 					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"		"%passive_bonus_health_regen"
 					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"	"%passive_bonus_attack_speed"
 					"MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE"		"%passive_bonus_damage"
-				}
-
-				"OnCreated"
-				{
-					"RunScript"
-					{
-						"ScriptFile"	"items/item_beast_shield"
-						"Function"		"BeastShieldOnCreated"
-					}
-				}
-
-				"OnDestroy"
-				{
-					"RunScript"
-					{
-						"ScriptFile"	"items/item_beast_shield"
-						"Function"		"BeastShieldOnDestroy"
-					}
 				}
 			}
 
@@ -6921,7 +6911,7 @@
 	"item_recipe_beast_armor"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10325"
+		"ID"						"10453"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"item_recipe_beast_armor"
 		"ItemCost"					"0"
@@ -6930,6 +6920,9 @@
 		"ItemRequirements"
 		{
 			"01"					"item_blade_mail_2;item_saint_orb;item_radiance_2;item_shivas_guard_2;item_fusion_beast"
+			"02"					"item_blade_mail_copy;item_saint_orb;item_radiance_2;item_shivas_guard_2;item_fusion_beast"
+			"03"					"item_blade_mail_2;item_saint_orb;item_radiance_copy;item_shivas_guard_2;item_fusion_beast"
+			"04"					"item_blade_mail_copy;item_saint_orb;item_radiance_copy;item_shivas_guard_2;item_fusion_beast"
 		}
 	}
 
@@ -6937,7 +6930,7 @@
 	{
 		"BaseClass"					"item_datadriven"
 		"ScriptFile"				"items/item_beast_armor"
-		"ID"						"10326"
+		"ID"						"10454"
 		"AbilityTextureName"		"shouhuajia"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
 
@@ -6945,7 +6938,7 @@
 		"AbilityCooldown"			"20.0"
 		"AbilityManaCost"			"600"
 
-		"ItemCost"					"56000"
+		"ItemCost"					"46000"
 		"ItemShopTags"				"damage;armor;int;hard_to_tag"
 		"ItemQuality"				"artifact"
 		"ItemAliases"				"beast armor"
@@ -6983,7 +6976,7 @@
 		{
 			// 刃甲属性
 			"passive_reflection_constant"	"60"	// 被动反伤固定值
-			"passive_reflection_pct"		"25"	// 被动反伤百分比
+			"passive_reflection_pct"		"20"	// 被动反伤百分比
 			"active_reflection_pct"			"100"	// 主动反伤百分比
 			"bonus_armor"					"60"	// 护甲
 
@@ -6992,16 +6985,16 @@
 
 			"active_duration"				"4"		// 主动持续时间
 			"blast_radius"					"900"	// 冲击波范围
-			"blast_damage"					"1200"	// 冲击波伤害
+			"blast_damage"					"800"	// 冲击波伤害
 
 			// 主动Debuff 需要同时修改 modifier_item_beast_armor_debuff
 			"movement_slow"					"40"	// tooltip only - 移速减缓
-			"attack_slow"					"120"	// tooltip only - 攻速减缓
+			"attack_slow"					"100"	// tooltip only - 攻速减缓
 			"spell_resist_reduction"		"20"	// tooltip only - 魔法抗性降低
 
 			// 辉耀光环（事件驱动）
 			"aura_radius"					"900"	// 光环范围
-			"aura_damage"					"180"	// 光环伤害
+			"aura_damage"					"120"	// 光环伤害
 			"blind_pct"						"10"	// 致盲百分比
 
 			// 被动属性
@@ -7009,9 +7002,9 @@
 			"bonus_strength"				"30"	// 力量
 			"bonus_agility"					"30"	// 敏捷
 			"bonus_intellect_passive"		"30"	// 智力
-			"bonus_health_regen"			"40"	// 生命回复
-			"bonus_mana_regen"				"25"	// 魔法回复
-			"bonus_damage_passive"			"120"	// 攻击力
+			"bonus_health_regen"			"20"	// 生命回复
+			"bonus_mana_regen"				"15"	// 魔法回复
+			"bonus_damage_passive"			"90"	// 攻击力
 			"evasion"						"25"	// 闪避
 
 			"bonus_aoe"						"150"	// 作用范围 lua
@@ -7079,7 +7072,7 @@
 				"Properties"
 				{
 					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"	"-40"
-					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"	"-120"
+					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"	"-100"
 					"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"	"-20"
 				}
 
@@ -7140,7 +7133,7 @@
 	"item_recipe_magic_sword"
 	{
 		"BaseClass"					"item_datadriven"
-		"ID"						"10330"
+		"ID"						"10455"
 		"Model"						"models/props_gameplay/recipe.vmdl"
 		"AbilityTextureName"		"item_recipe_magic_sword"
 
@@ -7152,12 +7145,13 @@
 		"ItemRequirements"
 		{
 			"01"					"item_skadi_2;item_bfury_ultra;item_infernal_desolator;item_fusion_magic"
+			"02"					"item_skadi_2;item_bfury_copy;item_infernal_desolator;item_fusion_magic"
 		}
 	}
 	"item_magic_sword"
 	{
 		"BaseClass"						"item_datadriven"
-		"ID"							"10328"
+		"ID"							"10456"
 		"AbilityTextureName"			"moyuanjian"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
@@ -7166,35 +7160,35 @@
 		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
 
 		"AbilityCastPoint"				"0.0"
-		"AbilityCooldown"				"20.0"
+		"AbilityCooldown"				"30.0"
 		"AbilityManaCost"				"150"
 
-		"ItemCost"						"59000"
+		"ItemCost"						"49000"
 		"ItemShopTags"					"damage;agi;hard_to_tag"
 		"ItemQuality"					"artifact"
 
 		"AbilityValues"
 		{
 			// 主动技能参数（Lua 逻辑需要）
-			"active_duration"			"3"		// 主动持续时间
-			"convert_pct"				"40"	// 物理转纯粹伤害百分比
+			"active_duration"			"4"		// 主动持续时间
+			"convert_pct"				"30"	// 物理转纯粹伤害百分比
 
 			// 被动属性
-			"bonus_damage_passive"		"460"	// 攻击力
+			"bonus_damage_passive"		"400"	// 攻击力
 			"bonus_all_stats"			"80"	// 全属性
 
 			// 狂战斧属性（modifier_item_battlefury）
-			"bonus_health_regen"		"30"	// 生命回复
+			"bonus_health_regen"		"25"	// 生命回复
 			"bonus_mana_regen"			"10"	// 魔法回复
 			// 狂战斧溅射参数
 			"cleave_damage_percent"			"100"	// 溅射伤害百分比（英雄）
-			"cleave_damage_percent_creep"	"120"	// 溅射伤害百分比（小兵）
+			"cleave_damage_percent_creep"	"100"	// 溅射伤害百分比（小兵）
 			"cleave_starting_width"			"150"	// 溅射起始宽度
 			"cleave_ending_width"			"500"	// 溅射结束宽度
 			"cleave_distance"				"1000"	// 溅射距离
 
 			// Desolator 参数（从 item_infernal_desolator 继承）
-			"corruption_armor"			"-50"	// 护甲降低
+			"corruption_armor"			"-40"	// 护甲降低
 			"corruption_duration"		"7.0"	// 护甲降低持续时间
 			"bonus_damage_per_kill"		"0"		// 每次击杀增加的攻击力
 			"bonus_damage_per_assist"	"0"		// 每次助攻增加的攻击力
@@ -7202,9 +7196,9 @@
 
 			// 其他 Debuff
 			"debuff_duration"			"4.0"	// Debuff持续时间
-			"attack_slow"				"-200"	// Debuff攻击速度降低
+			"attack_slow"				"-150"	// Debuff攻击速度降低
 			"slow_pct"					"-60"	// Debuff移动速度降低
-			"hp_regen_reduction_pct"	"-70"	// Debuff生命回复降低
+			"hp_regen_reduction_pct"	"-60"	// Debuff生命回复降低
 		}
 
 		"OnSpellStart"
@@ -7297,7 +7291,7 @@
 	// 技能重置书
 	"item_tome_of_ability_reset"
 	{
-		"ID"							"9999"
+		"ID"							"10457"
 		"BaseClass"						"item_datadriven"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
 		"AbilityTextureName"			"item_tome_of_aghanim"
@@ -7319,7 +7313,7 @@
 		"ItemInitialStockTime"			"660"	// 10分钟买（开局准备1分钟）
 		"ItemStockInitial"				"0"
 		"ItemStockMax"					"3"
-		"ItemStockTime"					"300"
+		"ItemStockTime"					"120"
 		"ItemCanBeUsedWithoutInventory"	"1"
 		"OnSpellStart"
 		{
@@ -7338,9 +7332,9 @@
 	// 洗点书
 	"item_skill_reset"
 	{
-		"ID"						"10337"
+		"ID"						"10458"
 		"BaseClass"					"item_lua"
-		"ScriptFile"				"items/item_skill_reset"
+		"ScriptFile"				"items/ts_items/item_skill_reset"
 		"AbilityTextureName"		"skill_remover"
 		"Model"						"models/gameplay/attrib_tome_xp.vmdl"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
@@ -7358,10 +7352,10 @@
 		"ItemPermanent"				"0"
 		"ItemShareability"			"ITEM_FULLY_SHAREABLE"
 		// 库存设置
-		"ItemInitialStockTime"		"180"	// 2分钟买（开局准备1分钟）
+		"ItemInitialStockTime"		"660"	// 11分钟买（开局准备1分钟）
 		"ItemStockInitial"			"0"
 		"ItemStockMax"				"1"
-		"ItemStockTime"				"120"
+		"ItemStockTime"				"1"
 		"ItemCanBeUsedWithoutInventory"	"1"
 	}
 
@@ -7370,11 +7364,11 @@
 	//=================================================================================================================
 	"item_recipe_six_paths_reincarnation_gun"
 	{
-		"ID"                            "10340"
+		"ID"                            "10459"
 		"BaseClass"                     "item_datadriven"
 		"AbilityTextureName"            "item_recipe_six_paths_reincarnation_gun"
 		"Model"                         "models/props_gameplay/recipe.vmdl"
-		"ItemCost"                      "6900"
+		"ItemCost"                      "8200"
 		"ItemRecipe"                    "1"
 		"ItemResult"                    "item_six_paths_reincarnation_gun"
 		"ItemRequirements"
@@ -7388,7 +7382,7 @@
 	//=================================================================================================================
 	"item_six_paths_reincarnation_gun"
 	{
-		"ID"                            "10341"
+		"ID"                            "10460"
 		"BaseClass"                     "item_lua"
 		"ScriptFile"                    "items/ts_items/item_six_paths_reincarnation_gun"
 		"AbilityTextureName"            "item_six_paths_reincarnation_gun"
@@ -7436,7 +7430,7 @@
 	//=================================================================================================================
 	"item_collector"
 	{
-		"ID"						"10338"
+		"ID"						"10461"
 		"BaseClass"					"item_datadriven"
 		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
 		"AbilityTextureName"		"collector"
@@ -7470,7 +7464,7 @@
 	// 觉醒石：一次性消耗品，使用后为持有英雄觉醒技能（路线 A 物品觉醒）
 	"item_awaken_stone"
 	{
-		"ID"						"10336"
+		"ID"						"10462"
 		"BaseClass"					"item_lua"
 		"ScriptFile"				"items/ts_items/item_awaken_stone"
 		"AbilityTextureName"		"awaken_stone"
@@ -7495,10 +7489,10 @@
 		"ItemQuality"				"consumable"
 	}
 
-	// 被动技能书：一次性消耗品，使用后按 premium 概率随机学一个被动技能，每名玩家整局最多 3 次
+	// 被动技能书：一次性消耗品，使用后按 premium 概率随机学一个被动技能，每名玩家整局最多 2 次；商店购买，不可出售
 	"item_passive_skill_tome"
 	{
-		"ID"						"10339"
+		"ID"						"10463"
 		"BaseClass"					"item_lua"
 		"ScriptFile"				"items/ts_items/item_passive_skill_tome"
 		"AbilityTextureName"		"passive_skill_tome"
@@ -7506,15 +7500,18 @@
 
 		"AbilityCooldown"			"1.0"
 		"AbilityManaCost"			"0"
-		"ItemCost"					"0"
-		"ItemPurchasable"			"0"
+		"ItemCost"					"80000"
+		"ItemPurchasable"			"1"
 		"ItemSellable"				"0"
 		"ItemDroppable"				"1"
 		"ItemKillable"				"0"
 		"ItemPermanent"				"0"
 		"ItemShareability"			"ITEM_FULLY_SHAREABLE"
+		// 库存设置
+		"ItemInitialStockTime"		"660"	// 11分钟买（开局准备1分钟）
 		"ItemStockInitial"			"0"
-		"ItemStockMax"				"0"
+		"ItemStockMax"				"2"
+		"ItemStockTime"				"300"
 		"ItemCanBeUsedWithoutInventory"	"1"
 
 		"ItemShopTags"				"consumable"
@@ -7524,7 +7521,7 @@
 	// 扩容之书：藏宝箱专属消耗品
 	"item_inventory_slot_unlock"
 	{
-		"ID"						"10342"
+		"ID"						"10464"
 		"BaseClass"					"item_lua"
 		"ScriptFile"				"items/ts_items/item_inventory_slot_unlock"
 		"AbilityTextureName"		"inventory_slot_unlock"
@@ -7551,4 +7548,908 @@
 		"ItemQuality"				"consumable"
 	}
 
+	//=================================================================================================================
+	// 永恒护符 苍洋魔珠 + 炎阳纹章 + 咸鱼之王
+	//=================================================================================================================
+	"item_recipe_aeon_amulet"
+	{
+		"BaseClass"					"item_datadriven"
+		"ID"						"10469"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+		"AbilityTextureName"		"item_recipe_aeon_amulet"
+
+		"ItemCost"					"1425"
+		"ItemShopTags"				""
+
+		"ItemRecipe"				"1"
+		"ItemResult"				"item_aeon_amulet"
+		"ItemRequirements"
+		{
+			"01"					"item_orb_of_the_brine;item_solar_crest;item_aeon_pendant"
+		}
+	}
+
+	"item_aeon_amulet"
+	{
+		"BaseClass"					"item_datadriven"
+		"ID"						"10470"
+		"AbilityTextureName"		"aeon_amulet"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"		"SPELL_DISPELLABLE_NO"
+		"AbilitySharedCooldown"		"aeon"
+		"FightRecapLevel"			"1"
+
+		"AbilityCastRange"			"1200"
+		"AbilityCooldown"			"30"
+		"AbilityManaCost"			"250"
+
+		"ItemCost"					"18000"
+		"ItemShopTags"				"str;agi;int;health;mana;regen;hard_to_tag"
+		"ItemQuality"				"epic"
+		"ItemPurchasable"			"1"
+		"ItemSellable"				"1"
+
+		"precache"
+		{
+			"soundfile"					"soundevents/game_sounds_items.vsndevts"
+			"particle"					"particles/items4_fx/combo_breaker_buff.vpcf"
+			"particle"					"particles/items3_fx/star_emblem_friend_shield.vpcf"
+		}
+		"AbilityValues"
+		{
+			// 由原版 modifier_item_aeon_disk 按原版字段名读取
+			"health_threshold_pct"		"50"
+			"buff_duration"				"3"
+			"status_resistance"			"80"
+			"cooldown_duration"			"30"	// 单值 + max_level 1 关闭原版的触发递增
+			"max_level"					"1"
+			"initial_cooldown"			"6"
+			"bonus_health"				"2000"
+
+			// 永恒之盘与原版滋补各读一次 bonus_mana，合计 2000
+			"bonus_mana"				"1000"
+			"bonus_mana_total"			"2000"
+
+			// 由原版 modifier_item_enhancement_restorative 读取
+			"heal_amp"					"75"
+
+			// 由原版 modifier_item_enhancement_brawny 读取，永恒守护期间不吃减速
+			"slow_resist"				"100"
+
+			"guard_duration"			"3"
+			"guard_heal_interval"		"0.5"
+			// 永恒守护期间的生命回复总量，由脚本按间隔分次 Heal
+			"guard_heal"				"1500"
+			"guard_heal_pct"			"15"
+
+			// 被动属性由本物品被动 modifier 读取
+			"bonus_all_stats"			"25"
+			"bonus_move_speed"			"50"
+
+			// 永恒守护的真值在 item_apply_modifiers，此处仅供 tooltip
+			"guard_mana_regen"			"500"
+			"guard_mana_regen_pct"		"5"
+			"guard_damage_reduction"	"50"
+			"guard_attack_speed"		"100"
+			"guard_move_speed"			"100"
+		}
+
+		"Modifiers"
+		{
+			// 生命、魔法、治疗增强由脚本挂的原版 modifier 提供，此处再写一遍会双倍
+			"modifier_item_aeon_amulet"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"			"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"		"%bonus_all_stats"
+					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"			"%bonus_all_stats"
+					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"		"%bonus_all_stats"
+					"MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT"	"%bonus_move_speed"
+				}
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_aeon_amulet"
+						"Function"		"AeonAmuletOnCreated"
+					}
+				}
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_aeon_amulet"
+						"Function"		"AeonAmuletOnDestroy"
+					}
+				}
+			}
+
+			// 永恒守护的生命回复：KV 回复不计入治疗统计，所以用定时 Heal
+			"modifier_item_aeon_amulet_heal"
+			{
+				"IsHidden"				"1"
+				"IsPurgable"			"0"
+				"ThinkInterval"			"%guard_heal_interval"
+				"OnIntervalThink"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_aeon_amulet"
+						"Function"		"AeonAmuletHealTick"
+					}
+				}
+			}
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_aeon_amulet"
+				"Function"		"AeonAmuletOnSpellStart"
+			}
+		}
+	}
+
+
+	//=================================================================================================================
+	// 珍藏版：属性同原版，只能由藏宝箱开出，只作上位装备的合成材料
+	//=================================================================================================================
+	"item_bfury_copy"
+	{
+		"ID"							"10471"
+		"BaseClass"						"item_bfury"
+		"AbilityTextureName"			"bfury_copy"
+		"ItemCost"						"1000"	// 原版造价 3900
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_TREE | DOTA_UNIT_TARGET_CUSTOM"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_CUSTOM"
+		"AbilityCastRange"				"350"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"3.0"
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_damage"			"5"	// 原版 50
+			"bonus_health_regen"	"8"	// 原版 7.5
+			"bonus_mana_regen"		"4"	// 原版 2.75
+			"cleave_damage_percent"	"50"	// 原版 60
+			"cleave_damage_percent_creep"	"50"	// 原版 40
+			"quelling_bonus"			"40"	// 原版 10
+			"quelling_bonus_ranged"	"20"	// 原版 5
+			"cleave_starting_width"
+			{
+			"value"	"150"	// 原版 360
+			"affected_by_aoe_increase"	"1"	// 原版 1
+			}
+			"cleave_ending_width"
+			{
+			"value"	"360"	// 原版 360
+			"affected_by_aoe_increase"	"1"	// 原版 1
+			}
+			"cleave_distance"			"650"	// 原版 650
+			"upgraded_cleave_bonus"			"25"	// 原版 25
+			"upgraded_damage_bonus"			"15"	// 原版 15
+		}
+	}
+
+	"item_radiance_copy"
+	{
+		"ID"							"10472"
+		"BaseClass"						"item_radiance"
+		"AbilityTextureName"			"radiance_copy"
+		"ItemCost"						"1000"	// 原版造价 4700
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_DONT_PROC_OTHER_ABILITIES | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL | DOTA_ABILITY_BEHAVIOR_IGNORE_INVISIBLE"
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_damage"			"15"	// 原版 55
+			"aura_damage"			"60"	// 原版 60
+			"aura_damage_illusions"	"35"	// 原版 35
+			"upgrade_day_vision"	"500"	// 原版 250
+			"evasion"				"25"	// 原版 25
+			"blind_pct"				"0"	// 原版 0
+			"aura_radius"
+			{
+			"value"		"650"	// 原版 650
+			"affected_by_aoe_increase"	"1"	// 原版 1
+			}
+			"illusion_multiplier_pct"	"100"	// 原版 100
+		}
+	}
+
+	"item_blade_mail_copy"
+	{
+		"ID"							"10473"
+		"BaseClass"						"item_blade_mail"
+		"AbilityTextureName"			"blade_mail_copy"
+		"AbilitySharedCooldown"			"blade_mail"
+		"ItemCost"						"1000"	// 原版造价 2350
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"AbilityCooldown"				"25.0"
+		"AbilityManaCost"				"25"
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_damage"			"25"	// 原版 15
+			"bonus_armor"			"10"	// 原版 7
+			"bonus_intellect"		"0"	// 原版 0
+			"duration"				"4"	// 原版 5.5，本模组 4
+			"passive_reflection_constant"			"30"	// 原版 10
+			"passive_reflection_pct"			"15"	// 原版 15
+			"active_reflection_pct"			"85"	// 原版 85
+		}
+	}
+
+	"item_heart_copy"
+	{
+		"BaseClass"						"item_datadriven"
+		"ID"							"10474"
+		"AbilityTextureName"			"heart_copy"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+
+		"AbilityCooldown"				"60"
+		"AbilityManaCost"				"400"
+		"AbilitySharedCooldown"			"undying"
+
+		"ItemCost"						"1000"
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+
+		"AbilityValues"
+		{
+			"bonus_strength"			"30"
+			"hp_regen"					"0.5"
+			"missing_health_regen"		"1.5"
+
+			"bonus_health_passive"		"100"
+			"bonus_evasion"				"15"
+
+			"dur"						"5"
+			"active_hp_regen"			"500"
+			"active_hp_regen_pct"		"2"
+			"buff_hp_regen"				"30"
+			"buff_hp_regen_pct"			"1"
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_heart_copy"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"			"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_BONUS"			"%bonus_health_passive"
+					"MODIFIER_PROPERTY_EVASION_CONSTANT"		"%bonus_evasion"
+				}
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_undying_heart"
+						"Function"		"UndyingHeartOnCreated"
+					}
+				}
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_undying_heart"
+						"Function"		"UndyingHeartOnDestroy"
+					}
+				}
+			}
+			"modifier_item_heart_copy_buff"
+			{
+				"IsBuff"					"1"
+				"IsPurgable"				"1"
+				"TextureName"				"item_heart_copy"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"		"%buff_hp_regen"
+					"MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE"		"%buff_hp_regen_pct"
+				}
+			}
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_undying_heart"
+				"Function"		"UndyingHeartOnSpellStart"
+				"modifier"			"modifier_item_heart_copy_buff"
+			}
+		}
+	}
+
+
+	//=================================================================================================================
+	// 珍藏·阿哈利姆的馈赠：使用后得到阿哈利姆神杖与魔晶
+	//=================================================================================================================
+	"item_aghanim_bundle"
+	{
+		"ID"							"10475"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"aghanim_bundle"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"ItemCost"						"1000"
+		"ItemShopTags"					""
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"1"
+		"ItemShareability"			"ITEM_FULLY_SHAREABLE"
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"		"items/item_loot_bundle"
+				"Function"			"LootBundleOnSpell"
+				"loot_1"			"item_ultimate_scepter_copy"
+				"skip_loot_1_if"	"modifier_item_ultimate_scepter modifier_item_ultimate_scepter_consumed"
+				"loot_2"			"item_aghanims_shard"
+				"skip_loot_2_if"	"modifier_item_aghanims_shard"
+			}
+		}
+	}
+
+
+	//=================================================================================================================
+	// 珍藏·快男的馈赠：使用后直接永久获得急速之翼与真·银月之晶的吞噬加成，不发物品
+	//=================================================================================================================
+	"item_haste_moon_bundle"
+	{
+		"ID"							"10476"
+		"BaseClass"						"item_datadriven"
+		"AbilityTextureName"			"haste_moon_bundle"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"ItemCost"						"1000"
+		"ItemShopTags"					""
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+
+		"AbilityValues"
+		{
+			"bonus_movement_speed"			"100"
+			"bonus_attack_speed"			"25"
+			"bonus_health_regen"			"8"
+			"bonus_mana_regen"				"5"
+			"consumed_bonus"				"100"
+			"consumed_bonus_night_vision"	"200"
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"		"items/item_loot_bundle"
+				"Function"			"HasteMoonBundleOnSpell"
+			}
+		}
+	}
+
+	//=================================================================================================================
+	// 阿哈利姆神杖复制品：效果与原版一致，只能由宝箱开出，卖价更低
+	//=================================================================================================================
+	"item_ultimate_scepter_copy"
+	{
+		"ID"							"10477"
+		"BaseClass"						"item_ultimate_scepter"
+		"AbilityTextureName"			"ultimate_scepter_copy"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_all_stats"					"5"	// 原版 10
+			"bonus_health"					"50"	// 原版 175
+			"bonus_mana"					"300"	// 原版 175
+		}
+
+		"ItemCost"						"1000"	// 原版造价 4200
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+	}
+
+	//=================================================================================================================
+	// Treasured Sabatons
+	//=================================================================================================================
+	"item_berserkers_sabatons_copy"
+	{
+		"ID"							"10481"
+		"BaseClass"						"item_berserkers_sabatons"
+		"AbilityTextureName"			"berserkers_sabatons_copy"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL | DOTA_ABILITY_BEHAVIOR_IGNORE_INVISIBLE"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+		"AbilityCooldown"				"0.0"
+		"AbilityManaCost"				"0"
+		"ItemCost"						"1000"
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+
+		"AbilityValues"
+		{
+			"bonus_movement_speed_ranged"	"50"
+			"bonus_movement_speed_melee"		"50"
+			"bonus_damage"					"20"
+			"bonus_attack_speed"			"30"
+			"bonus_armor"					"8"
+			"bonus_health_regen"			"8"
+			"phase_movement_speed"			"20"
+			"phase_movement_speed_range"	"20"
+			"unholy_bonus_damage"			"30"
+			"unholy_bonus_strength"			"35"
+			"unholy_bonus_armor"			"6"
+			"unholy_bonus_slow_resistance"	"35"
+			"unholy_health_drain_per_second"	"40"
+			"unholy_health_drain_pct_per_second"	"0"
+			"toggle_cooldown"				"0.036"
+		}
+	}
+
+	//=================================================================================================================
+	// 珍藏·音速战刃：属性同音速战刃，只能由宝箱开出，可合成鱼叉
+	//=================================================================================================================
+	"item_echo_sabre_2_copy"
+	{
+		"ID"							"10480"
+		"BaseClass"						"item_echo_sabre"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"3.0"
+		"AbilitySharedCooldown"			"echo_sabre"
+		"AbilityTextureName"			"echo_sabre_2_copy"
+		"AbilityManaCost"				"0"
+		"ItemCost"						"1000"	// 原版造价 4325
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"bonus_damage"					"30"	// 原版 50
+			"bonus_strength"				"20"	// 原版 30
+			"bonus_mana_regen"				"1.75"	// 原版 1.75
+			"movement_slow"					"100"	// 原版 100
+			"slow_duration"					"0.5"	// 原版 0.8
+		}
+	}
+
+	//=================================================================================================================
+	// 珍藏·怪蛇之息：属性同怪蛇之息，只能由宝箱开出，可合成怪蛇之息2
+	//=================================================================================================================
+	"item_hydras_breath_copy"
+	{
+		"ID"							"10482"
+		"BaseClass"						"item_hydras_breath"
+		"AbilityTextureName"			"hydras_breath_copy"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityCooldown"				"0"
+		"AbilityCastRange"				"0"
+		"AbilityManaCost"				"0"
+		// Special
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+			"strength"						"10"	// 原版 15
+			"agility"						"20"	// 原版 30
+			"damage"						"15"	// 原版 25
+			"base_count"					"0"	// 原版 0
+			"count"							"4"	// 原版 3
+			"secondary_target_range_bonus"	"75"	// 原版 150
+			"secondary_target_angle"		"120"	// 原版 120
+			"proc_chance"					"60"	// 原版 30
+			"proc_dmg_pct"					"30"	// 原版 75
+			"proc_dmg_pct_primary_tooltip"	"100"	// 原版 100
+			"base_proc_dmg"					"20"	// 原版 20
+			"base_attack_range"				"75"	// 原版 150
+
+			"poison_duration"
+			{
+				"value"				"3"	// 原版 3
+			}
+			"poison_base_damage"			"0"	// 原版 0
+			"poison_damage_per_second"		"2.5"	// 原版 2.5
+		}
+		"ItemCost"						"1000"	// 原版造价 5900
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+	}
+
+	//=================================================================================================================
+	// item_hand_of_midas_copy：属性同item_hand_of_midas，只能由宝箱开出
+	//=================================================================================================================
+	"item_hand_of_midas_copy"
+	{
+		"ID"							"10483"
+		"BaseClass"						"item_hand_of_midas"
+		"AbilityTextureName"			"hand_of_midas_copy"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_CREEP"
+		"AbilityUnitTargetFlags"		"DOTA_UNIT_TARGET_FLAG_NOT_ANCIENTS | DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"
+		"AbilityCastRange"				"80000"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"0"
+		"AbilityCharges"				"2"
+		"AbilityChargeRestoreTime"		"60"
+		"ItemInitialCharges"			"1"
+		"ItemRequiresCharges"			"1"
+		"ItemDisplayCharges"			"1"
+		"ItemStackable"					"0"
+		"ItemPermanent"					"1"
+		"SpeciallyBannedFromNeutralSlot"		"1"
+		"AbilityManaCost"				"0"
+		"ItemQuality"					"common"
+		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_TO_SPECTATORS"
+		"SuggestLategame"				"1"
+		"AbilityValues"
+		{
+				"bonus_attack_speed"	"20"	// 原版 40
+		}
+
+		"ItemCost"						"1000"	// 原版造价 2200
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+	}
+
+	//=================================================================================================================
+	// Treasured Starforge
+	//=================================================================================================================
+	"item_starforge_copy"
+	{
+		"ID"							"10484"
+		"BaseClass"						"item_starforge"
+		"AbilityTextureName"			"starforge_copy"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"ItemQuality"					"epic"
+		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
+		"SuggestLategame"				"1"
+		"ItemCost"						"1000"
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+
+		"AbilityValues"
+		{
+			"bonus_strength"				"18"
+			"bonus_agility"					"18"
+			"bonus_intellect"				"28"
+			"spell_amp"						"10"
+			"mana_regen_multiplier"			"40"
+			"passive_debuff_duration"		"5.0"
+			"slow_pct"						"15"
+			"burn_per_second"				"100"
+			"passive_burn_interval"			"1.0"
+		}
+	}
+
+	//=================================================================================================================
+	// 珍藏·一瞬千击：属性同神器·一瞬千击，只能由宝箱开出（达贡系列终阶，没有更高配方）
+	//=================================================================================================================
+	"item_dagon_ultra_copy"
+	{
+		"ID"							"10485"
+		"BaseClass"						"item_dagon_5"
+		"AbilityTextureName"			"dagon_ultra_copy"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"
+		"FightRecapLevel"				"1"
+		"AbilityCastRange"				"600"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCooldown"				"1"
+		"AbilityManaCost"				"600"
+		"ItemCost"						"1000"	// 原版造价 13950
+		"ItemShopTags"					""
+		"ItemPurchasable"				"0"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+
+		"AbilityValues"
+		{
+			"bonus_all_stats"			"6"	// 原版 60
+			"bonus_health"				"176"	// 原版 480
+			"bonus_mana"				"176"	// 原版 900
+			"damage"					"600"	// 原版 1600
+			"damage_delay"				"0"	// 原版 0
+			"mana_cost_tooltip"			"600"	// 原版 1600
+			"cast_range_bonus"			"100"	// 原版 360
+		}
+	}
+
+	//=================================================================================================================
+	// 珍藏·以太透镜：属性略高于以太透镜，只能由宝箱开出，可合成奥术之心
+	//=================================================================================================================
+	"item_aether_lens_copy"
+	{
+		"BaseClass"						"item_aether_lens"
+		"AbilityTextureName"			"aether_lens_copy"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"ItemCost"						"1000"	// 原版造价 2100
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+
+		"AbilityValues"
+		{
+			"bonus_mana"					"350"
+			"bonus_mana_regen"				"3"
+			"cast_range_bonus"				"225"
+		}
+	}
+
+	//=================================================================================================================
+	// 珍藏·卫士胫甲：属性同卫士胫甲，只能由宝箱开出，可合成神器·卫士胫甲
+	//=================================================================================================================
+	"item_guardian_greaves_copy"
+	{
+		"BaseClass"						"item_guardian_greaves"
+		"AbilityTextureName"			"guardian_greaves_copy"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityCooldown"				"45"
+		"AbilityManaCost"				"0"
+		"ItemCost"						"1000"	// 原版造价 4350
+		"ItemShopTags"					""
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"1"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_NEVER"
+		"ItemAlertable"					"1"
+		"FightRecapLevel"				"1"
+
+		"AbilityValues"
+		{
+			"bonus_movement"				"55"
+			"bonus_armor"					"5"
+			"bonus_mana"					"150"
+			"mana_regen"					"1.0"
+			"aura_health_regen"				"2.5"
+			"aura_mana_regen"				"1.5"
+			"aura_radius"
+			{
+				"value"						"1200"
+				"affected_by_aoe_increase"	"1"
+			}
+			"replenish_health"				"325"
+			"replenish_mana"				"200"
+			"replenish_radius"
+			{
+				"value"						"1200"
+				"affected_by_aoe_increase"	"1"
+			}
+			"max_health_pct_heal_amount"	"0"
+			"add_nostack_debuff"	"1"
+		}
+	}
+
+	//=================================================================================================================
+	// 止战之殇 一闪+苍蓝幻想+破天之矛，接替暗影裁决、禁忌战刃与无锋战戟
+	//=================================================================================================================
+	"item_recipe_war_lament"
+	{
+		"BaseClass"					"item_datadriven"
+		"ID"						"10499"
+		"Model"						"models/props_gameplay/recipe.vmdl"
+		"AbilityTextureName"		"item_recipe_war_lament"
+
+		"ItemCost"					"2500"
+		"ItemShopTags"				""
+
+		"ItemRecipe"				"1"
+		"ItemResult"				"item_war_lament"
+		"ItemRequirements"
+		{
+			"01"					"item_abyssal_blade_v2;item_blue_fantasy;item_skypiercer"
+		}
+	}
+
+	"item_war_lament"
+	{
+		"BaseClass"					"item_datadriven"
+		"ID"						"10500"
+		"ScriptFile"				"items/item_war_lament"
+		"AbilityTextureName"		"item_war_lament"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"		"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"		"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitTargetFlags"	"DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"	// 允许选中魔免目标，眩晕与伤害穿透魔免
+		"FightRecapLevel"			"1"
+		"SpellImmunityType"			"SPELL_IMMUNITY_ENEMIES_YES"
+
+		"ItemCost"					"36000"
+		"ItemShopTags"				"damage;hard_to_tag"
+		"ItemQuality"				"epic"
+		"ItemAliases"				"lament of war;war lament;flash;abyssal blade;blue fantasy;skypiercer"
+		"ItemPurchasable"			"1"
+		"ItemSellable"				"1"
+		"ItemDeclarations"			"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
+		"ShouldBeSuggested"			"1"
+
+		"AbilityCooldown"			"25"
+		"AbilityManaCost"			"300"
+		"AbilityCastRange"			"900"
+		"AbilityCastPoint"			"0.0"
+		"AbilitySharedCooldown"		"war_lament"
+
+		"precache"
+		{
+			"particle"				"particles/econ/events/ti9/blink_dagger_ti9_start_lvl2.vpcf"
+			"particle"				"particles/econ/events/ti9/blink_dagger_ti9_lvl2_end.vpcf"
+			"particle"				"particles/econ/items/juggernaut/jugg_arcana/juggernaut_arcana_v2_omni_slash_tgt.vpcf"
+			"particle"				"particles/items4_fx/nullifier_mute.vpcf"
+			"particle"				"particles/items4_fx/nullifier_mute_debuff.vpcf"
+			"particle"				"particles/status_fx/status_effect_nullifier.vpcf"
+		}
+
+		"AbilityValues"
+		{
+			// 属性字段的先后就是说明里属性行的顺序。力量、敏捷、攻击力、生命由自己的 Properties 提供：
+			// bonus_strength、bonus_agility、bonus_damage 会被破天之矛、散魂剑、深渊之刃的 modifier 按同名字段读取，不能写
+			"bonus_strength_passive"	"100"
+			"bonus_agility_passive"		"60"
+			"bonus_intellect"			"30"
+			"bonus_damage_passive"		"200"
+			"bonus_health_passive"		"800"
+			"bonus_armor"				"30"
+			"bonus_health_regen"		"50"
+			"hp_regen_amp"				"50"
+			"bonus_evasion"				"50"
+			"slow_resistance"			"50"
+
+			// 破天之矛 modifier 的还击，它同时读上面的护甲、回复、闪避、减速抗性
+			"close_radius"				"1000"
+			"buff_cooldown_acceleration_pct"	"150"
+			// 散魂剑 modifier 的燃魔，它同时读上面的智力
+			"feedback_mana_burn"		"100"
+			"damage_per_burn"			"1.0"
+			// 原版深渊之刃 modifier：概率眩晕
+			"bash_chance_melee"			"25"
+			"bash_chance_ranged"		"10"
+			"bash_duration"				"1.2"
+			"bash_cooldown"				"1.5"
+			"bonus_chance_damage"		"240"
+			"base_attack_range_melee"	"0"
+
+			// 主动：天堂终曲
+			"stun_duration"				"2.0"
+			"active_damage_base"
+			{
+				"value"					"200"
+				"CalculateSpellDamageTooltip"	"1"
+			}
+			"active_damage_multi"		"1.0"
+			"mute_duration"				"4.0"
+			"disarm_after_stun"			"2.0"
+			"radius"
+			{
+				"value"					"500"
+				"affected_by_aoe_increase"	"1"
+			}
+			"splash_duration"			"4.0"
+			"splash_damage_pct"		"30"
+
+			// 只供说明文字引用，减益与减速的真实数值在各自的 modifier 里
+			"hp_regen_reduction"		"80"
+			"max_hp_dmg_pct"			"4"
+			"splash_slow_pct"			"60"
+
+			// 群体治疗降低借原版炼魂瓶减益提供，它按下面同名字段读数值，只留治疗降低
+			"restoration_reduction_enemy"	"80"
+			"enemy_hp_drain"			"0"
+			"soul_damage_amount"		"0"
+			"enemy_slow_pct"			"0"
+		}
+
+		"OnSpellStart"
+		{
+			"RunScript"
+			{
+				"ScriptFile"	"items/item_war_lament"
+				"Function"		"WarLamentOnSpellStart"
+			}
+		}
+
+		"Modifiers"
+		{
+			"modifier_item_war_lament"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"		"%bonus_strength_passive"
+					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"			"%bonus_agility_passive"
+					"MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE"		"%bonus_damage_passive"
+					"MODIFIER_PROPERTY_HEALTH_BONUS"				"%bonus_health_passive"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_war_lament"
+						"Function"		"WarLamentOnCreated"
+					}
+				}
+
+				"OnDestroy"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_war_lament"
+						"Function"		"WarLamentOnDestroy"
+					}
+				}
+			}
+
+			"modifier_item_war_lament_slow"
+			{
+				"IsDebuff"				"1"
+				"IsPurgable"			"1"
+				"TextureName"			"item_war_lament"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"	"-60"
+				}
+			}
+		}
+	}
 }

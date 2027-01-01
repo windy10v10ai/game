@@ -1,6 +1,6 @@
 function WingsOfHasteOnSpell(keys)
 	local modifierName = keys.modifier
-	if keys.target:HasModifier(modifierName) then
+	if keys.target:HasModifier("modifier_item_wings_of_haste_consumed") then
 		return UF_FAIL_CUSTOM
 	end
 	if keys.caster:IsRealHero() and keys.target:IsRealHero() and not keys.caster:HasModifier("modifier_arc_warden_tempest_double") and not keys.target:HasModifier("modifier_arc_warden_tempest_double") then

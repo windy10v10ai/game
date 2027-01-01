@@ -18,7 +18,6 @@
    ```
    `resolveNewLevel` 会在加新技能时取该关联技能当前等级作初始等级（在移除任何技能前求值，故 `inheritLevelFrom` 可以正是被插入槽位的技能）。
 
-> 参考：斧王 `axe_auto_culling_blade` ↔ `axe_culling_blade`。
 
 > **不要用 `Innate "1"` + `DependentOnAbility` 替代 `LinkedAbility`**：官方有「新技能比关联技能多一档等级」的场景用这个组合（古辰山 Absolute Zero 先天、玛尔斯 Sidekick），但那些都是英雄出生自带的先天技能槛位。本项目觉醒技能是运行时用觉醒石 `AddAbility()` 动态加上去的，不是原生先天槛位——给它加 `Innate "1"` 实测会导致技能/buff 图标不显示（卓尔游侠裂影箭觉醒踩过，已放弃改回固定等级）。等级关联场景老老实实用上面的 `LinkedAbility` + `inheritLevelFrom`（要求两边 `MaxLevel` 一致）；如果新技能就是想比关联技能多一档，优先考虑改成固定值/不分级，而不是引入 `DependentOnAbility`。
 
@@ -28,7 +27,9 @@
 
 - KV：`BaseClass ability_lua`、`AbilityBehavior` = `NO_TARGET | IMMEDIATE | AUTOCAST`、`ScriptFile` 指向 `abilities/ts_abilities/...` 编译产物，**不写 `Modifiers`**（intrinsic modifier 由基类提供）。
 - 继承 `AutoCastAbility`，只实现 `OnAutoCastThink(caster)`；需要时覆写 `getThinkInterval()`（默认 0.3）。共享 `modifier_autocast_think` 负责 `IsServer / IsAlive / GetAutoCastState` 守卫后回调。
-- 基类 helper：`getFullCastRange`（含施法距离增强）、`findEnemiesInRange(caster, range, targetType, allowMagicImmune?)`（始终排除迷雾/隐身，可选命中魔免）、`castImmediatelyOnTarget`。
+- 基类 helper：`getFullCastRange`（含施法距离增强）、`findEnemiesInRange(caster, range, targetType, extraFlags?)`（始终排除迷雾/隐身，`extraFlags` 可叠加命中魔免、排除幻象）、`findHeroOrCreepInRange(caster, range, extraFlags?, isExcluded?)`、`castImmediatelyOnTarget`。
+- **指向性技能的自动施放要过滤会反弹或格挡的目标**：莲花球生效中、镜盾就绪的目标会把技能弹回施法者（沉默、减速、伤害落在自己身上），用 `willReflect(target)` 排除；林肯法球就绪会白吃一次施放，只有一次性、失败要回滚的技能（如斧王斩杀）再加 `willBlock(target)`，便宜的技能让它去破球更划算。不是每个觉醒都要走，只有指向性目标技能的自动施放调用，无目标、点施放、自身范围的不用。目前斧王、军团自动决斗两处同时过滤 `willReflect` 与 `willBlock`，其余只过滤 `willReflect`。
+- **纯开关壳技能（额外占格、无蓝耗无冷却）要把名字登记进 `modules/filter/autocast-shell-click.ts` 的列表，固定 `MaxLevel 1`、觉醒时直接给 1 级，不接 `LinkedAbility`**：玩家左键或快捷键点击也算一次施法，会触发引擎的施法事件（军团先天技能「迎难而战」等），不拦截就能无限刷。列表里的技能在订单过滤阶段把点击改成翻转自动施法，不产生施法事件；右键与引擎自带的自动施法切换不受影响。不要给壳技能加 `TOGGLE` 行为（左右键是两个独立状态，错开时外框变成普通绿框），也不要靠加前摇限制点击。替换原技能的壳技能点击就是真施放，不需要登记。
 - 施放用 **`CastAbilityImmediately`**：玩家英雄的背景自动施放**不能**用 order 式（`CastAbilityOnTarget` 等会打断玩家移动/攻击）。新基类/helper 统一放 `ts_abilities/shared/`。
 
 > 参考：斧王 `ts_abilities/axe_auto_culling_blade.ts`（斩杀线阈值 + 可打魔免）、宙斯 `ts_abilities/special_bonus_unique_zuus_upgrade.ts`（英雄优先、雷击仅英雄、不打魔免）。
@@ -47,7 +48,7 @@
 
 > **关键坑**：`OnAbilityExecuted` 的 `RunScript` 里若要再给自己加一个**同一技能 KV `Modifiers` 里定义的** DataDriven modifier（如限时减伤 buff），必须用 `ability:ApplyDataDrivenModifier(caster, target, "modifier_name", {})`，**不能**用通用的 `unit:AddNewModifier(...)`——用 `AddNewModifier` 加载 DataDriven 定义的 modifier 时，**modifier 本身不会被加载**（不是 KV 占位符解析失败，是整个 modifier 都没生效），buff 图标不会出现在状态栏。`AddNewModifier` 只适用于借用别的技能/原生 hardcoded modifier（见进阶 7），不适用于自己 KV 里定义的 DataDriven modifier。
 
-> 参考：影魔 `ability_lua` + `GetIntrinsicModifierName` 监听 `nevermore_requiem`；PA `ability_datadriven`（`UNIT_TARGET`，未加 PASSIVE）的 `modifier_pa_awaken_dagger_listener` 用 `OnAbilityExecuted`；宙斯 `special_bonus_unique_zuus_upgrade` 是 PASSIVE datadriven 监听范例。
+> 参考：影魔 `ability_lua` + `GetIntrinsicModifierName` 监听 `nevermore_requiem`；PA `special_bonus_unique_phantom_assassin_upgrade`（壳技能的 intrinsic 继承 `modifier_autocast_think`，同一个 modifier 里监听 `ON_ABILITY_FULLY_CAST`，写法同军团 `legion_commander_auto_duel`）；宙斯 `special_bonus_unique_zuus_upgrade` 是 PASSIVE datadriven 监听范例。
 
 ### 进阶 4：数值仅觉醒后生效（special_bonus 关联）
 
@@ -63,13 +64,16 @@
 
 `=值` 覆盖、`+值` 增加，此外还支持 `+N%` 按百分比增加（如 `+100%` 表示翻倍，项目里已有大量原版天赋先例，如 `special_bonus_unique_dragon_knight_9 "+120%"`）——多档位字段要整体等比缩放时用这个，不需要手算每档绝对值再写数组。引擎检测英雄拥有该 key 同名技能时自动应用。
 
-> **关键坑：key 必须是 `special_bonus_` 前缀的技能名**。引擎靠前缀识别哪些子 key 是「bonus 覆盖」，非此前缀的子 key 被当无关元数据**静默忽略**（数值不变，无报错）。觉醒技能即使是普通可学习主动技（如 PA `special_bonus_unique_phantom_assassin_upgrade` 是 `UNIT_TARGET` 主动），只要名字带前缀就能当 key；反之，不带前缀的觉醒技能名（如曾用的 `sniper_assassinate_upgrade`）写进去不生效，须把觉醒技能**重命名**为 `special_bonus_unique_*`（连带改抽奖池引用、Lua 类名、本地化 key；ScriptFile 路径/Lua 文件名可不动，仅同步文件内 ability 类名）。该 key 技能还须被英雄拥有且等级 ≥ 1 才应用。
+> **关键坑：key 必须是 `special_bonus_` 前缀的技能名**。引擎靠前缀识别哪些子 key 是「bonus 覆盖」，非此前缀的子 key 被当无关元数据**静默忽略**（数值不变，无报错）。觉醒技能即使是普通可学习主动技（如 PA `special_bonus_unique_phantom_assassin_upgrade` 是占短匕槽位的 `UNIT_TARGET` 壳技能），只要名字带前缀就能当 key；反之，不带前缀的觉醒技能名（如曾用的 `sniper_assassinate_upgrade`）写进去不生效，须把觉醒技能**重命名**为 `special_bonus_unique_*`（连带改抽奖池引用、Lua 类名、本地化 key；ScriptFile 路径/Lua 文件名可不动，仅同步文件内 ability 类名）。该 key 技能还须被英雄拥有且等级 ≥ 1 才应用。
 
-> **同一 value 块可以挂多个 `special_bonus_` key，但引擎只应用块内第一个命中的**，所以觉醒键须排在 `value` 之后、其它键之前。动手前先按 `update-abilities-override` skill 的方法读该技能整段（override 差分 + `docs/reference/<version>/heroes/` 原版全集，**原版键会被合并进来，只看 override 会漏**），确认块内已有哪些 `special_bonus_*`（常见来源：原版天赋、魔晶、神杖、其它觉醒）。排首位意味着觉醒后该字段上的其它 bonus 全部失效，若不可接受则换一个干净字段，或改用其它实现方式（DataDriven Modifiers / TS）。
+> **同一 value 块里天赋类键最多一个**：天赋类键指原版天赋键（`special_bonus_unique_*` 等天赋技能）和觉醒键。块里有多个时只有排第一的生效，引擎不管英雄有没有这个技能，后面的对所有玩家都静默失效（无报错、数值不变）。`special_bonus_scepter` / `special_bonus_shard` / `special_bonus_facet_*` 不占这个名额，可以和一个天赋键或觉醒键同挂（原版 7.42 就有十几个块是「一个天赋键 + 神杖/魔晶/命石键」，如凤凰超新星、屠夫钩子）。实测白牛巨力重击 `damage`（原版天赋 `special_bonus_unique_spirit_breaker_3` +20）：
 
-> **块内原有的原版键必须在 override 里逐条显式重写，并排在觉醒键之后**。只把觉醒键写进 override 是不够的——override 未显式声明的原版键在合并时会排到觉醒键**前面**，觉醒同样静默失效。这些重写行的唯一作用是固定键序，须加注释说明，避免被后续「删同值差分」当冗余清理掉（写与原版不同的值可再加一层保险）。
+> | 键序 | 觉醒、未学天赋 | 觉醒、已学天赋 | 未觉醒、已学天赋 |
+> |---|---|---|---|
+> | 觉醒键在前 | 觉醒生效 | 天赋丢失 | **天赋丢失** |
+> | 天赋键在前 | 觉醒不生效 | 天赋生效 | 天赋生效 |
 
-> 实测：`tiny_tree_grab` 的 `attack_count` 原本挂着原版天赋 `special_bonus_unique_tiny_6` 与魔晶键，觉醒键排第三时**静默失效**（无报错、数值不变）；把觉醒键提到 `value` 之后、并将原版天赋键显式重写在其后，才生效。
+> 所以动手前先按 `update-abilities-override` skill 的方法读该技能整段（override 差分 + `docs/reference/<version>/heroes/` 原版全集，**原版键会被合并进来，只看 override 会漏**）。块内已有原版天赋键或其它觉醒键时，不往这个块加觉醒键：换一个没有天赋键的字段，或改用其它实现方式，或去掉这项加强。只有神杖、魔晶、命石键时可以加。天赋键要按本图的天赋树判断：英雄 KV（`npc_heroes_custom.txt`）里换掉、玩家学不到的原版天赋不算。override 未显式声明的原版天赋键在合并时排在觉醒键**前面**，所以只写觉醒键也会静默失效。分级写法 `"+16 +36"` 配合觉醒技能升到 2 级也不生效（已实测）。
 
 > 参考：PA 觉醒后潜匿之刺 `dagger_speed` 1200→2100；狙击手 `special_bonus_unique_sniper_assassinate_upgrade` 觉醒后爆头 `proc_chance` `=100`。
 
@@ -97,7 +101,7 @@ ApplyAwakenMagicImmunity(unit, ability, duration)
 
 - KV：`AbilityBehavior` 加 `DOTA_ABILITY_BEHAVIOR_HIDDEN`（不进技能栏），同时加一个 `Modifiers` 子块，子 modifier 设 `"Passive" "1"` + `"IsHidden" "0"`（非隐藏，展示为常驻 buff 图标，自动复用 `AbilityTextureName` 做图标）。
 - 本地化：ability 自身的 `DOTA_Tooltip_ability_<name>` / `_Description` **保留不删**——觉醒预览页 `AwakenTab.tsx` 用 `DOTAAbilityImage` 读取的是 ability 的 tooltip，不是 modifier 的。额外补一组 `DOTA_Tooltip_modifier_<modifier_name>` / `_Description`，内容与 ability 标题/描述完全一致，确保游玩时看到的 buff tooltip 与觉醒页说明一致。
-- modifier 描述里若有写死的字面 `%` 号，**同样要转义成 `%%`**（不要因为是 modifier 就漏掉，规则与正文一致，见 CLAUDE.md 本地化文案规约）。
+- modifier 描述里若有写死的字面 `%` 号，**同样要转义成 `%%`**（不要因为是 modifier 就漏掉，规则与正文一致，见 `game/resource/CLAUDE.md`「文案规约」）。
 - **modifier tooltip 不支持直接 `%key%` 读取 ability 的 `AbilityValues`**（会显示空白或吞掉百分号）；ability 自身的描述不受影响，仍可正常用 `%key%`。modifier 这边按实现方式分三种处理：
   - **DataDriven 且数值挂在内置 `MODIFIER_PROPERTY_*`**（如 `MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE`、`MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT` 等标准属性，`Properties` 块里已声明）：**可以**直接动态取值，本地化写 `%dMODIFIER_PROPERTY_<属性名>%%%` 即可，引擎自动读取该 modifier 当前的属性值，**不需要**任何 RunScript/OnTooltip 代码，也**不需要**手动包白色粗体（项目里已有先例：`monkey_king_defy`、`insight_armor_aura`）。
   - **DataDriven 且数值不对应任何内置 Property**（纯标记技能、无脚本）：没有代码可补，描述里**写死成具体数字**。
@@ -134,9 +138,11 @@ Timers.CreateTimer(duration, () => {
 
 想让觉醒技能的某个数值自动叠加施法者当前的 AoE 加成（或其他类似的引擎内置加成机制）时，**不要**用「哑值探测」手法（如声明一个 `value: "1"` 的占位数值加 `affected_by_aoe_increase: "1"`，再用 `GetSpecialValueFor() - 1` 反推出加成百分比、手动相加到别的数值上）。正确做法是直接在自身 KV 里声明目标字段本身（字段名与原版一致，如 `scepter_aura_radius`），带上同样的 `affected_by_aoe_increase: "1"`，让 `GetSpecialValueFor('scepter_aura_radius')` 直接返回已经计入加成的最终值。这样既不需要跨技能读取原版 KV，也不需要额外的相加逻辑，且能直接用 `%scepter_aura_radius%` 占位符内联进本地化正文（与原版写法一致）。
 
-### 进阶 9：运行时替换类技能的 `HasScepterUpgrade` + `scepter_description` 不会正常显示
+### 进阶 9：神杖/魔晶说明写进 `_scepter_description` / `_shard_description`
 
-觉醒技能若是**运行时替换**（通过 `awaken-config.ts` 的 `targetAbility` 把原版技能整体换成新的 `ability_lua`），即使 KV 里带 `HasScepterUpgrade: "1"` 并写了 `_scepter_description`，引擎也不会渲染这个神杖对比预览面板——因为该面板依赖的是"英雄默认自带、原生学习"的技能实例，替换类技能走的是完全不同的运行时挂载路径。神杖相关的效果说明应直接写进主 `_Description` 正文（可加 `<font color='#92acf5'>阿哈利姆神杖</font>` 提示），不要指望 `_scepter_description` 单独显示。（注：常驻挂在英雄默认技能槽的觉醒技能，如 `imba_chaos_knight_phantasm`，`scepter_description` 可以正常显示，问题只出在替换类。）
+运行时替换类觉醒（`awaken-config.ts` 的 `targetAbility` 把原版技能整体换成新的 `ability_lua`）和抽选的额外技能不在英雄默认技能列表里，原生提示的 A 杖栏会显示「未找到阿哈利姆升级效果」。客户端补丁 `content/panorama/scripts/custom_game/aghs_tooltip_fix.js` 在提示出现后按 `_scepter_description` / `_shard_description` 补上两栏，样式沿用原生。
+
+所以这类技能照常把神杖/魔晶效果写进 `_scepter_description` / `_shard_description`，KV 加 `HasScepterUpgrade` / `HasShardUpgrade`（原生在技能挂进英雄技能槽时靠它显示同一栏）；写死在 `_Description` 正文会和 A 杖栏重复。补丁原理、失效排查与 `_Lore` 托底见 `src/panorama/CLAUDE.md`。
 
 ### 进阶 10：觉醒专属参数不要塞进原版技能的 override KV
 
@@ -153,8 +159,28 @@ Timers.CreateTimer(duration, () => {
 - 关闭自动施法：技能栏显示原版技能本体，玩家手动操作，行为与不觉醒时完全一致
 - 打开自动施法：觉醒技能的 intrinsic modifier 用 `OnIntervalThink` 周期检测触发条件（如冷却是否转好、范围内是否有合适目标），满足条件时**代替玩家调用原版技能自身的 `OnSpellStart()`**（而不是重新实现一遍技能效果），原版技能命中判定、加成、伤害全部原样生效；需要玩家原本手动点第二步操作（如某个收尾/确认技能）时，同样在检测循环里判断该技能是否可施放，可施放就代为调用
 
-判断「简化操作」类需求是否走偏了的信号：如果实现过程中出现了原版技能本身没有的新数值字段（半径、持续时间、加成档位）、新的 buff/debuff modifier、或者需要"叠加/覆盖原版效果"的逻辑，那大概率是把"自动化操作"和"改变技能效果"这两件事混在一起了——先回头确认需求到底是哪一种，多数"简化操作"类诉求只需要前者。代码代为触发 `OnSpellStart()` 时须补 `UseResources`，见 CLAUDE.md「常见陷阱」。
+判断「简化操作」类需求是否走偏了的信号：如果实现过程中出现了原版技能本身没有的新数值字段（半径、持续时间、加成档位）、新的 buff/debuff modifier、或者需要"叠加/覆盖原版效果"的逻辑，那大概率是把"自动化操作"和"改变技能效果"这两件事混在一起了——先回头确认需求到底是哪一种，多数"简化操作"类诉求只需要前者。代码代为触发 `OnSpellStart()` 时须补 `UseResources`，见 `src/vscripts/CLAUDE.md`「常见陷阱」。
 
 **替换类觉醒仍需完整还原原版技能的 KV 数值和本地化文案**：这层"自动化外壳"不改变原版效果，因此觉醒技能自己的 KV（`AbilityValues`、`AbilityCooldown`、`AbilityManaCost`、`HasScepterUpgrade` 等）和本地化描述都应该与原版技能 + `npc_abilities_override.txt` 差分之后的最终值保持完全一致（玩家在未开自动施法时，看到的技能面板本质就是原版技能本身）。新增的自动施法说明追加在原版描述之后，不要替换掉原版的效果描述。
 
 > 参考：上古巨神觉醒 `elder_titan_ancestral_spirit_awaken`——自动施法开启后，冷却转好且附近有敌方英雄时自动朝最远的英雄施放先祖之魂（直接调用原版 `elder_titan_ancestral_spirit` 的 `OnSpellStart`），游魂可召回时自动调用原版 `elder_titan_return_spirit`，不新增任何数值/效果，原版命中加成、护甲魔抗削弱、KV 数值、本地化描述全部原样保留。
+
+### 进阶 12：让原版位移技能跟着鼠标走（引导点）
+
+要让原版冲刺、突进类技能改成「点地面、跟着鼠标转向」时，不重写位移：用 `CreateModifierThinker` 建一个不可见的 `DotaTeam.NEUTRALS` 单位当原版技能的目标，每帧把它挪到英雄前方，原版技能的地形处理、打断、命中效果都原样保留（参考白牛 `spirit_breaker_charge_of_darkness_awaken`）。
+
+- 引导点只放在英雄正前方**可走的直线段**内（沿朝向按格 `GridNav.IsTraversable` 往前探，碰到第一个不可走的格就停）。放在不可达的位置时，原版冲刺会冲出地图边缘卡在地图外，或在悬崖下原地绕圈。前方可走距离太短就结束技能，结束时 `FindClearSpaceForUnit` 把英雄放回可站的位置
+- 引导点到英雄的距离要大于一帧能走的距离（按当前移速 × `FrameTime()` 留余量），否则高移速时英雄越过引导点会掉头
+- 原版冲刺按自身规则加速，不受 550 移速上限限制，不需要另加「无视移速上限」
+- 鼠标位置由 Panorama 定时发给服务端，只在本地英雄正在冲刺时发
+
+### 进阶 13：普攻转换伤害类型、命中附带效果
+
+在自己身上挂一个 `TOTALDAMAGEOUTGOING_PERCENTAGE` modifier：回调里用 `ApplyDamage` 发出新类型的伤害，返回 `-100` 抵掉原来那笔（参考 `medusa_split_shot_awaken`）。原版技能继续负责弹道、目标数、天赋和神杖，其他系统不用为它加判断，每次命中只多一次回调。
+
+- 回调里 `event.original_damage` 是护甲减免前的值，已含暴击和原技能的伤害比例，不再另乘。`event.damage` 此时是 0。暴击红字照原版显示，不用自己做
+- 用 `damage_category === ATTACK` 认普攻。主箭没有 `inflictor`，分裂箭副箭的 `inflictor` 是 `medusa_split_shot`，按「有 `inflictor` 就跳过」写会漏掉副箭
+- 新伤害写明 `NO_SPELL_AMPLIFICATION`，否则吃到后期几倍的技能增强。转换后触发法术吸血，不再触发物理吸血
+- 金箍棒这类在回调之后才加的附加伤害会一起被抵掉
+- 六道轮转也转换同一笔普攻，它生效期间不要再转换，否则重复造成伤害
+- 开关技能附带的冷却做成自身 modifier（既当判定又当状态栏倒计时），不占开关的技能冷却，否则冷却中切换不了。`RemoveOnDeath()` 返回 `false`，否则买活能提前触发

@@ -96,7 +96,7 @@
 
 	"npc_dota_courier"
 	{
-		"StatusHealth"				"10"	// 6
+		"StatusHealth"				"10"	// 8
 		"MovementTurnRate"			"1.0"	// 0.5
 		"VisionDaytimeRange"		"100"	// 350
 		"VisionNighttimeRange"		"100"	// 350
@@ -167,131 +167,6 @@
 		"AttackRate" "0.15"
 	}
 
-	// Venomancer Plague Wards 剧毒蛇棒
-	"npc_dota_venomancer_plague_ward_1"
-	{
-
-	    // Abilities
-        //----------------------------------------------------------------
-        "Ability1"					"creep_siege"			// Ability 1.
-
-        // Attack
-        //----------------------------------------------------------------
-        "AttackDamageMin"			"30"		// Damage range min.
-        "AttackDamageMax"			"30"		// Damage range max.
-        "AttackRate"				"1.0"
-
-        // Bounty
-        //----------------------------------------------------------------
-        "BountyXP"					"25"		// Experience earn.
-        "BountyGoldMin"				"17"		// Gold earned min.
-        "BountyGoldMax"				"17"		// Gold earned max.
-
-        // Status
-        //----------------------------------------------------------------
-        "StatusHealth"				"300"		// Base health.
-	}
-
-	"npc_dota_venomancer_plague_ward_2"
-	{
-		"include_keys_from" "npc_dota_venomancer_plague_ward_1"
-
-        // Abilities
-        //----------------------------------------------------------------
-        "Ability1"					"creep_siege"			// Ability 1.
-
-		// Attack
-		//----------------------------------------------------------------
-		"AttackDamageMin"			"50"		// Damage range min.
-		"AttackDamageMax"			"50"		// Damage range max.
-		"AttackRate"				"1.0"
-
-		// Bounty
-		//----------------------------------------------------------------
-		"BountyXP"					"25"		// Experience earn.
-		"BountyGoldMin"				"17"		// Gold earned min.
-		"BountyGoldMax"				"17"		// Gold earned max.
-
-		// Status
-		//----------------------------------------------------------------
-		"StatusHealth"				"450"		// Base health.
-	}
-
-	"npc_dota_venomancer_plague_ward_3"
-	{
-		"include_keys_from" "npc_dota_venomancer_plague_ward_1"
-
-		// Abilities
-        //----------------------------------------------------------------
-        "Ability1"					"creep_siege"			// Ability 1.
-
-		// Attack
-		//----------------------------------------------------------------
-		"AttackDamageMin"			"70"		// Damage range min.
-		"AttackDamageMax"			"70"		// Damage range max.
-		"AttackRate"				"1.0"
-
-		// Bounty
-		//----------------------------------------------------------------
-		"BountyXP"					"30"		// Experience earn.
-		"BountyGoldMin"				"19"		// Gold earned min.
-		"BountyGoldMax"				"19"		// Gold earned max.
-
-		// Status
-		//----------------------------------------------------------------
-		"StatusHealth"				"600"		// Base health.
-	}
-
-	"npc_dota_venomancer_plague_ward_4"
-	{
-		"include_keys_from" "npc_dota_venomancer_plague_ward_1"
-
-		// Abilities
-        //----------------------------------------------------------------
-        "Ability1"					"creep_siege"			// Ability 1.
-
-		// Attack
-		//----------------------------------------------------------------
-		"AttackDamageMin"			"90"		// Damage range min.
-		"AttackDamageMax"			"90"		// Damage range max.
-		"AttackRate"				"1.0"
-
-		// Bounty
-		//----------------------------------------------------------------
-		"BountyXP"					"35"		// Experience earn.
-		"BountyGoldMin"				"21"		// Gold earned min.
-		"BountyGoldMax"				"21"		// Gold earned max.
-
-		// Status
-		//----------------------------------------------------------------
-		"StatusHealth"				"750"		// Base health.
-	}
-
-	"npc_dota_venomancer_plague_ward_5"
-	{
-		"include_keys_from" "npc_dota_venomancer_plague_ward_1"
-
-        // Abilities
-        //----------------------------------------------------------------
-        "Ability1"					"creep_siege"			// Ability 1.
-
-		// Attack
-		//----------------------------------------------------------------
-		"AttackDamageMin"			"110"		// Damage range min.
-		"AttackDamageMax"			"110"		// Damage range max.
-		"AttackRate"				"1.0"
-
-		// Bounty
-		//----------------------------------------------------------------
-		"BountyXP"					"40"		// Experience earn.
-		"BountyGoldMin"				"23"		// Gold earned min.
-		"BountyGoldMax"				"23"		// Gold earned max.
-
-		// Status
-		//----------------------------------------------------------------
-		"StatusHealth"				"900"		// Base health.
-	}
-
 	// shadow_shaman_ward 小Y蛇棒
 	"npc_dota_shadow_shaman_ward_1"
 	{
@@ -302,6 +177,12 @@
 		"AttackDamageMin"			"200"			// 50
 		"AttackDamageMax"			"200"			// 50
 		"AttackRate"				"1.0"			// 1.5
+
+		// Bounty
+		//----------------------------------------------------------------
+		"BountyXP"					"93"		// 31
+		"BountyGoldMin"				"60"		// 20
+		"BountyGoldMax"				"78"		// 26
 	}
 
 	"npc_dota_shadow_shaman_ward_2"
@@ -324,6 +205,48 @@
 		"AttackDamageMin"			"400"			// 120
 		"AttackDamageMax"			"400"			// 120
 		"AttackRate"				"1.0"			// 1.5
+	}
+
+	// tinker_turret 修补匠炮台
+	"npc_dota_tinker_turret1"
+	{
+		"BountyXP"					"15"		// 5
+		"BountyGoldMin"				"15"		// 5
+		"BountyGoldMax"				"15"		// 5
+	}
+
+	"npc_dota_tinker_turret2"
+	{
+		"BountyXP"					"30"		// 10
+		"BountyGoldMin"				"30"		// 10
+		"BountyGoldMax"				"30"		// 10
+	}
+
+	"npc_dota_tinker_turret3"
+	{
+		"BountyXP"					"45"		// 15
+		"BountyGoldMin"				"45"		// 15
+		"BountyGoldMax"				"45"		// 15
+	}
+
+	"npc_dota_tinker_turret4"
+	{
+		"BountyXP"					"60"		// 20
+		"BountyGoldMin"				"60"		// 20
+		"BountyGoldMax"				"60"		// 20
+	}
+
+	// 原版只有 4 级，炮台按技能等级取单位名，本图第 5 级要自己定义
+	"npc_dota_tinker_turret5"
+	{
+		"include_keys_from"			"npc_dota_tinker_turret4"
+
+		"Level"						"5"
+		"AttackDamageMin"			"250"
+		"AttackDamageMax"			"250"
+		"BountyXP"					"75"
+		"BountyGoldMin"				"75"
+		"BountyGoldMax"				"75"
 	}
 
 	// beastmaster_boar 兽王野猪
@@ -369,8 +292,8 @@
 		// Bounty
 		//----------------------------------------------------------------
 		"BountyXP"					"90"		// Experience earn.
-		"BountyGoldMin"				"26"		// Gold earned min.
-		"BountyGoldMax"				"38"		// Gold earned max.
+		"BountyGoldMin"				"52"		// 26
+		"BountyGoldMax"				"76"		// 38
 
 		// Movement
 		//----------------------------------------------------------------
@@ -582,6 +505,12 @@
         // Status
         //----------------------------------------------------------------
         "StatusHealth"				"300"		// 180
+
+        // Bounty
+        //----------------------------------------------------------------
+        "BountyXP"					"30"		// 10
+        "BountyGoldMin"				"42"		// 14
+        "BountyGoldMax"				"60"		// 20
     }
 
     "npc_dota_eidolon"
@@ -637,6 +566,10 @@
         "AttackRate"				"1.4"		// Speed of attack.
 
         "StatusHealth"				"500"		// Base health.
+
+        "BountyXP"					"36"		// 12
+        "BountyGoldMin"				"24"		// 8
+        "BountyGoldMax"				"24"		// 8
     }
 
     "npc_dota_furion_treant_2"
@@ -646,6 +579,10 @@
        "AttackRate"				    "1.4"		// Speed of attack.
 
        "StatusHealth"				"600"		// Base health.
+
+        "BountyXP"					"36"		// 12
+        "BountyGoldMin"				"24"		// 8
+        "BountyGoldMax"				"24"		// 8
     }
 
     "npc_dota_furion_treant_3"
@@ -655,6 +592,10 @@
         "AttackRate"				"1.4"		// Speed of attack.
 
         "StatusHealth"				"700"		// Base health.
+
+        "BountyXP"					"36"		// 12
+        "BountyGoldMin"				"24"		// 8
+        "BountyGoldMax"				"24"		// 8
     }
 
     "npc_dota_furion_treant_4"
@@ -664,7 +605,19 @@
         "AttackRate"				"1.4"		// Speed of attack.
 
         "StatusHealth"				"800"		// Base health.
+
+        "BountyXP"					"36"		// 12
+        "BountyGoldMin"				"24"		// 8
+        "BountyGoldMax"				"24"		// 8
     }
+
+	// 祈求者 熔炉精灵
+	"npc_dota_invoker_forged_spirit"
+	{
+		"BountyXP"					"62"		// 31
+		"BountyGoldMin"				"64"		// 32
+		"BountyGoldMax"				"92"		// 46
+	}
 
 	// 藏宝箱
 	"npc_treasure_chest"
@@ -728,8 +681,81 @@
 
 		// Minimap
 		//----------------------------------------------------------------
-		"MinimapIcon"				"minimap_miscbuilding"
-		"MinimapIconSize"			"400"
+		"MinimapIcon"				"minimap_treasure_chest"
+		"MinimapIconSize"			"500"
+		"MinimapDisableTint"		"1"
+
+		// Bots
+		//----------------------------------------------------------------
+		"WakesNeutrals"				"0"
+	}
+
+	"npc_treasure_courier"
+	{
+		// General
+		//----------------------------------------------------------------
+		"BaseClass"					"npc_dota_base"
+		"Model"						"models/courier/lockjaw/lockjaw_flying.vmdl"
+		"SoundSet"					""
+		"Level"						"1"
+		"ModelScale"				"1.0"
+		"CanBeDominated"			"0"
+
+		// Armor
+		//----------------------------------------------------------------
+		"ArmorPhysical"				"0"
+		"MagicalResistance"			"0"
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackCapabilities"		"DOTA_UNIT_CAP_NO_ATTACK"
+		"AttackDamageMin"			"0"
+		"AttackDamageMax"			"0"
+		"AttackAcquisitionRange"	"0"
+		"AttackRange"				"0"
+
+		// Bounds
+		//----------------------------------------------------------------
+		"BoundsHullName"			"DOTA_HULL_SIZE_SMALL"
+		"HealthBarOffset"			"160"
+		"RingRadius"				"70"
+
+		// Bounty
+		//----------------------------------------------------------------
+		"BountyXP"					"0"
+		"BountyGoldMin"				"0"
+		"BountyGoldMax"				"0"
+
+		// Movement
+		//----------------------------------------------------------------
+		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_FLY"
+		"MovementSpeed"				"0"
+		"MovementTurnRate"			"0.5"
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"5000"
+		"StatusHealthRegen"			"0"
+		"StatusMana"				"0"
+		"StatusManaRegen"			"0"
+
+		// Team
+		//----------------------------------------------------------------
+		"TeamName"					"DOTA_TEAM_GOODGUYS"
+		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_BASIC"
+		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_BASIC"
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+
+		// Vision
+		//----------------------------------------------------------------
+		"VisionDaytimeRange"		"0"
+		"VisionNighttimeRange"		"0"
+
+		// Minimap
+		//----------------------------------------------------------------
+		"MinimapIcon"				"minimap_treasure_chest_winged"
+		"MinimapIconSize"			"900"
+		"MinimapDisableTint"		"1"
 
 		// Bots
 		//----------------------------------------------------------------

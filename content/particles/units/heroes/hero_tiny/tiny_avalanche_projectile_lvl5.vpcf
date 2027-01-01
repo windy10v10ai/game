@@ -1,0 +1,113 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:vpcf23:version{636cefcd-6551-40ad-801c-6085f7e67e27} -->
+{
+	_class = "CParticleSystemDefinition"
+	m_bShouldHitboxesFallbackToRenderBounds = false
+	m_nMaxParticles = 1
+	m_flConstantRadius = 3.0
+	m_bShouldSort = false
+	m_Renderers = 
+	[
+		{
+			_class = "C_OP_RenderSprites"
+			m_ColorScale = [ 255, 255, 255 ]
+			m_bDisableOperator = true
+		},
+	]
+	m_Operators = 
+	[
+		{
+			_class = "C_OP_BasicMovement"
+		},
+		{
+			_class = "C_OP_MovementPlaceOnGround"
+			m_flLerpRate = 0.1
+			m_CollisionGroupName = "DEBRIS"
+			m_flTraceOffset = 512.0
+			m_flMaxTraceLength = 1024.0
+			m_bIncludeWater = true
+			m_flOffset = 8.0
+			m_flTolerance = 16.0
+		},
+		{
+			_class = "C_OP_RotateVector"
+			m_vecRotAxisMin = [ -1.0, -1.0, -1.0 ]
+			m_vecRotAxisMax = [ 1.0, 1.0, 1.0 ]
+			m_flRotRateMin = -180.0
+		},
+		{
+			_class = "C_OP_SetChildControlPoints"
+			m_bSetOrientation = true
+		},
+		{
+			_class = "C_OP_RadiusDecay"
+			m_nOpEndCapState = 1
+			m_flMinRadius = 0.1
+		},
+	]
+	m_Initializers = 
+	[
+		{
+			_class = "C_INIT_RandomLifeTime"
+			m_fLifetimeMin = 0.2
+			m_fLifetimeMax = 0.2
+		},
+		{
+			_class = "C_INIT_CreateWithinSphere"
+		},
+		{
+			_class = "C_INIT_VelocityFromCP"
+			m_nControlPoint = 1
+		},
+	]
+	m_Emitters = 
+	[
+		{
+			_class = "C_OP_InstantaneousEmitter"
+			m_nParticlesToEmit = 
+			{
+				m_nType = "PF_TYPE_LITERAL"
+				m_flLiteralValue = 1.0
+			}
+		},
+	]
+	m_Children = 
+	[
+		{
+			m_ChildRef = resource:"particles/econ/items/tiny/tiny_prestige/tiny_prestige_avalanche_projectile_flash.vpcf"
+			m_bEndCap = true
+		},
+		{
+			m_ChildRef = resource:"particles/econ/items/tiny/tiny_prestige/tiny_prestige_avalanche_projectile_warp.vpcf"
+		},
+		{
+			m_ChildRef = resource:"particles/econ/items/tiny/tiny_prestige/tiny_prestige_avalanche_projectile_ground.vpcf"
+		},
+		{
+			m_ChildRef = resource:"particles/econ/items/tiny/tiny_prestige/tiny_prestige_avalanche_projectile_soil.vpcf"
+		},
+	]
+	m_nBehaviorVersion = 10
+	m_nFirstMultipleOverride_BackwardCompat = 4
+	m_controlPointConfigurations = 
+	[
+		{
+			m_name = "preview"
+			m_drivers = 
+			[
+				{
+					m_iAttachType = "PATTACH_WORLDORIGIN"
+					m_vecOffset = [ 0.0, 0.0, 0.0 ]
+					m_angOffset = [ 0.0, 0.0, 0.0 ]
+					m_entityName = "self"
+				},
+				{
+					m_iControlPoint = 1
+					m_iAttachType = "PATTACH_WORLDORIGIN"
+					m_vecOffset = [ 1.0, 1.0, 1.0 ]
+					m_angOffset = [ 0.0, 0.0, 0.0 ]
+					m_entityName = "self"
+				},
+			]
+		},
+	]
+}

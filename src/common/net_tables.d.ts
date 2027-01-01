@@ -1,9 +1,14 @@
 import { GamePresetCustomOptions, PlayerInfoDto, PointInfoDto } from '../vscripts/api/player';
+import { CheckInBoardNetTableEntry } from './dto/check-in-board';
+import { DailyTaskNetTableEntry, TaskCandidateDto } from './dto/daily-task';
 import { LotteryDto } from './dto/lottery';
 import { LotteryStatusDto } from './dto/lottery-status';
 
 declare global {
   interface CustomNetTableDeclarations {
+    player_tome_table: {
+      [key: string]: { str?: number; agi?: number; int?: number };
+    };
     difficulty_choice: {
       [playerId: string]: { difficulty: number };
     };
@@ -31,17 +36,35 @@ declare global {
         damagereceived: number;
         healing: number;
         points: number;
-        pointModifier: number;
+        conductDelta: number;
         conductPoint: number;
         str: number;
         agi: number;
         int: number;
         towerKills: number;
         stuns: number;
+        // 本局完成的每日任务，用于结算页展示明细；未完成则不下发
+        dailyTask?: TaskCandidateDto;
       };
     };
     loading_status: {
-      loading_status: { status: number };
+      // snapshotDate 为离线快照导出日期（YYYY-MM-DD），仅在读取快照时下发
+      // dedicated 为 1 表示启动器开的专用服，结算失败时由启动器上传，结算画面不提示积分未记录
+      loading_status: { status: number; snapshotDate?: string; dedicated?: number };
+    };
+    launcher_room: {
+      // entering 是启动器里还没进入游戏的玩家名，inGame 含主机
+      launcher_room: { entering: string[]; inGame: number; maxPlayers: number };
+    };
+    // Per-player relay readiness and country, used to pick the website domain; key = playerId.
+    api_route: {
+      [playerId: string]: { channels: number; backupChannels: number; country: string };
+    };
+    server_env: {
+      server_env: { is_local_host: number; is_dedicated: number; is_script_test: 0 | 1 };
+    };
+    treasured_shop: {
+      [itemId: string]: TreasuredShopComponent;
     };
     ending_status: {
       ending_status: { status: number };
@@ -49,16 +72,6 @@ declare global {
     };
     player_table: {
       [steamAccountID: string]: PlayerInfoDto;
-    };
-    ranking_table: {
-      topSteamIds: string[];
-      rankScores: {
-        top1000: number;
-        top2000: number;
-        top3000: number;
-        top4000: number;
-        top5000: number;
-      };
     };
     point_info: {
       [steamAccountID: string]: PointInfoDto[];
@@ -75,10 +88,11 @@ declare global {
     lottery_status: {
       [steamAccountID: string]: LotteryStatusDto;
     };
-    // 物品抽奖（藏宝箱触发，瞬时事件，key = playerId）
     lottery_item: {
       [playerId: string]: {
         candidates: LotteryDto[];
+        roundId: number;
+        isAttributeTome: 0 | 1;
         isRefreshed: boolean;
         // 已使用会员积分刷新的次数；每个藏宝箱单独计算，新藏宝箱从 0 开始。
         paidRefreshCount: number;
@@ -86,10 +100,17 @@ declare global {
         poolType: string;
       };
     };
-    // 被动技能书抽奖（使用技能书触发，瞬时事件，key = playerId）
+    // 被动技能书抽奖与遗忘（key = playerId）
     lottery_passive_tome: {
       [playerId: string]: {
         candidates: LotteryDto[];
+        isRefreshed: boolean;
+        // 已使用会员积分刷新的次数，每次使用技能书从 0 开始
+        paidRefreshCount: number;
+        // 遗忘选择窗口是否打开
+        forgetting: boolean;
+        // 被动技能书学到的被动，供遗忘技能书选择
+        owned: string[];
       };
     };
     // 添加虚拟金币表定义
@@ -113,7 +134,36 @@ declare global {
     awaken_random: {
       [steamAccountID: string]: { candidates?: string[] };
     };
+    // 英雄出生时自带的技能名（值为 1），key = 英雄实体索引，不含之后抽选、觉醒加上的技能
+    hero_native_abilities: {
+      [heroEntityIndex: string]: { [abilityName: string]: 1 };
+    };
+    // 每日任务：本局候选、本地选择与当日完成状态，key = playerId
+    daily_task: {
+      [playerId: string]: DailyTaskNetTableEntry;
+    };
+    // 每日任务局内实时进度，key = playerId。展示所需的星级/指标/目标值都在 daily_task 里且整局不变，
+    // 这里只推每秒会变的当前值；taskId 不用于展示，只用于对齐数值归属，防止改选任务瞬间数字串号
+    daily_task_progress: {
+      [playerId: string]: { taskId: string; value: number };
+    };
+    // 痛苦魔方倒计时，nextSpawnTime 为下次刷新的游戏时间，0 表示在场
+    tormentor_timer: {
+      status: { nextSpawnTime: number; duration: number };
+    };
+    // 游戏内签到板：读取状态、本次签到状态与签到板内容，key = playerId，只在玩家打开签到界面后才有
+    check_in_board: {
+      [playerId: string]: CheckInBoardNetTableEntry;
+    };
   }
+}
+
+export interface TreasuredShopComponent {
+  name: string;
+  id: number;
+  cost: number;
+  treasured: number;
+  recipes?: number[][];
 }
 
 export type AlipayOrderStatus =

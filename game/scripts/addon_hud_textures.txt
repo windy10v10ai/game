@@ -1,0 +1,22 @@
+""
+{
+	"TextureData"
+	{
+		"minimap_treasure_chest"
+		{
+			"file"		"materials/vgui/hud/minimap_treasure_chest.vmat"
+			"x"		"0"
+			"y"		"0"
+			"width"		"64"
+			"height"		"64"
+		}
+		"minimap_treasure_chest_winged"
+		{
+			"file"		"materials/vgui/hud/minimap_treasure_chest_winged.vmat"
+			"x"		"0"
+			"y"		"0"
+			"width"		"64"
+			"height"		"64"
+		}
+	}
+}

@@ -1,4 +1,5 @@
 import { PrimaryButton } from '../../../../shared/components';
+import { abilityTooltipEvents } from '../../../../../utils/hovered-ability';
 
 interface AwakenHeroCardProps {
   heroName: string;
@@ -7,6 +8,7 @@ interface AwakenHeroCardProps {
   isFreeTrial: boolean;
   enabled: boolean;
   canAfford: boolean;
+  disabledTooltipText?: string;
   onUnlockClick: (heroName: string, abilityName: string) => void;
 }
 
@@ -31,6 +33,7 @@ export function AwakenHeroCard({
   isFreeTrial,
   enabled,
   canAfford,
+  disabledTooltipText,
   onUnlockClick,
 }: AwakenHeroCardProps) {
   const heroLabel = $.Localize('#' + heroName);
@@ -71,7 +74,7 @@ export function AwakenHeroCard({
         <DOTAAbilityImage
           className="awaken-ability-icon"
           abilityname={abilityName}
-          showtooltip={true}
+          {...abilityTooltipEvents(abilityName)}
         />
         {isUnlocked ? (
           <Panel className="awaken-unlocked-badge">
@@ -86,7 +89,10 @@ export function AwakenHeroCard({
             enabled={enabled}
             onClick={() => onUnlockClick(heroName, abilityName)}
             label={$.Localize('#awaken_unlock_button')}
-            tooltipText={canAfford ? undefined : $.Localize('#awaken_unlock_tooltip_insufficient')}
+            tooltipText={
+              disabledTooltipText ??
+              (canAfford ? undefined : $.Localize('#awaken_unlock_tooltip_insufficient'))
+            }
           />
         )}
       </Panel>

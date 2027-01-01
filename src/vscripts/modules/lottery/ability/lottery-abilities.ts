@@ -42,7 +42,6 @@ export const abilityTiersActive: Tier[] = [
       'bloodseeker_blood_mist2', // 血魔 血雾
       'ability_trigger_on_active', //紫蝴蝶
       'brewmaster_drunken_boxing', // 酒仙 醉拳
-      'juggernaut_blade_fury_custom', // 剑圣 觉醒剑刃风暴
       'ability_fate_roulette', // 命运轮盘
     ],
   },
@@ -97,10 +96,10 @@ export const abilityTiersActive: Tier[] = [
       'kunkka_ghostship', // 幽灵船
       'pangolier_gyroshell', // 地雷滚滚
       'tinker_rearm_lua', // 再装填
-      'ringmaster_wheel', // 奇观轮
       'batrider_flaming_lasso', // 燃烧枷锁
       'dazzle_bad_juju', // 邪能
       'omniknight_guardian_angel', // 守护天使
+      'chen_hand_of_god', // 上帝之手
 
       // 小技能
       // 'warlock_fatal_bonds', // 致命连接（计算量大可能导致游戏崩溃）
@@ -108,6 +107,7 @@ export const abilityTiersActive: Tier[] = [
       'sven_storm_bolt', // 风暴之拳 斯温
       'omniknight_repel', // 咸鱼恩赐
       'templar_assassin_refraction', // 圣堂刺客 折光
+      'tinker_defense_matrix', // 防御矩阵
       'centaur_double_edge', // 双刃剑
       'axe_berserkers_call', // 狂战士之吼
       'faceless_void_chronosphere', // 时间结界
@@ -115,7 +115,6 @@ export const abilityTiersActive: Tier[] = [
       'primal_beast_trample', // 踏
       'mars_gods_rebuke', // 神之遣戒
       'antimage_blink', // 闪烁
-      'ringmaster_tame_the_beasts', // 驯兽术
       'abyssal_underlord_firestorm', // 火焰风暴
       'obsidian_destroyer_objurgation', // 责难
       'magnataur_reverse_polarity', // 两级反转
@@ -164,7 +163,7 @@ export const abilityTiersActive: Tier[] = [
       'treant_living_armor', // 活体护甲
       'witch_doctor_maledict', // 诅咒
       'rattletrap_rocket_flare', // 照明火箭
-      'tinker_heat_seeking_missile', // 热导飞弹
+      // 'tinker_heat_seeking_missile', // 热导飞弹：玩家反馈施放后无伤害，原版已改为隐藏技能，暂移出抽选池
       'ancient_apparition_ice_vortex', // 冰霜漩涡
       'shadow_shaman_voodoo', // 妖术
       'lich_frost_armor', // 霜冻护甲
@@ -173,7 +172,6 @@ export const abilityTiersActive: Tier[] = [
       // 'luna_lucent_beam', // 月光
       'magnataur_shockwave', // 震荡波
       'lich_death_charge', // 献身
-      'dark_seer_vacuum', // 真空
       'treant_natures_grasp', // 自然卷握
 
       // 自定义技能
@@ -205,7 +203,7 @@ export const abilityTiersPassive: Tier[] = [
       'faceless_void_time_lock', // 时间锁定
       'dazzle_good_juju', // 善咒
       'templar_assassin_psi_blades', // 灵能之刃
-      'luna_moon_glaive', // 月刃
+      // 'luna_moon_glaive', // 月刃：与天生一对等交互有 bug 且极卡，已移出抽选池
       'phantom_assassin_coup_de_grace', // 恩赐解脱
       'slardar_bash', // 深海重击
       'clinkz_infernal_shred2', // 克林克兹先天 地狱之裂
@@ -247,7 +245,7 @@ export const abilityTiersPassive: Tier[] = [
       'silencer_glaives_of_wisdom', // 智慧之刃
       'tiny_insurmountable', // 小小 不可逾越
       'drow_ranger_trueshot', // 精准光环
-      'death_prophet_witchcraft', // 死亡先知 巫术精研
+      // 'death_prophet_witchcraft', // 死亡先知 巫术精研 因为卡顿删除
 
       // 法球/开关技能
       'omniknight_hammer_of_purity', // 纯洁之锤
@@ -255,6 +253,7 @@ export const abilityTiersPassive: Tier[] = [
       // 自定义技能
       'dragon_knight_dragon_blood2', // 龙骑 龙族血统
       'primal_beast_colossal2', // 獸 庞
+      'morphling_ebb_and_flow2', // 变体精灵 潮涨潮落
       'silencer_brain_drain2', // 沉默术士 默默受苦
       'sven_wrath_of_god2', // 斯文 神之愤怒
       'centaur_sturdy', // 人马 不屈
@@ -270,7 +269,6 @@ export const abilityTiersPassive: Tier[] = [
     names: [
       // 被动技能
       'shredder_reactive_armor', // 活性活甲
-      'chaos_knight_fundamental_forging', // 混沌骑士 基本法则锻造
       'nevermore_dark_lord', // 魔王降临
       'nevermore_necromastery', // 影魔 支配死灵
       'tusk_bitter_chill', // 巨牙 严寒
@@ -375,3 +373,16 @@ export const butterflyPassiveAbilities = [
   'ability_trigger_on_attacked', // 金蝴蝶
   'ability_trigger_on_move', // 橙影蝴蝶
 ];
+
+// 英雄自带技能与抽选技能叠加会出 bug 或过强时，该英雄不会抽到对应技能
+// 月刃每次弹射都算完整攻击，会反复触发攻击类被动，额外攻击又带出新的弹射，叠成无限攻击
+export const heroAbilityConflicts: Record<string, string[]> = {
+  luna_moon_glaive: [
+    'jakiro_double_trouble2', // 天生一对
+    'faceless_void_time_lock', // 时间锁定
+    'weaver_geminate_attack', // 连击
+    'muerta_gunslinger', // 神枪在手
+    'medusa_split_shot', // 分裂箭
+    'ability_trigger_learned_skills', // 蓝蝴蝶
+  ],
+};

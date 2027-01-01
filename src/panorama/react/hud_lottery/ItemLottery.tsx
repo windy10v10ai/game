@@ -1,16 +1,18 @@
 import 'panorama-polyfill-x/lib/console';
 import 'panorama-polyfill-x/lib/timers';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { LotteryDto } from '../../../common/dto/lottery';
 import { useNetTable } from '../shared/hooks/useNetTable';
 import { isPremiumMember } from '../shared/utils/member';
 import { GetLocalPlayerSteamAccountID } from '@utils/utils';
-import { colors } from './colors';
+import { getTierFrameStyle } from './item-lottery-frame';
+import LotteryRefreshButton, {
+  MAX_PAID_REFRESH_COUNT,
+  getPaidRefreshCost,
+} from './components/LotteryRefreshButton';
 
 const EXPIRE_SECONDS = 12;
 const TICK_INTERVAL_MS = 100;
-const PAID_REFRESH_COSTS = [10, 20, 30, 50];
-const MAX_PAID_REFRESH_COUNT = 5;
 
 const containerStyle: Partial<VCSSStyleDeclaration> = {
   horizontalAlign: 'center',
@@ -42,18 +44,8 @@ const rowStyle: Partial<VCSSStyleDeclaration> = {
 const itemStyle: Partial<VCSSStyleDeclaration> = {
   // DOTAItemImage 原生 88x64 比例，只设 height 让宽度自适应避免上下黑边
   height: '56px',
-  margin: '2px 6px',
-};
-
-const refreshButtonStyle: Partial<VCSSStyleDeclaration> = {
-  marginLeft: '5px',
-  marginRight: '5px',
+  horizontalAlign: 'center',
   verticalAlign: 'center',
-};
-
-const refreshImageStyle: Partial<VCSSStyleDeclaration> = {
-  width: '40px',
-  height: '40px',
 };
 
 const progressTrackStyle: Partial<VCSSStyleDeclaration> = {
@@ -74,31 +66,16 @@ const progressFillStyle: Partial<VCSSStyleDeclaration> = {
   backgroundColor: 'gradient( linear, 0% 0%, 100% 0%, from( #0A4088ff ), to( #609AE0ff ) )',
 };
 
-// tier 颜色用轻发光，不抢戏
-const getTierGlow = (level: number): string => {
-  const map: Record<number, string> = {
-    1: colors.tier1,
-    2: colors.tier2,
-    3: colors.tier3,
-    4: colors.tier4,
-    5: colors.tier5,
-    6: colors.tier5,
-    7: colors.tier5,
-  };
-  return `0 0 2px 1px ${map[level] ?? colors.tier1}`;
-};
-
-const getPaidRefreshCost = (paidCount: number) =>
-  PAID_REFRESH_COSTS[Math.min(paidCount, PAID_REFRESH_COSTS.length - 1)];
-
-function pickItem(candidate: LotteryDto) {
+function pickItem(candidate: LotteryDto, roundId: number) {
   GameEvents.SendCustomGameEventToServer('lottery_pick_item', {
+    roundId,
     name: candidate.name,
     level: candidate.level,
   });
 }
 
 interface RefreshIconButtonProps {
+  roundId: number;
   isPremium: boolean;
   isRefreshed: boolean;
   paidRefreshCount: number;
@@ -106,6 +83,7 @@ interface RefreshIconButtonProps {
 }
 
 function RefreshIconButton({
+  roundId,
   isPremium,
   isRefreshed,
   paidRefreshCount,
@@ -117,10 +95,6 @@ function RefreshIconButton({
   const canAfford = useableMemberPoint >= nextCost;
   const guideToMember = !isPremium || (isRefreshed && !isPaidRefreshLimitReached && !canAfford);
   const canRefresh = isPremium && canAfford && !isPaidRefreshLimitReached;
-  const imageSrc = canRefresh
-    ? 'file://{images}/custom_game/lottery/icon_rerolltoken.png'
-    : 'file://{images}/custom_game/lottery/icon_rerolltoken_disabled.png';
-
   const getTooltipText = () => {
     if (!isPremium) {
       return $.Localize('#lottery_tooltip_item_refresh_not_premium');
@@ -140,13 +114,6 @@ function RefreshIconButton({
   };
 
   const tooltipText = getTooltipText();
-  const hoverPanelRef = useRef<Panel | null>(null);
-
-  useEffect(() => {
-    if (hoverPanelRef.current) {
-      $.DispatchEvent('DOTAShowTextTooltip', hoverPanelRef.current, tooltipText);
-    }
-  }, [tooltipText]);
 
   const handleClick = () => {
     if (guideToMember) {
@@ -161,24 +128,11 @@ function RefreshIconButton({
     if (isPaidRefreshLimitReached) {
       return;
     }
-    GameEvents.SendCustomGameEventToServer('lottery_refresh_item', {});
+    GameEvents.SendCustomGameEventToServer('lottery_refresh_item', { roundId });
   };
 
   return (
-    <Button
-      onactivate={handleClick}
-      style={refreshButtonStyle}
-      onmouseover={(panel) => {
-        hoverPanelRef.current = panel;
-        $.DispatchEvent('DOTAShowTextTooltip', panel, tooltipText);
-      }}
-      onmouseout={() => {
-        hoverPanelRef.current = null;
-        $.DispatchEvent('DOTAHideTextTooltip');
-      }}
-    >
-      <Image src={imageSrc} style={refreshImageStyle} />
-    </Button>
+    <LotteryRefreshButton tooltipText={tooltipText} canRefresh={canRefresh} onClick={handleClick} />
   );
 }
 
@@ -195,6 +149,8 @@ function ItemLottery() {
   // 引擎把 boolean 同步为 0/1
   const isRefreshed = Boolean(raw?.isRefreshed);
   const paidRefreshCount = raw?.paidRefreshCount ?? 0;
+  const roundId = raw?.roundId ?? 0;
+  const isAttributeTome = raw?.isAttributeTome === 1;
 
   const isPremium = isPremiumMember(player?.member);
   const useableMemberPoint = player?.useableMemberPoint ?? 0;
@@ -217,7 +173,7 @@ function ItemLottery() {
       if (left <= 0) {
         clearInterval(id);
         const randIndex = Math.floor(Math.random() * candidates.length);
-        pickItem(candidates[randIndex]);
+        pickItem(candidates[randIndex], roundId);
       }
     }, TICK_INTERVAL_MS);
     return () => clearInterval(id);
@@ -234,27 +190,39 @@ function ItemLottery() {
       style={{ ...containerStyle, visibility: isOpen ? 'visible' : 'collapse' }}
       hittest={true}
     >
-      <Label style={titleStyle} text={$.Localize('#lottery_item_header')} />
+      <Label
+        style={titleStyle}
+        text={$.Localize(
+          isAttributeTome ? '#lottery_item_attribute_header' : '#lottery_item_header',
+        )}
+      />
       <Panel style={rowStyle}>
         {candidates.map((c, i) => (
-          <DOTAItemImage
+          <Panel
             key={`item-lottery-${i}-${c.name}`}
-            itemname={c.name}
-            showtooltip={true}
-            onactivate={() => pickItem(c)}
-            className="BrightHover"
-            style={{
-              ...itemStyle,
-              boxShadow: getTierGlow(c.level),
-            }}
-          />
+            hittest={false}
+            style={getTierFrameStyle(isAttributeTome ? undefined : c.level)}
+          >
+            <DOTAItemImage
+              itemname={c.name}
+              showtooltip={true}
+              onactivate={() => pickItem(c, roundId)}
+              className="BrightHover"
+              style={itemStyle}
+            />
+          </Panel>
         ))}
-        <RefreshIconButton
-          isPremium={isPremium}
-          isRefreshed={isRefreshed}
-          paidRefreshCount={paidRefreshCount}
-          useableMemberPoint={useableMemberPoint}
-        />
+        <Panel
+          style={{ visibility: isAttributeTome ? 'collapse' : 'visible', verticalAlign: 'center' }}
+        >
+          <RefreshIconButton
+            roundId={roundId}
+            isPremium={isPremium}
+            isRefreshed={isRefreshed}
+            paidRefreshCount={paidRefreshCount}
+            useableMemberPoint={useableMemberPoint}
+          />
+        </Panel>
       </Panel>
       <Panel style={progressTrackStyle}>
         <Panel style={{ ...progressFillStyle, width: `${progressPct}%` }} />

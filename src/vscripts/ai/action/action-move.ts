@@ -2,7 +2,7 @@ import { HeroUtil } from '../hero/hero-util';
 
 export class ActionMove {
   static readonly posRadiantBase: Vector = Vector(-7050, -6550, 384);
-  static readonly posDireBase: Vector = Vector(6950, 6320, 384);
+  static readonly posDireBase: Vector = Vector(6694, 6064, 384);
   static MoveHero(hero: CDOTA_BaseNPC_Hero, pos: Vector) {
     ExecuteOrderFromTable({
       OrderType: UnitOrder.MOVE_TO_POSITION,
@@ -44,15 +44,6 @@ export class ActionMove {
   }
 
   static GetAwayFromTower(hero: CDOTA_BaseNPC_Hero, enemyTower: CDOTA_BaseNPC): boolean {
-    // 如果英雄残血，return false
-    if (hero.GetHealthPercent() < 0.2) {
-      return false;
-    }
-    // const direction = hero
-    //   .GetAbsOrigin()
-    //   // 远离天辉泉水方向
-    //   .__sub(Vector(-7200, -6700, 386))
-    //   .Normalized();
     if (!enemyTower) {
       return false;
     }

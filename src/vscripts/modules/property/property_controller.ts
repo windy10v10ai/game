@@ -49,21 +49,23 @@ export class PropertyController {
 
   // 每N级加点一次
   public static HERO_LEVEL_PER_POINT = 2;
-  /** 非 _level_ 后缀的 DataDriven 玩家属性，生效所需最低属性等级 */
-  private static readonly SINGLE_DATA_DRIVEN_PROPERTY_MIN_LEVEL = 8;
+  /** 一次升满的属性，生效所需最低属性等级 */
+  private static readonly ONE_SHOT_PROPERTY_MIN_LEVEL = 8;
+  private static oneShotPropertyNames = [
+    'property_cannot_miss',
+    'property_flying',
+    'property_ignore_movespeed_limit',
+    'property_slow_immune',
+  ];
 
   constructor() {
     print('PropertyController init');
     // lua modifier
     PropertyController.propertyLuaModiferMap.set(property_cast_range_bonus_stacking.name, 25);
-    PropertyController.propertyLuaModiferMap.set(property_spell_amplify_percentage.name, 5);
     PropertyController.propertyLuaModiferMap.set(property_status_resistance_stacking.name, 4);
-    PropertyController.propertyLuaModiferMap.set(property_incoming_damage_percentage.name, -4);
     PropertyController.propertyLuaModiferMap.set(property_attack_range_bonus.name, 25);
     PropertyController.propertyLuaModiferMap.set(property_lifesteal.name, 10);
     PropertyController.propertyLuaModiferMap.set(property_spell_lifesteal.name, 8);
-    PropertyController.propertyLuaModiferMap.set(property_health_regen_percentage.name, 0.3);
-    PropertyController.propertyLuaModiferMap.set(property_mana_regen_total_percentage.name, 0.3);
     PropertyController.propertyLuaModiferMap.set(property_ignore_movespeed_limit.name, 0.125);
     PropertyController.propertyLuaModiferMap.set(property_slow_immune.name, 0.125);
     PropertyController.propertyLuaModiferMap.set(property_aoe_bonus_constant_stacking.name, 15);
@@ -113,6 +115,22 @@ export class PropertyController {
     PropertyController.propertyDataDrivenModifierMap.set(
       property_stats_intellect_bonus.name,
       'modifier_player_property_stats_intellect_bonus_level_',
+    );
+    PropertyController.propertyDataDrivenModifierMap.set(
+      property_spell_amplify_percentage.name,
+      'modifier_player_property_spell_amplify_percentage_level_',
+    );
+    PropertyController.propertyDataDrivenModifierMap.set(
+      property_incoming_damage_percentage.name,
+      'modifier_player_property_incoming_damage_percentage_level_',
+    );
+    PropertyController.propertyDataDrivenModifierMap.set(
+      property_health_regen_percentage.name,
+      'modifier_player_property_health_regen_percentage_level_',
+    );
+    PropertyController.propertyDataDrivenModifierMap.set(
+      property_mana_regen_total_percentage.name,
+      'modifier_player_property_mana_regen_total_percentage_level_',
     );
     PropertyController.propertyDataDrivenModifierMap.set(
       property_cannot_miss.name,
@@ -182,16 +200,53 @@ export class PropertyController {
   }
 
   // 属性加点后更新属性
-  public static LevelupPlayerProperty(property: PlayerProperty) {
-    const hero = PlayerHelper.FindHeroBySteeamAccountId(property.steamId);
+  public static LevelupPlayerProperty(steamId: number, property: PlayerProperty) {
+    const hero = PlayerHelper.FindHeroBySteeamAccountId(steamId);
     if (!hero) {
       return;
     }
     PropertyController.LevelupHeroProperty(hero, property);
   }
 
+  public static ResetBonusSkillPoints(steamAccountId: number): number {
+    const previous = PropertyController.bnusSkillPointsAdded.get(steamAccountId) ?? 0;
+    PropertyController.bnusSkillPointsAdded.delete(steamAccountId);
+    return previous;
+  }
+
+  public static RestoreBonusSkillPoints(steamAccountId: number, value: number): void {
+    if (value > 0) {
+      PropertyController.bnusSkillPointsAdded.set(steamAccountId, value);
+    } else {
+      PropertyController.bnusSkillPointsAdded.delete(steamAccountId);
+    }
+  }
+
+  /** Returns the account properties currently active on this hero at its current level. */
+  public static GetActiveHeroProperties(
+    hero: CDOTA_BaseNPC_Hero,
+    properties: PlayerProperty[],
+  ): Array<{ name: string; activeLevel: number }> {
+    const result: Array<{ name: string; activeLevel: number }> = [];
+    for (const property of properties) {
+      if (property.level <= 0) continue;
+      const isMoveSpeedProperty = property.name === 'property_movespeed_bonus_constant';
+      if (!GameRules.Option.enablePlayerAttribute && !isMoveSpeedProperty) continue;
+      const activeLevel = PropertyController.GetPropertyActiveLevel(hero, property);
+      if (activeLevel <= 0) continue;
+      result.push({ name: property.name, activeLevel });
+    }
+    return result;
+  }
+
   // 根据英雄等级和加点点数，计算当前应该生效的属性等级
   private static GetPropertyActiveLevel(hero: CDOTA_BaseNPC_Hero, property: PlayerProperty) {
+    if (
+      PropertyController.oneShotPropertyNames.includes(property.name) &&
+      property.level < PropertyController.ONE_SHOT_PROPERTY_MIN_LEVEL
+    ) {
+      return 0;
+    }
     if (PropertyController.limitPropertyNames.includes(property.name)) {
       const activeLevelMax = Math.floor(hero.GetLevel() / PropertyController.HERO_LEVEL_PER_POINT);
       return Math.min(property.level, activeLevelMax);
@@ -218,11 +273,11 @@ export class PropertyController {
 
     // 如果英雄死亡，不更新属性 (死亡时无法添加modifier)
     if (!hero.IsAlive()) {
-      print(`[PropertyController] LevelupHeroProperty hero is dead ${name} ${activeLevel}`);
+      // print(`[PropertyController] LevelupHeroProperty hero is dead ${name} ${activeLevel}`);
       return;
     }
 
-    print(`[PropertyController] LevelupHeroProperty ${name} ${activeLevel}`);
+    // print(`[PropertyController] LevelupHeroProperty ${name} ${activeLevel}`);
     // 设置属性
     const propertyValuePerLevel = PropertyController.propertyLuaModiferMap.get(property.name);
     if (propertyValuePerLevel) {
@@ -232,12 +287,10 @@ export class PropertyController {
         return;
       }
       hero.RemoveModifierByName(property.name);
-      const addedModifier = hero.AddNewModifier(hero, undefined, property.name, {
+      hero.AddNewModifier(hero, undefined, property.name, {
         value,
       });
-      print(
-        `[PropertyController] UpgradeHeroProperty ${property.name} ${addedModifier.GetName()} ${value}`,
-      );
+      // print(`[PropertyController] UpgradeHeroProperty ${property.name} ${value}`);
     } else {
       const dataDrivenModifierName = PropertyController.propertyDataDrivenModifierMap.get(
         property.name,
@@ -257,14 +310,14 @@ export class PropertyController {
     property: PlayerProperty,
     activeLevel: number,
   ) {
-    const steamId = property.steamId;
+    const steamId = PlayerResource.GetSteamAccountID(hero.GetPlayerOwnerID());
     const shoudAddSP = Math.floor(activeLevel / 2);
     const currentAddedSP = PropertyController.bnusSkillPointsAdded.get(steamId) || 0;
     const deltaSP = shoudAddSP - currentAddedSP;
     if (deltaSP <= 0) {
       return;
     }
-    print(`[PropertyController] setBonusSkillPoints ${shoudAddSP} ${deltaSP}`);
+    // print(`[PropertyController] setBonusSkillPoints ${shoudAddSP} ${deltaSP}`);
     hero.SetAbilityPoints(hero.GetAbilityPoints() + deltaSP);
     PropertyController.bnusSkillPointsAdded.set(steamId, shoudAddSP);
   }
@@ -277,15 +330,10 @@ export class PropertyController {
     const registeredName = modifierName;
     PropertyController.RemoveDataDrivenPlayerPropertyModifiers(hero, registeredName);
 
-    let applyName = modifierName;
-    if (registeredName.endsWith('_level_')) {
-      if (level === 0) {
-        return;
-      }
-      applyName = registeredName + level;
-    } else if (level < PropertyController.SINGLE_DATA_DRIVEN_PROPERTY_MIN_LEVEL) {
+    if (level === 0) {
       return;
     }
+    const applyName = registeredName.endsWith('_level_') ? registeredName + level : registeredName;
 
     if (!this.PLAYER_MODIFER_DATA_DRIVEN_ITEM) {
       this.PLAYER_MODIFER_DATA_DRIVEN_ITEM = CreateItem(

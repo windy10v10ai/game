@@ -1,12 +1,14 @@
 /**
  * 觉醒替换配置：物品觉醒（路线 A）与未来数据觉醒（路线 B）共用同一张表。
- * 增删觉醒英雄后，记得同步更新觉醒预览页 AwakenTab.tsx 的 AWAKEN_ABILITIES（含顺序，新增的排最前）。
+ * 增删觉醒英雄后，记得同步更新觉醒预览页 AwakenTab.tsx 的 AWAKEN_ABILITIES，顺序规则见 awaken-ability skill 步骤 4。
  */
 
 export interface AbilityReplacement {
   heroName: string;
   /** 要被替换/移除的旧技能名（与 targetSlot 二选一） */
   targetAbility?: string;
+  /** Keep the native ability instance for wrappers that delegate the spell effect. */
+  keepOriginal?: boolean;
   /** 要插入的槽位（与 targetAbility 二选一）；命中非空槽位时执行插入，原技能保留等级重新加回 */
   targetSlot?: number;
   newAbility: string;
@@ -18,6 +20,112 @@ export interface AbilityReplacement {
 }
 
 export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
+  // 小精灵 觉醒
+  {
+    heroName: 'npc_dota_hero_wisp',
+    newAbility: 'special_bonus_unique_wisp_upgrade',
+    newLevel: 1,
+  },
+  // 美杜莎 觉醒
+  {
+    heroName: 'npc_dota_hero_medusa',
+    targetAbility: 'medusa_split_shot',
+    keepOriginal: true,
+    newAbility: 'medusa_split_shot_awaken',
+    newLevel: 0,
+  },
+  // 哈斯卡 觉醒
+  {
+    heroName: 'npc_dota_hero_huskar',
+    targetAbility: 'huskar_life_break',
+    keepOriginal: true,
+    newAbility: 'huskar_life_break_awaken',
+    newLevel: 0,
+  },
+  // 潮汐猎人 觉醒
+  {
+    heroName: 'npc_dota_hero_tidehunter',
+    targetAbility: 'tidehunter_anchor_smash',
+    keepOriginal: true,
+    newAbility: 'tidehunter_anchor_smash_awaken',
+    newLevel: 0,
+  },
+  // 裂魂人 觉醒
+  {
+    heroName: 'npc_dota_hero_spirit_breaker',
+    targetAbility: 'spirit_breaker_charge_of_darkness',
+    newAbility: 'spirit_breaker_charge_of_darkness_awaken',
+    keepOriginal: true,
+    newLevel: 0,
+  },
+  // 水人 觉醒
+  {
+    heroName: 'npc_dota_hero_morphling',
+    newAbility: 'special_bonus_unique_morphling_upgrade',
+    newLevel: 0,
+    inheritLevelFrom: 'morphling_replicate',
+  },
+  // 半人马战行者 觉醒
+  {
+    heroName: 'npc_dota_hero_centaur',
+    newAbility: 'special_bonus_unique_centaur_upgrade',
+    newLevel: 1,
+  },
+  // 敌法师 觉醒
+  {
+    heroName: 'npc_dota_hero_antimage',
+    newAbility: 'special_bonus_unique_antimage_mana_suppression_awaken',
+    newLevel: 1,
+  },
+  // 恐怖利刃 觉醒
+  {
+    heroName: 'npc_dota_hero_terrorblade',
+    newAbility: 'terrorblade_sunder_awakened_status',
+    newLevel: 1,
+  },
+  // 赏金猎人 觉醒
+  {
+    heroName: 'npc_dota_hero_bounty_hunter',
+    targetAbility: 'bounty_hunter_track',
+    newAbility: 'bounty_hunter_track_awaken',
+    newLevel: 0,
+  },
+  // 司夜刺客 觉醒
+  {
+    heroName: 'npc_dota_hero_nyx_assassin',
+    newAbility: 'special_bonus_unique_nyx_assassin_mobile_burrow_awaken',
+    newLevel: 1,
+  },
+  // 兽王 觉醒
+  {
+    heroName: 'npc_dota_hero_beastmaster',
+    newAbility: 'special_bonus_unique_beastmaster_awaken',
+    newLevel: 1,
+  },
+  {
+    heroName: 'npc_dota_hero_beastmaster',
+    targetAbility: 'beastmaster_wild_axes',
+    newAbility: 'beastmaster_wild_axes_awaken',
+    newLevel: 0,
+  },
+  // 撼地者 觉醒
+  {
+    heroName: 'npc_dota_hero_earthshaker',
+    newAbility: 'special_bonus_unique_earthshaker_upgrade',
+    newLevel: 1,
+  },
+  // 孽主 觉醒
+  {
+    heroName: 'npc_dota_hero_abyssal_underlord',
+    newAbility: 'special_bonus_unique_underlord_demons_reach_awaken',
+    newLevel: 1,
+  },
+  // 斯拉克 觉醒
+  {
+    heroName: 'npc_dota_hero_slark',
+    newAbility: 'special_bonus_unique_slark_permanent_essence_awaken',
+    newLevel: 1,
+  },
   // 亚巴顿 觉醒
   {
     heroName: 'npc_dota_hero_abaddon',
@@ -41,10 +149,10 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
     newAbility: 'special_bonus_unique_dazzle_upgrade',
     newLevel: 1,
   },
-  // 小精灵觉醒
+  // 蓝猫 觉醒
   {
-    heroName: 'npc_dota_hero_wisp',
-    newAbility: 'special_bonus_unique_wisp_upgrade',
+    heroName: 'npc_dota_hero_storm_spirit',
+    newAbility: 'special_bonus_unique_storm_spirit_upgrade',
     newLevel: 1,
   },
   // 上古巨神 觉醒
@@ -98,13 +206,12 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
     newAbility: 'special_bonus_unique_tiny_upgrade',
     newLevel: 1,
   },
-  // 军团指挥官 自动决斗（插入 slot 4，即 Ability5 空槽，与大招决斗 LinkedAbility 同步升级，初始等级继承大招）
+  // 军团指挥官 自动决斗（插入 slot 4，即 Ability5 空槽）
   {
     heroName: 'npc_dota_hero_legion_commander',
     targetSlot: 4,
     newAbility: 'legion_commander_auto_duel',
-    newLevel: 0,
-    inheritLevelFrom: 'legion_commander_duel',
+    newLevel: 1,
   },
   // 凤凰 觉醒
   {
@@ -195,10 +302,10 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
     newAbility: 'special_bonus_unique_witch_doctor_upgrade',
     newLevel: 1,
   },
-  // 幻影刺客 幻影突袭（替换幻影突袭闪烁）
+  // 幻影刺客 窒碍短匕（替换窒碍短匕）
   {
     heroName: 'npc_dota_hero_phantom_assassin',
-    targetAbility: 'phantom_assassin_phantom_strike',
+    targetAbility: 'phantom_assassin_stifling_dagger',
     newAbility: 'special_bonus_unique_phantom_assassin_upgrade',
     newLevel: 0,
   },
@@ -215,13 +322,12 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
     newAbility: 'necrolyte_heartstopper_aura_datadriven',
     newLevel: 0,
   },
-  // 斧王 自动淘汰之刃（插入 slot 3，与大招淘汰之刃 LinkedAbility 同步升级，初始等级继承大招）
+  // 斧王 自动淘汰之刃（插入 slot 3）
   {
     heroName: 'npc_dota_hero_axe',
     targetSlot: 3,
     newAbility: 'axe_auto_culling_blade',
-    newLevel: 0,
-    inheritLevelFrom: 'axe_culling_blade',
+    newLevel: 1,
   },
   // 狙击手 觉醒刺杀
   {
@@ -230,12 +336,11 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
     newAbility: 'special_bonus_unique_sniper_assassinate_upgrade',
     newLevel: 0,
   },
-  // 剑圣 觉醒剑刃风暴
+  // 剑圣 觉醒（效果由 override 里 juggernaut_blade_fury 的 special_bonus 键实现）
   {
     heroName: 'npc_dota_hero_juggernaut',
-    targetAbility: 'juggernaut_blade_fury',
-    newAbility: 'juggernaut_blade_fury_custom',
-    newLevel: 0,
+    newAbility: 'special_bonus_unique_juggernaut_upgrade',
+    newLevel: 1,
   },
   // 屠夫 觉醒肉钩：把原版 pudge_meat_hook 替换为射程随力量增长的觉醒版
   {
@@ -251,15 +356,18 @@ export const ABILITY_REPLACEMENTS: AbilityReplacement[] = [
  * 新觉醒发布时加入，下次发版由 awaken-ability skill 流程确认移出。
  */
 export const FREE_TRIAL_HEROES: string[] = [
+  'npc_dota_hero_medusa', // 美杜莎
+  'npc_dota_hero_huskar', // 哈斯卡
+  'npc_dota_hero_tidehunter', // 潮汐猎人
+  'npc_dota_hero_monkey_king', // 齐天大圣
+  'npc_dota_hero_spirit_breaker', // 裂魂人
+  'npc_dota_hero_antimage', // 敌法师
+  'npc_dota_hero_phantom_assassin', // 幻影刺客
+  'npc_dota_hero_morphling', // 水人
+  'npc_dota_hero_juggernaut', // 剑圣
   'npc_dota_hero_abaddon', // 亚巴顿
-  'npc_dota_hero_skywrath_mage', // 天怒法师
-  'npc_dota_hero_dazzle', // 戴泽
-  'npc_dota_hero_elder_titan', // 上古巨神
-  'npc_dota_hero_techies', // 炸弹人
-  'npc_dota_hero_undying', // 尸王
-  'npc_dota_hero_lich', // 巫妖
-  'npc_dota_hero_doom_bringer', // 末日使者
-  'npc_dota_hero_keeper_of_the_light', // 光之守卫
+  'npc_dota_hero_centaur', // 半人马战行者
+  'npc_dota_hero_rattletrap', // 发条技师
 ];
 
 /** 可觉醒英雄名去重列表（随机抽选的英雄池真源） */

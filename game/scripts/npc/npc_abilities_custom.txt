@@ -61,17 +61,14 @@
 		"AbilityValues"
 		{
 			// 攻击
-			"bonus_damage"				"10 20 30 40 50 60 70 80 90 100"
-			"bonus_attack_speed"		"5 10 15 20 25 30 35 40 45 50"
+			"bonus_damage"				"7.5 15 22.5 30 37.5 45 52.5 60 67.5 75"
 			// 技能
-			"bonus_spell_amplify"		"4 8 12 16 20 24 28 32 36 40"
-			"bonus_cooldown"			"2 4 6 8 10 12 14 16 18 20"
+			"bonus_spell_amplify"		"3 6 9 12 15 18 21 24 27 30"
+			"bonus_cooldown"			"1.5 3 4.5 6 7.5 9 10.5 12 13.5 15"
 			// 防御
 			"bonus_move_speed"			"10 20 30 40 50 60 70 80 90 100"
 			"bonus_armor"				"2 4 6 8 10 12 14 16 18 20"
 			"bonus_magic_resistance"	"2 4 6 8 10 12 14 16 18 20"
-			// 全属性
-			"bonus_attributes"			"5 10 15 20 25 30 35 40 45 50"
 		}
 
 		"Modifiers"
@@ -87,15 +84,11 @@
 				"Properties"
 				{
 					"MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE"		"%bonus_damage"
-					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"	"%bonus_attack_speed"
 					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"	"%bonus_spell_amplify"
 					"MODIFIER_PROPERTY_COOLDOWN_PERCENTAGE"			"%bonus_cooldown"
 					"MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT"	"%bonus_move_speed"
 					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"		"%bonus_armor"
 					"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"	"%bonus_magic_resistance"
-					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"		"%bonus_attributes"
-					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"			"%bonus_attributes"
-					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"		"%bonus_attributes"
 				}
 			}
 		}
@@ -151,8 +144,8 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"bonus_damage"			"20 40 60 80 100 130 160 190 220 250"
-			"damage_reduction"		"-10 -15 -20 -25 -30 -40 -45 -50 -55 -60"
+			"bonus_damage"			"10 25 40 60 80 105 130 160 190 220"
+			"damage_reduction"		"-5 -10 -15 -20 -25 -30 -35 -40 -45 -50"
 		}
 		"Modifiers"
 		{
@@ -182,8 +175,8 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"bonus_damage"			"40 80 120 160 200 250 300 350 400 450"
-			"damage_reduction"		"-10 -15 -20 -25 -30 -40 -45 -50 -55 -60"
+			"bonus_damage"			"20 50 80 120 160 205 250 300 350 400"
+			"damage_reduction"		"-5 -10 -15 -20 -25 -30 -35 -40 -45 -50"
 		}
 		"Modifiers"
 		{
@@ -213,8 +206,8 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"bonus_damage"			"60 120 180 240 300 360 420 480 540 600"
-			"damage_reduction"		"-10 -15 -20 -25 -30 -40 -45 -50 -55 -60"
+			"bonus_damage"			"30 70 110 155 210 265 325 380 440 500"
+			"damage_reduction"		"-5 -10 -15 -20 -25 -30 -35 -40 -45 -50"
 		}
 		"Modifiers"
 		{
@@ -274,43 +267,58 @@
 			}
 		}
 	}
-	// 泉水护甲
-	"fountain_armor_aura"
+	// 泉水光环：独立技能，不与塔、兵营光环共用原版技能类，否则离开泉水时魔抗 modifier 会被同类光环接管
+	"fountain_aura"
 	{
-		"BaseClass"						"black_dragon_dragonhide_aura"
+		"BaseClass"						"ability_datadriven"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"MaxLevel"						"1"
 
 		"AbilityValues"
 		{
 			"bonus_armor"
 			{
-				"value" "150"
+				"value" "100"
+			}
+			"bonus_magical_armor"
+			{
+				"value" "85"
 			}
 			"radius"
 			{
-				"value" "1500"
+				"value" "1800"
 				"affected_by_aoe_increase"	"1"
 			}
 		}
-	}
-	// 泉水魔抗
-	"fountain_magical_armor_aura"
-	{
-		"BaseClass"						"mudgolem_cloak_aura"
 
-		"AbilityValues"
+		"Modifiers"
 		{
-			"bonus_magical_armor"
+			"modifier_fountain_aura_emitter"
 			{
-				"value" "90"
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"IsPurgable"			"0"
+				"Attributes"			"MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+
+				"Aura"					"modifier_fountain_defense_aura"
+				"Aura_Radius"			"%radius"
+				"Aura_Teams"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+				"Aura_Types"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+				"Aura_ApplyToCaster"	"0"
 			}
-			"bonus_magical_armor_creeps"
+
+			// 引擎自带 modifier_fountain_aura，撞名会让这个 buff 每 tick 多叠一层
+			"modifier_fountain_defense_aura"
 			{
-				"value" "90"
-			}
-			"radius"
-			{
-				"value" "1500"
-				"affected_by_aoe_increase"	"1"
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"TextureName"			"granite_golem_hp_aura"
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"		"%bonus_armor"
+					"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"	"%bonus_magical_armor"
+				}
 			}
 		}
 	}
@@ -374,19 +382,40 @@
 		"BaseClass"						"antimage_mana_break"
 		"AbilityValues"
 		{
-			"percent_damage_per_burn"		"50"
-			"mana_per_hit"			"10 20 30 40 50 60 70 80 90 100"
+			"percent_damage_per_burn"		"25"
+			"mana_per_hit"			"5 10 15 20 25 30 35 40 45 50"
 			"mana_per_hit_pct"
 			{
-				"value"		"0.2 0.4 0.6 0.8 1.0 1.5 2.0 2.5 3.0 3.5"
+				"value"		"0.2 0.4 0.6 0.8 1.0 1.2 1.4 1.6 1.8 2.0"
 			}
 			"illusion_percentage"		"50"
+		}
+	}
+	// 基地 结算前锁血：结算回调要在对局结束前收到，失败才来得及重发
+	"fort_min_health"
+	{
+		"BaseClass"						"ability_datadriven"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"MaxLevel"						"1"
+
+		"Modifiers"
+		{
+			"modifier_fort_min_health"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"IsPurgable"			"0"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MIN_HEALTH"	"1"
+				}
+			}
 		}
 	}
 	// 基地活性护甲
 	"tower_shredder_reactive_armor"
 	{
-		"MaxLevel"						"6"
+		"MaxLevel"						"10"
 		"BaseClass"						"shredder_reactive_armor"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
@@ -409,6 +438,9 @@
 			{
 				"value"				"2"
 			}
+			// 原版神杖主动的字段只写到 4 级，不覆盖时高等级说明显示乱码
+			"AbilityCooldown"			"0"
+			"AbilityManaCost"			"0"
 		}
 		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_3"
 	}
@@ -447,15 +479,14 @@
 		// Special
 		//-------------------------------------------------------------------------------------------------------------
 		// 电脑现在会在低等级时打肉山 削弱1级肉山buff和收益
-		// 2级之后，实际生效的数值是2倍
 		// 收益预期 https://docs.google.com/spreadsheets/d/1FiBGurpuD74qQgmX8maBof-tkHmbBhai6jm9HcL5ymY/edit#gid=116224814
 		"AbilityValues"
 		{
-				"bonus_damage"			"0 100 150 200 250 300 350 400"
-				"bonus_armor"			"0 10 20 30 40 50 60 70 80"
-				"bonus_magic_resistance"	"0 20 24 28 32 36 40 44 48"
-				"bonus_attack_speed"	"0 30 45 60 100 150 200 250 300"
-				"damage_reduction"		"0 -15 -20 -25 -30 -35 -40 -43 -45"	// no damage when -50
+				"bonus_damage"			"0 100 250 350 450 550 650 750 800"
+				"bonus_armor"			"0 10 30 50 70 90 110 130 150"
+				"bonus_magic_resistance"	"0 20 39.2 45.28 51.04 56.48 61.6 66.4 70.88"
+				"bonus_attack_speed"	"0 30 75 105 160 250 350 450 550"
+				"damage_reduction"		"0 -15 -35 -45 -55 -65 -75 -83 -88"	// no damage when -100
 		}
 		"Modifiers"
 		{
@@ -463,7 +494,6 @@
 			{
 				"Passive"			"1"
 				"IsHidden"			"1"
-				"Attributes" 		"MODIFIER_ATTRIBUTE_MULTIPLE"
 
 				"Properties"
 				{
@@ -995,9 +1025,8 @@
 		}
 		"precache"
 		{
-			"particle"	"particles/chibi_hit_calne.vpcf"
-			"particle"	"particles/chibi_hit.vpcf"
-			"particle"	"particles/units/heroes/hero_dragon_knight/dragon_knight_dragon_tail_dragonform_proj.vpcf"
+			"particle"	"particles/miku_calne_notes_hit.vpcf"
+			"particle"	"particles/miku_notes_hit.vpcf"
 		}
 	}
 
@@ -1037,6 +1066,8 @@
 			"particle"				"particles/units/heroes/hero_invoker/invoker_tornado_trail.vpcf"
 			"particle"				"particles/units/heroes/hero_invoker/invoker_tornado_base.vpcf"
 			"particle"				"particles/custom/artoria/artoria_wind_blow.vpcf"
+			"particle"				"particles/custom/artoria/invisible_air/artoria_invisible_air.vpcf"
+			"particle"				"particles/custom/artoria/strike_air/artoria_strike_air.vpcf"
 			"soundfile"				"soundevents/hero_artoria.vsndevts"
 		}
 
@@ -1323,6 +1354,11 @@
 
 	"abyss_sword_rush_night_sword_qi"
 	{
+		"precache"
+		{
+			"particle"				"particles/custom/abyss_sword/abyss_sword_rush_night_sword_qi_wave.vpcf"
+		}
+
 		"MaxLevel"      				"5"
 		"BaseClass"						"ability_lua"
 		"ScriptFile"					"heroes/hero_abyss_sword/abyss_sword_rush_night_sword_qi"
@@ -1355,6 +1391,13 @@
 
 	"abyss_sword_out_of_sheath"
 	{
+		"precache"
+		{
+			"particle"				"particles/custom/sword_spirit/abyss_sword_out_of_sheath_impact.vpcf"
+			"particle"				"particles/econ/items/phantom_assassin/phantom_assassin_arcana_elder_smith/pa_arcana_phantom_strike_end.vpcf"
+			"particle"				"particles/econ/items/phantom_assassin/phantom_assassin_arcana_elder_smith/pa_arcana_phantom_strike_start.vpcf"
+		}
+
 		"MaxLevel"      				"5"
 		"BaseClass"						"ability_lua"
 		"ScriptFile"					"heroes/hero_abyss_sword/abyss_sword_out_of_sheath"
@@ -1402,6 +1445,12 @@
 
 	"abyss_sword_hidden_sharp"
 	{
+		"precache"
+		{
+			"particle"				"particles/custom/sword_spirit/abyss_sword_hidden_sharp_buff.vpcf"
+			"particle"				"particles/custom/sword_spirit/abyss_sword_hidden_sharp_scepter.vpcf"
+		}
+
 		"MaxLevel"      				"5"
 		"BaseClass"						"ability_lua"
 		"ScriptFile"					"heroes/hero_abyss_sword/abyss_sword_hidden_sharp"
@@ -1753,6 +1802,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"precache"
 		{
+			"particle"				"particles/custom/goku/goku_super_saiyan.vpcf"
 			"model"						"models/heroes/goku/npc_dota_hero_goku_super_saiyan.vmdl"
 		}
 	}
@@ -1761,6 +1811,11 @@
 	// 元气弹
 	"goku_spirit_bomb"
 	{
+		"precache"
+		{
+			"particle"				"particles/custom/goku/goku_spirit_bomb.vpcf"
+		}
+
 		// Ability Technical Aspect
 		// base script folder	: scripts/vscripts
 		// base texture folder	: resource/flash3/images/spellicons
@@ -1877,6 +1932,7 @@
 		"AbilityCastRange"		"%cast_range"
 		"precache"
 		{
+			"particle"				"particles/econ/items/puck/puck_merry_wanderer/puck_illusory_orb_merry_wanderer.vpcf"
 			"particle"	"particles/units/heroes/hero_mirana/mirana_spell_arrow.vpcf"
 			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_mars.vsndevts"
 			"soundfile"	"soundevents/yukari_yakumo.vsndevts"
@@ -2008,6 +2064,8 @@
 
 		"precache"
 		{
+			"particle"				"particles/yukari_portal.vpcf"
+			"particle"				"particles/yukari_portal_out.vpcf"
 			"particle"	"particles/generic_gameplay/generic_silenced.vpcf"
 		}
 		"AbilityValues"
@@ -2043,6 +2101,10 @@
 		"AbilityChannelTime"	"4.0"
 		"precache"
 		{
+			"particle"				"particles/econ/items/death_prophet/death_prophet_ti9/death_prophet_silence_ti9.vpcf"
+			"particle"				"particles/heroes/yukari/ability_yukari_03_teleportflash.vpcf"
+			"particle"				"particles/heroes/yukari/ability_yukari_03_teleportflash2.vpcf"
+			"particle"				"particles/heroes/yukari/ability_yukari_04_magical.vpcf"
 			"particle"	"particles/heroes/yukari/ability_yukari_04_effect.vpcf"
 			"soundfile"	"soundevents/game_sounds_heroes/game_sounds_enigma.vsndevts"
 		}
@@ -2132,6 +2194,7 @@
 		// "AbilityChannelAnimation"				"ACT_DOTA_CHANNEL_ABILITY_1"
 		"precache"
 		{
+			"particle"				"particles/yukari_true_moon.vpcf"
 			"particle"	"particles/yukari_morph.vpcf"
 		}
 		"AbilityValues"
@@ -2227,6 +2290,12 @@
 	//=================================================================================================================
 	"jack_presence_concealment"
 	{
+		"precache"
+		{
+			"particle"				"particles/heroes/jack/jack_presence_concealment.vpcf"
+			"particle"				"particles/heroes/jack/jack_presence_concealment_start.vpcf"
+		}
+
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"	"ability_lua"
@@ -2276,6 +2345,11 @@
 
 	"jack_murderer_of_the_misty_night"
 	{
+		"precache"
+		{
+			"particle"				"particles/heroes/jack/jack_mist.vpcf"
+		}
+
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"	"ability_lua"
@@ -2339,6 +2413,12 @@
 
 	"jack_the_mist"
 	{
+		"precache"
+		{
+			"particle"				"particles/heroes/jack/jack_mist.vpcf"
+			"particle"				"particles/units/heroes/hero_night_stalker/nightstalker_ulti.vpcf"
+		}
+
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"	"ability_lua"
@@ -2371,6 +2451,12 @@
 
 	"jack_maria_the_ripper"
 	{
+		"precache"
+		{
+			"particle"				"particles/econ/items/phantom_assassin/phantom_assassin_arcana_elder_smith/pa_arcana_phantom_strike_end.vpcf"
+			"particle"				"particles/econ/items/phantom_assassin/phantom_assassin_arcana_elder_smith/pa_arcana_phantom_strike_start.vpcf"
+		}
+
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"	"ability_lua"
@@ -2402,6 +2488,14 @@
 				"special_bonus_unique_jack_5" 		"+0.5"
 			}
 		}
+	}
+
+	// 7.42 removed this talent, kept because awakened Blade Fury also reads it
+	"special_bonus_unique_juggernaut"
+	{
+		"BaseClass"	"special_bonus_base"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityType"	"ABILITY_TYPE_ATTRIBUTES"
 	}
 
 	"special_bonus_unique_jack_1"
@@ -2451,6 +2545,11 @@
 	//=================================================================================================================
 	"sword_master_sweep"
 	{
+		"precache"
+		{
+			"particle"				"particles/heroes/sword_master/sword_master_sweep.vpcf"
+		}
+
 		"MaxLevel"      				"5"
 		"BaseClass"						"ability_lua"
 		"ScriptFile"					"heroes/sword_master/sword_master_sweep"
@@ -2483,6 +2582,11 @@
 
 	"sword_master_thrust"
 	{
+		"precache"
+		{
+			"particle"				"particles/heroes/sword_master/sword_master_thrust.vpcf"
+		}
+
 		"MaxLevel"      				"5"
 		"BaseClass"						"ability_lua"
 		"ScriptFile"					"heroes/sword_master/sword_master_thrust"
@@ -2517,6 +2621,11 @@
 
 	"sword_master_tap"
 	{
+		"precache"
+		{
+			"particle"				"particles/heroes/sword_master/sword_master_tap.vpcf"
+		}
+
 		"MaxLevel"      				"5"
 		"BaseClass"						"ability_lua"
 		"ScriptFile"					"heroes/sword_master/sword_master_tap"
@@ -2569,6 +2678,13 @@
 
 	"sword_master_chop_kill_with_one_sword"
 	{
+		"precache"
+		{
+			"particle"				"particles/heroes/sword_master/children/sword_master_chop_kill_with_one_sword_impact.vpcf"
+			"particle"				"particles/heroes/sword_master/sword_master_chop_kill_with_one_sword.vpcf"
+			"particle"				"particles/heroes/sword_master/sword_master_chop_kill_with_one_sword_head.vpcf"
+		}
+
 		"MaxLevel"      				"3"
 		"BaseClass"						"ability_lua"
 		"ScriptFile"					"heroes/sword_master/sword_master_chop_kill_with_one_sword"
@@ -2601,6 +2717,13 @@
 
 	"sword_master_chop_kill_everyone_in_world"
 	{
+		"precache"
+		{
+			"particle"				"particles/heroes/sword_master/children/sword_master_chop_kill_with_one_sword_impact.vpcf"
+			"particle"				"particles/heroes/sword_master/sword_master_chop_kill_everyone_in_world.vpcf"
+			"particle"				"particles/heroes/sword_master/sword_master_chop_kill_everyone_in_world_head.vpcf"
+		}
+
 		"MaxLevel"      				"3"
 		"BaseClass"						"ability_lua"
 		"ScriptFile"					"heroes/sword_master/sword_master_chop_kill_everyone_in_world"
@@ -2638,6 +2761,12 @@
 
 	"sword_master_chop_rage_nlade_soars_the_sky"
 	{
+		"precache"
+		{
+			"particle"				"particles/heroes/sword_master/sword_master_chop_rage_nlade_soars_the_sky.vpcf"
+			"particle"				"particles/heroes/sword_master/sword_master_chop_rage_nlade_soars_the_sky_head.vpcf"
+		}
+
 		"MaxLevel"      				"3"
 		"BaseClass"						"ability_lua"
 		"ScriptFile"					"heroes/sword_master/sword_master_chop_rage_nlade_soars_the_sky"
@@ -2669,6 +2798,14 @@
 
 	"sword_master_chop_swift_incomparable_swordsmanship"
 	{
+		"precache"
+		{
+			"particle"				"particles/heroes/sword_master/sword_master_chop_kill_everyone_in_world_tgt.vpcf"
+			"particle"				"particles/heroes/sword_master/sword_master_chop_swift_incomparable_swordsmanship.vpcf"
+			"particle"				"particles/heroes/sword_master/sword_master_chop_swift_incomparable_swordsmanship_head.vpcf"
+			"particle"				"particles/heroes/sword_master/sword_master_chop_swift_incomparable_swordsmanship_status_effect.vpcf"
+		}
+
 		"MaxLevel"      				"3"
 		"BaseClass"						"ability_lua"
 		"ScriptFile"					"heroes/sword_master/sword_master_chop_swift_incomparable_swordsmanship"
@@ -2816,13 +2953,13 @@
 		{
 			"AbilityChannelTime"
 			{
-				"value"						"3.5 2.5 1.5"
+				"value"						"3.0 2.25 1.5"
 				"special_bonus_unique_tinker_rearm_lua"	"-0.5"
 			}
 			"AbilityManaCost"
 			{
-				"value"						"200 350 500"
-				"special_bonus_unique_tinker_rearm_lua"	"-200"
+				"value"						"200 250 300"
+				"special_bonus_unique_tinker_rearm_lua"	"-100"
 			}
 		}
 	}
@@ -2844,10 +2981,6 @@
 	// "juggernaut_omni_slash"
 	// {
 	// 	"AbilityTextureName"			"jugg_omni_slash"
-	// }
-	// "juggernaut_swift_slash"
-	// {
-	// 	"AbilityTextureName"			"jugg_swift_slash"
 	// }
 	//=================================================================================================================
 	// Ability: Pangolier 石鳞剑士
@@ -2976,8 +3109,8 @@
 			"spell_reduce"				"60"
 			"duration"
 			{
-				"value"						"5.0"
-				"special_bonus_unique_monkey_king_defy_duration"	"+3.0"
+				"value"						"6.0"
+				"special_bonus_unique_monkey_king_defy_duration"	"+2.0"
 			}
 			"status_resistance"
 			{
@@ -2993,6 +3126,8 @@
 				"value"									"0"
 				"special_bonus_unique_monkey_king_upgrade"	"1"	// 觉醒：可被控施放 + 大招期间技能免疫
 			}
+			// 三语觉醒天赋说明和斗战胜佛 buff 说明里写死了这个数字，改动时一并更新
+			"attacks_per_strike"			"4"
 		}
 	}
 	"special_bonus_unique_monkey_king_defy_duration"
@@ -3005,7 +3140,7 @@
 	"ability_trigger_learned_skills"
 	{
 		"BaseClass"             "ability_lua"
-		"ScriptFile"            "abilities/ability_trigger_learned_skills"
+		"ScriptFile"            "abilities/ts_abilities/butterfly/ability_trigger_learned_skills"
 		"AbilityTextureName"    "ability_trigger_learned_skills"
 
 		"AbilityBehavior"       "DOTA_ABILITY_BEHAVIOR_PASSIVE"
@@ -3023,13 +3158,16 @@
 
 			// 终极技能触发概率 (每级)
 			"ultimate_trigger_chance"   "2 2.6 3.3 4 4.8"
+
+			// 触发后的内置冷却(秒)
+			"cooldown_duration"			"0.3 0.26 0.22 0.19 0.15"
 		}
 	}
 	//蝴蝶效应·红魔
 	"ability_trigger_on_cast"
 	{
 		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_cast"
+		"ScriptFile"                    "abilities/ts_abilities/butterfly/ability_trigger_on_cast"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"            "ability_trigger_on_cast"
 			"MaxLevel"              "5"
@@ -3040,16 +3178,19 @@
 		"AbilityValues"
 		{
 			// 普通技能触发概率 (每级)
-			"basic_trigger_chance"      "35 45 55 65 75"
+			"basic_trigger_chance"		"30 39 48 56 65"
 			// 终极技能触发概率 (每级)
-			"ultimate_trigger_chance"   "15 20 25 30 35"
+			"ultimate_trigger_chance"	"12 16 20 24 28"
+
+			// 触发后的内置冷却(秒)
+			"cooldown_duration"			"0.5"
 		}
 	}
 	//蝴蝶效应·金身
 	"ability_trigger_on_attacked"
 	{
 		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_attacked"
+		"ScriptFile"                    "abilities/ts_abilities/butterfly/ability_trigger_on_attacked"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"            "jinshen"
 		"MaxLevel"              "5"
@@ -3070,7 +3211,7 @@
 	"ability_trigger_on_move"
 	{
 		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_move"
+		"ScriptFile"                    "abilities/ts_abilities/butterfly/ability_trigger_on_move"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"            "chengying"
 		"MaxLevel"                      "5"
@@ -3088,13 +3229,16 @@
 
 			// 基准距离
 			"base_distance"             "100"
+
+			// 触发后的内置冷却(秒)
+			"cooldown_duration"			"0.4"
 		}
 	}
 	//蝴蝶效应·绿莲
 	"ability_trigger_on_spell_reflect"
 	{
 		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_spell_reflect"
+		"ScriptFile"                    "abilities/ts_abilities/butterfly/ability_trigger_on_spell_reflect"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"AbilityTextureName"            "lvlian"
 		"MaxLevel"                      "5"
@@ -3121,32 +3265,27 @@
 	//蝴蝶效应·紫啸
 	"ability_trigger_on_active"
 	{
-		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_trigger_on_active"
-		"AbilityTextureName"            "ziyao"
+		"BaseClass"							"ability_lua"
+		"ScriptFile"						"abilities/ts_abilities/butterfly/ability_trigger_on_active"
+		"AbilityTextureName"				"ziyao"
 
-    "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
-    "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_ENEMY"
-    "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
-		"AbilityType"                   "DOTA_ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior"					"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityType"						"DOTA_ABILITY_TYPE_ULTIMATE"
 
-		"MaxLevel"                      "5"
-		"RequiredLevel"                 "6"
-		"LevelsBetweenUpgrades"         "6"
+		"MaxLevel"							"5"
+		"RequiredLevel"						"6"
+		"LevelsBetweenUpgrades"				"6"
 
-		"AbilityCastPoint"              "0.2"
-		"AbilityCastRange"              "1200"
-		"AbilityCooldown"               "60"
-		"AbilityManaCost"               "200 300 400"
+		"AbilityCastPoint"					"0.2"
+		"AbilityCooldown"					"60"
+		"AbilityManaCost"					"200 250 300 350 400"
 
 		"AbilityValues"
 		{
-			"auto_cast_interval"        "0.4 0.4 0.3 0.3 0.2"
-			"duration"                  "3 4 5 6 7"  // 【新增】持续时间
-			"cd_reduction_pct"          "60 70 75 80 85"
-			"cast_time_reduction_pct"   "100"
-			"search_radius"             "300 400 500 600 700"
-			"bonus_cast_range"          "1200"
+			"duration"						"4 5 6 7 8"
+			"cast_interval"					"0.3"
+			"cd_reduction"					"50 55 60 65 70"
+			"manacost_reduction"				"50"
 		}
 	}
 	//蝴蝶效应·青凝
@@ -3167,47 +3306,6 @@
 			"amplify_duration"          "3.0" // 伤害增幅持续
 			"max_times"          		"3 4 5 6 7" // 增幅最大倍率
 			"base_amplify"              "2"
-		}
-	}
-	// 命运轮盘（大招池中的主动/被动混合技能）
-	"ability_fate_roulette"
-	{
-		"BaseClass"                     "ability_lua"
-		"ScriptFile"                    "abilities/ability_fate_roulette"
-		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET"
-		"AbilityType"                   "DOTA_ABILITY_TYPE_ULTIMATE"
-		"AbilityTextureName"            "ability_fate_roulette"
-		"SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_YES"
-		"IsBreakable"                   "0"
-
-		"MaxLevel"                      "4"
-		"RequiredLevel"                 "6"
-		"LevelsBetweenUpgrades"         "6"
-
-		"AbilityCastPoint"              "0.1"
-		"AbilityCooldown"               "30"
-		"AbilityManaCost"               "100 150 200 250"
-
-		"precache"
-		{
-			"particle"                      "particles/items4_fx/combo_breaker_buff.vpcf"
-			"particle"                      "particles/units/heroes/hero_invoker/invoker_ghost_walk_debuff_wex.vpcf"
-			"particle"                      "particles/items4_fx/nullifier_mute.vpcf"
-			"particle"                      "particles/status_fx/status_effect_nullifier.vpcf"
-			"particle"                      "particles/generic_gameplay/generic_break.vpcf"
-			"particle"                      "particles/units/heroes/heroes_underlord/abyssal_underlord_pitofmalice_stun.vpcf"
-			"particle"                      "particles/generic_gameplay/generic_stunned.vpcf"
-			"particle"                      "particles/units/heroes/hero_oracle/oracle_fortune_purge.vpcf"
-		}
-
-		"AbilityValues"
-		{
-			"attacks_before_proc"           "4"
-			"critical_damage"               "200 300 400 500"
-			"stun_duration"                 "0.6 0.7 0.8 0.9"
-			"effect_duration"               "2 2.25 2.5 2.75"
-			"active_duration"               "4 5 6 7"
-			"dispel_interval"               "0.2"
 		}
 	}
 
@@ -3242,6 +3340,11 @@
 			"search_radius_bonus"         "150"
 			"repeat_block_count"          "3"
 			"fade_delay"                  "0.2"
+			"cooldown_reduction_per_kill"
+			{
+				"value"                                "0"
+				"special_bonus_unique_windranger_2"    "+16"
+			}
 		}
 	}
 
@@ -3336,15 +3439,44 @@
 		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
 		"AbilityTextureName"			"action_lockenemytower"
 		"MaxLevel"						"1"
-		"AbilityCastRange"				"2000"
+		"AbilityCastRange"				"1800"
 
 		"AbilityValues"
 		{
-			"radius"						"2000"
-			"move_speed"					"400"
+			"radius"						"1800"
+			"move_speed"					"500"
 			"retaliation_damage_pct"		"30"
 			"retaliation_projectile_speed"	"2100"
 		}
 	}
 
+	// 近战英雄威压：魔抗由本技能的 modifier 提供，状态抗性借原版泰坦强化读本技能数值，避免 Lua modifier 的常驻开销
+	"ability_melee_pressure"
+	{
+		"BaseClass"						"ability_datadriven"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"AbilityTextureName"			"bulldozer"
+		"MaxLevel"						"1"
+
+		"AbilityValues"
+		{
+			"status_resistance"			"15"
+		}
+
+		"Modifiers"
+		{
+			"modifier_global_melee_resistance"
+			{
+				"Passive"				"1"
+				"IsHidden"				"0"
+				"RemoveOnDeath"			"0"
+				"TextureName"			"bulldozer"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"	"20"
+				}
+			}
+		}
+	}
 }

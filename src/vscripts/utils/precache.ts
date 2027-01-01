@@ -1,6 +1,11 @@
 /** @noSelfInFile */
 
-import { abilityModelNameList, heroNameListParticles, heroNameListSound } from './precache-data';
+import {
+  abilityModelNameList,
+  heroNameListParticles,
+  heroNameListSound,
+  luaParticleNameList,
+} from './precache-data';
 
 // 导出的预载入方法，用来给addon_game_mode.ts调用
 export default function Precache(context: CScriptPrecacheContext) {
@@ -12,18 +17,22 @@ export default function Precache(context: CScriptPrecacheContext) {
       // 'soundevents/game_sounds_heroes/game_sounds_queenofpain.vsndevts',
       // '***.vmdl',
       'models/props_gameplay/treasure_chest_gold.vmdl',
+      'models/courier/lockjaw/lockjaw_flying.vmdl',
       'models/props_gameplay/dummy/dummy_large.vmdl',
       'particles/items2_fx/hand_of_midas.vpcf',
+      'soundevents/game_sounds_treasure.vsndevts',
     ],
     context,
   );
   // 需要预载入的kv文件，会自动解析KV文件中的所有vpcf资源等等
+  // 不扫 npc_abilities_custom.txt：其中英雄技能由引擎在选定英雄时按 precache 块加载，
+  // 全部提前加载会让同时加载的资源数超过引擎上限而崩溃
   precacheEveryResourceInKV(
     [
       // kv文件路径
       'scripts/npc/npc_items_custom.txt',
-      'scripts/npc/npc_abilities_custom.txt',
       'scripts/npc/npc_abilities_custom_lottery.txt',
+      'scripts/npc/npc_abilities_custom_awaken.txt',
     ],
     context,
   );
@@ -120,6 +129,7 @@ function precacheHeroAbilities(context: CScriptPrecacheContext) {
       context,
     );
   });
+  precacheResource(luaParticleNameList, context);
   // 技能模型
   abilityModelNameList.forEach((modelName) => {
     PrecacheResource('model', modelName, context);

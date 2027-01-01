@@ -85,15 +85,20 @@ function replaceAbility(
   replacement: AbilityReplacement,
   targetAbilityName: string | undefined,
 ): boolean {
-  let savedLevel = 0;
-  if (targetAbilityName !== undefined) {
-    const oldAbility = hero.FindAbilityByName(targetAbilityName);
-    if (oldAbility !== undefined) {
-      savedLevel = oldAbility.GetLevel();
-    }
-  }
+  const oldAbility = targetAbilityName && hero.FindAbilityByName(targetAbilityName);
+  const savedLevel = oldAbility ? oldAbility.GetLevel() : 0;
   const fallbackLevel = replacement.newLevel > 0 ? replacement.newLevel : savedLevel;
   const newAbilityLevel = resolveNewLevel(hero, replacement, fallbackLevel);
+  if (replacement.keepOriginal && oldAbility && targetAbilityName) {
+    const wrapper = addAbilityAtLevel(hero, replacement.newAbility, newAbilityLevel);
+    if (!wrapper) return false;
+    hero.SwapAbilities(targetAbilityName, replacement.newAbility, false, true);
+    oldAbility.SetHidden(true);
+    wrapper.SetHidden(false);
+    const remaining = oldAbility.GetCooldownTimeRemaining();
+    if (remaining > 0) wrapper.StartCooldown(remaining);
+    return true;
+  }
   const keepHidden = shouldKeepNewAbilityHidden(hero, replacement, targetAbilityName);
   if (
     targetAbilityName !== undefined &&

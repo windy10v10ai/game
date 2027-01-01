@@ -1,5 +1,10 @@
+import { ApiClient } from '../api/api-client';
+import { DEBUG_LAUNCH_CONFIG } from './debug/launch-config';
+import { IS_DEBUG_RUN } from './debug/perf-config';
+import { IsLauncherRoom } from './launcher-room';
+
 export class GameConfig {
-  public static readonly GAME_VERSION = 'v5.49';
+  public static readonly GAME_VERSION = 'v6.09';
   public static readonly MEMBER_BUYBACK_CD = 120;
   public static readonly PRE_GAME_TIME = 60;
   // 英雄击杀经验系数
@@ -12,14 +17,25 @@ export class GameConfig {
   constructor() {
     SendToServerConsole('dota_max_physical_items_purchase_limit 9999'); // 用来解决物品数量限制问题
     SendToServerConsole('dota_pause_cooldown_time 0'); // 暂停冷却时间
+    if (IsDedicatedServer()) {
+      GameRules.GetGameModeEntity().SetPauseEnabled(false);
+      CustomGameEventManager.RegisterListener('toggle_custom_pause', () => {
+        const next = !GameRules.IsGamePaused();
+        print(`[CustomPause] PauseGame(${next})`);
+        PauseGame(next);
+      });
+    }
     // 设置bot模式
     Convars.SetBool('dota_bot_mode', true);
     Convars.SetBool('dota_bot_disable', false);
+    // 启动器开局时服务器和客户端抢同一台电脑的资源，短暂卡顿会超出引擎的消息处理时限，玩家被踢（溢出错误）
+    SendToServerConsole('net_limit_sv_message_process_time_ms_drop_burst 5000');
 
     GameRules.SetCustomGameTeamMaxPlayers(DotaTeam.GOODGUYS, 10); // 设置天辉队伍人数上限
     GameRules.SetCustomGameTeamMaxPlayers(DotaTeam.BADGUYS, 10); // 设置夜魇队伍人数上限
     GameRules.LockCustomGameSetupTeamAssignment(false); // 锁定队伍分配
-    GameRules.EnableCustomGameSetupAutoLaunch(true); // 是否自动开始游戏
+    // 联机开房要等朋友连进来，由房主手动开始
+    GameRules.EnableCustomGameSetupAutoLaunch(!IsLauncherRoom()); // 是否自动开始游戏
     GameRules.SetCustomGameSetupAutoLaunchDelay(45); // 游戏设置时间 -30s 为投票时间
     GameRules.SetCustomGameSetupRemainingTime(3); // 游戏设置剩余时间
     // GameRules.SetCustomGameSetupTimeout(3); // 游戏设置阶段超时
@@ -81,14 +97,58 @@ export class GameConfig {
     game.SetMaximumAttackSpeed(700);
     game.SetMinimumAttackSpeed(20);
 
-    if (IsInToolsMode()) {
+    this.EnterSetupWithoutLobby();
+
+    if (IS_DEBUG_RUN) {
       print('[GameConfig] 开发者模式快速开始游戏');
-      // GameRules.SetCustomGameSetupAutoLaunchDelay(5);
-      game.SetDraftingBanningTimeOverride(5); // ban 阶段时长
+      GameRules.SetCustomGameSetupAutoLaunchDelay(3);
+      game.SetDraftingBanningTimeOverride(3); // ban 阶段时长
+      game.SetDraftingHeroPickSelectTimeOverride(5);
       GameRules.SetHeroSelectPenaltyTime(1); // 选择英雄超时惩罚时间
       GameRules.SetStrategyTime(3);
       GameRules.SetPreGameTime(5); // 进入游戏后号角吹响前的准备时间
+      this.PickDebugLaunchHero();
     }
+  }
+
+  // Forcing a hero before hero selection exits the Tools process.
+  private PickDebugLaunchHero() {
+    const hero = DEBUG_LAUNCH_CONFIG?.hero;
+    if (hero === undefined) return;
+    ListenToGameEvent(
+      'game_rules_state_change',
+      () => {
+        if (GameRules.State_Get() !== GameState.HERO_SELECTION) return;
+        for (let playerId = 0 as PlayerID; playerId < DOTA_MAX_TEAM_PLAYERS; playerId++) {
+          if (!PlayerResource.IsValidPlayerID(playerId) || PlayerResource.IsFakeClient(playerId)) {
+            continue;
+          }
+          PlayerResource.GetPlayer(playerId)?.SetSelectedHero(hero);
+          print(`[GameConfig] 调试指定玩家英雄 ${playerId} ${hero}`);
+        }
+      },
+      undefined,
+    );
+  }
+
+  // 自建专用服没有大厅推进状态，自定义游戏会一直停在 INIT；游廊的大厅在玩家连入前就已推进，INIT 判断不会误触发
+  private EnterSetupWithoutLobby() {
+    print(
+      `[GameConfig] dedicated=${IsDedicatedServer()} invalidServerKey=${ApiClient.IsLocalhost()}`,
+    );
+    if (!IsDedicatedServer()) return;
+
+    ListenToGameEvent(
+      'player_connect_full',
+      // 在连入回调里同步切状态会超出引擎处理这条网络消息的时间预算，玩家会被以溢出为由断开
+      () =>
+        Timers.CreateTimer(1, () => {
+          if (GameRules.State_Get() !== GameState.INIT) return;
+          print('[GameConfig] no lobby, entering custom game setup');
+          GameRules.ResetToCustomGameSetup();
+        }),
+      undefined,
+    );
   }
 
   public static SetMaxLevelXPRequire() {

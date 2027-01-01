@@ -15,18 +15,16 @@ game/panorama_debugger.cfg
 game/panorama/layout/custom_game/
 game/panorama/scripts/custom_game/
 game/panorama/styles/
-game/panorama/images/heroes/**/*.vxml_c
-game/panorama/images/items
-game/panorama/images/custom_game/lottery
-game/panorama/images/custom_game/profile
-game/panorama/images/custom_game/member
-game/panorama/images/custom_game/conduct
-game/panorama/images/custom_game/hud
-game/panorama/images/custom_game/sns
+game/panorama/images/**/*.vtex_c
+game/panorama/images/**/*.vxml_c
 
 # tstl output
 game/scripts/vscripts/lualib_bundle.lua
 game/scripts/vscripts/addon_game_mode.lua
+game/scripts/vscripts/perf_auto_config.lua
+game/scripts/vscripts/debug_launch_config.lua
+# 实机检查的临时脚本（npm run dota:check）
+game/scripts/vscripts/checks/
 game/scripts/vscripts/ai/
 game/scripts/vscripts/api/
 game/scripts/vscripts/items/ts_items
@@ -42,5 +40,15 @@ game/scripts/vscripts/utils/
 #忽略
 game/.idea/
 .claude/settings.local.json
+.claude/local/
 /.superpowers
 /docs/superpowers
+/docs/review
+
+# 离线玩家数据快照（firebase 导出脚本生成，含明文 steamId 生产数据），不进版本控制
+game/scripts/kv/
+
+# skill 链接（npm run skills:link 生成，不进版本控制）
+/.agents/
+# Python 缓存
+__pycache__/

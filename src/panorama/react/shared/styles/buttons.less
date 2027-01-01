@@ -67,17 +67,62 @@
   text-shadow: 0px 1px 4px #00000088;
 }
 
-// 次级 / 镂空按钮
+// 次级 / 镂空按钮，视觉参考会员状态页的「刷新会员状态」按钮（member/styles.less 的 .member-refresh-btn）
 .btn-ghost {
   .btn-base;
-  background-color: @color-bg-panel;
-  border: 1px solid @color-bg-deep;
-  color: @color-text-muted;
+  background-color: #000000aa;
+  border: 1px solid @color-gold-muted-soft;
+  color: @color-text;
 
   &:hover {
-    background-color: @color-primary;
-    color: @color-text;
+    brightness: 1.3;
+    border-color: @color-gold-soft;
   }
+
+  &:active {
+    brightness: 0.9;
+  }
+}
+
+.btn-ghost:disabled {
+  saturation: 0.3;
+  brightness: 0.6;
+}
+
+// 去网站操作的按钮（杏色渐变、白字）；字重用 medium，粗体在深色渐变上太重
+.btn-web {
+  height: 40px;
+  padding: 0px 20px;
+  flow-children: right;
+  vertical-align: center;
+  background-color: @color-web-btn;
+  border: 1px solid @color-web-btn-border;
+  border-radius: @radius-sm;
+  transition-property: brightness;
+  transition-duration: @transition-fast;
+
+  &:hover {
+    brightness: 1.2;
+  }
+
+  &:active {
+    brightness: 0.9;
+  }
+}
+
+.btn-web-label {
+  vertical-align: center;
+  font-size: @font-size-md;
+  font-weight: medium;
+  color: @color-text;
+  text-shadow: 0px 1px 4px #00000088;
+}
+
+.btn-web-icon {
+  width: 14px;
+  height: 14px;
+  margin-left: 8px;
+  vertical-align: center;
 }
 
 // 禁用按钮
@@ -88,8 +133,7 @@
   color: #888;
 }
 
-// 关闭按钮：参考 board/boards.css 的 #CloseLB
-// 使用 Dota 内置关闭图标 + wash-color 着色，hover 时变大并提亮。
+// 关闭按钮：使用 Dota 内置关闭图标 + wash-color 着色，hover 时变大并提亮。
 .btn-close {
   width: 32px;
   height: 32px;

@@ -1,28 +1,75 @@
+English | [简体中文](CONTRIBUTING_ZH.md)
+
 # Contributing to Windy10v10AI
 
 Thanks for taking the time to contribute!
 
-## Reporting Bugs and Suggesting Enhancements
+This repository contains the Dota 2 custom game itself. The website, backend and launcher live in [windy10v10ai/firebase](https://github.com/windy10v10ai/firebase) — see the [firebase contributing guidelines](https://github.com/windy10v10ai/firebase/blob/develop/.github/CONTRIBUTING.md) if you want to work on those.
 
-Create a [issue](https://github.com/windybirth/windy10v10ai/issues) to report bugs or suggest enhancements.
-Use [bug report template](https://github.com/windybirth/windy10v10ai/issues/new/choose).
+## Players: use the feedback page
 
-## Conmuication
+If you are a player and want to report a problem or suggest an idea, please use the feedback page: <https://windy10v10ai.com/feedback>. Choose "Report a problem" or "Suggest an idea", pick what it relates to, and describe it in your own words. Reporting from the launcher can attach game logs, which helps us find the cause faster.
+
+You don't need to know anything about the code, and you don't need a GitHub account.
+
+## Contributors: use GitHub when you plan to implement it
+
+GitHub issues and pull requests are for changes you plan to make yourself, including code, documentation and translations:
+
+- **Bug fixes and features**: open a pull request directly. You don't need an issue first. Give the background and goal in the pull request: what problem you want to solve and what players will notice when it is done. For numeric changes, include the exact numbers and your reasons.
+- **Small fixes**: for typos, documentation and translations, one sentence in the pull request is enough.
+- **Large changes, or not sure the direction fits**: you can open an [issue](https://github.com/windy10v10ai/game/issues/new/choose) to talk it over first, so you don't build something for nothing.
+- **Only an idea, or you are not going to write it**: use the [feedback page](https://windy10v10ai.com/feedback) instead. The maintainer reads it and decides.
+- **Going to build it, but the approach is still vague**: use `/issue-spec` in Claude Code to work it out; see the [AI development workflow](../docs/ai-workflow.md).
+
+The maintainer builds on your pull request, adjusting or trimming it directly before merging so it stays consistent with the rest of the project. You keep the credit. Changes that don't fit the project may not be merged.
+
+## Good ideas for a first PR
+
+| Change | Where to start | How to verify |
+|---|---|---|
+| Tune numbers | Ability or item values in `game/scripts/npc/` (include your reasoning) | Play-test a match in game |
+| Fix translations | English or Russian strings in `game/resource/` | `npm run lint:localization` |
+| Improve docs | READMEs and `docs/` in either repository | Preview and click through links |
+| Add game tests | Add edge cases to `src/panorama/react/shared/utils/format-stat-number.test.ts` | `npm test` |
+| Add backend tests | Add a year-boundary case to `api/src/util/date.spec.ts` in firebase | `npm test` in `api/` |
+| Edit website copy | `web/messages/` in firebase | `npm test` in `web/` |
+
+## Submitting a pull request
+
+1. Search the existing [issues](https://github.com/windy10v10ai/game/issues) and [pull requests](https://github.com/windy10v10ai/game/pulls) to see whether someone is already working on it.
+2. [Fork this project](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) and create a branch from the latest `develop`. Project members can create a branch in this repository instead.
+3. Make your change. Before pushing, run `npm run skills:check`, `npm run prettier-check`, `npm run lint`, `npm run test` and `npm run build`.
+4. Open a pull request to `develop` and fill in the template.
+
+### Branch names
+
+- Work for an issue: `feature/{issue number}-{short-summary}`
+- Without an issue: `feature/{short-summary}`, `fix/{short-summary}`, `docs/{short-summary}`, `chore/{short-summary}`
+
+### What to include
+
+- The background and goal of the change.
+- `Fixes #{issue number}` if the pull request fully resolves an issue, or `Part of #{issue number}` if it covers only part of it.
+- A screenshot for interface changes.
+- What you tested and what you did not. Unchecked items are fine, unverified claims are not.
+
+### Never commit secrets
+
+Do not commit API keys, tokens, passwords or personal data, and do not paste them into issues or pull requests. If you find a security problem, contact the maintainer privately on Discord instead of opening a public issue.
+
+## Communication
 
 - Join [Discord](https://discord.com/invite/MfawtDpxks)
+- Questions about developing the project: [GitHub Discussions](https://github.com/windy10v10ai/game/discussions)
 
-## Contributing Code
+## Thank you for contributing
 
-There are two ways to contribute to this project:
+Contributors who make meaningful contributions to the project may be gifted a 10v10 membership as a thank-you. Not every PR qualifies, and whether a gift is given and how much is entirely up to the maintainer.
 
-- Ask windy to become a member of this project, create a branch in this repository, and submit a PR.
-- [Fork this project and submit a PR](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork)
+If you like, you can leave your Dota 2 Friend ID (your 32-bit Steam ID) in your pull request. You can copy it from the membership page in your in-game profile.
 
-Branch name rule: `feature/{issue number}-{branch name}`
-
-### Pull Requests
-
-Create a pull request from your branch to develop.
+If you prefer not to share it publicly, you can message the maintainer privately on Discord instead.
 
 ## License of Contributions
 
@@ -40,47 +87,3 @@ agree that:
 You confirm that you have the right to grant this (the contribution is your own
 work, or you are otherwise authorized to submit it). This keeps future
 relicensing possible without having to track down every contributor.
-
----
-
----
-
-# 参与开发 Windy10v10AI
-
-感谢您参与Wind10v10AI的开发！
-
-## 报告BUG和提出建议
-
-创建一个[Issue](https://github.com/windybirth/windy10v10ai/issues)来报告BUG或提出建议。
-使用[BUG报告模板](https://github.com/windybirth/windy10v10ai/issues/new/choose)。
-
-## 沟通
-
-- 加入[QQ群](https://qm.qq.com/q/BPUhaLiec2)
-
-## 提交代码
-
-有两种方式参与开发：
-
-- 向windy申请成为项目成员，在这个项目中创建一个分支，然后提交PR。
-- [Fork这个项目，然后提交PR](https://docs.github.com/zh/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork)
-
-分支命名规则：`feature/{issue number}-{branch name}`
-
-### Pull Requests
-
-创建一个 pull request 从你开发的分支到 develop 分支。
-
-## 关于贡献的授权
-
-本项目采用 **GNU GPL version 3** 协议（附带 Steam/创意工坊分发例外，详见
-[`LICENSE.EXCEPTIONS.md`](../LICENSE.EXCEPTIONS.md)）。
-
-当你提交贡献（pull request、补丁或任何代码）时，即表示你同意：
-
-- 你的贡献以 GPLv3 协议授权给本项目及其用户；并且
-- 你授予项目维护者（windy）**永久、不可撤销、非独占的、以任意协议重新授权你这份贡献的权利**，
-  包括改用 MIT 等更宽松的协议。
-
-你确认自己有权作出上述授权（贡献为你本人原创，或你已获得提交授权）。这样未来若要更换协议，
-无需再逐一征求每位贡献者同意。

@@ -1,21 +1,59 @@
 import { ActionMove } from '../../ai/action/action-move';
+import { Game } from '../../api/game';
 import { Player } from '../../api/player';
-import { PlayerPropertyApi } from '../../api/player-property';
 import { modifier_debug_manual_control } from '../../modifiers/debug/modifier_debug_manual_control';
 import { modifier_intelect_magic_resist } from '../../modifiers/global/intelect_magic_resist';
-import { modifier_global_melee_status_resistance } from '../../modifiers/global/melee_status_resistance';
-import { AwakenHelper } from '../helper/awaken-helper';
 import { BotAbility } from '../helper/bot-ability';
-import { MemberHelper } from '../helper/member-helper';
+import { HeroPlayerData } from '../helper/hero-player-data';
 import { ModifierHelper } from '../helper/modifier-helper';
 import { PlayerHelper } from '../helper/player-helper';
 
 function IsHeroDemoDebugHero(hero: CDOTA_BaseNPC_Hero): boolean {
-  // 调试面板生成的英雄需停留在指定位置，出生点重置逻辑应跳过它（其余 bot 流程照常）。
+  // 调试面板生成的英雄由玩家手动控制：停在指定位置，不挂 bot AI 与随机被动。
   return hero.HasModifier(modifier_debug_manual_control.name);
 }
 
+const MELEE_PRESSURE_ABILITY = 'ability_melee_pressure';
+
+/** 近战威压：隐藏技能自带魔抗 modifier，并作为原版泰坦强化的来源提供状态抗性 */
+export function applyMeleePressure(hero: CDOTA_BaseNPC_Hero): void {
+  const ability =
+    hero.FindAbilityByName(MELEE_PRESSURE_ABILITY) ?? hero.AddAbility(MELEE_PRESSURE_ABILITY);
+  ability.SetLevel(1);
+  hero.AddNewModifier(hero, ability, 'modifier_item_enhancement_titanic', {});
+}
+
+/**
+ * 按英雄 KV 的技能列表记下自带技能名，供客户端区分自带技能与后加的技能（原生悬停提示只认自带技能的神杖、魔晶说明）。
+ * 不读出生时的实际技能：永久觉醒可能在这之前就替换了技能。
+ */
+function publishNativeAbilities(hero: CDOTA_BaseNPC_Hero): void {
+  const kv = GetUnitKeyValuesByName(hero.GetUnitName()) as Record<string, unknown>;
+  const abilities: Record<string, 1> = {};
+  for (const [key, value] of Object.entries(kv)) {
+    if (string.match(key, '^Ability%d+$')[0] !== undefined && typeof value === 'string') {
+      abilities[value] = 1;
+    }
+  }
+  CustomNetTables.SetTableValue(
+    'hero_native_abilities',
+    hero.GetEntityIndex().toString(),
+    abilities,
+  );
+}
+
 export class EventNpcSpawned {
+  private static readonly debugResettingPlayers = new Set<PlayerID>();
+
+  /** Marks a player as undergoing debug hero reset so spawn hooks keep position and level 1. */
+  public static BeginDebugHeroReset(playerId: PlayerID): void {
+    EventNpcSpawned.debugResettingPlayers.add(playerId);
+  }
+
+  public static EndDebugHeroReset(playerId: PlayerID): void {
+    EventNpcSpawned.debugResettingPlayers.delete(playerId);
+  }
+
   // 小兵出生到己方一塔的预设旅行时间(秒)，在 Dota Tools 中校准（仅一塔存活时生效）
   // 地图对角对称：Radiant 下路 ↔ Dire 上路为长线(一塔离基地远)，另一对较短，中路最短
   private static readonly CREEP_T1_TRAVEL_TIMES: Record<string, Record<string, number>> = {
@@ -35,8 +73,9 @@ export class EventNpcSpawned {
     { creep: CDOTA_BaseNPC; travelTime: number; spawnPos: Vector }
   >();
 
-  private roshanLevelBase = 1;
+  private roshanLevelBase = 2;
   private isFirstRoshan = true;
+  private tormentorSpawnCount = 0;
   private heroSpawnRetryCount = 0;
   private readonly MAX_SPAWN_RETRY = 100;
   // abiliti name list of roshan
@@ -54,6 +93,7 @@ export class EventNpcSpawned {
 
   constructor() {
     ListenToGameEvent('npc_spawned', (keys) => this.OnNpcSpawned(keys), this);
+    Game.OnPlayerDataLoaded(() => HeroPlayerData.ApplyToExistingHeroes());
     this.rootTime = RandomInt(20, 30);
 
     // 预加载休眠期长度不可预测，无法在出生时算准 duration；改为检测小兵真正开始移动后再补无敌
@@ -104,7 +144,11 @@ export class EventNpcSpawned {
     }
 
     // 英雄出生
-    if (npc.IsRealHero() && keys.is_respawn === 0) {
+    if (
+      npc.IsRealHero() &&
+      keys.is_respawn === 0 &&
+      npc.GetUnitName() !== 'npc_dota_hero_target_dummy'
+    ) {
       const hero = npc as CDOTA_BaseNPC_Hero;
       this.OnRealHeroSpawned(hero);
     }
@@ -121,12 +165,25 @@ export class EventNpcSpawned {
   // 设置英雄出生点，DebugCreateHeroWithVariant创造的 bot出生点在地图中央，需要移动到泉水
   private SetHeroSpawnPoint(hero: CDOTA_BaseNPC_Hero): void {
     // 调试面板生成的英雄应停留在用户指定位置，不能被自动拉回基地。
-    if (IsHeroDemoDebugHero(hero)) {
+    if (
+      IsHeroDemoDebugHero(hero) ||
+      EventNpcSpawned.debugResettingPlayers.has(hero.GetPlayerID())
+    ) {
+      return;
+    }
+
+    // 小熊由德鲁伊技能召唤在身边，不能当电脑英雄传回基地
+    if (PlayerHelper.IsSpiritBear(hero)) {
       return;
     }
 
     if (PlayerHelper.IsHumanPlayer(hero)) {
       //print(`[EventNpcSpawned] SetHeroSpawnPoint human player ${hero.GetName()}`);
+      return;
+    }
+
+    const team = hero.GetTeam();
+    if (team !== DotaTeam.GOODGUYS && team !== DotaTeam.BADGUYS) {
       return;
     }
 
@@ -147,7 +204,7 @@ export class EventNpcSpawned {
 
     Timers.CreateTimer(0.1, () => {
       // DebugCreateUnit 回调可能晚于 npc_spawned，因此重试基地落点前需要再次检查调试标记。
-      if (IsHeroDemoDebugHero(hero)) {
+      if (hero.IsNull() || IsMarkedForDeletion(hero) || IsHeroDemoDebugHero(hero)) {
         return;
       }
 
@@ -181,6 +238,9 @@ export class EventNpcSpawned {
 
   // 英雄出生
   private OnRealHeroSpawned(hero: CDOTA_BaseNPC_Hero): void {
+    const isDebugReset = EventNpcSpawned.debugResettingPlayers.has(hero.GetPlayerID());
+    // Bot allies can be inspected too, so record every hero
+    publishNativeAbilities(hero);
     this.SetHeroSpawnPoint(hero);
     // 近战buff，仅对玩家生效
     if (
@@ -188,48 +248,40 @@ export class EventNpcSpawned {
       (hero.GetAttackCapability() === UnitAttackCapability.MELEE_ATTACK ||
         hero.GetName() === 'npc_dota_hero_troll_warlord')
     ) {
-      ModifierHelper.applyGlobalModifier(hero, 'modifier_global_melee_resistance');
-      hero.AddNewModifier(hero, undefined, modifier_global_melee_status_resistance.name, {});
+      applyMeleePressure(hero);
     }
     // 魔抗修正
     hero.AddNewModifier(hero, undefined, modifier_intelect_magic_resist.name, {});
 
     if (PlayerHelper.IsHumanPlayer(hero)) {
       // 中路乱斗模式：玩家出门 3 级，节奏更快
-      if (GameRules.Option.midOnlyMode) {
+      if (GameRules.Option.midOnlyMode && !isDebugReset) {
         while (hero.GetLevel() < 3) {
           hero.HeroLevelUp(false);
         }
       }
-      // 设置会员
-      MemberHelper.ApplyMemberModifier(hero);
-      const steamAccountId = PlayerResource.GetSteamAccountID(hero.GetPlayerID());
-      // 积分解锁与限时免费的觉醒
-      AwakenHelper.ApplyUnlockedAwaken(hero, steamAccountId);
-      // 设置新手BUFF
-      const playerSeasonLevel = Player.GetSeasonLevel(steamAccountId);
-      if (playerSeasonLevel <= 5) {
-        ModifierHelper.applyGlobalModifier(hero, 'modifier_global_newbie');
-      } else if (playerSeasonLevel <= 10) {
-        ModifierHelper.applyGlobalModifier(hero, 'modifier_global_newbie_2');
-      }
-      // 设置玩家属性
-      PlayerPropertyApi.SetPlayerProperty(hero);
+      HeroPlayerData.ApplyToHero(hero);
     }
     if (PlayerHelper.IsBotPlayer(hero)) {
       // 机器人
       // delay 1s 后启用AI
       Timers.CreateTimer(1, () => {
+        // Manual control may be established after the spawn event.
+        if (hero.IsNull() || IsMarkedForDeletion(hero) || IsHeroDemoDebugHero(hero)) {
+          return;
+        }
         // 设置bot难度 0~4
         hero.SetBotDifficulty(4);
         GameRules.AI.EnableAI(hero);
         BotAbility.AddBotAbility(hero);
       });
 
-      // bot在家待机一会在出门，防止出门在符点送人头
-      hero.AddNewModifier(hero, undefined, 'modifier_rooted', {
-        duration: this.rootTime,
-      });
+      if (!isDebugReset) {
+        // bot在家待机一会在出门，防止出门在符点送人头
+        hero.AddNewModifier(hero, undefined, 'modifier_rooted', {
+          duration: this.rootTime,
+        });
+      }
     }
   }
 
@@ -272,23 +324,37 @@ export class EventNpcSpawned {
         this.isFirstRoshan = false;
         return;
       }
-      for (const abilityName of this.roshanLevelupBaseAbilities) {
-        const ability = creep.FindAbilityByName(abilityName);
-        if (ability) {
-          ability.SetLevel(this.roshanLevelBase);
+      const baseLevel = this.roshanLevelBase;
+      const extraLevel = this.getExtraRoshanLevel();
+      // 引擎在 npc_spawned 之后才给技能升初始等级，当场设置会被多升一级
+      Timers.CreateTimer(0.1, () => {
+        if (creep.IsNull() || !creep.IsAlive()) {
+          return;
         }
-      }
-      for (const abilityName of this.roshanLevelupExtraAbilities) {
-        const ability = creep.FindAbilityByName(abilityName);
-        const level = this.getExtraRoshanLevel();
-        if (ability) {
-          ability.SetLevel(level);
+        for (const abilityName of this.roshanLevelupBaseAbilities) {
+          creep.FindAbilityByName(abilityName)?.SetLevel(baseLevel);
         }
-      }
+        for (const abilityName of this.roshanLevelupExtraAbilities) {
+          creep.FindAbilityByName(abilityName)?.SetLevel(extraLevel);
+        }
+      });
 
-      if (this.roshanLevelBase < 5 - 1) {
+      if (this.roshanLevelBase < 5) {
         this.roshanLevelBase++;
       }
+      return;
+    }
+
+    if (creepName === 'npc_dota_miniboss') {
+      const spawnCount = ++this.tormentorSpawnCount;
+      // 引擎在 npc_spawned 之后才给技能升初始等级，当场设置会被多升一级
+      Timers.CreateTimer(0.1, () => {
+        if (creep.IsNull()) {
+          return;
+        }
+        const shield = creep.FindAbilityByName('miniboss_unyielding_shield');
+        shield?.SetLevel(Math.min(spawnCount, shield.GetMaxLevel()));
+      });
       return;
     }
 

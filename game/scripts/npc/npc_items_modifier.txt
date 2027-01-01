@@ -2,7 +2,7 @@
 {
 	"item_apply_modifiers"
 	{
-		"ID"							"3001"
+		"ID"							"10000"
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
@@ -12,17 +12,21 @@
 		"ItemSellable"					"0"
 		"AbilityValues"
 		{
-			"item_jump_jump_jump_bonus_all_stats"		"35"
-
-			"item_abyssal_blade_v2_bonus_strength"			"20"
-
-			"item_heavens_halberd_v2_bonus_strength"			"50"
-
 			"item_magic_scepter_bonus_intelligence"			"60"
 			"item_hallowed_scepter_bonus_intelligence"			"120"
+			"item_magic_crit_blade_bonus_intelligence"			"180"
+			"item_magic_scepter_active_boost"			"50"
+			"item_hallowed_scepter_active_boost"			"100"
+			"item_magic_crit_blade_mres_reduction"			"-25"
 
-			"item_blue_fantasy_agi"			"50"
-			"item_blue_fantasy_int"			"25"
+			"item_blue_fantasy_slow_pct"			"-60"
+			"item_blue_fantasy_attack_slow"		"-200"
+			"item_blue_fantasy_max_hp_dmg_pct"	"4"
+			// 治疗降低由原版炼魂瓶减益提供，只留治疗降低，关掉它的掉血与减速
+			"restoration_reduction_enemy"	"80"
+			"enemy_hp_drain"	"0"
+			"soul_damage_amount"	"0"
+			"enemy_slow_pct"	"0"
 
 			"item_saint_orb_bonus_all_stats"		"30"
 
@@ -30,70 +34,33 @@
 			"item_necronomicon_staff_bonus_strength"		"15"
 			"item_necronomicon_staff_bonus_agility"			"15"
 
-			"item_orb_of_the_brine_bonus_all_stats"		"20"
-
 			"item_six_paths_reincarnation_gun_bonus_damage"             "300"
 			"item_six_paths_reincarnation_gun_attack_speed"             "150"
 			"item_six_paths_reincarnation_gun_bonus_magic_resistance"   "20"
 
 			"item_withered_spring_bonus_armor_active"	"20"
 			"item_withered_spring_bonus_regen_active"	"300"
+
+			"item_undying_heart_buff_hp_regen"	"200"
+			"item_undying_heart_buff_hp_regen_pct"	"2"
+
+			"item_treasure_bottle_health_regen_pct"	"5"
+			"item_treasure_bottle_mana_regen_pct"	"6"
+
+			"item_treasure_salve_permanent_health"	"100"
+			"item_treasure_clarity_permanent_mana"	"80"
+			"item_treasure_mango_permanent_mana_regen"	"1"
+			"item_treasure_cheese_permanent_health"	"300"
+			"item_treasure_cheese_permanent_mana"	"150"
+
+			"item_aeon_amulet_guard_mana_regen"	"500"
+			"item_aeon_amulet_guard_mana_regen_pct"	"5"
+			"item_aeon_amulet_guard_damage_reduction"	"-50"
+			"item_aeon_amulet_guard_attack_speed"	"100"
+			"item_aeon_amulet_guard_move_speed"	"100"
 		}
 		"Modifiers"
 		{
-			"modifier_item_jump_jump_jump_stats"
-			{
-				"Passive"				"1"
-				"IsHidden"				"1"
-				"RemoveOnDeath"			"0"
-
-				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"	"%item_jump_jump_jump_bonus_all_stats"
-					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"		"%item_jump_jump_jump_bonus_all_stats"
-					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"	"%item_jump_jump_jump_bonus_all_stats"
-				}
-			}
-			"modifier_item_undying_heart_stats"
-			{
-				"Passive"				"1"
-				"IsHidden"				"1"
-				"RemoveOnDeath"			"0"
-
-				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"	"100"
-					"MODIFIER_PROPERTY_HEALTH_BONUS"			"1200"
-					"MODIFIER_PROPERTY_EVASION_CONSTANT"		"20"
-				}
-			}
-			"modifier_item_abyssal_blade_v2_stats"
-			{
-				"Passive"				"1"
-				"IsHidden"				"1"
-				"RemoveOnDeath"			"0"
-
-				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE"	"80"
-					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"	"%item_abyssal_blade_v2_bonus_strength"
-				}
-			}
-			"modifier_item_heavens_halberd_v2_stats"
-			{
-				"Passive"				"1"
-				"IsHidden"				"1"
-				"RemoveOnDeath"			"0"
-
-				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"	"%item_heavens_halberd_v2_bonus_strength"
-				}
-			}
 			"modifier_item_magic_scepter_stats"
 			{
 				"Passive"				"1"
@@ -118,7 +85,31 @@
 					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"	"%item_hallowed_scepter_bonus_intelligence"
 				}
 			}
-			"modifier_item_blue_fantasy_stats"
+			"modifier_item_magic_scepter_active"
+			{
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"TextureName"			"item_magic_scepter"
+				"EffectName"			"particles/items4_fx/arcane_scepter.vpcf"
+				"EffectAttachType"		"follow_origin"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"	"%item_magic_scepter_active_boost"
+				}
+			}
+			"modifier_item_hallowed_scepter_active"
+			{
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"TextureName"			"item_hallowed_scepter"
+				"EffectName"			"particles/items4_fx/arcane_scepter.vpcf"
+				"EffectAttachType"		"follow_origin"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"	"%item_hallowed_scepter_active_boost"
+				}
+			}
+			"modifier_item_magic_crit_blade_stats"
 			{
 				"Passive"				"1"
 				"IsHidden"				"1"
@@ -127,10 +118,113 @@
 				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
 				"Properties"
 				{
-					"MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE"		"80"
-					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"		"%item_blue_fantasy_agi"
-					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"	"%item_blue_fantasy_int"
-					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"	"10"
+					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"	"%item_magic_crit_blade_bonus_intelligence"
+				}
+			}
+			// 只作标记，翻倍的智力法强由魔龙狂舞被动按它是否存在计算
+			"modifier_item_magic_crit_blade_active"
+			{
+				"IsBuff"				"1"
+				"IsPurgable"			"1"
+				"TextureName"			"molongkuangwu"
+			}
+			"modifier_item_magic_crit_blade_mres_debuff"
+			{
+				"IsDebuff"			"1"
+				"IsPurgable"			"1"
+				"TextureName"			"molongkuangwu"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"	"%item_magic_crit_blade_mres_reduction"
+				}
+			}
+			"modifier_item_blue_fantasy_debuff"
+			{
+				"IsDebuff"				"1"
+				"IsHidden"				"0"
+				"IsPurgable"			"0"
+				"TextureName"			"item_blue_fantasy"
+				"EffectName"			"particles/items4_fx/nullifier_mute.vpcf"
+				"EffectAttachType"		"follow_overhead"
+				"StatusEffectName"		"particles/status_fx/status_effect_nullifier.vpcf"
+				"StatusEffectPriority"	"20"
+
+				"States"
+				{
+					"MODIFIER_STATE_MUTED"				"MODIFIER_STATE_VALUE_ENABLED"
+					"MODIFIER_STATE_PASSIVES_DISABLED"	"MODIFIER_STATE_VALUE_ENABLED"
+					"MODIFIER_STATE_EVADE_DISABLED"		"MODIFIER_STATE_VALUE_ENABLED"
+				}
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"		"%item_blue_fantasy_slow_pct"
+					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"		"%item_blue_fantasy_attack_slow"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_blue_fantasy"
+						"Function"		"BlueFantasyDebuffOnCreated"
+					}
+				}
+
+				"ThinkInterval"			"1.0"
+				"OnIntervalThink"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_blue_fantasy"
+						"Function"		"BlueFantasyDebuffOnThink"
+					}
+				}
+			}
+			// 止战之殇的主目标减益：效果同苍蓝幻想，另起一份才能有自己的名字和图标
+			"modifier_item_war_lament_debuff"
+			{
+				"IsDebuff"				"1"
+				"IsHidden"				"0"
+				"IsPurgable"			"0"
+				"TextureName"			"item_war_lament"
+				"EffectName"			"particles/items4_fx/nullifier_mute.vpcf"
+				"EffectAttachType"		"follow_overhead"
+				"StatusEffectName"		"particles/status_fx/status_effect_nullifier.vpcf"
+				"StatusEffectPriority"	"20"
+
+				"States"
+				{
+					"MODIFIER_STATE_MUTED"				"MODIFIER_STATE_VALUE_ENABLED"
+					"MODIFIER_STATE_PASSIVES_DISABLED"	"MODIFIER_STATE_VALUE_ENABLED"
+					"MODIFIER_STATE_EVADE_DISABLED"		"MODIFIER_STATE_VALUE_ENABLED"
+				}
+
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"		"%item_blue_fantasy_slow_pct"
+					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"		"%item_blue_fantasy_attack_slow"
+				}
+
+				"OnCreated"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_blue_fantasy"
+						"Function"		"BlueFantasyDebuffOnCreated"
+						"ModifierName"	"modifier_item_war_lament_debuff"
+					}
+				}
+
+				"ThinkInterval"			"1.0"
+				"OnIntervalThink"
+				{
+					"RunScript"
+					{
+						"ScriptFile"	"items/item_blue_fantasy"
+						"Function"		"BlueFantasyDebuffOnThink"
+						"ModifierName"	"modifier_item_war_lament_debuff"
+					}
 				}
 			}
 			"modifier_item_saint_orb_stats"
@@ -163,20 +257,6 @@
 					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"	"%item_necronomicon_staff_bonus_strength"
 					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"		"%item_necronomicon_staff_bonus_agility"
 					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"	"%item_necronomicon_staff_bonus_intellect"
-				}
-			}
-			"modifier_item_orb_of_the_brine_stats"
-			{
-				"Passive"				"1"
-				"IsHidden"				"1"
-				"RemoveOnDeath"			"0"
-
-				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"	"%item_orb_of_the_brine_bonus_all_stats"
-					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"		"%item_orb_of_the_brine_bonus_all_stats"
-					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"	"%item_orb_of_the_brine_bonus_all_stats"
 				}
 			}
 			"modifier_item_hand_of_group_stats"
@@ -279,32 +359,10 @@
 					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"		"30"
 					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"			"30"
 					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"		"30"
-					"MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT"	"140"
-					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"	"20"
+					"MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT"	"120"
+					"MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE"	"10"
 					"MODIFIER_PROPERTY_TURN_RATE_PERCENTAGE"		"50"
 					"MODIFIER_PROPERTY_EVASION_CONSTANT"			"20"
-				}
-			}
-			// 暗影裁决
-			"modifier_item_shadow_judgment_stats"
-			{
-				"Passive"				"1"
-				"IsHidden"				"1"
-				"RemoveOnDeath"			"0"
-
-				// 多个暗影裁决可叠加
-				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"		"55"
-					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"			"115"
-					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"		"85"
-					"MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE"		"360"
-					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"		"25"
-					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"	"150"
-					"MODIFIER_PROPERTY_HEALTH_BONUS"				"600"
-					"MODIFIER_PROPERTY_MANA_REGEN_CONSTANT"			"25"
-					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"	"50"
 				}
 			}
 			// 归海一刀
@@ -318,53 +376,16 @@
 				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
 				"Properties"
 				{
-					"MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE"			"600"
+					"MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE"			"500"
 					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"		"50"
 					"MODIFIER_PROPERTY_BASEDAMAGEOUTGOING_PERCENTAGE"	"100"
-					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"				"100"
+					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"				"80"
 					"MODIFIER_PROPERTY_EVASION_CONSTANT"				"35"
 				}
 
 				"States"
 				{
 					"MODIFIER_STATE_CANNOT_MISS"	"MODIFIER_STATE_VALUE_ENABLED"
-				}
-			}
-			// 禁忌战刃
-			"modifier_item_forbidden_blade_stats"
-			{
-				"Passive"				"1"
-				"IsHidden"				"1"
-				"RemoveOnDeath"			"0"
-
-				// 多个禁忌战刃可叠加
-				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"		"35"
-					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"			"65"
-					"MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE"		"180"
-					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"		"15"
-					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"	"80"
-					"MODIFIER_PROPERTY_HEALTH_BONUS"				"600"
-					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"	"20"
-				}
-			}
-			// 迅捷手套
-			"modifier_item_swift_glove_stats"
-			{
-				"Passive"				"1"
-				"IsHidden"				"1"
-				"RemoveOnDeath"			"0"
-
-				// 多个迅捷手套可叠加
-				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"		"200"
-					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"	"240"
-					"MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE"		"400"
-					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"		"60"
 				}
 			}
 			// 时间宝石
@@ -382,9 +403,9 @@
 					"MODIFIER_PROPERTY_MANA_BONUS"					"1500"
 					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"		"20"
 					"MODIFIER_PROPERTY_MANA_REGEN_CONSTANT"			"15"
-					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"		"80"
-					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"			"80"
-					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"		"80"
+					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"		"70"
+					"MODIFIER_PROPERTY_STATS_AGILITY_BONUS"			"70"
+					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"		"70"
 				}
 			}
 
@@ -423,22 +444,92 @@
 					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE" "60"
 				}
 			}
-			// 枯木逢春
-			"modifier_item_withered_spring_stats"
+			// 不朽之心 主动 buff，持续时间由脚本传入
+			"modifier_item_undying_heart_buff"
 			{
-				"Passive"				"1"
-				"IsHidden"				"1"
-				"RemoveOnDeath"			"0"
-
-				// 多个枯木逢春可叠加
-				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_MULTIPLE | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"IsHidden"				"0"
+				"IsBuff"				"1"
+				"IsPurgable"			"1"
+				"TextureName"			"item_undying_heart"
 				"Properties"
 				{
-					// 生命与魔法由复用的 modifier_item_aeon_disk 提供，此处再写一遍会双倍
-					"MODIFIER_PROPERTY_STATS_STRENGTH_BONUS"	"100"
-					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"	"20"
-					"MODIFIER_PROPERTY_EVASION_CONSTANT"		"20"
+					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"		"%item_undying_heart_buff_hp_regen"
+					"MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE"		"%item_undying_heart_buff_hp_regen_pct"
 				}
+			}
+			"modifier_item_treasure_bottle_regen"
+			{
+				"IsHidden"				"1"
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE"		"%item_treasure_bottle_health_regen_pct"
+					"MODIFIER_PROPERTY_MANA_REGEN_TOTAL_PERCENTAGE"	"%item_treasure_bottle_mana_regen_pct"
+				}
+			}
+			// Permanent bonuses from divine consumables and Divine Bottle, kept here because the consumables are deleted when used up
+			"modifier_item_treasure_salve_nourish"
+			{
+				"IsHidden"				"0"
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"RemoveOnDeath"			"0"
+				"TextureName"			"item_treasure_salve"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_BONUS"	"%item_treasure_salve_permanent_health"
+				}
+			}
+			"modifier_item_treasure_clarity_nourish"
+			{
+				"IsHidden"				"0"
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"RemoveOnDeath"			"0"
+				"TextureName"			"item_treasure_clarity"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MANA_BONUS"	"%item_treasure_clarity_permanent_mana"
+				}
+			}
+			"modifier_item_treasure_mango_nourish"
+			{
+				"IsHidden"				"0"
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"RemoveOnDeath"			"0"
+				"TextureName"			"item_treasure_mango"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MANA_REGEN_CONSTANT"	"%item_treasure_mango_permanent_mana_regen"
+				}
+			}
+			"modifier_item_treasure_cheese_nourish"
+			{
+				"IsHidden"				"0"
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"RemoveOnDeath"			"0"
+				"TextureName"			"item_treasure_cheese"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_BONUS"	"%item_treasure_cheese_permanent_health"
+					"MODIFIER_PROPERTY_MANA_BONUS"	"%item_treasure_cheese_permanent_mana"
+				}
+			}
+			"modifier_item_treasure_bottle_rune_absorb"
+			{
+				"IsHidden"				"0"
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"RemoveOnDeath"			"0"
+				"TextureName"			"item_treasure_bottle"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
 			}
 			// 枯木逢春 主动 buff，持续时间由脚本传入
 			"modifier_item_withered_spring_active"
@@ -451,6 +542,25 @@
 				{
 					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"	"%item_withered_spring_bonus_armor_active"
 					"MODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT"	"%item_withered_spring_bonus_regen_active"
+				}
+			}
+			// 永恒护符 永恒守护，持续时间由脚本传入；生命回复、减速抗性与状态抗性由脚本另挂 modifier
+			"modifier_item_aeon_amulet_guard"
+			{
+				"IsHidden"				"0"
+				"IsBuff"				"1"
+				"IsPurgable"			"0"
+				"TextureName"			"item_aeon_amulet"
+				// 炎阳纹章友方特效里只取头顶盾牌：外层特效的环挂在控制点 1，KV 设不了
+				"EffectName"			"particles/items3_fx/star_emblem_friend_shield.vpcf"
+				"EffectAttachType"		"follow_overhead"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MANA_REGEN_CONSTANT"			"%item_aeon_amulet_guard_mana_regen"
+					"MODIFIER_PROPERTY_MANA_REGEN_TOTAL_PERCENTAGE"	"%item_aeon_amulet_guard_mana_regen_pct"
+					"MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE"	"%item_aeon_amulet_guard_damage_reduction"
+					"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT"	"%item_aeon_amulet_guard_attack_speed"
+					"MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT"	"%item_aeon_amulet_guard_move_speed"
 				}
 			}
 			// 德古拉面罩
@@ -493,7 +603,7 @@
 
 	"item_player_modifiers"
 	{
-		"ID"							"3002"
+		"ID"							"10001"
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
@@ -1495,6 +1605,362 @@
 					"MODIFIER_PROPERTY_STATS_INTELLECT_BONUS"	"120"
 				}
 			}
+			// 技能增强
+			"modifier_player_property_spell_amplify_percentage_level_1"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"	"5"
+				}
+			}
+			"modifier_player_property_spell_amplify_percentage_level_2"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"	"10"
+				}
+			}
+			"modifier_player_property_spell_amplify_percentage_level_3"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"	"15"
+				}
+			}
+			"modifier_player_property_spell_amplify_percentage_level_4"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"	"20"
+				}
+			}
+			"modifier_player_property_spell_amplify_percentage_level_5"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"	"25"
+				}
+			}
+			"modifier_player_property_spell_amplify_percentage_level_6"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"	"30"
+				}
+			}
+			"modifier_player_property_spell_amplify_percentage_level_7"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"	"35"
+				}
+			}
+			"modifier_player_property_spell_amplify_percentage_level_8"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE"	"40"
+				}
+			}
+			// 受到伤害
+			"modifier_player_property_incoming_damage_percentage_level_1"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE"	"-4"
+				}
+			}
+			"modifier_player_property_incoming_damage_percentage_level_2"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE"	"-8"
+				}
+			}
+			"modifier_player_property_incoming_damage_percentage_level_3"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE"	"-12"
+				}
+			}
+			"modifier_player_property_incoming_damage_percentage_level_4"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE"	"-16"
+				}
+			}
+			"modifier_player_property_incoming_damage_percentage_level_5"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE"	"-20"
+				}
+			}
+			"modifier_player_property_incoming_damage_percentage_level_6"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE"	"-24"
+				}
+			}
+			"modifier_player_property_incoming_damage_percentage_level_7"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE"	"-28"
+				}
+			}
+			"modifier_player_property_incoming_damage_percentage_level_8"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE"	"-32"
+				}
+			}
+			// 生命恢复
+			"modifier_player_property_health_regen_percentage_level_1"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE"	"0.3"
+				}
+			}
+			"modifier_player_property_health_regen_percentage_level_2"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE"	"0.6"
+				}
+			}
+			"modifier_player_property_health_regen_percentage_level_3"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE"	"0.9"
+				}
+			}
+			"modifier_player_property_health_regen_percentage_level_4"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE"	"1.2"
+				}
+			}
+			"modifier_player_property_health_regen_percentage_level_5"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE"	"1.5"
+				}
+			}
+			"modifier_player_property_health_regen_percentage_level_6"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE"	"1.8"
+				}
+			}
+			"modifier_player_property_health_regen_percentage_level_7"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE"	"2.1"
+				}
+			}
+			"modifier_player_property_health_regen_percentage_level_8"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE"	"2.4"
+				}
+			}
+			// 魔法恢复
+			"modifier_player_property_mana_regen_total_percentage_level_1"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MANA_REGEN_TOTAL_PERCENTAGE"	"0.3"
+				}
+			}
+			"modifier_player_property_mana_regen_total_percentage_level_2"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MANA_REGEN_TOTAL_PERCENTAGE"	"0.6"
+				}
+			}
+			"modifier_player_property_mana_regen_total_percentage_level_3"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MANA_REGEN_TOTAL_PERCENTAGE"	"0.9"
+				}
+			}
+			"modifier_player_property_mana_regen_total_percentage_level_4"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MANA_REGEN_TOTAL_PERCENTAGE"	"1.2"
+				}
+			}
+			"modifier_player_property_mana_regen_total_percentage_level_5"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MANA_REGEN_TOTAL_PERCENTAGE"	"1.5"
+				}
+			}
+			"modifier_player_property_mana_regen_total_percentage_level_6"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MANA_REGEN_TOTAL_PERCENTAGE"	"1.8"
+				}
+			}
+			"modifier_player_property_mana_regen_total_percentage_level_7"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MANA_REGEN_TOTAL_PERCENTAGE"	"2.1"
+				}
+			}
+			"modifier_player_property_mana_regen_total_percentage_level_8"
+			{
+				"Passive"				"1"
+				"IsHidden"				"1"
+				"RemoveOnDeath"			"0"
+				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT"
+				"Properties"
+				{
+					"MODIFIER_PROPERTY_MANA_REGEN_TOTAL_PERCENTAGE"	"2.4"
+				}
+			}
 			// 必中
 			"modifier_player_property_cannot_miss"
 			{
@@ -1526,7 +1992,7 @@
 
 	"item_global_modifiers"
 	{
-		"ID"							"3003"
+		"ID"							"10002"
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
@@ -1590,10 +2056,10 @@
 				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
 				"Properties"
 				{
-					"MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT"	"150"
-					"MODIFIER_PROPERTY_HEALTH_BONUS"				"600"
-					"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"	"20"
-					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"		"10"
+					"MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT"	"200"
+					"MODIFIER_PROPERTY_HEALTH_BONUS"				"900"
+					"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"	"30"
+					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"		"15"
 				}
 			}
 			"modifier_global_newbie_2"
@@ -1605,23 +2071,10 @@
 				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
 				"Properties"
 				{
-					"MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT"	"100"
-					"MODIFIER_PROPERTY_HEALTH_BONUS"				"300"
-					"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"	"10"
-					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"		"5"
-				}
-			}
-			// 近战BUFF
-			"modifier_global_melee_resistance"
-			{
-				"Passive"				"1"
-				"IsHidden"				"0"
-				"RemoveOnDeath"			"0"
-				"TextureName"			"bulldozer"
-				"Attributes"		"MODIFIER_ATTRIBUTE_PERMANENT | MODIFIER_ATTRIBUTE_IGNORE_INVULNERABLE"
-				"Properties"
-				{
-					"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"	"20"
+					"MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT"	"120"
+					"MODIFIER_PROPERTY_HEALTH_BONUS"				"450"
+					"MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS"	"15"
+					"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS"		"8"
 				}
 			}
 		}
@@ -1629,7 +2082,7 @@
 
 	"item_tower_modifiers"
 	{
-		"ID"							"3004"
+		"ID"							"10003"
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
