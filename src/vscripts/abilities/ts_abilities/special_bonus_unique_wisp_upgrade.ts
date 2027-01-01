@@ -9,7 +9,6 @@ import { calculateWispTetherDamageShare } from './wisp-awaken-logic';
 
 const TETHER_ABILITY = 'wisp_tether';
 const TETHER_MODIFIER = 'modifier_wisp_tether';
-const TETHER_HASTE_MODIFIER = 'modifier_wisp_tether_haste';
 const SYNC_INTERVAL = 0.1;
 
 /** 小精灵 羁绊觉醒 */
@@ -94,13 +93,13 @@ export class modifier_special_bonus_unique_wisp_upgrade extends WispAwakenModifi
     if (!IsServer()) return;
     const target = this.target;
     const parent = this.GetParent();
+    // 只看小精灵自己的连接状态：两个小精灵连同一队友时，先断开的会把队友身上的原版效果一起移除
     if (
       !target ||
       target.IsNull() ||
       !target.IsAlive() ||
       !parent.IsAlive() ||
-      !parent.HasModifier(TETHER_MODIFIER) ||
-      !target.HasModifier(TETHER_HASTE_MODIFIER)
+      !parent.HasModifier(TETHER_MODIFIER)
     ) {
       this.detach();
       return;
