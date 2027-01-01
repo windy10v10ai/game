@@ -127,6 +127,8 @@ end)
 
 - 验商店购买扣了多少钱：会员账号的虚拟金币库会持续把金币补回，测前用临时 Lua 把 `VirtualGoldBank.prototype.balanceVirtualGold` 置空并清掉 `player_virtual_gold` 网表；买了哪些件读 `dota_item_purchased` 事件，电脑购买也在里面，按 `PlayerID == 0` 过滤
 
+`npm run launch` / `npm run perf` 不认 `--help`，带上也会直接启动游戏，查参数读 `src/scripts/`。测技能自带 think 的开销时，`--itemModifiers modifier_autocast_think` 不可用（以物品为来源，拿不到技能的 think 间隔会报错）：在 `checks/` 写临时 modifier，`OnCreated` 里给英雄加技能并开自动施放，用 `--itemModifiers item_branches:<名>:checks/<文件>` 挂上，同时加空壳对照。
+
 出售物品用 `hero:SellItem(item)`，下 `DOTA_UNIT_ORDER_SELL_ITEM` 指令不生效。引擎会复用幻象单位，挂在单位上的脚本状态会带到下一个幻象。
 
 ## 派子代理跑

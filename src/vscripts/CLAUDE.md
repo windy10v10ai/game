@@ -29,6 +29,7 @@ TSTL 编译为 Lua，输出到 `game/scripts/vscripts/`。跨层契约见 `src/C
 - **全局事件走共享分发**：受伤（有按攻击者、按受害者两条通道，共用一个监听，要看「谁挨了打」用 `RegisterDamageByVictim`）、普攻命中（按攻击者、按被攻击者，共用一个监听）、单位被加 modifier 三类监听经 `modules/modifier-event/modifier-event-hub.ts` 的 `ModifierEventHub` 按单位登记，不在自己的 modifier 里声明 `MODIFIER_EVENT_ON_TAKEDAMAGE` / `ON_ATTACK_LANDED` / `ON_MODIFIER_ADDED`：引擎对全场每次事件都回调一次每个声明者，只要有一个就有固定开销。伤害通道入口统一跳过伤害 < 20 的事件（持续伤害零碎小跳），新处理不必自己再过滤。吸血与法术吸血用 `modules/lifesteal/` 的 `Lifesteal.Set(unit, modifier, 普攻%, 法术%)` / `Remove` 登记百分比，不另写回血处理
 - **耗蓝减免用 `MANACOST_PERCENTAGE_STACKING`**（`GetModifierPercentageManacostStacking`，时光宝石同款）：普通版 `MANACOST_PERCENTAGE` 实测不生效。`GetManaCost(-1)` 不反映减免，判断蓝够不够用 `IsOwnersManaEnough()`
 - KV 数值块叫 `AbilityValues`（`AbilitySpecial` 已废弃），变量名与注释写 `abilityValue` / `rangeFromAbilityValue`；引擎 API `GetSpecialValueFor` 照常调用
+- **技能自己 `AddAbility` 出隐藏技能的，进抽奖池前处理移除路径**：重选、遗忘只移除抽到的那个技能，隐藏技能要在 `AbilityLotteryHelper.removeAbility` 里一起移除，否则英雄一直被当成已拥有它
 - 开发期间在 VConsole 用 `script_reload` 热重载
 
 ## TSTL 陷阱

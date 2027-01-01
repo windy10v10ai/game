@@ -24,7 +24,7 @@ global.CustomNetTables = {
   GetTableValue: jest.fn((table: string, key: string) => netTable[table]?.[key]),
 };
 
-const forgottenAbility = { GetLevel: () => 3 };
+const forgottenAbility = { GetLevel: () => 3, GetAbilityName: () => 'test_passive' };
 const mockModifier = {
   IsNull: () => false,
   GetAbility: jest.fn((): object => ({})),
