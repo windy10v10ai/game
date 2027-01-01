@@ -260,10 +260,9 @@
   color: #f0d9a8;
 }
 
-// 大奖格：未到、已领、今天共用金边卡
+// 大奖格：未到、已领共用金边卡
 .checkin-cell-prizeLocked,
-.checkin-cell-prizeDone,
-.checkin-cell-todayPrize {
+.checkin-cell-prizeDone {
   border: 1px solid #c89a3a;
   background-color: gradient(linear, 0% 0%, 100% 100%, from(#3b2a10), to(#1b1307));
   box-shadow: inset 0px 0px 0px 2px #1b1307;
@@ -280,15 +279,13 @@
 }
 
 .checkin-cell-prizeLocked .checkin-cell-main,
-.checkin-cell-prizeDone .checkin-cell-main,
-.checkin-cell-todayPrize .checkin-cell-main {
+.checkin-cell-prizeDone .checkin-cell-main {
   vertical-align: top;
   margin-top: 20px;
 }
 
 .checkin-cell-prizeLocked .checkin-cell-icon,
-.checkin-cell-prizeDone .checkin-cell-icon,
-.checkin-cell-todayPrize .checkin-cell-icon {
+.checkin-cell-prizeDone .checkin-cell-icon {
   width: 40px;
   height: 40px;
   margin-bottom: 0px;
@@ -310,41 +307,28 @@
   background-color: gradient(linear, 0% 0%, 0% 100%, from(#33240f), to(#22180a));
 }
 
-// 今天：牌背图、橙色描边柔光，鼠标悬停变亮，唯一能点
+// 今天：牌背图、外圈柔光，鼠标悬停变亮，唯一能点
 .checkin-cell-today,
 .checkin-cell-todayPrize {
-  border: 2px solid #ff9a3c;
+  background-image: url("file://{images}/custom_game/check_in/check_in_card_back.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   box-shadow: 0px 0px 16px 2px #ff8c32bf;
   transition-property: brightness;
   transition-duration: @transition-fast;
 }
 
 .checkin-cell-today {
-  background-image: url("file://{images}/custom_game/check_in/check_in_card_back.png");
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
+  border: 2px solid #ff9a3c;
+}
+
+.checkin-cell-todayPrize {
+  border: 2px solid #f6d061;
 }
 
 .checkin-cell-today:hover,
 .checkin-cell-todayPrize:hover {
   brightness: 1.3;
-}
-
-.checkin-cell-today-label {
-  width: 100%;
-  vertical-align: bottom;
-  text-align: center;
-  padding: 10px 0px 5px 0px;
-  font-size: 15px;
-  font-weight: medium;
-  color: #ffffff;
-  text-shadow: 1px 1px 3px #000000;
-  background-color: gradient(linear, 0% 0%, 0% 100%, from(#00000000), to(#000000d1));
-}
-
-.checkin-cell-todayPrize .checkin-cell-today-label {
-  background-color: #00000000;
-  margin-bottom: 30px;
 }
 
 // ========== 揭晓大牌 ==========

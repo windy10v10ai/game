@@ -117,7 +117,6 @@
 		"check_in_daily_subtitle"			"Отмечайтесь каждый день и получайте очки"
 		"check_in_total_caption"					"Всего отметок"
 		"check_in_refresh"						"Обновляется каждый день в 00:00 UTC"
-		"check_in_today"							"Сегодня"
 		"check_in_today_reward"					"Награда за сегодня"
 		"check_in_rare"							"Редкая"
 		"check_in_unit_season"					"боевых очков"
