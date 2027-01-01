@@ -4580,11 +4580,11 @@
 			"hero_damage"
 			{
 				"value"				"50 100 150 200 250"	// 30 50 70 90
-				"special_bonus_unique_wisp"		"+80%"		// +40% x2
+				"special_bonus_unique_wisp"		"+50%"		// +40% x1.25
 			}
 			"max_range"
 			{
-					"value"		"1100"	// 650
+					"value"		"900"	// 650
 					"affected_by_aoe_increase"	"1"
 			}
 			"explode_radius"
@@ -4625,7 +4625,7 @@
 				}
 				"bonus_spell_amp"
 				{
-					"value"				"8 16 24 32 40"	// 8 10 12 14 差值8
+					"value"				"8 14 20 26 32"	// 8 10 12 14 差值6
 				}
 				"bonus_armor"
 				{
