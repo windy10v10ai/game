@@ -1485,9 +1485,9 @@
 
 		// 小精灵 Tether 觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_wisp_upgrade"	"<font color='#d000ff'>羁绊 觉醒</font>"
-		"DOTA_Tooltip_ability_special_bonus_unique_wisp_upgrade_Description"	"羁绊连接期间，艾欧的移动速度与队友一致，不受上限限制。<br>队友受到的伤害降低 %damage_reduction_pct%%%，其中一半由艾欧承担。<br>艾欧承担的伤害不受自身护甲和魔抗影响，也不会使艾欧阵亡。<br>羁绊的生命/魔法恢复传递提高 %tether_regen_bonus_pct%%%。"
+		"DOTA_Tooltip_ability_special_bonus_unique_wisp_upgrade_Description"	"羁绊连接期间，艾欧的移动速度与队友一致，不受上限限制。<br>队友受到的伤害降低 %damage_reduction_pct%%%，其中一半由艾欧承担。<br>艾欧承担的伤害不受自身护甲和魔抗影响，也不会使艾欧阵亡。<br>羁绊的生命/魔法恢复传递提高 %tether_regen_bonus_pct%%%。<br>羁绊的断开距离提高 %tether_radius_bonus%。"
 		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade"	"<font color='#d000ff'>羁绊 觉醒</font>"
-		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_Description"	"羁绊连接期间，艾欧的移动速度与队友一致，不受上限限制。<br>队友受到的伤害降低 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%%%</b></font>，其中一半由艾欧承担。<br>艾欧承担的伤害不受自身护甲和魔抗影响，也不会使艾欧阵亡。<br>羁绊的生命/魔法恢复传递提高 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP2%%%</b></font>。"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_Description"	"羁绊连接期间，艾欧的移动速度与队友一致，不受上限限制。<br>队友受到的伤害降低 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%%%</b></font>，其中一半由艾欧承担。<br>艾欧承担的伤害不受自身护甲和魔抗影响，也不会使艾欧阵亡。<br>羁绊的生命/魔法恢复传递提高 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP2%%%</b></font>。<br>羁绊的断开距离提高 <font color='#FFFFFF'><b>600</b></font>。"
 		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_tether"	"<font color='#d000ff'>羁绊 觉醒</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_tether_Description"	"受到的伤害降低 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%%%</b></font>，其中一半由艾欧承担。"
 
