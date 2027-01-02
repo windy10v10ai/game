@@ -4542,6 +4542,7 @@
 				"radius"
 				{
 					"value"		"1200"		// 1000
+					"special_bonus_unique_wisp_upgrade"	"+600"
 				}
 				"movespeed"
 				{

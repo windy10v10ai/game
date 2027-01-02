@@ -21,6 +21,7 @@
 			"move_speed_follow_threshold"	"550"
 			// 说明框占位，实际加成由 wisp_tether 的 override 提供
 			"tether_regen_bonus_pct"		"40"
+			"tether_radius_bonus"			"600"
 		}
 	}
 
