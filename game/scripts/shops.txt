@@ -236,6 +236,7 @@
 		"item"		"item_heavens_halberd"		// 天堂之戟
 		"item"		"item_skypiercer"			// 破天之矛
 		"item"		"item_insight_armor"		// 洞察盔甲
+		"item"		"item_martyr_armor"		// 殉道圣铠
 
 		"item"		"item_radiance_2"			// 圣焰之光 大辉耀
 		"item"		"item_manta_2"				// 相位斧
