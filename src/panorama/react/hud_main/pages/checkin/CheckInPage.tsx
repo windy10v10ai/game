@@ -1,8 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GetWebsiteUrl } from '@utils/utils';
+import type { CheckInGiftDto } from '../../../../../common/dto/check-in-board';
 import { useNetTable } from '../../../shared/hooks/useNetTable';
 import { useNavigation } from '../../store/NavigationContext';
 import { CheckInCell } from './CheckInCell';
+import { GiftCard } from './GiftCard';
+import { GiftOverlay } from './GiftOverlay';
 import { RevealOverlay } from './RevealOverlay';
 import { format, prizeName } from './checkin-text';
 import { getPageTheme } from './checkin-theme';
@@ -11,6 +14,7 @@ import {
   BOARD_SIZE,
   RevealFace,
   canCheckIn,
+  claimedGift,
   decideWaiting,
   getCells,
   getPlaque,
@@ -24,6 +28,12 @@ const MIN_WAIT_SECONDS = 0.6;
 const REVEAL_HOLD_SECONDS = 1.2;
 
 type Phase = 'none' | 'waiting' | 'reveal';
+
+interface HeldSide {
+  count: number;
+  gift: CheckInGiftDto | null;
+  checkedToday: boolean;
+}
 
 const ROWS = Array.from({ length: BOARD_SIZE / BOARD_COLUMNS }, (_, r) => r);
 
@@ -62,6 +72,14 @@ export function CheckInPage() {
   const [minWaitDone, setMinWaitDone] = useState(false);
   const [concealedN, setConcealedN] = useState<number | null>(null);
   const [failed, setFailed] = useState(false);
+  const [heldSide, setHeldSide] = useState<HeldSide | null>(null);
+
+  const [celebration, setCelebration] = useState<CheckInGiftDto | null>(null);
+  const [celebrationShown, setCelebrationShown] = useState(false);
+  const [celebrationActive, setCelebrationActive] = useState(false);
+  const [celebrationClosing, setCelebrationClosing] = useState(false);
+  // Gift claimed by this check-in, shown after the reveal card closes.
+  const [pendingGift, setPendingGift] = useState<CheckInGiftDto | null>(null);
 
   const scheduled = useRef<ScheduleID[]>([]);
 
@@ -84,36 +102,81 @@ export function CheckInPage() {
     if (outcome !== 'wait') {
       const revealFace = outcome === 'reveal' ? getRevealFace(view) : null;
       if (revealFace) {
+        const gift = claimedGift(heldSide?.gift ?? null, view.gift);
+        setPendingGift(gift);
+        // Keep the sidebar frozen through the gift reveal so it cannot spoil the gift card.
+        if (!gift) setHeldSide(null);
         setFace(revealFace);
         setPhase('reveal');
       } else {
         if (outcome === 'failed') setFailed(true);
         setPhase('none');
         setOverlayShown(false);
+        setHeldSide(null);
       }
     }
   }
 
   useEffect(() => {
-    if (phase !== 'reveal') return undefined;
+    // A gift follows this card, so the player taps to move on.
+    if (phase !== 'reveal' || pendingGift) return undefined;
     const id = $.Schedule(REVEAL_HOLD_SECONDS, () => {
       setPhase('none');
       setOverlayShown(false);
     });
     return () => $.CancelScheduled(id);
-  }, [phase]);
+  }, [phase, pendingGift]);
 
   useEffect(() => {
     if (!overlayMounted || overlayShown || phase !== 'none') return undefined;
     const id = $.Schedule(FADE_SECONDS + 0.05, () => {
       setOverlayMounted(false);
       setConcealedN(null);
+      if (!pendingGift) return;
+      setPendingGift(null);
+      setCelebration(pendingGift);
     });
     return () => $.CancelScheduled(id);
-  }, [overlayMounted, overlayShown, phase]);
+  }, [overlayMounted, overlayShown, phase, pendingGift]);
+
+  useEffect(() => {
+    if (!celebration) return undefined;
+    const showId = $.Schedule(0.03, () => {
+      setCelebrationShown(true);
+      setHeldSide(null);
+    });
+    const activeId = $.Schedule(0.03 + FADE_SECONDS, () => setCelebrationActive(true));
+    return () => {
+      $.CancelScheduled(showId);
+      $.CancelScheduled(activeId);
+    };
+  }, [celebration]);
+
+  const closeCelebration = useCallback(() => {
+    if (!celebrationActive || celebrationClosing) return;
+    setCelebrationShown(false);
+    setCelebrationClosing(true);
+  }, [celebrationActive, celebrationClosing]);
+
+  useEffect(() => {
+    if (!celebrationClosing) return undefined;
+    const id = $.Schedule(FADE_SECONDS + 0.05, () => {
+      setCelebration(null);
+      setCelebrationShown(false);
+      setCelebrationActive(false);
+      setCelebrationClosing(false);
+    });
+    return () => $.CancelScheduled(id);
+  }, [celebrationClosing]);
 
   const onToday = () => {
-    if (!canCheckIn(view) || overlayMounted) return;
+    if (!canCheckIn(view) || overlayMounted || celebration) return;
+    setHeldSide({
+      count: view.flips.length,
+      gift: view.gift,
+      checkedToday: view.checkedToday,
+    });
+    setPendingGift(null);
     $.DispatchEvent('DOTAHideTextTooltip');
     setFailed(false);
     setFace('back');
@@ -135,7 +198,9 @@ export function CheckInPage() {
   const cells = getCells(view);
   const plaque = getPlaque(view);
   const loadFailed = view.load === 'failed';
-  const count = view.flips.length;
+  const count = heldSide ? heldSide.count : view.flips.length;
+  const gift = heldSide ? heldSide.gift : view.gift;
+  const checkedToday = heldSide ? heldSide.checkedToday : view.checkedToday;
 
   return (
     <Panel className="checkin-overlay" onactivate={closePage}>
@@ -165,6 +230,7 @@ export function CheckInPage() {
                   />
                   <Label className="checkin-count-number" text={String(count)} />
                 </Panel>
+                <GiftCard gift={gift} checkedToday={checkedToday} onClaim={onToday} />
               </Panel>
               <Label className="checkin-refresh" text={$.Localize('#check_in_refresh')} />
             </Panel>
@@ -214,6 +280,11 @@ export function CheckInPage() {
                 shown={overlayShown}
                 face={face}
                 onActivate={onOverlayActivate}
+              />
+              <GiftOverlay
+                gift={celebration}
+                shown={celebrationShown}
+                onActivate={closeCelebration}
               />
             </Panel>
 

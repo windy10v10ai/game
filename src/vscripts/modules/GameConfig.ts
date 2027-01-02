@@ -4,7 +4,7 @@ import { IS_DEBUG_RUN } from './debug/perf-config';
 import { IsLauncherRoom } from './launcher-room';
 
 export class GameConfig {
-  public static readonly GAME_VERSION = 'v6.08';
+  public static readonly GAME_VERSION = 'v6.09';
   public static readonly MEMBER_BUYBACK_CD = 120;
   public static readonly PRE_GAME_TIME = 60;
   // 英雄击杀经验系数
@@ -65,8 +65,6 @@ export class GameConfig {
     game.SetFreeCourierModeEnabled(true); // 是否启用免费信使模式
     game.SetSelectionGoldPenaltyEnabled(true); // 是否启用选择英雄时的金钱惩罚（超时每秒扣钱）
     game.SetLoseGoldOnDeath(false); // 是否在英雄死亡时扣除金钱
-    // 引擎给高等级英雄算的复活时间可能极大，固定默认值覆盖没有触发 entity_killed 的死亡
-    game.SetFixedRespawnTime(60);
     game.SetCustomBuybackCostEnabled(true); // 是否启用自定义买活价格
     game.SetCustomGlyphCooldown(180); // 防御符文冷却时间
 

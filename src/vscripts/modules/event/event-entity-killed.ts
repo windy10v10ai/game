@@ -22,6 +22,28 @@ export class TowerPushStatus {
 export class EventEntityKilled {
   constructor() {
     ListenToGameEvent('entity_killed', (keys) => this.OnEntityKilled(keys), this);
+    // Some deaths skip entity_killed, and high-level heroes can get huge engine respawn times.
+    // SetFixedRespawnTime would keep corpses from sinking and leave attached effects behind.
+    Timers.CreateTimer(1, () => {
+      PlayerHelper.ForEachPlayer((playerId) => {
+        // A throwing timer callback is removed permanently, so isolate each hero.
+        const [ok, error] = pcall(() => {
+          const hero = PlayerResource.GetSelectedHeroEntity(playerId);
+          if (!hero || hero.IsAlive()) return;
+          const remaining = hero.GetTimeUntilRespawn();
+          if (!(remaining <= this.respawnTimeMax)) {
+            this.setRespawnTime(hero);
+            print(
+              `[EventEntityKilled] respawn time fallback: ${hero.GetUnitName()} ${remaining} -> ${hero.GetTimeUntilRespawn()}`,
+            );
+          }
+        });
+        if (!ok) {
+          print(`[EventEntityKilled] respawn check error: ${error}`);
+        }
+      });
+      return 1;
+    });
   }
 
   OnEntityKilled(keys: GameEventProvidedProperties & EntityKilledEvent): void {

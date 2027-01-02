@@ -117,7 +117,6 @@
 		"check_in_daily_subtitle"			"每天来签到，积分天天领"
 		"check_in_total_caption"					"累计签到天数"
 		"check_in_refresh"						"每天早上8点刷新（北京时间）"
-		"check_in_today"							"今天"
 		"check_in_today_reward"					"今日奖励"
 		"check_in_rare"							"稀有"
 		"check_in_unit_season"					"勇士积分"
@@ -141,6 +140,50 @@
 		"check_in_loading"						"数据加载中"
 		"check_in_load_failed"					"数据加载失败"
 		"check_in_go_website"						"去官网签到"
+
+		// 签到节日礼包
+		"check_in_gift_name_springFestival"				"春节礼包"
+		"check_in_gift_name_springBonus"				"春季福利礼包"
+		"check_in_gift_name_aprilFools"				"愚人节礼包"
+		"check_in_gift_name_labourDay"				"劳动节礼包"
+		"check_in_gift_name_dragonBoat"				"端午礼包"
+		"check_in_gift_name_summerBonus"				"暑假福利礼包"
+		"check_in_gift_name_qixi"				"七夕礼包"
+		"check_in_gift_name_midAutumn"				"中秋礼包"
+		"check_in_gift_name_nationalDay"				"国庆礼包"
+		"check_in_gift_name_autumnBonus"				"秋季福利礼包"
+		"check_in_gift_name_anniversary"				"周年庆礼包"
+		"check_in_gift_name_christmas"				"圣诞礼包"
+		"check_in_gift_title_springFestival"				"春节快乐！"
+		"check_in_gift_title_springBonus"				"春季福利"
+		"check_in_gift_title_aprilFools"				"愚人节快乐！"
+		"check_in_gift_title_labourDay"				"劳动节快乐！"
+		"check_in_gift_title_dragonBoat"				"端午快乐！"
+		"check_in_gift_title_summerBonus"				"暑假福利"
+		"check_in_gift_title_qixi"				"七夕快乐！"
+		"check_in_gift_title_midAutumn"				"中秋快乐！"
+		"check_in_gift_title_nationalDay"				"国庆快乐！"
+		"check_in_gift_title_autumnBonus"				"秋季福利"
+		"check_in_gift_title_anniversary"				"周年庆快乐！"
+		"check_in_gift_title_christmas"				"圣诞快乐！"
+		"check_in_gift_upcoming"				"{date}开始"
+		"check_in_gift_claimable"				"今天签到就能领"
+		"check_in_gift_tomorrow"				"明天签到就能领"
+		"check_in_gift_deadline"				"{date}截止"
+		"check_in_gift_claimed"				"已领取"
+		"check_in_gift_date"				"{month}{day}日"
+		"check_in_month_1"				"1月"
+		"check_in_month_2"				"2月"
+		"check_in_month_3"				"3月"
+		"check_in_month_4"				"4月"
+		"check_in_month_5"				"5月"
+		"check_in_month_6"				"6月"
+		"check_in_month_7"				"7月"
+		"check_in_month_8"				"8月"
+		"check_in_month_9"				"9月"
+		"check_in_month_10"				"10月"
+		"check_in_month_11"				"11月"
+		"check_in_month_12"				"12月"
 
 		// 相关链接
 		"anime_version_button"			"二次元版"
@@ -1440,9 +1483,16 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 小精灵 Tether 觉醒
+		"DOTA_Tooltip_ability_special_bonus_unique_wisp_upgrade"	"<font color='#d000ff'>羁绊 觉醒</font>"
+		"DOTA_Tooltip_ability_special_bonus_unique_wisp_upgrade_Description"	"羁绊连接期间，艾欧的移动速度与队友一致，不受上限限制。<br>队友受到的伤害降低 %damage_reduction_pct%%%，其中一半由艾欧承担。<br>艾欧承担的伤害不受自身护甲和魔抗影响，也不会使艾欧阵亡。<br>羁绊的生命/魔法恢复传递提高 %tether_regen_bonus_pct%%%。"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade"	"<font color='#d000ff'>羁绊 觉醒</font>"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_Description"	"羁绊连接期间，艾欧的移动速度与队友一致，不受上限限制。<br>队友受到的伤害降低 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%%%</b></font>，其中一半由艾欧承担。<br>艾欧承担的伤害不受自身护甲和魔抗影响，也不会使艾欧阵亡。<br>羁绊的生命/魔法恢复传递提高 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP2%%%</b></font>。"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_tether"	"<font color='#d000ff'>羁绊 觉醒</font>"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_tether_Description"	"受到的伤害降低 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%%%</b></font>，其中一半由艾欧承担。"
+
 		// 英雄 美杜莎觉醒
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>分裂箭 觉醒</font>"
-		"DOTA_Tooltip_ability_medusa_split_shot_awaken_SummaryDescription"						"分裂箭始终生效，可切换为回复魔法的魔法箭。神杖下主箭定期石化敌方英雄。"
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"美杜莎施展魔法将她的箭分裂成若干支箭矢。分裂箭造成的伤害为正常攻击力的一定百分比。<br><br><font color='#d000ff'>觉醒强化：</font>分裂箭始终生效。<br>开启后改射魔法箭，造成等量<font color='#05CAFF'>魔法伤害</font>，每支箭命中回复<font color='#FFFFFF'><b>%mana_restore_pct%%%</b></font>最大魔法值。"
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken_scepter_description"						"使分裂箭的次级攻击也能继承攻击特效，并且目标数量提升。<br><br><font color='#d000ff'>觉醒强化：</font>学会石化凝视后，主箭每%stone_cooldown%秒可将命中的敌方英雄<font color='#2DD5E4'>石化</font>一次，时长与石化凝视的石化效果相同。"
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note0"									"魔法箭触发法术吸血，不触发物理吸血。"
@@ -1454,7 +1504,6 @@
 
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>牺牲 觉醒</font>"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"牺牲可以对敌人或地面施放，会追着敌人跳过去，对着陆区域内所有敌人造成伤害和减速。"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"哈斯卡牺牲自己的生命来摧毁敌人的生命，他跃向<font color='#FFFFFF'><b>敌人或目标地点</b></font>，对着陆区域内所有敌人造成其当前生命值一定百分比的<font color='#05CAFF'>魔法伤害</font>，并且降低移动和攻击速度。哈斯卡在跳跃过程中以及着陆后%immunity_duration%秒内为<font color='#FFCC66'>减益免疫</font>，并且魔法抗性提升%spell_reduce%%%。<br><br>驱散类型：弱驱散<br><br><font color='#d000ff'>觉醒强化：</font>牺牲可以对地施放，作用于着陆区域内所有敌人。<br>点中敌人，或点击的地方附近有敌方英雄时，会追着他跳过去。"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"着陆时强迫区域内敌人攻击哈斯卡%taunt_duration%秒，并提升施法距离。"
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note0"										"伤害不受技能增强，技能吸血影响。"
@@ -1470,7 +1519,6 @@
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>锚击 觉醒</font>"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"潮汐猎人挥动他巨大的锚攻击附近的敌人，攻击时获得攻击力加成，同时降低敌人的攻击力。锚击的作用范围为潮汐猎人的攻击距离 + %additional_range%。<br><br><font color='#00CED1'>自动施法：</font>附近有敌人时自动施放锚击。<br><font color='#d000ff'>巨浪：</font>学会巨浪后，锚击对命中的敌人造成巨浪的伤害和效果。<br><font color='#d000ff'>利维坦的渔获：</font>自动吃掉自己的渔获。击杀小兵或普通野怪有<font color='#FFFFFF'><b>5%%</b></font>几率获得一条鱼，远古野怪和肉山为<font color='#FFFFFF'><b>10%%</b></font>。"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Lore"								"从舰队统帅昆卡的一艘旗舰上偷来的重锚，被利维坦用作有效的近战武器。"
-		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_SummaryDescription"					"附近有敌人时自动施放锚击，锚击附带巨浪的伤害和效果。自动吃掉自己的渔获，击杀小兵、野怪和肉山有几率额外出鱼。"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note0"								"锚击对远古生物同样有效，不过对肉山无效。"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note1"								"海妖外壳净化触发的锚击造成的伤害被视为反弹伤害。反弹伤害不提供任何吸血，而且无法反弹。"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_attack_damage"						"攻击力加成："
@@ -1481,14 +1529,12 @@
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots"						"<font color='#d000ff'>裂魂人 觉醒</font>"
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots_Description"			"身上移速最高的一双鞋，每点固定移速提高 <font color='#FFFFFF'><b>1%%</b></font> 基础攻击力，吞噬急速之翼后仍计入。"
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken"							"<font color='#d000ff'>暗影冲刺 觉醒</font>"
-		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_SummaryDescription"	"鞋子百分比攻击力，暗影冲刺可以点地面自由冲刺。"
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_Description"				"裂魂人盯紧一个敌方单位，开始无视一切物体的冲刺，起始为%min_movespeed_bonus_pct%%%额外移速，%windup_time%秒后达到最大速度。<br><br>途中经过的所有敌方单位和目标单位都将受到巨力重击。如果目标单位在到达前阵亡，裂魂人将他的目标改为原路径上最近的一个敌方单位。<br><br><font color='#d000ff'>觉醒强化：</font><br>身上移速最高的一双鞋，每点固定移速提高 <font color='#FFFFFF'><b>1%%</b></font> 基础攻击力，吞噬急速之翼后仍计入。<br><font color='#FFFFFF'><b>点击地面</b></font>后，沿该方向冲到最远处。途中<font color='#FFFFFF'><b>右键点击地面或小地图</b></font>可以改变方向。<br>冲刺期间获得<font color='#FFCC66'>减益免疫</font>和%spell_reduce%%%魔法抗性。"
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_movement_speed"		"冲刺移速加成："
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_stun_duration"		"<font color='#2dd5e4'>眩晕</font>时间："
 
 		// 英雄 水人觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade"		"<font color='#d000ff'>变体精灵 觉醒</font>"
-		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade_SummaryDescription"		"对敌方英雄施放变形时，临时借用其属性转为敏捷，敏捷提升技能增强，波浪形态沿途攻击。"
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade_Description"		"<h1>变形觉醒</h1>对一名敌方英雄施放变形后，临时获得该英雄力量，敏捷和智力合计的一定比例，全部加在敏捷上。<br>再次施放刷新并替换加成，死亡时移除。
 <h1>波浪形态觉醒</h1>沿途攻击经过的敌人，并触发攻击特效。
 <h1>强化</h1>每点敏捷提升技能增强。"
@@ -1519,14 +1565,12 @@
 
 		// 敌法师 觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_antimage_mana_suppression_awaken"					"<font color='#d000ff'>法力禁域 觉醒</font>"
-		"DOTA_Tooltip_ability_special_bonus_unique_antimage_mana_suppression_awaken_SummaryDescription"	"闪烁使附近敌方英雄损失魔法并无法回复，法力虚空按每个敌方英雄自身损失的魔法造成伤害。"
 		"DOTA_Tooltip_ability_special_bonus_unique_antimage_mana_suppression_awaken_Description"		"施放闪烁后，附近<font color='#FFFFFF'><b>600</b></font>范围内的敌方英雄立刻损失<font color='#FFFFFF'><b>50%%</b></font>当前魔法，<font color='#FFFFFF'><b>4</b></font>秒内无法回复魔法。<br>法力虚空对范围内每个敌方英雄按其自身损失的魔法造成伤害。<br>施放闪烁后，自动施放法术反制。"
 		"DOTA_Tooltip_modifier_special_bonus_unique_antimage_mana_suppression_awaken"					"<font color='#d000ff'>法力禁域 觉醒</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_antimage_mana_suppression_awaken_Description"		"施放闪烁后，附近<font color='#FFFFFF'><b>600</b></font>范围内的敌方英雄立刻损失<font color='#FFFFFF'><b>50%%</b></font>当前魔法，<font color='#FFFFFF'><b>4</b></font>秒内无法回复魔法。<br>法力虚空对范围内每个敌方英雄按其自身损失的魔法造成伤害。<br>施放闪烁后，自动施放法术反制。"
 
 		// 恐怖利刃 魂断觉醒
 		"DOTA_Tooltip_ability_terrorblade_sunder_awakened_status"					"<font color='#d000ff'>魂断 觉醒</font>"
-		"DOTA_Tooltip_ability_terrorblade_sunder_awakened_status_SummaryDescription"	"生命值过低时自动对血量百分比最高的敌人施放魂断，不受控制影响。"
 		"DOTA_Tooltip_ability_terrorblade_sunder_awakened_status_Description"		"隔断恐怖利刃以及目标英雄的灵魂并将双方的当前血量百分比进行互换。交换后双方英雄的生命值必定在一定百分比以上。<br><br><font color='#00CED1'>自动施放：</font>生命值低于<font color='#FFFFFF'><b>30%%</b></font>时，自动对施法距离内生命值百分比最高的敌方英雄施放魂断。<br><font color='#d000ff'>觉醒强化：</font>被眩晕、沉默、妖术等控制时也会自动施放。魂断需冷却完毕且魔法足够，敌方英雄生命值百分比都低于自己时不触发。"
 		"DOTA_Tooltip_modifier_terrorblade_sunder_awakened_status"					"<font color='#d000ff'>魂断 觉醒</font>"
 		"DOTA_Tooltip_modifier_terrorblade_sunder_awakened_status_Description"		"<font color='#00CED1'>自动施放：</font>生命值低于<font color='#FFFFFF'><b>30%%</b></font>时，自动对施法距离内生命值百分比最高的敌方英雄施放魂断。<br><font color='#d000ff'>觉醒强化：</font>被眩晕、沉默、妖术等控制时也会自动施放。魂断需冷却完毕且魔法足够，敌方英雄生命值百分比都低于自己时不触发。"
@@ -1542,7 +1586,6 @@
 		// 司夜刺客 钻地觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_nyx_assassin_mobile_burrow_awaken"					"<font color='#d000ff'>钻地 觉醒</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_nyx_assassin_mobile_burrow_awaken_Description"		"钻地状态下可以保持正常移动速度并自由移动，同时保留钻地的其他效果。"
-		"DOTA_Tooltip_ability_special_bonus_unique_nyx_assassin_mobile_burrow_awaken_SummaryDescription"	"钻地状态下可以正常移动，同时保留其他钻地效果。"
 		"DOTA_Tooltip_modifier_special_bonus_unique_nyx_assassin_mobile_burrow_awaken"				"<font color='#d000ff'>钻地 觉醒</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_nyx_assassin_mobile_burrow_awaken_Description"		"钻地状态下可以保持正常移动速度并自由移动，同时保留钻地的其他效果。"
 
@@ -1566,7 +1609,6 @@
 		// 孽主 恶魔之势觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken"					"<font color='#d000ff'>恶魔之势 觉醒</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_Description"		"孽主在拥有衰退光环的攻击力加成时，攻击具有分裂效果。分裂距离随当前加成攻击力提高。"
-		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_SummaryDescription"	"孽主在拥有衰退光环的攻击力加成时，攻击具有分裂效果。"
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_cleave_damage_pct"		"%分裂伤害："
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_cleave_distance_base"		"分裂距离（基础）："
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_cleave_distance_per_stack"	"分裂距离（每点叠加攻击力）："
@@ -1576,14 +1618,12 @@
 		// 斯拉克 精华侵蚀觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_slark_permanent_essence_awaken"					"<font color='#d000ff'>精华侵蚀 觉醒</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_slark_permanent_essence_awaken_Description"		"斯拉克击杀敌人时，将能量转移偷取属性总量的%permanent_steal_pct%%%永久偷走该英雄的全属性。<br>敌方英雄的基础属性最低保留<font color='#FFFFFF'><b>1</b></font>点。"
-		"DOTA_Tooltip_ability_special_bonus_unique_slark_permanent_essence_awaken_SummaryDescription"	"斯拉克击杀敌人时，将能量转移偷取属性总量的一部分永久偷走该英雄的全属性。"
 		"DOTA_Tooltip_modifier_special_bonus_unique_slark_permanent_essence_awaken"				"<font color='#d000ff'>精华侵蚀 觉醒</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_slark_permanent_essence_awaken_Description"		"斯拉克击杀敌人时，将能量转移偷取属性总量的<font color='#FFFFFF'><b>10%%</b></font>永久偷走该英雄的全属性。<br>已永久获得 <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%</b></font> 点全属性。"
 
 		// 亚巴顿 畅快淋漓觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_abaddon_quickening_awaken"					"<font color='#d000ff'>畅快淋漓 觉醒</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_abaddon_quickening_awaken_Description"		"亚巴顿附近%radius%范围内有单位阵亡时，他的所有冷却时间都会减少。非英雄单位阵亡减少%cooldown_reduction_creeps%秒，英雄阵亡减少%cooldown_reduction_heroes%秒。"
-		"DOTA_Tooltip_ability_special_bonus_unique_abaddon_quickening_awaken_SummaryDescription"		"附近单位阵亡时，减少所有技能和物品的当前冷却。"
 		"DOTA_Tooltip_modifier_special_bonus_unique_abaddon_quickening_awaken"				"<font color='#d000ff'>畅快淋漓 觉醒</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_abaddon_quickening_awaken_Description"		"附近 <font color='#FFFFFF'><b>900</b></font> 范围内有单位阵亡时，亚巴顿所有技能和物品的当前冷却都会减少。非英雄单位阵亡减少 <font color='#FFFFFF'><b>0.2</b></font> 秒，英雄阵亡减少 <font color='#FFFFFF'><b>3</b></font> 秒。"
 
@@ -1605,7 +1645,6 @@
 
 		// 上古巨神 灵体游魂-觉醒
 		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken"						"<font color='#d000ff'>灵体游魂 觉醒</font>"
-		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken_SummaryDescription"		"自动施法：自动朝最远的敌方英雄放出游魂并自动收回。"
 		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken_Description"		"上古巨神放出他的灵体游魂，灵魂对任何经过的单位都会造成伤害。当它与巨神合体时，它每伤害过一个单位都会给予若干攻击力和移动速度加成。\n\n灵体游魂拥有回音重踏，回归和自然秩序三个技能。<br><br><font color='#d000ff'>觉醒强化：</font>冷却时间缩短。<br><font color='#00CED1'>自动施法：</font>技能冷却完毕且附近存在敌方英雄时，自动朝距离最远的敌方英雄放出游魂，游魂可召回时立即自动收回，无需手动操作；开启期间手动放出的游魂同样会被自动收回。"
 		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken_spirit_duration"		"灵体持续时间："
 		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken_buff_duration"		"加成持续时间："
@@ -3160,13 +3199,13 @@
 		"DOTA_Tooltip_modifier_item_necronomicon_staff_debuff"				"死灵冲击"
 		"DOTA_Tooltip_modifier_item_necronomicon_staff_debuff_Description"	"变成一只羊。不能攻击，释放技能或使用物品。降低魔法抗性（固定值）。"
 
-		"DOTA_Tooltip_ability_item_berserkers_sabatons_Description"						"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力、+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_Description"						"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力、+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。\n\n可合成：圣光·护足、暗影·护足、神器·光暗护足"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_bonus_movement_speed_melee"						"+移动速度"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_bonus_movement_speed_ranged"						""
 
 		// item_berserkers_sabatons_copy 珍藏·护足
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy"										"<font color='#B87333'>珍藏·护足</font>"
-		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Description"							"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力，+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。"
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Description"							"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力，+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。\n\n<h1>被动：古董</h1>只能从宝箱中获得。因为年代久远，属性和效果发生了一些奇特的变化，并且可以做到跨级合成。\n\n代替原版护足，加圣光组件、暗影组件向上合成"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Lore"									"这些战靴汲取持有者的生命，让他踏破敌阵。"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Note0"									"力量值的变化会影响血量上限和当前生命值，但是不会致死。"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Note1"									"力量的增加将在0.6秒内完成。"
@@ -3175,33 +3214,6 @@
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_attack_speed"						"+$attack"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_health_regen"						"+$hp_regen"
-
-		// 小鸡护足
-		"DOTA_Tooltip_Ability_item_armlet_plus"				"小鸡护足 Plus"
-		"DOTA_Tooltip_ability_item_armlet_plus_Description"							"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力、+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。"
-		"DOTA_Tooltip_ability_item_armlet_plus_Lore"									"你知道什么是小鸡护足吗？"
-		"DOTA_Tooltip_ability_item_armlet_plus_Note0"								"力量值的变化会影响血量上限和当前生命值，但是不会致死。"
-		"DOTA_Tooltip_ability_item_armlet_plus_Note1"								"力量的增加将在0.6秒内完成。"
-		"DOTA_Tooltip_ability_item_armlet_plus_Note2"								"开启或关闭邪恶之力并不会打断持续施法。"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_damage"							"+$damage"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_magical_armor"					"%+$spell_resist"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_health_regen"					"+$hp_regen"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_movement_speed_melee"			"+移动速度"
-
-		"DOTA_Tooltip_Ability_item_armlet_pro_max"				"小鸡护足 Pro Max"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Description"							"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力、+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Lore"									"小鸡护足本应该不会让你每秒损失血量，但是咱们少扣点意思意思。"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Note0"								"力量值的变化会影响血量上限和当前生命值，但是不会致死。"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Note1"								"力量的增加将在0.6秒内完成。"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Note2"								"开启或关闭邪恶之力并不会打断持续施法。"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_damage"							"+$damage"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_magical_armor"					"%+$spell_resist"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_health_regen"					"+$hp_regen"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_movement_speed_melee"			"+移动速度"
 
 		// 觉醒石
 		"DOTA_Tooltip_ability_item_awaken_stone"						"觉醒石"
@@ -3694,7 +3706,7 @@
 
 		// item_armlet_artifact 神器·光暗护足
 		"DOTA_Tooltip_ability_item_armlet_artifact"									"<font color='#e03e2e'>神器·光暗护足</font>"
-		"DOTA_Tooltip_ability_item_armlet_artifact_Description"						"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力、+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。"
+		"DOTA_Tooltip_ability_item_armlet_artifact_Description"						"<h1>开关：莫尔迪基安之誓</h1>开启后将提供+%unholy_bonus_damage%点攻击力、+%unholy_bonus_strength%点力量和+%unholy_bonus_armor%点护甲，并且可以穿过单位，转身速度更快，额外提升%phase_movement_speed%%%移动速度。另外提供最多%unholy_bonus_slow_resistance%%%减速抗性，随当前生命值的百分比减少而下降。每秒失去%unholy_health_drain_per_second%点生命值。\n\n生命流失并不会导致死亡，关闭后力量降低也不会导致死亡。多个鞋类物品提供的移动速度加成不叠加。\n\n可合成：无限手套"
 		"DOTA_Tooltip_ability_item_armlet_artifact_Lore"								"光明与黑暗，完美融合——持有者同时掌握两者之巅。"
 		"DOTA_Tooltip_ability_item_armlet_artifact_Note0"							"力量值的变化会影响血量上限和当前生命值，但是不会致死。"
 		"DOTA_Tooltip_ability_item_armlet_artifact_Note1"							"力量的增加将在0.6秒内完成。"

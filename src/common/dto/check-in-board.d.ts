@@ -19,12 +19,24 @@ export interface CheckInPrizeSlotDto extends CheckInPrizeDto {
   at: number;
 }
 
+export type CheckInGiftStatus = 'upcoming' | 'claimable' | 'claimed';
+
+/** 节日礼包，start 与 end 是领取期首末日（含），UTC 日期 YYYY-MM-DD */
+export interface CheckInGiftDto {
+  id: string;
+  start: string;
+  end: string;
+  rewards: CheckInPrizeDto[];
+  status: CheckInGiftStatus;
+}
+
 /** 后端 checkInBoard 字段，活动未开放时整个字段不存在 */
 export interface CheckInBoardDto {
   period: string;
   checkedToday: boolean;
   flips: CheckInFlipDto[];
   prizes: CheckInPrizeSlotDto[];
+  gift?: CheckInGiftDto;
 }
 
 export type CheckInBoardLoadState = 'loading' | 'failed' | 'ready';
@@ -36,9 +48,11 @@ export interface CheckInBoardNetTableEntry {
   load: CheckInBoardLoadState;
   /** 本次签到状态，success 表示刚签成功，结果是 flips 最后一条 */
   checkIn: CheckInBoardCheckInState;
-  /** 以下四项只在 load 为 ready 时存在 */
+  /** 以下各项只在 load 为 ready 时存在 */
   period?: string;
   checkedToday?: 0 | 1;
   flips?: CheckInFlipDto[];
   prizes?: CheckInPrizeSlotDto[];
+  /** 节日礼包展示期外不存在 */
+  gift?: CheckInGiftDto;
 }

@@ -19,6 +19,11 @@ import { EXTERNAL_LINK_ICON } from './member/constants';
 // freeTrial 与 vscripts awaken-config 的 FREE_TRIAL_HEROES 对应，同样需手动同步
 export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTrial?: boolean }[] = [
   {
+    heroName: 'npc_dota_hero_wisp',
+    abilityName: 'special_bonus_unique_wisp_upgrade',
+    freeTrial: true,
+  },
+  {
     heroName: 'npc_dota_hero_medusa',
     abilityName: 'medusa_split_shot_awaken',
     freeTrial: true,
@@ -41,11 +46,6 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
   {
     heroName: 'npc_dota_hero_spirit_breaker',
     abilityName: 'spirit_breaker_charge_of_darkness_awaken',
-    freeTrial: true,
-  },
-  {
-    heroName: 'npc_dota_hero_antimage',
-    abilityName: 'special_bonus_unique_antimage_mana_suppression_awaken',
     freeTrial: true,
   },
   {
@@ -81,6 +81,10 @@ export const AWAKEN_ABILITIES: { heroName: string; abilityName: string; freeTria
   {
     heroName: 'npc_dota_hero_storm_spirit',
     abilityName: 'special_bonus_unique_storm_spirit_upgrade',
+  },
+  {
+    heroName: 'npc_dota_hero_antimage',
+    abilityName: 'special_bonus_unique_antimage_mana_suppression_awaken',
   },
   { heroName: 'npc_dota_hero_terrorblade', abilityName: 'terrorblade_sunder_awakened_status' },
   { heroName: 'npc_dota_hero_bounty_hunter', abilityName: 'bounty_hunter_track_awaken' },
@@ -184,6 +188,8 @@ export function AwakenTab() {
   const steamId = GetLocalPlayerSteamAccountID();
   const player = useNetTable('player_table', steamId);
   const serverEnv = useNetTable('server_env', 'server_env');
+  // Always true in live matches, so the in-game unlock and random draw flows below are currently
+  // unused and the buttons open the website.
   const isLocalHost = serverEnv?.is_local_host === 1;
   const offline = useDataOffline();
   const localHostDisabledTooltip = isLocalHost

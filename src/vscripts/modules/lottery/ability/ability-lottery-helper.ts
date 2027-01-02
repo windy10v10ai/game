@@ -22,6 +22,10 @@ export class AbilityLotteryHelper {
    */
   static removeAbility(hero: CDOTA_BaseNPC_Hero, ability: CDOTABaseAbility): void {
     const level = ability.GetLevel();
+    // 觉醒版追踪术另外挂了隐藏的原生技能，不一起移除的话会一直被当成已拥有追踪术
+    if (ability.GetAbilityName() === 'bounty_hunter_track_awaken') {
+      hero.RemoveAbility('bounty_hunter_track');
+    }
     for (const modifier of hero.FindAllModifiers()) {
       if (!modifier.IsNull() && modifier.GetAbility() === ability) {
         modifier.Destroy();

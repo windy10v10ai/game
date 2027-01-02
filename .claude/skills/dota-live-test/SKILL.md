@@ -104,12 +104,18 @@ end)
 - 对看不见的野怪施法要先 `AddFOWViewer`，测燃魔要给野怪 `SetMaxMana`
 - 装备带属性时，「攻击力 +N」的增量会多出属性换算的部分（一闪 +20 力量在 Axe 上多 20），预期值按改动前的实测定
 - 测属性增量用 Juggernaut，不用 Axe：Axe 的力量读数会随装备给的护甲、敏捷一起涨（止战之殇 +100 力量读成 +156.25，苍蓝幻想不加力量也多出 24 攻击力），Juggernaut 读数与 KV 一致
+- Juggernaut 的先天技能 `juggernaut_bladeform` 未受伤时会叠移速，拿它当固定移速的单位要先移除该技能和它的 modifier
+- 泉水光环有两层：自定义 `fountain_aura` 和引擎 `modifier_fountain_aura`，只清 buff 约 0.1 秒就会重新挂上。大血量下每秒回复会盖过伤害读数，测伤害前两层都移除
 - 主目录要测某个 PR 分支，而该分支被 worktree 占用时，`git checkout <分支>` 会失败但后续命令照跑，会误测成 develop。自己的 worktree 先删掉再切分支，测前 `git status` 核对分支名。只有该 worktree 属于别的会话、正在使用时，才用 `gh pr checkout <号> --detach` 只测不改
 - Lua 脚本里调编译产物模块的方法用冒号，如 `require("modules.awaken.awaken-replacer"):applyAwakenByHero(h)`
 - 对英雄 `SetBaseMaxHealth` 会被后续的 `CalculateStatBonus` 冲掉，改最大生命后要重新读数核对
 - `npm run dota:check` 被转到后台时 Dota 可能成为孤儿进程，结束后用 `tasklist` 核对，按进程号关掉自己起的那个
 - timer 回调 `return 0` 每帧会执行两次，逐帧移动单位要用 `GameRules:GetGameTime()` 的差值算位移，不用 `FrameTime()`，否则实际速度翻倍
 - 要不可见的目标用隐身符并核对施法时 `CanEntityBeSeenByMyTeam` 为 false，`modifier_invisible` 仍对对方可见
+- 测死亡：`ForceKill` 不触发 `entity_killed`，正常伤害击杀会触发，两种都要测。死亡点先 `AddFOWViewer`，否则看不到尸体与特效
+- `SetTimeUntilRespawn` 设过的值会留在该英雄身上，之后再死仍生效，测复活时间要用没设过的英雄
+- 拍尸体前先拍一张全员活着的图，并打印尸体坐标：英雄会倒到画面外，不能当成已消失
+- 对已死亡的自造英雄调 `UTIL_Remove` 会让 Dota 直接退出，复用时用 `RespawnHero`
 - timer 回调里不要 `return Timers:CreateTimer(...)`：返回值被当成下次间隔，报 `timers.lua` 的 `nextCall` 错误，之后整条 Timers 链停掉
 - 检查脚本里 `LinkLuaModifier` 不要指向检查脚本自己，引擎创建 modifier 时会重新执行这个文件。临时 modifier 放单独文件
 - `AddAbility` 英雄 KV 里不存在的天赋再 `SetLevel`，Dota 客户端直接崩溃
@@ -119,13 +125,17 @@ end)
 - `npm run dota:cmd` 加 `--all --settle <毫秒>` 才能看到脚本自己的 `print`
 - 跑完 Dota Tools 可能重新编译 `game/` 下的资源（如 `.vsndevts_c`），`git status` 出现无关改动时用 `git checkout -- <文件>` 还原
 
+- 验商店购买扣了多少钱：会员账号的虚拟金币库会持续把金币补回，测前用临时 Lua 把 `VirtualGoldBank.prototype.balanceVirtualGold` 置空并清掉 `player_virtual_gold` 网表；买了哪些件读 `dota_item_purchased` 事件，电脑购买也在里面，按 `PlayerID == 0` 过滤
+
+`npm run launch` / `npm run perf` 不认 `--help`，带上也会直接启动游戏，查参数读 `src/scripts/`。测技能自带 think 的开销时，`--itemModifiers modifier_autocast_think` 不可用（以物品为来源，拿不到技能的 think 间隔会报错）：在 `checks/` 写临时 modifier，`OnCreated` 里给英雄加技能并开自动施放，用 `--itemModifiers item_branches:<名>:checks/<文件>` 挂上，同时加空壳对照。
+
 出售物品用 `hero:SellItem(item)`，下 `DOTA_UNIT_ORDER_SELL_ITEM` 指令不生效。引擎会复用幻象单位，挂在单位上的脚本状态会带到下一个幻象。
 
 ## 派子代理跑
 
 下面的步骤是照本宣科的固定流程，判断日志算不算通过则要改动的上下文。分工：子代理跑流程并回报观察，主会话做判断。
 
-**实机测试默认派子代理**：等加载、发命令、读日志、截图在主会话里来回几轮，消耗远高于写一份交接。例外是测试启动的 Dota 已开着、几条 `npm run dota:cmd` 就能读出结果的回归，主会话直接做。用 Agent 工具派，主会话再对着截图抽查核对，不要只信转述。用户设了 `CLAUDE_CODE_SUBAGENT_MODEL` 时会盖过指定的模型，要比较型号先让子代理在回报开头自报型号。**一轮验证派一个**，跑完即结束；要再验一轮就再派一个。子代理是冷启动，交接里写全：改了什么、要不要本地后端、要发的命令、期待哪几行日志和要带回的数字。
+**实机测试默认派子代理**：等加载、发命令、读日志、截图在主会话里来回几轮，消耗远高于写一份交接。例外是测试启动的 Dota 已开着、几条 `npm run dota:cmd` 就能读出结果的回归，主会话直接做。按 `dispatch` skill 选执行者（只截图的和要实测的分开派），主会话再对着截图抽查核对，不要只信转述。用户设了 `CLAUDE_CODE_SUBAGENT_MODEL` 时会盖过指定的模型，要比较型号先让子代理在回报开头自报型号。**一轮验证派一个**，跑完即结束；要再验一轮就再派一个。子代理是冷启动，交接里写全：改了什么、要不要本地后端、要发的命令、期待哪几行日志和要带回的数字。
 
 - **Tools 里服务端发不出 HTTP**：`CreateHTTPRequestScriptVM` 在 Tools 里返回 `nil`（实测，`IsInToolsMode()` 为真也一样），所有 `ApiClient` 请求都走客户端网页控件代发，开局日志里是 `routing /game/start through client proxy`。`api-client.local.ts` 的 `GetForceProxy()` 因此不用改，保持 `false`
 - **客户端代发链路在 Tools 里连不上本地 API**：网页控件请求 `http://localhost`、`http://127.0.0.1`、本机局域网 IP 与主机名，http 与 https 都一样，请求根本到不了本机（本机监听端口收不到任何连接），开局请求因此转成离线模式。验代发链路用真实域名：`api-client.local.ts` 的 `GetApiTarget()` 改返回 `'direct'`，网页控件就能请求到 `api.windy10v10ai.com`。用户已授权往开发者自己的账户写数据，结算类写入也可以验，账户冷却内回包是 `{"recorded":false}`，仍算代发成功。测完还原（文件带 skip-worktree，按内容确认）。结算流程用 `npm run dota:check -- <空检查脚本> --keep-open` 开局后，`npm run dota:cmd -- "say -end"` 触发。要验的接口只在本地后端有、或不能往线上写时，按 `references/local-backend.md`「游戏连本地后端」用临时 Lua 与 Node 桥换掉传输层，业务代码照常跑
@@ -141,7 +151,7 @@ end)
 - **只回报观察**：哪几行出现了、时间戳是多少、断在哪一步。诊断和改代码留给主会话
 - **开工先查端口**，没起的自己起——上一轮的后台进程不一定还活着
 - **不收尾**：测完关不关由主会话决定，见第 6 步（测试中卡死重启不算收尾，直接做）
-- **PR 截图派子代理**，交接写明要审排版，规则见 `create-pr` 的 `references/screenshots.md`
+- **PR 截图按 `dispatch` 派执行者**，交接写明要审排版，规则见 `create-pr` 的 `references/screenshots.md`
 - **测试用的 Dota 归测试方完全控制**：为测试启动的 Dota（主会话或任一子代理起的，含上一轮验证留下的）在测试中可以随时关掉、重启、重载，卡死直接按进程号关掉重开，不用问用户。交接里写明这个 Dota 的进程号，并写「这是测试启动的 Dota，可直接关掉重启」，否则下一个子代理按「已开着就拒绝」停下回报，白费一轮。用户自己开的 Dota（不是测试启动的）仍然不碰
 
 拿到这份 skill 的子代理从第 1 步开始，不再往下派。

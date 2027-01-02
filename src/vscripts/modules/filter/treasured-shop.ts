@@ -22,6 +22,13 @@ interface ItemDefinition {
   ItemRequirements?: Record<string, string>;
 }
 
+/** KV tables are unordered in Lua, while the shop treats the "01" row as the default. */
+function sortedRequirements(requirements: Record<string, string>): string[] {
+  return Object.keys(requirements)
+    .sort()
+    .map((key) => requirements[key]);
+}
+
 export function publishTreasuredShopRecipes(): void {
   const recipes: Record<string, string[][]> = {};
   const files = ['scripts/npc/npc_items_custom.txt', 'scripts/npc/npc_items_override.txt'];
@@ -32,7 +39,7 @@ export function publishTreasuredShopRecipes(): void {
       const recipe = GetAbilityKeyValuesByName(recipeName) as ItemDefinition;
       const resultName = recipe.ItemResult!;
       if (recipeName !== resultName.replace('item_', 'item_recipe_')) continue;
-      recipes[resultName] = Object.values(recipe.ItemRequirements!).map((requirement) => {
+      recipes[resultName] = sortedRequirements(recipe.ItemRequirements!).map((requirement) => {
         const row = requirement
           .split(';')
           .filter((name) => name !== '')
@@ -71,7 +78,7 @@ export function publishTreasuredShopRecipes(): void {
         const recipeName = name.replace('item_', 'item_recipe_');
         const recipe = GetAbilityKeyValuesByName(recipeName) as ItemDefinition | undefined;
         if (recipe?.ItemRequirements) {
-          rows = Object.values(recipe.ItemRequirements).map((requirement) => {
+          rows = sortedRequirements(recipe.ItemRequirements).map((requirement) => {
             const row = requirement
               .split(';')
               .filter((part) => part !== '')

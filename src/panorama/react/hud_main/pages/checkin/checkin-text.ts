@@ -1,5 +1,5 @@
 import type { CheckInPrizeDto } from '../../../../../common/dto/check-in-board';
-import type { CellTip } from './checkin-ui';
+import type { CellTip, GiftHint } from './checkin-ui';
 
 export const SEASON_POINT_ICON = 's2r://panorama/images/custom_game/battlepass/pts_earned_png.vtex';
 export const MEMBER_POINT_ICON =
@@ -32,6 +32,11 @@ export function prizeName(prize: CheckInPrizeDto, short = false): string {
   return prize.amount > 1 ? `${text} ×${prize.amount}` : text;
 }
 
+/** Two-row gift rewards use short names outside Chinese so long names fit the cards. */
+export function pairPrizeName(prize: CheckInPrizeDto): string {
+  return prizeName(prize, $.Language() !== 'schinese');
+}
+
 export function tipText(tip: CellTip): string {
   switch (tip.kind) {
     case 'season':
@@ -43,4 +48,22 @@ export function tipText(tip: CellTip): string {
     default:
       return format('#check_in_tip_prize_locked', { n: tip.n, prize: prizeName(tip.prize) });
   }
+}
+
+export function giftHintText(hint: GiftHint): { main: string; note: string } {
+  if (hint.kind === 'claimed') return { main: $.Localize('#check_in_gift_claimed'), note: '' };
+  const date = format('#check_in_gift_date', {
+    month: $.Localize(`#check_in_month_${hint.month}`),
+    day: hint.day,
+  });
+  if (hint.kind === 'upcoming') {
+    return {
+      main: format('#check_in_gift_upcoming', { date }),
+      note: '',
+    };
+  }
+  return {
+    main: $.Localize(`#check_in_gift_${hint.kind}`),
+    note: format('#check_in_gift_deadline', { date }),
+  };
 }

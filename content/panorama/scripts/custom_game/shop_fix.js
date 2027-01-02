@@ -30,18 +30,32 @@ function GetDotaHud() {
     if (inventory[item.name] > 0) {
       var remaining = Object.assign({}, inventory);
       remaining[item.name]--;
-      return { inventory: remaining, missing: [], cost: 0, usesTreasure: item.treasured === 1 };
+      return {
+        inventory: remaining,
+        missing: [],
+        cost: 0,
+        usesTreasure: item.treasured === 1,
+        usesAlternative: false,
+      };
     }
     if (item.treasured === 1 || ancestors.indexOf(itemId) !== -1) return null;
     if (!item.recipes) {
-      return { inventory: inventory, missing: [itemId], cost: item.cost, usesTreasure: false };
+      return {
+        inventory: inventory,
+        missing: [itemId],
+        cost: item.cost,
+        usesTreasure: false,
+        usesAlternative: false,
+      };
     }
     var best = null;
-    Object.values(item.recipes).forEach(function (row) {
+    // The first row is the one the native shop follows.
+    Object.values(item.recipes).forEach(function (row, index) {
       var remaining = inventory;
       var missing = [];
       var cost = 0;
       var usesTreasure = false;
+      var usesAlternative = index > 0;
       var available = true;
       Object.values(row).forEach(function (componentId) {
         if (!available) return;
@@ -53,10 +67,20 @@ function GetDotaHud() {
           missing = missing.concat(component.missing);
           cost += component.cost;
           usesTreasure = usesTreasure || component.usesTreasure;
+          usesAlternative = usesAlternative || component.usesAlternative;
         }
       });
-      if (available && (!best || cost < best.cost || (cost === best.cost && !usesTreasure))) {
-        best = { inventory: remaining, missing: missing, cost: cost, usesTreasure: usesTreasure };
+      // Ties keep the earlier row unless it would spend a treasure for nothing.
+      var cheaper =
+        !best || cost < best.cost || (cost === best.cost && best.usesTreasure && !usesTreasure);
+      if (available && cheaper) {
+        best = {
+          inventory: remaining,
+          missing: missing,
+          cost: cost,
+          usesTreasure: usesTreasure,
+          usesAlternative: usesAlternative,
+        };
       }
     });
     return best;
@@ -82,7 +106,10 @@ function GetDotaHud() {
     // The clicked product starts a new purchase even when another copy is already owned.
     inventory[data.name] = 0;
     var recipe = plan(itemId, inventory, []);
-    if (!recipe || !recipe.usesTreasure) return false;
+    // The native shop handles the first row by itself, but cannot see treasures or other rows.
+    if (!recipe || (!recipe.usesTreasure && !recipe.usesAlternative)) return false;
+    // Buying part by part would drain the gold; the native shop refuses the whole purchase.
+    if (Players.GetGold(playerId) < recipe.cost) return false;
     recipe.missing.forEach(function (componentId) {
       $.DispatchEvent('DOTAShopPurchaseItem', shop, componentId);
     });

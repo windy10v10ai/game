@@ -32,8 +32,6 @@ const shoes: Record<string, Shoe | undefined> = {
   item_woodland_striders: {},
   item_berserkers_sabatons: sabatons,
   item_berserkers_sabatons_copy: sabatons,
-  item_armlet_plus: sabatons,
-  item_armlet_pro_max: sabatons,
   item_armlet_light: sabatons,
   item_armlet_dark: sabatons,
   item_armlet_artifact: sabatons,

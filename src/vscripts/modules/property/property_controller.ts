@@ -49,8 +49,14 @@ export class PropertyController {
 
   // 每N级加点一次
   public static HERO_LEVEL_PER_POINT = 2;
-  /** 非 _level_ 后缀的 DataDriven 玩家属性，生效所需最低属性等级 */
-  private static readonly SINGLE_DATA_DRIVEN_PROPERTY_MIN_LEVEL = 8;
+  /** 一次升满的属性，生效所需最低属性等级 */
+  private static readonly ONE_SHOT_PROPERTY_MIN_LEVEL = 8;
+  private static oneShotPropertyNames = [
+    'property_cannot_miss',
+    'property_flying',
+    'property_ignore_movespeed_limit',
+    'property_slow_immune',
+  ];
 
   constructor() {
     print('PropertyController init');
@@ -228,14 +234,6 @@ export class PropertyController {
       if (!GameRules.Option.enablePlayerAttribute && !isMoveSpeedProperty) continue;
       const activeLevel = PropertyController.GetPropertyActiveLevel(hero, property);
       if (activeLevel <= 0) continue;
-      const dataDrivenName = PropertyController.propertyDataDrivenModifierMap.get(property.name);
-      if (
-        dataDrivenName !== undefined &&
-        !dataDrivenName.endsWith('_level_') &&
-        activeLevel < PropertyController.SINGLE_DATA_DRIVEN_PROPERTY_MIN_LEVEL
-      ) {
-        continue;
-      }
       result.push({ name: property.name, activeLevel });
     }
     return result;
@@ -243,6 +241,12 @@ export class PropertyController {
 
   // 根据英雄等级和加点点数，计算当前应该生效的属性等级
   private static GetPropertyActiveLevel(hero: CDOTA_BaseNPC_Hero, property: PlayerProperty) {
+    if (
+      PropertyController.oneShotPropertyNames.includes(property.name) &&
+      property.level < PropertyController.ONE_SHOT_PROPERTY_MIN_LEVEL
+    ) {
+      return 0;
+    }
     if (PropertyController.limitPropertyNames.includes(property.name)) {
       const activeLevelMax = Math.floor(hero.GetLevel() / PropertyController.HERO_LEVEL_PER_POINT);
       return Math.min(property.level, activeLevelMax);
@@ -326,15 +330,10 @@ export class PropertyController {
     const registeredName = modifierName;
     PropertyController.RemoveDataDrivenPlayerPropertyModifiers(hero, registeredName);
 
-    let applyName = modifierName;
-    if (registeredName.endsWith('_level_')) {
-      if (level === 0) {
-        return;
-      }
-      applyName = registeredName + level;
-    } else if (level < PropertyController.SINGLE_DATA_DRIVEN_PROPERTY_MIN_LEVEL) {
+    if (level === 0) {
       return;
     }
+    const applyName = registeredName.endsWith('_level_') ? registeredName + level : registeredName;
 
     if (!this.PLAYER_MODIFER_DATA_DRIVEN_ITEM) {
       this.PLAYER_MODIFER_DATA_DRIVEN_ITEM = CreateItem(

@@ -117,7 +117,6 @@
 		"check_in_daily_subtitle"			"Отмечайтесь каждый день и получайте очки"
 		"check_in_total_caption"					"Всего отметок"
 		"check_in_refresh"						"Обновляется каждый день в 00:00 UTC"
-		"check_in_today"							"Сегодня"
 		"check_in_today_reward"					"Награда за сегодня"
 		"check_in_rare"							"Редкая"
 		"check_in_unit_season"					"боевых очков"
@@ -141,6 +140,50 @@
 		"check_in_loading"						"Загрузка данных…"
 		"check_in_load_failed"					"Не удалось загрузить данные"
 		"check_in_go_website"						"Отметиться на сайте"
+
+		// 签到节日礼包
+		"check_in_gift_name_springFestival"				"Подарок к китайскому Новому году"
+		"check_in_gift_name_springBonus"				"Весенний подарок"
+		"check_in_gift_name_aprilFools"				"Подарок ко Дню смеха"
+		"check_in_gift_name_labourDay"				"Подарок к Празднику труда"
+		"check_in_gift_name_dragonBoat"				"Праздничный подарок"
+		"check_in_gift_name_summerBonus"				"Летний подарок"
+		"check_in_gift_name_qixi"				"Праздничный подарок"
+		"check_in_gift_name_midAutumn"				"Праздничный подарок"
+		"check_in_gift_name_nationalDay"				"Праздничный подарок"
+		"check_in_gift_name_autumnBonus"				"Осенний подарок"
+		"check_in_gift_name_anniversary"				"Подарок к годовщине"
+		"check_in_gift_name_christmas"				"Рождественский подарок"
+		"check_in_gift_title_springFestival"				"С китайским Новым годом!"
+		"check_in_gift_title_springBonus"				"Весенний бонус"
+		"check_in_gift_title_aprilFools"				"С Днём смеха!"
+		"check_in_gift_title_labourDay"				"С Праздником труда!"
+		"check_in_gift_title_dragonBoat"				"С праздником!"
+		"check_in_gift_title_summerBonus"				"Летний бонус"
+		"check_in_gift_title_qixi"				"С праздником!"
+		"check_in_gift_title_midAutumn"				"С праздником!"
+		"check_in_gift_title_nationalDay"				"С праздником!"
+		"check_in_gift_title_autumnBonus"				"Осенний бонус"
+		"check_in_gift_title_anniversary"				"С годовщиной!"
+		"check_in_gift_title_christmas"				"С Рождеством!"
+		"check_in_gift_upcoming"				"Начнётся {date}"
+		"check_in_gift_claimable"				"Отметьтесь сегодня и заберите подарок"
+		"check_in_gift_tomorrow"				"Отметьтесь завтра и заберите подарок"
+		"check_in_gift_deadline"				"Доступен по {date}"
+		"check_in_gift_claimed"				"Получено"
+		"check_in_gift_date"				"{day} {month}"
+		"check_in_month_1"				"января"
+		"check_in_month_2"				"февраля"
+		"check_in_month_3"				"марта"
+		"check_in_month_4"				"апреля"
+		"check_in_month_5"				"мая"
+		"check_in_month_6"				"июня"
+		"check_in_month_7"				"июля"
+		"check_in_month_8"				"августа"
+		"check_in_month_9"				"сентября"
+		"check_in_month_10"				"октября"
+		"check_in_month_11"				"ноября"
+		"check_in_month_12"				"декабря"
 
 		// 相关链接
 		"anime_version_button"			"Аниме-версия"
@@ -1440,9 +1483,16 @@
 		///////////////////////////////////////////////////
 // 					Awaken Abilities 觉醒技能
 
+		// 小精灵 Tether 觉醒
+		"DOTA_Tooltip_ability_special_bonus_unique_wisp_upgrade"	"<font color='#d000ff'>Tether: пробуждение</font>"
+		"DOTA_Tooltip_ability_special_bonus_unique_wisp_upgrade_Description"	"Пока действует Tether, скорость передвижения Io равна скорости союзника и не ограничена пределом.<br>Получаемый союзником урон снижен на %damage_reduction_pct%%%, при этом Io берёт на себя половину предотвращённого урона.<br>Урон, который берёт на себя Io, не снижается его бронёй и сопротивлением магии и не может убить Io.<br>Передача здоровья и маны от Tether увеличена на %tether_regen_bonus_pct%%%."
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade"	"<font color='#d000ff'>Tether: пробуждение</font>"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_Description"	"Пока действует Tether, скорость передвижения Io равна скорости союзника и не ограничена пределом.<br>Получаемый союзником урон снижен на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%%%</b></font>, при этом Io берёт на себя половину предотвращённого урона.<br>Урон, который берёт на себя Io, не снижается его бронёй и сопротивлением магии и не может убить Io.<br>Передача здоровья и маны от Tether увеличена на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP2%%%</b></font>."
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_tether"	"<font color='#d000ff'>Tether: пробуждение</font>"
+		"DOTA_Tooltip_modifier_special_bonus_unique_wisp_upgrade_tether_Description"	"Получаемый урон снижен на <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%%%</b></font>, при этом Io берёт на себя половину предотвращённого урона."
+
 		// 英雄 美杜莎觉醒
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken"											"<font color='#d000ff'>Split Shot: пробуждение</font>"
-		"DOTA_Tooltip_ability_medusa_split_shot_awaken_SummaryDescription"						"Split Shot действует всегда и может переключаться на магические стрелы, восстанавливающие ману. С Aghanim's Scepter основная стрела периодически обращает вражеских героев в камень."
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Description"								"Герой магически расщепляет свои стрелы, атакуя несколько целей, но при этом нанося меньше урона.<br><br><font color='#d000ff'>Пробуждение:</font> Split Shot действует всегда.<br>Включите, чтобы выпускать магические стрелы, наносящие столько же <font color='#05CAFF'>магического урона</font>. Каждое попадание стрелы восстанавливает <font color='#FFFFFF'><b>%mana_restore_pct%%%</b></font> максимальной маны."
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken_scepter_description"						"Увеличивает число дополнительных целей. На них также накладываются эффекты атаки.<br><br><font color='#d000ff'>Пробуждение:</font> после изучения Stone Gaze основная стрела обращает вражеского героя в <font color='#2DD5E4'>камень</font> на тот же срок, что и окаменение от Stone Gaze, не чаще раза в %stone_cooldown% сек."
 		"DOTA_Tooltip_ability_medusa_split_shot_awaken_Note0"									"На урон магических стрел действует вампиризм от способностей, а вампиризм от атак не действует."
@@ -1454,7 +1504,6 @@
 
 		// 英雄 哈斯卡觉醒
 		"DOTA_Tooltip_ability_huskar_life_break_awaken"											"<font color='#d000ff'>Life Break: пробуждение</font>"
-		"DOTA_Tooltip_ability_huskar_life_break_awaken_SummaryDescription"						"Life Break можно применять на врага или на землю. Хаскар преследует врага в прыжке, а все враги в области приземления получают урон и замедляются."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Description"								"Хаскар жертвует своим здоровьем, чтобы сокрушить врагов: он прыгает <font color='#FFFFFF'><b>к врагу или в указанную точку</b></font> и наносит всем врагам в области приземления <font color='#05CAFF'>магический урон</font> в процентах от их текущего здоровья, а также замедляет их передвижение и атаку. Во время прыжка и в течение %immunity_duration% сек. после приземления Хаскар <font color='#FFCC66'>невосприимчив к негативным эффектам</font>, а его сопротивление магии увеличено на %spell_reduce%%%.<br><br>Тип развеивания: простое<br><br><font color='#d000ff'>Пробуждение:</font> Life Break можно применять на землю, способность действует на всех врагов в области приземления.<br>При применении на врага или на землю рядом с вражеским героем Хаскар преследует его в прыжке."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_scepter_description"						"При приземлении заставляет врагов в области атаковать Хаскара в течение %taunt_duration% сек. и увеличивает дальность применения."
 		"DOTA_Tooltip_ability_huskar_life_break_awaken_Note0"										"Урон не усиливается усилением способностей и вампиризмом от способностей."
@@ -1470,7 +1519,6 @@
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken"									"<font color='#d000ff'>Anchor Smash: пробуждение</font>"
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Description"						"Взмах могучего якоря наносит противникам вокруг урон, равный увеличенной атаке героя, и уменьшает урон от их атак. Радиус действия равен дальности атаки владельца + %additional_range%.<br><br><font color='#00CED1'>Автоприменение: </font>Anchor Smash применяется автоматически, если рядом есть враги.<br><font color='#d000ff'>Gush: </font>Если изучена Gush, Anchor Smash наносит поражённым врагам урон и эффекты Gush.<br><font color='#d000ff'>Leviathan's Catch: </font>Tidehunter автоматически съедает своих рыбок. Шанс получить рыбку за убийство крипа на линии или обычного нейтрального крипа — <font color='#FFFFFF'><b>5%%</b></font>, за древнего нейтрального крипа или Рошана — <font color='#FFFFFF'><b>10%%</b></font>."
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Lore"								"Увесистый якорь, украденный c адмиральского флагмана, служит Левиафану великолепным оружием."
-		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_SummaryDescription"					"Anchor Smash применяется автоматически, если рядом есть враги, и наносит урон и эффекты Gush. Tidehunter автоматически съедает своих рыбок и может получить дополнительных рыбок за убийство крипов или Рошана."
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note0"								"Действует на всех древних крипов, кроме Рошана."
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_Note1"								"Урон, который эта способность наносит при развеивании от Kraken Shell, считается отражённым. Его нельзя отразить вновь, и от него не срабатывает вампиризм."
 		"DOTA_Tooltip_ability_tidehunter_anchor_smash_awaken_attack_damage"						"ДОП. УРОН:"
@@ -1481,14 +1529,12 @@
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots"						"<font color='#d000ff'>Spirit Breaker: пробуждение</font>"
 		"DOTA_Tooltip_modifier_spirit_breaker_awaken_boots_Description"			"Самая быстрая пара обуви увеличивает базовый урон атаки на <font color='#FFFFFF'><b>1%%</b></font> за каждую единицу фиксированной скорости передвижения, в том числе после поглощения Wings of Haste."
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken"							"<font color='#d000ff'>Charge of Darkness: пробуждение</font>"
-		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_SummaryDescription"	"Обувь даёт процентный урон атаки, а Charge of Darkness можно направить в любую точку земли."
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_Description"				"Герой мчится на врага, игнорируя все препятствия на своём пути. Вначале даётся %min_movespeed_bonus_pct%%% от дополнительной скорости, а её максимум достигается спустя %windup_time% сек.<br><br>На цель разбега и на задетых по пути врагов сработает способность Greater Bash. Если цель умрёт во время разбега, герой переключится на ближайшего к ней врага.<br><br><font color='#d000ff'>Пробуждение:</font><br>Самая быстрая пара обуви увеличивает базовый урон атаки на <font color='#FFFFFF'><b>1%%</b></font> за каждую единицу фиксированной скорости передвижения, в том числе после поглощения Wings of Haste.<br><font color='#FFFFFF'><b>Укажите точку на земле</b></font>, и герой помчится в этом направлении как можно дальше. Во время разбега <font color='#FFFFFF'><b>щелчок правой кнопкой по земле или мини-карте</b></font> меняет направление.<br>Во время разбега герой получает <font color='#FFCC66'>невосприимчивость к негативным эффектам</font> и %spell_reduce%%% сопротивления магии."
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_movement_speed"		"ДОП. СКОРОСТЬ ПРИ РАЗБЕГЕ:"
 		"DOTA_Tooltip_ability_spirit_breaker_charge_of_darkness_awaken_stun_duration"		"ДЛИТЕЛЬНОСТЬ ОГЛУШЕНИЯ:"
 
 		// 英雄 水人觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade"		"<font color='#d000ff'>Морфлинг: пробуждение</font>"
-		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade_SummaryDescription"		"Применение Morph на вражеского героя временно превращает его атрибуты в ловкость, ловкость усиливает заклинания, а Waveform атакует врагов на пути."
 		"DOTA_Tooltip_ability_special_bonus_unique_morphling_upgrade_Description"		"<h1>Morph: пробуждение</h1>После применения Morph на вражеского героя временно получает в виде ловкости часть суммы силы, ловкости и интеллекта этого героя.<br>Повторное применение заменяет прибавку и обновляет её длительность. Эффект исчезает после смерти.
 <h1>Waveform: пробуждение</h1>Атакует врагов на пути, применяя эффекты атаки.
 <h1>Усиление</h1>Каждая единица ловкости даёт усиление заклинаний."
@@ -1519,14 +1565,12 @@
 
 		// 敌法师 觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_antimage_mana_suppression_awaken"					"<font color='#d000ff'>Подавление маны: пробуждение</font>"
-		"DOTA_Tooltip_ability_special_bonus_unique_antimage_mana_suppression_awaken_SummaryDescription"	"Скачок лишает маны ближайших вражеских героев и не даёт её восстанавливать, а Пустота маны наносит урон каждому вражескому герою по его собственной недостающей мане."
 		"DOTA_Tooltip_ability_special_bonus_unique_antimage_mana_suppression_awaken_Description"		"После применения Скачка вражеские герои в радиусе <font color='#FFFFFF'><b>600</b></font> мгновенно теряют <font color='#FFFFFF'><b>50%%</b></font> текущей маны и не могут восстанавливать ману <font color='#FFFFFF'><b>4</b></font> сек.<br>Пустота маны наносит урон каждому вражескому герою в области по его собственной недостающей мане.<br>После применения Скачка автоматически применяется Контрзаклинание."
 		"DOTA_Tooltip_modifier_special_bonus_unique_antimage_mana_suppression_awaken"					"<font color='#d000ff'>Подавление маны: пробуждение</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_antimage_mana_suppression_awaken_Description"		"После применения Скачка вражеские герои в радиусе <font color='#FFFFFF'><b>600</b></font> мгновенно теряют <font color='#FFFFFF'><b>50%%</b></font> текущей маны и не могут восстанавливать ману <font color='#FFFFFF'><b>4</b></font> сек.<br>Пустота маны наносит урон каждому вражескому герою в области по его собственной недостающей мане.<br>После применения Скачка автоматически применяется Контрзаклинание."
 
 		// 恐怖利刃 魂断觉醒
 		"DOTA_Tooltip_ability_terrorblade_sunder_awakened_status"					"<font color='#d000ff'>Разрыв: пробуждение</font>"
-		"DOTA_Tooltip_ability_terrorblade_sunder_awakened_status_SummaryDescription"	"Автоматически применяет Разрыв по вражескому герою с наибольшим процентом здоровья при низком здоровье, даже под контролем."
 		"DOTA_Tooltip_ability_terrorblade_sunder_awakened_status_Description"		"Разрывает жизнь Террорблейда и целевого героя, меняя местами проценты текущего здоровья обоих. Часть здоровья обязательно остаётся.<br><br><font color='#00CED1'>Автоприменение:</font> При здоровье ниже <font color='#FFFFFF'><b>30%%</b></font> автоматически применяет Разрыв по вражескому герою с наибольшим процентом здоровья в радиусе действия.<br><font color='#d000ff'>ПРОБУЖДЕНИЕ:</font> Срабатывает даже под оглушением, безмолвием, превращением в барана и другим контролем. Требует, чтобы Разрыв был готов к использованию и хватало маны, и не срабатывает, если ни у одного вражеского героя процент здоровья не выше вашего."
 		"DOTA_Tooltip_modifier_terrorblade_sunder_awakened_status"					"<font color='#d000ff'>Разрыв: пробуждение</font>"
 		"DOTA_Tooltip_modifier_terrorblade_sunder_awakened_status_Description"		"<font color='#00CED1'>Автоприменение:</font> При здоровье ниже <font color='#FFFFFF'><b>30%%</b></font> автоматически применяет Разрыв по вражескому герою с наибольшим процентом здоровья в радиусе действия.<br><font color='#d000ff'>ПРОБУЖДЕНИЕ:</font> Срабатывает даже под оглушением, безмолвием, превращением в барана и другим контролем. Требует, чтобы Разрыв был готов к использованию и хватало маны, и не срабатывает, если ни у одного вражеского героя процент здоровья не выше вашего."
@@ -1542,7 +1586,6 @@
 		// 司夜刺客 钻地觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_nyx_assassin_mobile_burrow_awaken"					"<font color='#d000ff'>Закапывание: пробуждение</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_nyx_assassin_mobile_burrow_awaken_Description"		"Никс-убийца может свободно передвигаться с обычной скоростью в состоянии закапывания, сохраняя все остальные эффекты способности."
-		"DOTA_Tooltip_ability_special_bonus_unique_nyx_assassin_mobile_burrow_awaken_SummaryDescription"	"Позволяет Никсу-убийце нормально передвигаться в состоянии закапывания, не теряя остальные эффекты."
 		"DOTA_Tooltip_modifier_special_bonus_unique_nyx_assassin_mobile_burrow_awaken"				"<font color='#d000ff'>Закапывание: пробуждение</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_nyx_assassin_mobile_burrow_awaken_Description"		"Никс-убийца может свободно передвигаться с обычной скоростью в состоянии закапывания, сохраняя все остальные эффекты способности."
 
@@ -1566,7 +1609,6 @@
 		// 孽主 恶魔之势觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken"					"<font color='#d000ff'>Демонический размах: пробуждение</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_Description"		"Атаки Владыки бездны наносят прорубающий урон, пока он получает дополнительный урон от Ауры атрофии. Дальность прорубания увеличивается с каждой единицей дополнительного урона."
-		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_SummaryDescription"	"Атаки Владыки бездны наносят прорубающий урон, пока он получает дополнительный урон от Ауры атрофии."
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_cleave_damage_pct"		"%УРОН ОТ ПРОРУБАНИЯ:"
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_cleave_distance_base"		"ДАЛЬНОСТЬ ПРОРУБАНИЯ (БАЗОВАЯ):"
 		"DOTA_Tooltip_ability_special_bonus_unique_underlord_demons_reach_awaken_cleave_distance_per_stack"	"ДАЛЬНОСТЬ ПРОРУБАНИЯ (ЗА ЕДИНИЦУ УРОНА):"
@@ -1576,14 +1618,12 @@
 		// 斯拉克 精华侵蚀觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_slark_permanent_essence_awaken"					"<font color='#d000ff'>Разъедание сущности: пробуждение</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_slark_permanent_essence_awaken_Description"		"Когда Сларк убивает вражеского героя, он навсегда забирает %permanent_steal_pct%%% от общего количества атрибутов, похищенных у этого героя его способностью «Перенос сущности».<br>Базовые атрибуты вражеского героя не опускаются ниже <font color='#FFFFFF'><b>1</b></font>."
-		"DOTA_Tooltip_ability_special_bonus_unique_slark_permanent_essence_awaken_SummaryDescription"	"Когда Сларк убивает вражеского героя, он навсегда забирает часть атрибутов, похищенных у этого героя его способностью «Перенос сущности»."
 		"DOTA_Tooltip_modifier_special_bonus_unique_slark_permanent_essence_awaken"				"<font color='#d000ff'>Разъедание сущности: пробуждение</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_slark_permanent_essence_awaken_Description"		"Когда Сларк убивает вражеского героя, он навсегда забирает <font color='#FFFFFF'><b>10%%</b></font> от общего количества атрибутов, похищенных у этого героя его способностью «Перенос сущности».<br>Навсегда получено <font color='#FFFFFF'><b>%dMODIFIER_PROPERTY_TOOLTIP%</b></font> ко всем атрибутам."
 
 		// 亚巴顿 畅快淋漓觉醒
 		"DOTA_Tooltip_ability_special_bonus_unique_abaddon_quickening_awaken"					"<font color='#d000ff'>Ускорение: пробуждение</font>"
 		"DOTA_Tooltip_ability_special_bonus_unique_abaddon_quickening_awaken_Description"		"Когда юнит умирает в радиусе %radius% от Абаддона, оставшееся время перезарядки всех его способностей и предметов сокращается. Смерть не-героя сокращает его на %cooldown_reduction_creeps% сек., а смерть героя — на %cooldown_reduction_heroes% сек."
-		"DOTA_Tooltip_ability_special_bonus_unique_abaddon_quickening_awaken_SummaryDescription"		"Смерти поблизости сокращают текущее время перезарядки всех способностей и предметов."
 		"DOTA_Tooltip_modifier_special_bonus_unique_abaddon_quickening_awaken"				"<font color='#d000ff'>Ускорение: пробуждение</font>"
 		"DOTA_Tooltip_modifier_special_bonus_unique_abaddon_quickening_awaken_Description"		"Когда юнит погибает в радиусе <font color='#FFFFFF'><b>900</b></font> от Абаддона, текущее время перезарядки всех его способностей и предметов сокращается. Смерть не-героя сокращает его на <font color='#FFFFFF'><b>0.2</b></font> сек., а смерть героя — на <font color='#FFFFFF'><b>3</b></font> сек."
 
@@ -1605,7 +1645,6 @@
 
 		// 上古巨神 灵体游魂-觉醒
 		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken"						"<font color='#d000ff'>Астральный дух: пробуждение</font>"
-		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken_SummaryDescription"		"Автоприменение: автоматически посылает духа к самому дальнему вражескому герою и автоматически возвращает его."
 		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken_Description"		"Древний титан призывает своего астрального духа, который наносит урон любым юнитам на своём пути. Когда дух воссоединяется с титаном, он даёт бонус к урону и скорости передвижения за каждый задетый юнит.\n\nАстральный дух обладает способностями Эхо-топот, Возврат духа и Естественный порядок.<br><br><font color='#d000ff'>Бонус пробуждения:</font> Сокращённое время восстановления.<br><font color='#00CED1'>Автоприменение:</font> Как только способность готова к использованию и поблизости есть вражеский герой, автоматически посылает духа к самому дальнему вражескому герою, а затем автоматически возвращает его, как только возврат становится доступен, без ручного управления. Пока способность активна, вручную призванный дух также возвращается автоматически."
 		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken_spirit_duration"		"ДЛИТЕЛЬНОСТЬ:"
 		"DOTA_Tooltip_ability_elder_titan_ancestral_spirit_awaken_buff_duration"		"ДЛИТЕЛЬНОСТЬ БОНУСА:"
@@ -3160,13 +3199,13 @@
 		"DOTA_Tooltip_modifier_item_necronomicon_staff_debuff"				"Удар Некрономикона"
 		"DOTA_Tooltip_modifier_item_necronomicon_staff_debuff_Description"	"Вы превращены в овцу. Нельзя атаковать, применять способности и использовать предметы. Сопротивление магии снижено (фиксированное значение)."
 
-		"DOTA_Tooltip_ability_item_berserkers_sabatons_Description"						"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_Description"						"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются.\n\nМожно улучшить в: Светлые сабатоны, Тёмные сабатоны, «Артефакт: сабатоны света и тьмы»"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_bonus_movement_speed_melee"						"+ к скорости передвижения"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_bonus_movement_speed_ranged"						""
 
 		// item_berserkers_sabatons_copy 珍藏·护足
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy"										"<font color='#B87333'>Драгоценные сабатоны</font>"
-		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Description"							"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения."
+		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Description"							"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются.\n\n<h1>Пассивное: Антиквариат</h1>Можно получить только из сундуков с сокровищами. От времени его характеристики и эффекты необычно изменились, и при сборке оно позволяет пропускать ступени улучшения.\n\nЗаменяет обычные сабатоны при сборке с Частицей света или Частицей тьмы."
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Lore"									"Эти сабатоны питаются жизненной силой владельца, позволяя ему пройти сквозь ряды врагов."
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Note0"									"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_Note1"									"Изменение силы происходит спустя 0,6 секунды."
@@ -3175,33 +3214,6 @@
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_attack_speed"						"+$attack"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_armor"							"+$armor"
 		"DOTA_Tooltip_ability_item_berserkers_sabatons_copy_bonus_health_regen"						"+$hp_regen"
-
-		// 小鸡护足
-		"DOTA_Tooltip_Ability_item_armlet_plus"				"Куриные сабатоны Plus"
-		"DOTA_Tooltip_ability_item_armlet_plus_Description"							"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
-		"DOTA_Tooltip_ability_item_armlet_plus_Lore"									"А вы знаете, что такое Куриные сабатоны?"
-		"DOTA_Tooltip_ability_item_armlet_plus_Note0"								"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
-		"DOTA_Tooltip_ability_item_armlet_plus_Note1"								"Изменение силы происходит спустя 0,6 секунды."
-		"DOTA_Tooltip_ability_item_armlet_plus_Note2"								"Включение и выключение Unholy Strength не останавливает прерываемые заклинания."
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_damage"							"+$damage"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_magical_armor"					"%+$spell_resist"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_health_regen"					"+$hp_regen"
-		"DOTA_Tooltip_ability_item_armlet_plus_bonus_movement_speed_melee"			"+ к скорости передвижения"
-
-		"DOTA_Tooltip_Ability_item_armlet_pro_max"				"Куриные сабатоны Pro Max"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Description"							"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Lore"									"Куриный Armlet вообще-то не должен отнимать здоровье каждую секунду, но мы снизили потери чисто символически."
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Note0"								"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Note1"								"Изменение силы происходит спустя 0,6 секунды."
-		"DOTA_Tooltip_ability_item_armlet_pro_max_Note2"								"Включение и выключение Unholy Strength не останавливает прерываемые заклинания."
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_damage"							"+$damage"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_attack_speed"					"+$attack"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_armor"							"+$armor"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_magical_armor"					"%+$spell_resist"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_health_regen"					"+$hp_regen"
-		"DOTA_Tooltip_ability_item_armlet_pro_max_bonus_movement_speed_melee"			"+ к скорости передвижения"
 
 		// 觉醒石
 		"DOTA_Tooltip_ability_item_awaken_stone"						"Камень пробуждения"
@@ -3694,7 +3706,7 @@
 
 		// item_armlet_artifact 神器·光暗护足
 		"DOTA_Tooltip_ability_item_armlet_artifact"									"<font color='#e03e2e'>Артефакт: сабатоны света и тьмы</font>"
-		"DOTA_Tooltip_ability_item_armlet_artifact_Description"						"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются."
+		"DOTA_Tooltip_ability_item_armlet_artifact_Description"						"<h1>Переключение: Клятва Мордиджиана</h1>Включённый предмет даёт +%unholy_bonus_damage% к урону, +%unholy_bonus_strength% к силе и +%unholy_bonus_armor% к броне, позволяет проходить сквозь юнитов и быстрее поворачиваться, а даёт %phase_movement_speed%%% к скорости передвижения. Также даёт до %unholy_bonus_slow_resistance%%% сопротивления замедлениям, которое уменьшается пропорционально текущему запасу здоровья. Отнимает %unholy_health_drain_per_second% здоровья в секунду.\n\nОт потери здоровья нельзя умереть, а при выключении предмета нельзя умереть от потери силы. Бонусы к скорости передвижения от нескольких сапог не складываются.\n\nМожно улучшить в: Перчатка бесконечности"
 		"DOTA_Tooltip_ability_item_armlet_artifact_Lore"								"Свет и тьма, слитые в совершенстве, — владелец постигает вершины обоих."
 		"DOTA_Tooltip_ability_item_armlet_artifact_Note0"							"Изменение силы действует и на текущий, и на максимальный уровень здоровья, но от него нельзя умереть."
 		"DOTA_Tooltip_ability_item_armlet_artifact_Note1"							"Изменение силы происходит в течение 0,6 секунды."

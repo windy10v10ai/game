@@ -3,6 +3,7 @@ import type {
   CheckInBoardLoadState,
   CheckInBoardNetTableEntry,
   CheckInFlipDto,
+  CheckInGiftDto,
   CheckInPrizeDto,
   CheckInPrizeSlotDto,
 } from '../../../../../common/dto/check-in-board';
@@ -21,12 +22,20 @@ export interface BoardView {
   checkedToday: boolean;
   flips: CheckInFlipDto[];
   prizes: CheckInPrizeSlotDto[];
+  gift: CheckInGiftDto | null;
 }
 
 /** 还没收到数据时按读取中处理 */
 export function toBoardView(entry: CheckInBoardNetTableEntry | null): BoardView {
   if (!entry) {
-    return { load: 'loading', checkIn: 'idle', checkedToday: false, flips: [], prizes: [] };
+    return {
+      load: 'loading',
+      checkIn: 'idle',
+      checkedToday: false,
+      flips: [],
+      prizes: [],
+      gift: null,
+    };
   }
   const ready = entry.load === 'ready';
   return {
@@ -35,6 +44,7 @@ export function toBoardView(entry: CheckInBoardNetTableEntry | null): BoardView 
     checkedToday: ready && entry.checkedToday === 1,
     flips: ready ? toList(entry.flips) : [],
     prizes: ready ? toList(entry.prizes) : [],
+    gift: ready && entry.gift ? { ...entry.gift, rewards: toList(entry.gift.rewards) } : null,
   };
 }
 
@@ -162,4 +172,26 @@ export function getCellTip(cell: CellView): CellTip | null {
     default:
       return null;
   }
+}
+
+export type GiftHint =
+  | { kind: 'upcoming' | 'claimable' | 'tomorrow'; month: number; day: number }
+  | { kind: 'claimed' };
+
+/** 礼包卡的说明文字：未开始报开始日，可领取报截止日，今天已签过则提示明天来领 */
+export function getGiftHint(gift: CheckInGiftDto, checkedToday: boolean): GiftHint {
+  if (gift.status === 'claimed') return { kind: 'claimed' };
+  const upcoming = gift.status === 'upcoming';
+  // 按字面拆 UTC 日期，避免按玩家时区换算后差一天
+  const [, month, day] = (upcoming ? gift.start : gift.end).split('-').map(Number);
+  const claimable = checkedToday ? 'tomorrow' : 'claimable';
+  return { kind: upcoming ? 'upcoming' : claimable, month, day };
+}
+
+/** 本次签到刚领到的节日礼包，没领到返回 null */
+export function claimedGift(
+  before: CheckInGiftDto | null,
+  after: CheckInGiftDto | null,
+): CheckInGiftDto | null {
+  return after?.status === 'claimed' && before?.status !== 'claimed' ? after : null;
 }

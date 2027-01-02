@@ -21,7 +21,8 @@ const vis = (cond: boolean) => ({ visibility: cond ? 'visible' : 'collapse' }) a
 export function CheckInCell({ cell, concealed, onToday }: CheckInCellProps) {
   const { kind, prize } = cell;
   const isToday = kind === 'today' || kind === 'todayPrize';
-  const isPrize = kind === 'prizeDone' || kind === 'prizeLocked' || kind === 'todayPrize';
+  const isPrize = kind === 'prizeDone' || kind === 'prizeLocked';
+  const hasRibbon = isPrize || kind === 'todayPrize';
   const tip = getCellTip(cell);
 
   let icon = '';
@@ -40,7 +41,7 @@ export function CheckInCell({ cell, concealed, onToday }: CheckInCellProps) {
       onmouseout={() => $.DispatchEvent('DOTAHideTextTooltip')}
     >
       <Label className="checkin-cell-num" text={String(cell.n)} style={vis(kind === 'empty')} />
-      <Panel className="checkin-cell-main" style={vis(kind !== 'empty' && kind !== 'today')}>
+      <Panel className="checkin-cell-main" style={vis(kind !== 'empty' && !isToday)}>
         <Image className="checkin-cell-icon" scaling="stretch-to-fit-preserve-aspect" src={icon} />
         <Label
           className="checkin-cell-amount"
@@ -49,14 +50,9 @@ export function CheckInCell({ cell, concealed, onToday }: CheckInCellProps) {
         />
       </Panel>
       <Label
-        className="checkin-cell-today-label"
-        text={$.Localize('#check_in_today')}
-        style={vis(isToday)}
-      />
-      <Label
         className="checkin-cell-ribbon"
         text={prize ? prizeName(prize, true) : ''}
-        style={vis(isPrize)}
+        style={vis(hasRibbon)}
       />
     </Panel>
   );

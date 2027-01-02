@@ -4,9 +4,11 @@ import type {
 } from '../../../../../common/dto/check-in-board';
 import {
   canCheckIn,
+  claimedGift,
   decideWaiting,
   getCellTip,
   getCells,
+  getGiftHint,
   getPlaque,
   getRevealFace,
   toBoardView,
@@ -242,5 +244,47 @@ describe('getCellTip', () => {
     expect(getCellTip(cells[19])?.kind).toBe('prizeLocked');
     expect(getCellTip(cells[13])).toBeNull();
     expect(getCellTip(cells[20])).toBeNull();
+  });
+});
+
+const GIFT = {
+  id: 'anniversary',
+  start: '2027-12-04',
+  end: '2027-12-10',
+  rewards: [
+    { type: 'memberDays' as const, amount: 3 },
+    { type: 'season' as const, amount: 2000 },
+  ],
+  status: 'claimable' as const,
+};
+
+describe('节日礼包', () => {
+  it('rewards 从 net table 的对象还原成数组，没有 gift 字段时为 null', () => {
+    const view = toBoardView(
+      entry(0, false, { gift: { ...GIFT, rewards: asObject(GIFT.rewards) as never } }),
+    );
+    expect(view.gift?.rewards).toEqual(GIFT.rewards);
+    expect(toBoardView(entry(0, false)).gift).toBeNull();
+    expect(toBoardView(null).gift).toBeNull();
+  });
+
+  it('按状态给出说明', () => {
+    expect(getGiftHint({ ...GIFT, status: 'upcoming' }, false)).toEqual({
+      kind: 'upcoming',
+      month: 12,
+      day: 4,
+    });
+    expect(getGiftHint(GIFT, false)).toEqual({ kind: 'claimable', month: 12, day: 10 });
+    expect(getGiftHint(GIFT, true)).toEqual({ kind: 'tomorrow', month: 12, day: 10 });
+    expect(getGiftHint({ ...GIFT, status: 'claimed' }, true)).toEqual({ kind: 'claimed' });
+  });
+
+  it('只有本次签到领到时才弹大牌', () => {
+    const claimed = { ...GIFT, status: 'claimed' as const };
+    expect(claimedGift(GIFT, claimed)).toBe(claimed);
+    expect(claimedGift(null, claimed)).toBe(claimed);
+    expect(claimedGift(claimed, claimed)).toBeNull();
+    expect(claimedGift(GIFT, GIFT)).toBeNull();
+    expect(claimedGift(null, null)).toBeNull();
   });
 });

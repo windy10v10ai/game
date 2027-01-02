@@ -261,8 +261,8 @@
 		"ItemResult"                    "item_armlet_light"
 		"ItemRequirements"
 		{
-			"01"                        "item_armlet_pro_max;item_light_part"
-			"02"                        "item_berserkers_sabatons_copy;item_light_part"
+			"01"						"item_berserkers_sabatons;item_light_part"
+			"02"						"item_berserkers_sabatons_copy;item_light_part"
 		}
 	}
 	"item_armlet_light"
@@ -280,17 +280,15 @@
 			"bonus_movement_speed_melee"	"50"
 			"phase_movement_speed"	"20"
 			"phase_movement_speed_range"	"20"
-			// x2
-			"bonus_damage"			"90"
-			"bonus_attack_speed"	"90"
-			"bonus_armor"			"36"
-			"bonus_health_regen"	"30"
-			// x1
-			"unholy_bonus_damage"	"55"
-			"unholy_bonus_strength"	"75"
-			"unholy_bonus_armor"	"12"
+			"bonus_damage"			"80"
+			"bonus_attack_speed"	"80"
+			"bonus_armor"			"30"
+			"bonus_health_regen"	"20"
+			"unholy_bonus_damage"	"50"
+			"unholy_bonus_strength"	"60"
+			"unholy_bonus_armor"	"10"
 			"unholy_bonus_slow_resistance"	"45"
-			"unholy_health_drain_per_second"	"5"
+			"unholy_health_drain_per_second"	"10"
 			"toggle_cooldown"		"0.036"
 		}
 	}
@@ -304,8 +302,8 @@
 		"ItemResult"                    "item_armlet_dark"
 		"ItemRequirements"
 		{
-			"01"                        "item_armlet_pro_max;item_dark_part"
-			"02"                        "item_berserkers_sabatons_copy;item_dark_part"
+			"01"						"item_berserkers_sabatons;item_dark_part"
+			"02"						"item_berserkers_sabatons_copy;item_dark_part"
 		}
 	}
 	"item_armlet_dark"
@@ -323,17 +321,15 @@
 			"bonus_movement_speed_melee"	"50"
 			"phase_movement_speed"	"20"
 			"phase_movement_speed_range"	"20"
-			// x1
-			"bonus_damage"			"45"
-			"bonus_attack_speed"	"45"
-			"bonus_armor"			"18"
-			"bonus_health_regen"	"15"
-			// x4
-			"unholy_bonus_damage"	"220"
-			"unholy_bonus_strength"	"300"
-			"unholy_bonus_armor"	"48"
-			"unholy_bonus_slow_resistance"	"90"	// x2 不能超过100
-			"unholy_health_drain_per_second"	"360"	// 45 x8
+			"bonus_damage"			"40"
+			"bonus_attack_speed"	"40"
+			"bonus_armor"			"15"
+			"bonus_health_regen"	"10"
+			"unholy_bonus_damage"	"200"
+			"unholy_bonus_strength"	"240"
+			"unholy_bonus_armor"	"40"
+			"unholy_bonus_slow_resistance"	"90"
+			"unholy_health_drain_per_second"	"300"
 			"toggle_cooldown"		"0.036"
 		}
 	}
@@ -348,9 +344,10 @@
 		"ItemResult"					"item_armlet_artifact"
 		"ItemRequirements"
 		{
-			"01"						"item_armlet_light;item_dark_part"
-			"02"						"item_armlet_dark;item_light_part"
-			"03"						"item_berserkers_sabatons_copy;item_light_part;item_dark_part"
+			"01"						"item_berserkers_sabatons;item_light_part;item_dark_part"
+			"02"						"item_berserkers_sabatons_copy;item_light_part;item_dark_part"
+			"03"						"item_armlet_light;item_dark_part"
+			"04"						"item_armlet_dark;item_light_part"
 		}
 	}
 	"item_armlet_artifact"
@@ -368,17 +365,15 @@
 			"bonus_movement_speed_melee"	"50"
 			"phase_movement_speed"	"20"
 			"phase_movement_speed_range"	"20"
-			// x3
-			"bonus_damage"						"135"
-			"bonus_attack_speed"				"135"
-			"bonus_armor"						"54"
-			"bonus_health_regen"				"45"
-			// x4
-			"unholy_bonus_damage"				"220"
-			"unholy_bonus_strength"				"300"
-			"unholy_bonus_armor"				"48"
-			"unholy_bonus_slow_resistance"		"90"	// x2 不能超过100
-			"unholy_health_drain_per_second"	"450"
+			"bonus_damage"						"120"
+			"bonus_attack_speed"				"120"
+			"bonus_armor"						"42"
+			"bonus_health_regen"				"30"
+			"unholy_bonus_damage"				"200"
+			"unholy_bonus_strength"				"240"
+			"unholy_bonus_armor"				"40"
+			"unholy_bonus_slow_resistance"		"90"
+			"unholy_health_drain_per_second"	"300"
 			"toggle_cooldown"					"0.036"
 		}
 	}
